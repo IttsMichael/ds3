@@ -155,21 +155,52 @@ def parse_bnd4(data: bytes) -> dict[str, bytes]:
     return files
 
 
+import re
+
 def parse_paramdex_xml(xml_path: Path) -> list[dict]:
-    """Parse a Paramdex XML field definition file."""
+    """Parse a Paramdex XML field definition file.
+
+    The Def attribute format is: "type name[:bitsize][arraylen] [= default]"
+    Examples:
+        "s32 behaviorVariationId = 4800"
+        "f32 weight"
+        "u8 rightHandEquipable:1 = 1"
+        "dummy8 pad1[38]"
+    """
     tree = ET.parse(xml_path)
     root = tree.getroot()
     fields = []
 
+    # Pattern: type name[:bits][[arraylen]] [= default]
+    # Name can be a word or hex like 0x00
+    pattern = re.compile(
+        r'^(\w+)\s+'           # type
+        r'([\w.]+|0x[0-9a-fA-F]+)'  # name (word, dotted, or hex)
+        r'(?::(\d+))?'         # optional :bitsize
+        r'(?:\[(\d+)\])?'     # optional [arraylen]
+        r'(?:\s*=\s*(.+))?$'  # optional = default
+    )
+
+    name_counts: dict[str, int] = {}
     for field_elem in root.iter("Field"):
-        f = {
-            "name": field_elem.get("Def"),
-            "type": field_elem.get("Type", ""),
-            "bit_size": int(field_elem.get("BitSize", "-1")),
-            "array_length": int(field_elem.get("ArrayLength", "1")),
-            "default": field_elem.get("Default", ""),
-        }
-        fields.append(f)
+        def_str = field_elem.get("Def", "").strip()
+        m = pattern.match(def_str)
+        if not m:
+            continue
+        ftype, fname, bits, arrlen, default = m.groups()
+        # Make duplicate names unique by appending _N
+        if fname in name_counts:
+            name_counts[fname] += 1
+            unique_name = f"{fname}_{name_counts[fname]}"
+        else:
+            name_counts[fname] = 0
+            unique_name = fname
+        fields.append({
+            "name": unique_name,
+            "type": ftype,
+            "bit_size": int(bits) if bits else -1,
+            "array_length": int(arrlen) if arrlen else 1,
+        })
 
     return fields
 
@@ -201,7 +232,6 @@ def parse_param_rows(param_data: bytes, fields: list[dict]) -> dict[int, dict]:
 
     # Determine row index format and offset
     if f2d & 4:
-        # 24-byte entries
         idx_start = 0x40
         idx_entry_size = 24
         idx_fmt = "wide"
@@ -220,19 +250,19 @@ def parse_param_rows(param_data: bytes, fields: list[dict]) -> dict[int, dict]:
         pos = idx_start + i * idx_entry_size
         if idx_fmt == "wide":
             row_id = struct.unpack_from("<i", param_data, pos)[0]
-            # Skip 4 bytes padding
             data_offset = struct.unpack_from("<q", param_data, pos + 8)[0]
         else:
             row_id = struct.unpack_from("<i", param_data, pos)[0]
             data_offset = struct.unpack_from("<I", param_data, pos + 4)[0]
         rows_index.append((row_id, data_offset))
 
-    # Parse each row
+    # Parse each row using field defs
     result = {}
     for row_id, data_offset in rows_index:
         row = {}
         pos = data_offset
-        bit_pos = 0  # bit offset within current byte for bitfields
+        bit_pos = 0       # current bit offset within a bitfield container
+        bit_container_type = None  # type of the current bitfield container
 
         for field in fields:
             fname = field["name"]
@@ -240,57 +270,59 @@ def parse_param_rows(param_data: bytes, fields: list[dict]) -> dict[int, dict]:
             bit_size = field["bit_size"]
             array_len = field["array_length"]
 
-            # Handle dummy/padding
-            if ftype.startswith("dummy8"):
-                # dummy8 with optional array notation
-                size = array_len
-                pos += size
+            is_bitfield = bit_size > 0
+
+            # If we were in a bitfield and this field is NOT a bitfield
+            # (or is a different container type), flush the bitfield container
+            if bit_pos > 0 and (not is_bitfield or ftype != bit_container_type):
+                if bit_container_type and bit_container_type in TYPE_FORMATS:
+                    pos += TYPE_FORMATS[bit_container_type][1]
                 bit_pos = 0
+                bit_container_type = None
+
+            # Handle dummy/padding
+            if ftype == "dummy8":
+                pos += array_len
+                bit_pos = 0
+                bit_container_type = None
                 continue
 
             # Handle fixed strings
             if ftype == "fixstr":
                 size = array_len
-                raw = param_data[pos: pos + size]
-                val = raw.split(b"\x00", 1)[0].decode("ascii", errors="replace")
-                row[fname] = val
+                if pos + size <= len(param_data):
+                    raw = param_data[pos: pos + size]
+                    val = raw.split(b"\x00", 1)[0].decode("ascii", errors="replace")
+                    row[fname] = val
                 pos += size
-                bit_pos = 0
                 continue
 
             if ftype == "fixstrW":
                 size = array_len * 2
-                raw = param_data[pos: pos + size]
-                val = raw.split(b"\x00\x00", 1)[0].decode("utf-16-le", errors="replace")
-                row[fname] = val
+                if pos + size <= len(param_data):
+                    raw = param_data[pos: pos + size]
+                    val = raw.split(b"\x00\x00", 1)[0].decode("utf-16-le", errors="replace")
+                    row[fname] = val
                 pos += size
-                bit_pos = 0
                 continue
 
             # Bitfield handling
-            if bit_size > 0 and ftype in ("u8", "s8", "u16", "s16", "u32", "s32", "b8", "b32"):
+            if is_bitfield and ftype in TYPE_FORMATS:
                 fmt_char, byte_size = TYPE_FORMATS[ftype]
-                # Read the full container value
-                container_val = struct.unpack_from(f"<{fmt_char}", param_data, pos)[0]
-                # Extract bits
-                mask = (1 << bit_size) - 1
-                val = (container_val >> bit_pos) & mask
-                row[fname] = val
+                bit_container_type = ftype
+                if pos + byte_size <= len(param_data):
+                    container_val = struct.unpack_from(f"<{fmt_char}", param_data, pos)[0]
+                    mask = (1 << bit_size) - 1
+                    val = (container_val >> bit_pos) & mask
+                    row[fname] = val
                 bit_pos += bit_size
                 if bit_pos >= byte_size * 8:
                     pos += byte_size
                     bit_pos = 0
+                    bit_container_type = None
                 continue
 
-            # Reset bit position for non-bitfield
-            if bit_pos > 0:
-                # Advance past the current bitfield container
-                # Find the container type of previous field
-                pos += _container_size_from_bit_pos(bit_pos, fields, field)
-                bit_pos = 0
-
             if ftype not in TYPE_FORMATS:
-                # Unknown type, skip
                 continue
 
             fmt_char, byte_size = TYPE_FORMATS[ftype]
@@ -306,7 +338,6 @@ def parse_param_rows(param_data: bytes, fields: list[dict]) -> dict[int, dict]:
             else:
                 if pos + byte_size <= len(param_data):
                     val = struct.unpack_from(f"<{fmt_char}", param_data, pos)[0]
-                    # Round floats
                     if ftype in ("f32", "f64", "angle32"):
                         val = round(val, 6)
                     row[fname] = val
@@ -315,19 +346,6 @@ def parse_param_rows(param_data: bytes, fields: list[dict]) -> dict[int, dict]:
         result[row_id] = row
 
     return result
-
-
-def _container_size_from_bit_pos(bit_pos: int, fields: list[dict], current_field: dict) -> int:
-    """Determine how many bytes to skip when ending a bitfield sequence."""
-    # Look at the previous field to find the container type size
-    # This is a simplified approach — advance past the byte boundary
-    if bit_pos <= 8:
-        return 1
-    elif bit_pos <= 16:
-        return 2
-    elif bit_pos <= 32:
-        return 4
-    return 8
 
 
 def main():

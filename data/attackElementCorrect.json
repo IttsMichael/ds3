@@ -1,1 +1,2185 @@
-{}
+{
+  "0": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "1000": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "1001": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "1002": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "1010": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "1020": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "1030": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "2100": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "magic": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "lightning": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "dark": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": true
+    }
+  },
+  "10000": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10014": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10015": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": true
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "12000": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "13000": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "15000": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": true
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "16000": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "20000": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    }
+  },
+  "20100": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    }
+  },
+  "20110": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    }
+  },
+  "20120": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    }
+  },
+  "20200": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    }
+  },
+  "20210": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    }
+  },
+  "30000": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "32010": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "42060": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "42070": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "42080": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "42090": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10010000": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10010010": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10010020": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10010030": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10041000": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10061700": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10062600": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10062700": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10063200": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10063210": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10063400": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10071100": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10071200": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10081700": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10081900": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10091100": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10091600": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10091800": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10091814": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10091815": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": true
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10092200": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10101600": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10110300": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10110310": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10131000": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": false,
+      "lck": true
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": true
+    }
+  },
+  "10131100": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10131200": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": true,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": true,
+      "fth": true,
+      "lck": false
+    }
+  },
+  "10141300": {
+    "physical": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10160400": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10160410": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  },
+  "10160420": {
+    "physical": {
+      "str": true,
+      "dex": true,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "magic": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": false,
+      "lck": false
+    },
+    "fire": {
+      "str": true,
+      "dex": true,
+      "int": true,
+      "fth": true,
+      "lck": false
+    },
+    "lightning": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    },
+    "dark": {
+      "str": false,
+      "dex": false,
+      "int": false,
+      "fth": false,
+      "lck": false
+    }
+  }
+}

@@ -164,10 +164,12 @@ def build_reinforce_param(raw: dict) -> dict:
 def build_attack_element_correct(raw: dict) -> dict:
     """Build lookup table for AttackElementCorrectParam.
 
-    The 25 boolean flags form a 5x5 matrix mapping (stat, damage type):
+    The first 32 fields are single-bit boolean flags packed into a u32.
+    After deduplication in extraction, they're named: 0x00, 0x00_1, ..., 0x00_31
+    The first 25 bits form a 5x5 matrix:
       Rows = damage types: physical, magic, fire, lightning, dark
       Cols = stats: str, dex, int, fth, lck
-    Flag index = damageType * 5 + stat
+    Bit index = damageType * 5 + stat
 
     NOTE: This ordering needs verification against in-game values.
     If AR calculations don't match, this is the likely culprit (see plan risks).
@@ -177,12 +179,18 @@ def build_attack_element_correct(raw: dict) -> dict:
 
     result = {}
     for row_id, row in raw.items():
+        # Read the 25 boolean flags from the deduplicated field names
+        flags = []
+        for i in range(25):
+            key = "0x00" if i == 0 else f"0x00_{i}"
+            flags.append(bool(row.get(key, 0)))
+
         entry = {}
         for d_idx, dmg in enumerate(DAMAGE_TYPES):
             stat_flags = {}
             for s_idx, stat in enumerate(STATS):
-                flag_key = f"addRate{d_idx * 5 + s_idx}"
-                stat_flags[stat] = bool(row.get(flag_key, 0))
+                bit_idx = d_idx * 5 + s_idx
+                stat_flags[stat] = flags[bit_idx] if bit_idx < len(flags) else False
             entry[dmg] = stat_flags
         result[row_id] = entry
     return result

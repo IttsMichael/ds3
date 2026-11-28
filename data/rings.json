@@ -1,1 +1,1301 @@
-[]
+[
+  {
+    "id": 10000,
+    "name": "Blade of the Darkmoon",
+    "weight": 0.0,
+    "spEffectId": 111000000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "blade-of-the-darkmoon"
+  },
+  {
+    "id": 10020,
+    "name": "Watchdogs of Farron",
+    "weight": 0.0,
+    "spEffectId": 111002000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "watchdogs-of-farron"
+  },
+  {
+    "id": 10030,
+    "name": "Aldrich Faithful",
+    "weight": 0.0,
+    "spEffectId": 111003000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "aldrich-faithful"
+  },
+  {
+    "id": 10070,
+    "name": "Blue Sentinels",
+    "weight": 0.0,
+    "spEffectId": 111004000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "blue-sentinels"
+  },
+  {
+    "id": 10090,
+    "name": "Spears of the Church",
+    "weight": 0.0,
+    "spEffectId": 111001000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "spears-of-the-church"
+  },
+  {
+    "id": 20000,
+    "name": "Life Ring",
+    "weight": 0.3,
+    "spEffectId": 112000000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "life-ring"
+  },
+  {
+    "id": 20001,
+    "name": "Life Ring+1",
+    "weight": 0.3,
+    "spEffectId": 112000100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "life-ring+1"
+  },
+  {
+    "id": 20002,
+    "name": "Life Ring+2",
+    "weight": 0.3,
+    "spEffectId": 112000200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "life-ring+2"
+  },
+  {
+    "id": 20003,
+    "name": "Life Ring+3",
+    "weight": 0.3,
+    "spEffectId": 112000300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "life-ring+3"
+  },
+  {
+    "id": 20010,
+    "name": "Chloranthy Ring",
+    "weight": 0.7,
+    "spEffectId": 112001000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "chloranthy-ring"
+  },
+  {
+    "id": 20011,
+    "name": "Chloranthy Ring+1",
+    "weight": 0.7,
+    "spEffectId": 112001100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "chloranthy-ring+1"
+  },
+  {
+    "id": 20012,
+    "name": "Chloranthy Ring+2",
+    "weight": 0.7,
+    "spEffectId": 112001200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "chloranthy-ring+2"
+  },
+  {
+    "id": 20013,
+    "name": "Chloranthy Ring+3",
+    "weight": 0.7,
+    "spEffectId": 112001300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "chloranthy-ring+3"
+  },
+  {
+    "id": 20020,
+    "name": "Havel's Ring",
+    "weight": 1.5,
+    "spEffectId": 112002000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "havels-ring"
+  },
+  {
+    "id": 20021,
+    "name": "Havel's Ring+1",
+    "weight": 1.5,
+    "spEffectId": 112002100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "havels-ring+1"
+  },
+  {
+    "id": 20022,
+    "name": "Havel's Ring+2",
+    "weight": 1.5,
+    "spEffectId": 112002200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "havels-ring+2"
+  },
+  {
+    "id": 20023,
+    "name": "Havel's Ring+3",
+    "weight": 1.5,
+    "spEffectId": 112002300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "havels-ring+3"
+  },
+  {
+    "id": 20030,
+    "name": "Ring of Favor",
+    "weight": 1.5,
+    "spEffectId": 112003000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-favor"
+  },
+  {
+    "id": 20031,
+    "name": "Ring of Favor+1",
+    "weight": 1.5,
+    "spEffectId": 112003100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-favor+1"
+  },
+  {
+    "id": 20032,
+    "name": "Ring of Favor+2",
+    "weight": 1.5,
+    "spEffectId": 112003200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-favor+2"
+  },
+  {
+    "id": 20033,
+    "name": "Ring of Favor+3",
+    "weight": 1.5,
+    "spEffectId": 112003300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-favor+3"
+  },
+  {
+    "id": 20040,
+    "name": "Ring of Steel Protection",
+    "weight": 0.8,
+    "spEffectId": 112004000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-steel-protection"
+  },
+  {
+    "id": 20041,
+    "name": "Ring of Steel Protection+1",
+    "weight": 0.8,
+    "spEffectId": 112004100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-steel-protection+1"
+  },
+  {
+    "id": 20042,
+    "name": "Ring of Steel Protection+2",
+    "weight": 0.8,
+    "spEffectId": 112004200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-steel-protection+2"
+  },
+  {
+    "id": 20043,
+    "name": "Ring of Steel Protection+3",
+    "weight": 0.8,
+    "spEffectId": 112004300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-steel-protection+3"
+  },
+  {
+    "id": 20050,
+    "name": "Flame Stoneplate Ring",
+    "weight": 0.6,
+    "spEffectId": 112005000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "flame-stoneplate-ring"
+  },
+  {
+    "id": 20051,
+    "name": "Flame Stoneplate Ring+1",
+    "weight": 0.6,
+    "spEffectId": 112005100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "flame-stoneplate-ring+1"
+  },
+  {
+    "id": 20052,
+    "name": "Flame Stoneplate Ring+2",
+    "weight": 0.6,
+    "spEffectId": 112005200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "flame-stoneplate-ring+2"
+  },
+  {
+    "id": 20060,
+    "name": "Thunder Stoneplate Ring",
+    "weight": 0.6,
+    "spEffectId": 112006000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "thunder-stoneplate-ring"
+  },
+  {
+    "id": 20061,
+    "name": "Thunder Stoneplate Ring+1",
+    "weight": 0.6,
+    "spEffectId": 112006100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "thunder-stoneplate-ring+1"
+  },
+  {
+    "id": 20062,
+    "name": "Thunder Stoneplate Ring+2",
+    "weight": 0.6,
+    "spEffectId": 112006200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "thunder-stoneplate-ring+2"
+  },
+  {
+    "id": 20070,
+    "name": "Magic Stoneplate Ring",
+    "weight": 0.6,
+    "spEffectId": 112007000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "magic-stoneplate-ring"
+  },
+  {
+    "id": 20071,
+    "name": "Magic Stoneplate Ring+1",
+    "weight": 0.6,
+    "spEffectId": 112007100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "magic-stoneplate-ring+1"
+  },
+  {
+    "id": 20072,
+    "name": "Magic Stoneplate Ring+2",
+    "weight": 0.6,
+    "spEffectId": 112007200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "magic-stoneplate-ring+2"
+  },
+  {
+    "id": 20080,
+    "name": "Dark Stoneplate Ring",
+    "weight": 0.6,
+    "spEffectId": 112008000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "dark-stoneplate-ring"
+  },
+  {
+    "id": 20081,
+    "name": "Dark Stoneplate Ring+1",
+    "weight": 0.6,
+    "spEffectId": 112008100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "dark-stoneplate-ring+1"
+  },
+  {
+    "id": 20082,
+    "name": "Dark Stoneplate Ring+2",
+    "weight": 0.6,
+    "spEffectId": 112008200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "dark-stoneplate-ring+2"
+  },
+  {
+    "id": 20090,
+    "name": "Speckled Stoneplate Ring",
+    "weight": 0.9,
+    "spEffectId": 112009000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "speckled-stoneplate-ring"
+  },
+  {
+    "id": 20091,
+    "name": "Speckled Stoneplate Ring+1",
+    "weight": 0.9,
+    "spEffectId": 112009100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "speckled-stoneplate-ring+1"
+  },
+  {
+    "id": 20100,
+    "name": "Bloodbite Ring",
+    "weight": 0.6,
+    "spEffectId": 112010000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "bloodbite-ring"
+  },
+  {
+    "id": 20101,
+    "name": "Bloodbite Ring+1",
+    "weight": 0.6,
+    "spEffectId": 112010100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "bloodbite-ring+1"
+  },
+  {
+    "id": 20110,
+    "name": "Poisonbite Ring",
+    "weight": 0.6,
+    "spEffectId": 112011000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "poisonbite-ring"
+  },
+  {
+    "id": 20111,
+    "name": "Poisonbite Ring+1",
+    "weight": 0.6,
+    "spEffectId": 112011100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "poisonbite-ring+1"
+  },
+  {
+    "id": 20120,
+    "name": "Cursebite Ring",
+    "weight": 0.6,
+    "spEffectId": 112012000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "cursebite-ring"
+  },
+  {
+    "id": 20130,
+    "name": "Fleshbite Ring",
+    "weight": 0.9,
+    "spEffectId": 112013000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "fleshbite-ring"
+  },
+  {
+    "id": 20131,
+    "name": "Fleshbite Ring+1",
+    "weight": 0.9,
+    "spEffectId": 112013100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "fleshbite-ring+1"
+  },
+  {
+    "id": 20140,
+    "name": "Wood Grain Ring",
+    "weight": 0.5,
+    "spEffectId": 112014000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "wood-grain-ring"
+  },
+  {
+    "id": 20141,
+    "name": "Wood Grain Ring+1",
+    "weight": 0.5,
+    "spEffectId": 112014100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "wood-grain-ring+1"
+  },
+  {
+    "id": 20142,
+    "name": "Wood Grain Ring+2",
+    "weight": 0.5,
+    "spEffectId": 112014200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "wood-grain-ring+2"
+  },
+  {
+    "id": 20150,
+    "name": "Scholar Ring",
+    "weight": 0.6,
+    "spEffectId": 112015000,
+    "effects": {
+      "fth": 5,
+      "vig": 63
+    },
+    "slug": "scholar-ring"
+  },
+  {
+    "id": 20160,
+    "name": "Priestess Ring",
+    "weight": 0.6,
+    "spEffectId": 112016000,
+    "effects": {
+      "lck": 5,
+      "vig": 63
+    },
+    "slug": "priestess-ring"
+  },
+  {
+    "id": 20170,
+    "name": "Red Tearstone Ring",
+    "weight": 1.4,
+    "spEffectId": 112017000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "red-tearstone-ring"
+  },
+  {
+    "id": 20180,
+    "name": "Blue Tearstone Ring",
+    "weight": 1.1,
+    "spEffectId": 112018000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "blue-tearstone-ring"
+  },
+  {
+    "id": 20190,
+    "name": "Wolf Ring",
+    "weight": 0.5,
+    "spEffectId": 112019000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "wolf-ring"
+  },
+  {
+    "id": 20191,
+    "name": "Wolf Ring+1",
+    "weight": 0.5,
+    "spEffectId": 112019100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "wolf-ring+1"
+  },
+  {
+    "id": 20192,
+    "name": "Wolf Ring+2",
+    "weight": 0.5,
+    "spEffectId": 112019200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "wolf-ring+2"
+  },
+  {
+    "id": 20193,
+    "name": "Wolf Ring+3",
+    "weight": 0.5,
+    "spEffectId": 112019300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "wolf-ring+3"
+  },
+  {
+    "id": 20200,
+    "name": "Leo Ring",
+    "weight": 0.5,
+    "spEffectId": 112020000,
+    "effects": {
+      "vig": 63,
+      "physAtkRate": 1.15
+    },
+    "slug": "leo-ring"
+  },
+  {
+    "id": 20210,
+    "name": "Ring of Sacrifice",
+    "weight": 1.0,
+    "spEffectId": 112021000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-sacrifice"
+  },
+  {
+    "id": 20230,
+    "name": "Young Dragon Ring",
+    "weight": 0.7,
+    "spEffectId": 112023000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "young-dragon-ring"
+  },
+  {
+    "id": 20231,
+    "name": "Bellowing Dragoncrest Ring",
+    "weight": 1.0,
+    "spEffectId": 112023100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "bellowing-dragoncrest-ring"
+  },
+  {
+    "id": 20240,
+    "name": "Great Swamp Ring",
+    "weight": 0.7,
+    "spEffectId": 112024000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "great-swamp-ring"
+  },
+  {
+    "id": 20241,
+    "name": "Witch's Ring",
+    "weight": 1.0,
+    "spEffectId": 112024100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "witchs-ring"
+  },
+  {
+    "id": 20250,
+    "name": "Morne's Ring",
+    "weight": 0.7,
+    "spEffectId": 112025000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "mornes-ring"
+  },
+  {
+    "id": 20251,
+    "name": "Ring of the Sun's First Born",
+    "weight": 1.0,
+    "spEffectId": 112025100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-the-suns-first-born"
+  },
+  {
+    "id": 20270,
+    "name": "Lingering Dragoncrest Ring",
+    "weight": 0.5,
+    "spEffectId": 112027000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "lingering-dragoncrest-ring"
+  },
+  {
+    "id": 20271,
+    "name": "Lingering Dragoncrest Ring+1",
+    "weight": 0.5,
+    "spEffectId": 112027100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "lingering-dragoncrest-ring+1"
+  },
+  {
+    "id": 20272,
+    "name": "Lingering Dragoncrest Ring+2",
+    "weight": 0.5,
+    "spEffectId": 112027200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "lingering-dragoncrest-ring+2"
+  },
+  {
+    "id": 20280,
+    "name": "Sage Ring",
+    "weight": 0.7,
+    "spEffectId": 112028000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "sage-ring"
+  },
+  {
+    "id": 20281,
+    "name": "Sage Ring+1",
+    "weight": 0.7,
+    "spEffectId": 112028100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "sage-ring+1"
+  },
+  {
+    "id": 20282,
+    "name": "Sage Ring+2",
+    "weight": 0.7,
+    "spEffectId": 112028200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "sage-ring+2"
+  },
+  {
+    "id": 20290,
+    "name": "Slumbering Dragoncrest Ring",
+    "weight": 0.7,
+    "spEffectId": 112029000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "slumbering-dragoncrest-ring"
+  },
+  {
+    "id": 20300,
+    "name": "Dusk Crown Ring",
+    "weight": 0.6,
+    "spEffectId": 112030000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "dusk-crown-ring"
+  },
+  {
+    "id": 20310,
+    "name": "Saint's Ring",
+    "weight": 0.5,
+    "spEffectId": 112031000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "saints-ring"
+  },
+  {
+    "id": 20320,
+    "name": "Deep Ring",
+    "weight": 0.5,
+    "spEffectId": 112032000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "deep-ring"
+  },
+  {
+    "id": 20330,
+    "name": "Darkmoon Ring",
+    "weight": 0.8,
+    "spEffectId": 112033000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "darkmoon-ring"
+  },
+  {
+    "id": 20370,
+    "name": "Hawk Ring",
+    "weight": 0.7,
+    "spEffectId": 112037000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "hawk-ring"
+  },
+  {
+    "id": 20380,
+    "name": "Hornet Ring",
+    "weight": 1.1,
+    "spEffectId": 112038000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "hornet-ring"
+  },
+  {
+    "id": 20390,
+    "name": "Covetous Gold Serpent Ring",
+    "weight": 1.2,
+    "spEffectId": 112039000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "covetous-gold-serpent-ring"
+  },
+  {
+    "id": 20391,
+    "name": "Covetous Gold Serpent Ring+1",
+    "weight": 1.2,
+    "spEffectId": 112039100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "covetous-gold-serpent-ring+1"
+  },
+  {
+    "id": 20392,
+    "name": "Covetous Gold Serpent Ring+2",
+    "weight": 1.2,
+    "spEffectId": 112039200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "covetous-gold-serpent-ring+2"
+  },
+  {
+    "id": 20393,
+    "name": "Covetous Gold Serpent Ring+3",
+    "weight": 1.2,
+    "spEffectId": 112039300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "covetous-gold-serpent-ring+3"
+  },
+  {
+    "id": 20400,
+    "name": "Covetous Silver Serpent Ring",
+    "weight": 1.2,
+    "spEffectId": 112040000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "covetous-silver-serpent-ring"
+  },
+  {
+    "id": 20401,
+    "name": "Covetous Silver Serpent Ring+1",
+    "weight": 1.2,
+    "spEffectId": 112040100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "covetous-silver-serpent-ring+1"
+  },
+  {
+    "id": 20402,
+    "name": "Covetous Silver Serpent Ring+2",
+    "weight": 1.2,
+    "spEffectId": 112040200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "covetous-silver-serpent-ring+2"
+  },
+  {
+    "id": 20403,
+    "name": "Covetous Silver Serpent Ring+3",
+    "weight": 1.2,
+    "spEffectId": 112040300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "covetous-silver-serpent-ring+3"
+  },
+  {
+    "id": 20410,
+    "name": "Sun Princess Ring",
+    "weight": 0.6,
+    "spEffectId": 112041000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "sun-princess-ring"
+  },
+  {
+    "id": 20420,
+    "name": "Silvercat Ring",
+    "weight": 0.6,
+    "spEffectId": 112042000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "silvercat-ring"
+  },
+  {
+    "id": 20430,
+    "name": "Skull Ring",
+    "weight": 0.6,
+    "spEffectId": 112043000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "skull-ring"
+  },
+  {
+    "id": 20440,
+    "name": "Untrue White Ring",
+    "weight": 0.7,
+    "spEffectId": 112044000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "untrue-white-ring"
+  },
+  {
+    "id": 20450,
+    "name": "Carthus Milkring",
+    "weight": 0.8,
+    "spEffectId": 112045000,
+    "effects": {
+      "int": 3,
+      "vig": 63
+    },
+    "slug": "carthus-milkring"
+  },
+  {
+    "id": 20460,
+    "name": "Knight's Ring",
+    "weight": 0.8,
+    "spEffectId": 112046000,
+    "effects": {
+      "dex": 5,
+      "vig": 63
+    },
+    "slug": "knights-ring"
+  },
+  {
+    "id": 20470,
+    "name": "Hunter's Ring",
+    "weight": 0.8,
+    "spEffectId": 112047000,
+    "effects": {
+      "int": 5,
+      "vig": 63
+    },
+    "slug": "hunters-ring"
+  },
+  {
+    "id": 20480,
+    "name": "Knight Slayer's Ring",
+    "weight": 0.9,
+    "spEffectId": 112048000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "knight-slayers-ring"
+  },
+  {
+    "id": 20490,
+    "name": "Magic Clutch Ring",
+    "weight": 0.8,
+    "spEffectId": 112049000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "magic-clutch-ring"
+  },
+  {
+    "id": 20500,
+    "name": "Lightning Clutch Ring",
+    "weight": 0.8,
+    "spEffectId": 112050000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "lightning-clutch-ring"
+  },
+  {
+    "id": 20510,
+    "name": "Fire Clutch Ring",
+    "weight": 0.8,
+    "spEffectId": 112051000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "fire-clutch-ring"
+  },
+  {
+    "id": 20520,
+    "name": "Dark Clutch Ring",
+    "weight": 0.8,
+    "spEffectId": 112052000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "dark-clutch-ring"
+  },
+  {
+    "id": 20540,
+    "name": "Flynn's Ring",
+    "weight": 0.9,
+    "spEffectId": 112054000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "flynns-ring"
+  },
+  {
+    "id": 20550,
+    "name": "Prisoner's Chain",
+    "weight": 0.8,
+    "spEffectId": 112055000,
+    "effects": {
+      "str": 5,
+      "vig": 63,
+      "att": 5,
+      "vit": 5
+    },
+    "slug": "prisoners-chain"
+  },
+  {
+    "id": 20560,
+    "name": "Untrue Dark Ring",
+    "weight": 0.7,
+    "spEffectId": 112056000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "untrue-dark-ring"
+  },
+  {
+    "id": 20580,
+    "name": "Obscuring Ring",
+    "weight": 0.9,
+    "spEffectId": 112058000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "obscuring-ring"
+  },
+  {
+    "id": 20590,
+    "name": "Ring of the Evil Eye",
+    "weight": 1.0,
+    "spEffectId": 112059000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-the-evil-eye"
+  },
+  {
+    "id": 20591,
+    "name": "Ring of the Evil Eye+1",
+    "weight": 1.0,
+    "spEffectId": 112059100,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-the-evil-eye+1"
+  },
+  {
+    "id": 20592,
+    "name": "Ring of the Evil Eye+2",
+    "weight": 1.0,
+    "spEffectId": 112059200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-the-evil-eye+2"
+  },
+  {
+    "id": 20593,
+    "name": "Ring of the Evil Eye+3",
+    "weight": 1.0,
+    "spEffectId": 112059300,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-of-the-evil-eye+3"
+  },
+  {
+    "id": 20600,
+    "name": "Calamity Ring",
+    "weight": 0.8,
+    "spEffectId": 112060000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "calamity-ring"
+  },
+  {
+    "id": 20610,
+    "name": "Farron Ring",
+    "weight": 0.8,
+    "spEffectId": 112061000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "farron-ring"
+  },
+  {
+    "id": 20620,
+    "name": "Aldrich's Ruby",
+    "weight": 0.8,
+    "spEffectId": 112062000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "aldrichs-ruby"
+  },
+  {
+    "id": 20630,
+    "name": "Aldrich's Sapphire",
+    "weight": 0.8,
+    "spEffectId": 112063000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "aldrichs-sapphire"
+  },
+  {
+    "id": 20660,
+    "name": "Lloyd's Sword Ring",
+    "weight": 0.9,
+    "spEffectId": 112066000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "lloyds-sword-ring"
+  },
+  {
+    "id": 20670,
+    "name": "Lloyd's Shield Ring",
+    "weight": 0.9,
+    "spEffectId": 112067000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "lloyds-shield-ring"
+  },
+  {
+    "id": 20700,
+    "name": "Estus Ring",
+    "weight": 0.8,
+    "spEffectId": 112070000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "estus-ring"
+  },
+  {
+    "id": 20710,
+    "name": "Ashen Estus Ring",
+    "weight": 0.8,
+    "spEffectId": 112071000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ashen-estus-ring"
+  },
+  {
+    "id": 20720,
+    "name": "Horsehoof Ring",
+    "weight": 0.6,
+    "spEffectId": 112072000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "horsehoof-ring"
+  },
+  {
+    "id": 20730,
+    "name": "Carthus Bloodring",
+    "weight": 0.8,
+    "spEffectId": 112073000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "carthus-bloodring"
+  },
+  {
+    "id": 20740,
+    "name": "Reversal Ring",
+    "weight": 0.5,
+    "spEffectId": 112074000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "reversal-ring"
+  },
+  {
+    "id": 20750,
+    "name": "Pontiff's Right Eye",
+    "weight": 1.4,
+    "spEffectId": 112075000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "pontiffs-right-eye"
+  },
+  {
+    "id": 20790,
+    "name": "Pontiff's Left Eye",
+    "weight": 0.9,
+    "spEffectId": 112079000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "pontiffs-left-eye"
+  },
+  {
+    "id": 20830,
+    "name": "Dragonscale Ring",
+    "weight": 1.1,
+    "spEffectId": 112083000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "dragonscale-ring"
+  },
+  {
+    "id": 21000,
+    "name": "Chillbite Ring",
+    "weight": 0.6,
+    "spEffectId": 112100000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "chillbite-ring"
+  },
+  {
+    "id": 900200,
+    "name": "Ring 900200",
+    "weight": 0.0,
+    "spEffectId": 900200,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-900200"
+  },
+  {
+    "id": 900201,
+    "name": "Ring 900201",
+    "weight": 0.0,
+    "spEffectId": 900201,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-900201"
+  },
+  {
+    "id": 900202,
+    "name": "Ring 900202",
+    "weight": 0.0,
+    "spEffectId": 900202,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-900202"
+  },
+  {
+    "id": 900204,
+    "name": "Ring 900204",
+    "weight": 0.0,
+    "spEffectId": 900203,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-900204"
+  },
+  {
+    "id": 900210,
+    "name": "Ring 900210",
+    "weight": 0.0,
+    "spEffectId": 900210,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-900210"
+  },
+  {
+    "id": 900211,
+    "name": "Ring 900211",
+    "weight": 0.0,
+    "spEffectId": 900211,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-900211"
+  },
+  {
+    "id": 900212,
+    "name": "Ring 900212",
+    "weight": 0.0,
+    "spEffectId": 900212,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-900212"
+  },
+  {
+    "id": 910000,
+    "name": "Ring 910000",
+    "weight": 0.0,
+    "spEffectId": 160000000,
+    "effects": {
+      "vig": 63
+    },
+    "slug": "ring-910000"
+  }
+]

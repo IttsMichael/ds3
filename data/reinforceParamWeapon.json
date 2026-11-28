@@ -1,1 +1,6662 @@
-{}
+{
+  "0": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "1": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 1.05,
+      "int": 1.05,
+      "fth": 1.05
+    }
+  },
+  "2": {
+    "atkRates": {
+      "physical": 1.2,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "3": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.15,
+      "dex": 1.15,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "4": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.2,
+      "dex": 1.2,
+      "int": 1.2,
+      "fth": 1.2
+    }
+  },
+  "5": {
+    "atkRates": {
+      "physical": 1.5,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.23,
+      "dex": 1.23,
+      "int": 1.23,
+      "fth": 1.23
+    }
+  },
+  "6": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "7": {
+    "atkRates": {
+      "physical": 1.7,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "8": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "9": {
+    "atkRates": {
+      "physical": 1.9,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "10": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "100": {
+    "atkRates": {
+      "physical": 0.98,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.6,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "101": {
+    "atkRates": {
+      "physical": 1.067,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.71,
+      "dex": 0.0,
+      "int": 1.05,
+      "fth": 1.05
+    }
+  },
+  "102": {
+    "atkRates": {
+      "physical": 1.154,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.82,
+      "dex": 0.0,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "103": {
+    "atkRates": {
+      "physical": 1.241,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.93,
+      "dex": 0.0,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "104": {
+    "atkRates": {
+      "physical": 1.328,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 2.04,
+      "dex": 0.0,
+      "int": 1.2,
+      "fth": 1.2
+    }
+  },
+  "105": {
+    "atkRates": {
+      "physical": 1.415,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 2.13,
+      "dex": 0.0,
+      "int": 1.23,
+      "fth": 1.23
+    }
+  },
+  "106": {
+    "atkRates": {
+      "physical": 1.502,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 2.22,
+      "dex": 0.0,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "107": {
+    "atkRates": {
+      "physical": 1.589,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 2.31,
+      "dex": 0.0,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "108": {
+    "atkRates": {
+      "physical": 1.676,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 2.4,
+      "dex": 0.0,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "109": {
+    "atkRates": {
+      "physical": 1.763,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 2.49,
+      "dex": 0.0,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "110": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 2.6,
+      "dex": 0.0,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "200": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.95,
+      "dex": 1.6,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "201": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 0.97,
+      "dex": 1.75,
+      "int": 1.05,
+      "fth": 1.05
+    }
+  },
+  "202": {
+    "atkRates": {
+      "physical": 1.13,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 0.99,
+      "dex": 1.9,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "203": {
+    "atkRates": {
+      "physical": 1.22,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.01,
+      "dex": 2.05,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "204": {
+    "atkRates": {
+      "physical": 1.31,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.02,
+      "dex": 2.18,
+      "int": 1.19,
+      "fth": 1.19
+    }
+  },
+  "205": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.03,
+      "dex": 2.29,
+      "int": 1.23,
+      "fth": 1.23
+    }
+  },
+  "206": {
+    "atkRates": {
+      "physical": 1.49,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.04,
+      "dex": 2.4,
+      "int": 1.27,
+      "fth": 1.27
+    }
+  },
+  "207": {
+    "atkRates": {
+      "physical": 1.58,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 2.51,
+      "int": 1.31,
+      "fth": 1.31
+    }
+  },
+  "208": {
+    "atkRates": {
+      "physical": 1.67,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.06,
+      "dex": 2.62,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "209": {
+    "atkRates": {
+      "physical": 1.76,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.07,
+      "dex": 2.73,
+      "int": 1.39,
+      "fth": 1.39
+    }
+  },
+  "210": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 2.86,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "300": {
+    "atkRates": {
+      "physical": 0.9,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.25,
+      "dex": 1.25,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "301": {
+    "atkRates": {
+      "physical": 0.99,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.31,
+      "dex": 1.31,
+      "int": 1.07,
+      "fth": 1.07
+    }
+  },
+  "302": {
+    "atkRates": {
+      "physical": 1.08,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.37,
+      "dex": 1.37,
+      "int": 1.14,
+      "fth": 1.14
+    }
+  },
+  "303": {
+    "atkRates": {
+      "physical": 1.17,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.43,
+      "dex": 1.43,
+      "int": 1.21,
+      "fth": 1.21
+    }
+  },
+  "304": {
+    "atkRates": {
+      "physical": 1.26,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.5,
+      "dex": 1.5,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "305": {
+    "atkRates": {
+      "physical": 1.35,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.52,
+      "dex": 1.52,
+      "int": 1.31,
+      "fth": 1.31
+    }
+  },
+  "306": {
+    "atkRates": {
+      "physical": 1.44,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.54,
+      "dex": 1.54,
+      "int": 1.33,
+      "fth": 1.33
+    }
+  },
+  "307": {
+    "atkRates": {
+      "physical": 1.53,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.56,
+      "dex": 1.56,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "308": {
+    "atkRates": {
+      "physical": 1.62,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.58,
+      "dex": 1.58,
+      "int": 1.37,
+      "fth": 1.37
+    }
+  },
+  "309": {
+    "atkRates": {
+      "physical": 1.71,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.6,
+      "dex": 1.6,
+      "int": 1.39,
+      "fth": 1.39
+    }
+  },
+  "310": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.6,
+      "dex": 1.6,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "400": {
+    "atkRates": {
+      "physical": 0.75,
+      "magic": 0.75,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.5,
+      "dex": 0.5,
+      "int": 0.9,
+      "fth": 0.9
+    }
+  },
+  "401": {
+    "atkRates": {
+      "physical": 0.805,
+      "magic": 0.805,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.58,
+      "dex": 0.58,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "402": {
+    "atkRates": {
+      "physical": 0.86,
+      "magic": 0.86,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.66,
+      "dex": 0.66,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "403": {
+    "atkRates": {
+      "physical": 0.915,
+      "magic": 0.915,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.74,
+      "dex": 0.74,
+      "int": 1.2,
+      "fth": 1.2
+    }
+  },
+  "404": {
+    "atkRates": {
+      "physical": 0.97,
+      "magic": 0.97,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.8,
+      "dex": 0.8,
+      "int": 1.28,
+      "fth": 1.28
+    }
+  },
+  "405": {
+    "atkRates": {
+      "physical": 1.025,
+      "magic": 1.025,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.85,
+      "dex": 0.85,
+      "int": 1.34,
+      "fth": 1.34
+    }
+  },
+  "406": {
+    "atkRates": {
+      "physical": 1.08,
+      "magic": 1.08,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.9,
+      "dex": 0.9,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "407": {
+    "atkRates": {
+      "physical": 1.135,
+      "magic": 1.135,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.95,
+      "dex": 0.95,
+      "int": 1.46,
+      "fth": 1.46
+    }
+  },
+  "408": {
+    "atkRates": {
+      "physical": 1.19,
+      "magic": 1.19,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.52,
+      "fth": 1.52
+    }
+  },
+  "409": {
+    "atkRates": {
+      "physical": 1.245,
+      "magic": 1.245,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 1.05,
+      "int": 1.58,
+      "fth": 1.58
+    }
+  },
+  "410": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.65,
+      "fth": 1.65
+    }
+  },
+  "500": {
+    "atkRates": {
+      "physical": 0.75,
+      "magic": 0.75,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.7,
+      "dex": 0.7,
+      "int": 0.5,
+      "fth": 0.5
+    }
+  },
+  "501": {
+    "atkRates": {
+      "physical": 0.785,
+      "magic": 0.79,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.79,
+      "dex": 0.79,
+      "int": 0.66,
+      "fth": 0.66
+    }
+  },
+  "502": {
+    "atkRates": {
+      "physical": 0.82,
+      "magic": 0.83,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.88,
+      "dex": 0.88,
+      "int": 0.82,
+      "fth": 0.82
+    }
+  },
+  "503": {
+    "atkRates": {
+      "physical": 0.855,
+      "magic": 0.87,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.97,
+      "dex": 0.97,
+      "int": 0.98,
+      "fth": 0.98
+    }
+  },
+  "504": {
+    "atkRates": {
+      "physical": 0.89,
+      "magic": 0.91,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 1.05,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "505": {
+    "atkRates": {
+      "physical": 0.925,
+      "magic": 0.95,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.11,
+      "dex": 1.11,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "506": {
+    "atkRates": {
+      "physical": 0.96,
+      "magic": 0.99,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.17,
+      "dex": 1.17,
+      "int": 1.37,
+      "fth": 1.37
+    }
+  },
+  "507": {
+    "atkRates": {
+      "physical": 0.995,
+      "magic": 1.03,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.23,
+      "dex": 1.23,
+      "int": 1.48,
+      "fth": 1.48
+    }
+  },
+  "508": {
+    "atkRates": {
+      "physical": 1.03,
+      "magic": 1.07,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.59,
+      "fth": 1.59
+    }
+  },
+  "509": {
+    "atkRates": {
+      "physical": 1.065,
+      "magic": 1.11,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.7,
+      "fth": 1.7
+    }
+  },
+  "510": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.15,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.8,
+      "fth": 1.8
+    }
+  },
+  "600": {
+    "atkRates": {
+      "physical": 0.85,
+      "magic": 1.0,
+      "fire": 0.85,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "601": {
+    "atkRates": {
+      "physical": 0.94,
+      "magic": 1.0,
+      "fire": 0.94,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "602": {
+    "atkRates": {
+      "physical": 1.03,
+      "magic": 1.0,
+      "fire": 1.03,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "603": {
+    "atkRates": {
+      "physical": 1.12,
+      "magic": 1.0,
+      "fire": 1.12,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "604": {
+    "atkRates": {
+      "physical": 1.19,
+      "magic": 1.0,
+      "fire": 1.19,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "605": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.0,
+      "fire": 1.3,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "606": {
+    "atkRates": {
+      "physical": 1.41,
+      "magic": 1.0,
+      "fire": 1.41,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "607": {
+    "atkRates": {
+      "physical": 1.52,
+      "magic": 1.0,
+      "fire": 1.52,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "608": {
+    "atkRates": {
+      "physical": 1.63,
+      "magic": 1.0,
+      "fire": 1.63,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "609": {
+    "atkRates": {
+      "physical": 1.74,
+      "magic": 1.0,
+      "fire": 1.74,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "610": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 1.0,
+      "fire": 1.85,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "700": {
+    "atkRates": {
+      "physical": 0.8,
+      "magic": 1.0,
+      "fire": 0.8,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.3,
+      "dex": 0.3,
+      "int": 0.54,
+      "fth": 0.54
+    }
+  },
+  "701": {
+    "atkRates": {
+      "physical": 0.83,
+      "magic": 1.0,
+      "fire": 0.835,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.43,
+      "dex": 0.43,
+      "int": 0.68,
+      "fth": 0.68
+    }
+  },
+  "702": {
+    "atkRates": {
+      "physical": 0.86,
+      "magic": 1.0,
+      "fire": 0.87,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.56,
+      "dex": 0.56,
+      "int": 0.82,
+      "fth": 0.82
+    }
+  },
+  "703": {
+    "atkRates": {
+      "physical": 0.89,
+      "magic": 1.0,
+      "fire": 0.905,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.69,
+      "dex": 0.69,
+      "int": 0.96,
+      "fth": 0.96
+    }
+  },
+  "704": {
+    "atkRates": {
+      "physical": 0.92,
+      "magic": 1.0,
+      "fire": 0.94,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.83,
+      "dex": 0.83,
+      "int": 1.09,
+      "fth": 1.09
+    }
+  },
+  "705": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 0.975,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.92,
+      "dex": 0.92,
+      "int": 1.13,
+      "fth": 1.13
+    }
+  },
+  "706": {
+    "atkRates": {
+      "physical": 0.98,
+      "magic": 1.0,
+      "fire": 1.01,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.01,
+      "dex": 1.01,
+      "int": 1.17,
+      "fth": 1.17
+    }
+  },
+  "707": {
+    "atkRates": {
+      "physical": 1.01,
+      "magic": 1.0,
+      "fire": 1.045,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.21,
+      "fth": 1.21
+    }
+  },
+  "708": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.0,
+      "fire": 1.08,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.19,
+      "dex": 1.19,
+      "int": 1.25,
+      "fth": 1.25
+    }
+  },
+  "709": {
+    "atkRates": {
+      "physical": 1.07,
+      "magic": 1.0,
+      "fire": 1.115,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.28,
+      "dex": 1.28,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "710": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.0,
+      "fire": 1.15,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.3,
+      "fth": 1.3
+    }
+  },
+  "800": {
+    "atkRates": {
+      "physical": 0.75,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 0.75,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.5,
+      "dex": 0.5,
+      "int": 0.9,
+      "fth": 0.9
+    }
+  },
+  "801": {
+    "atkRates": {
+      "physical": 0.805,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 0.805,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.61,
+      "dex": 0.61,
+      "int": 1.04,
+      "fth": 1.04
+    }
+  },
+  "802": {
+    "atkRates": {
+      "physical": 0.86,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 0.86,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.72,
+      "dex": 0.72,
+      "int": 1.18,
+      "fth": 1.18
+    }
+  },
+  "803": {
+    "atkRates": {
+      "physical": 0.915,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 0.915,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.83,
+      "dex": 0.83,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "804": {
+    "atkRates": {
+      "physical": 0.97,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 0.97,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.93,
+      "dex": 0.93,
+      "int": 1.44,
+      "fth": 1.44
+    }
+  },
+  "805": {
+    "atkRates": {
+      "physical": 1.025,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.025,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.96,
+      "dex": 0.96,
+      "int": 1.48,
+      "fth": 1.48
+    }
+  },
+  "806": {
+    "atkRates": {
+      "physical": 1.08,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.08,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.99,
+      "dex": 0.99,
+      "int": 1.52,
+      "fth": 1.52
+    }
+  },
+  "807": {
+    "atkRates": {
+      "physical": 1.135,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.135,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.02,
+      "dex": 1.02,
+      "int": 1.56,
+      "fth": 1.56
+    }
+  },
+  "808": {
+    "atkRates": {
+      "physical": 1.19,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.19,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 1.05,
+      "int": 1.6,
+      "fth": 1.6
+    }
+  },
+  "809": {
+    "atkRates": {
+      "physical": 1.245,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.245,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.64,
+      "fth": 1.64
+    }
+  },
+  "810": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.3,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.65,
+      "fth": 1.65
+    }
+  },
+  "900": {
+    "atkRates": {
+      "physical": 0.85,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 0.85
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "901": {
+    "atkRates": {
+      "physical": 0.94,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 0.94
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "902": {
+    "atkRates": {
+      "physical": 1.03,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.03
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "903": {
+    "atkRates": {
+      "physical": 1.12,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.12
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "904": {
+    "atkRates": {
+      "physical": 1.19,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.19
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "905": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "906": {
+    "atkRates": {
+      "physical": 1.41,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.41
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "907": {
+    "atkRates": {
+      "physical": 1.52,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.52
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "908": {
+    "atkRates": {
+      "physical": 1.63,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.63
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "909": {
+    "atkRates": {
+      "physical": 1.74,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.74
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "910": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.85
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1000": {
+    "atkRates": {
+      "physical": 0.8,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 0.8
+    },
+    "scalingRates": {
+      "str": 0.3,
+      "dex": 0.3,
+      "int": 0.54,
+      "fth": 0.54
+    }
+  },
+  "1001": {
+    "atkRates": {
+      "physical": 0.83,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 0.835
+    },
+    "scalingRates": {
+      "str": 0.43,
+      "dex": 0.43,
+      "int": 0.68,
+      "fth": 0.68
+    }
+  },
+  "1002": {
+    "atkRates": {
+      "physical": 0.86,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 0.87
+    },
+    "scalingRates": {
+      "str": 0.56,
+      "dex": 0.56,
+      "int": 0.82,
+      "fth": 0.82
+    }
+  },
+  "1003": {
+    "atkRates": {
+      "physical": 0.89,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 0.905
+    },
+    "scalingRates": {
+      "str": 0.69,
+      "dex": 0.69,
+      "int": 0.96,
+      "fth": 0.96
+    }
+  },
+  "1004": {
+    "atkRates": {
+      "physical": 0.92,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 0.94
+    },
+    "scalingRates": {
+      "str": 0.83,
+      "dex": 0.83,
+      "int": 1.09,
+      "fth": 1.09
+    }
+  },
+  "1005": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 0.975
+    },
+    "scalingRates": {
+      "str": 0.92,
+      "dex": 0.92,
+      "int": 1.13,
+      "fth": 1.13
+    }
+  },
+  "1006": {
+    "atkRates": {
+      "physical": 0.98,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.01
+    },
+    "scalingRates": {
+      "str": 1.01,
+      "dex": 1.01,
+      "int": 1.17,
+      "fth": 1.17
+    }
+  },
+  "1007": {
+    "atkRates": {
+      "physical": 1.01,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.045
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.21,
+      "fth": 1.21
+    }
+  },
+  "1008": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.08
+    },
+    "scalingRates": {
+      "str": 1.19,
+      "dex": 1.19,
+      "int": 1.25,
+      "fth": 1.25
+    }
+  },
+  "1009": {
+    "atkRates": {
+      "physical": 1.07,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.115
+    },
+    "scalingRates": {
+      "str": 1.28,
+      "dex": 1.28,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "1010": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.15
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.3,
+      "fth": 1.3
+    }
+  },
+  "1100": {
+    "atkRates": {
+      "physical": 0.9,
+      "magic": 0.9,
+      "fire": 0.9,
+      "lightning": 0.9,
+      "dark": 0.9
+    },
+    "scalingRates": {
+      "str": 0.9,
+      "dex": 0.9,
+      "int": 0.9,
+      "fth": 0.9
+    }
+  },
+  "1101": {
+    "atkRates": {
+      "physical": 0.965,
+      "magic": 0.965,
+      "fire": 0.965,
+      "lightning": 0.965,
+      "dark": 0.965
+    },
+    "scalingRates": {
+      "str": 0.99,
+      "dex": 0.99,
+      "int": 0.99,
+      "fth": 0.99
+    }
+  },
+  "1102": {
+    "atkRates": {
+      "physical": 1.03,
+      "magic": 1.03,
+      "fire": 1.03,
+      "lightning": 1.03,
+      "dark": 1.03
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "1103": {
+    "atkRates": {
+      "physical": 1.095,
+      "magic": 1.095,
+      "fire": 1.095,
+      "lightning": 1.095,
+      "dark": 1.095
+    },
+    "scalingRates": {
+      "str": 1.17,
+      "dex": 1.17,
+      "int": 1.17,
+      "fth": 1.17
+    }
+  },
+  "1104": {
+    "atkRates": {
+      "physical": 1.16,
+      "magic": 1.16,
+      "fire": 1.16,
+      "lightning": 1.16,
+      "dark": 1.16
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "1105": {
+    "atkRates": {
+      "physical": 1.225,
+      "magic": 1.225,
+      "fire": 1.225,
+      "lightning": 1.225,
+      "dark": 1.225
+    },
+    "scalingRates": {
+      "str": 1.28,
+      "dex": 1.28,
+      "int": 1.28,
+      "fth": 1.28
+    }
+  },
+  "1106": {
+    "atkRates": {
+      "physical": 1.29,
+      "magic": 1.29,
+      "fire": 1.29,
+      "lightning": 1.29,
+      "dark": 1.29
+    },
+    "scalingRates": {
+      "str": 1.3,
+      "dex": 1.3,
+      "int": 1.3,
+      "fth": 1.3
+    }
+  },
+  "1107": {
+    "atkRates": {
+      "physical": 1.355,
+      "magic": 1.355,
+      "fire": 1.355,
+      "lightning": 1.355,
+      "dark": 1.355
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "1108": {
+    "atkRates": {
+      "physical": 1.42,
+      "magic": 1.42,
+      "fire": 1.42,
+      "lightning": 1.42,
+      "dark": 1.42
+    },
+    "scalingRates": {
+      "str": 1.34,
+      "dex": 1.34,
+      "int": 1.34,
+      "fth": 1.34
+    }
+  },
+  "1109": {
+    "atkRates": {
+      "physical": 1.485,
+      "magic": 1.485,
+      "fire": 1.485,
+      "lightning": 1.485,
+      "dark": 1.485
+    },
+    "scalingRates": {
+      "str": 1.36,
+      "dex": 1.36,
+      "int": 1.36,
+      "fth": 1.36
+    }
+  },
+  "1110": {
+    "atkRates": {
+      "physical": 1.55,
+      "magic": 1.55,
+      "fire": 1.55,
+      "lightning": 1.55,
+      "dark": 1.55
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "1200": {
+    "atkRates": {
+      "physical": 0.9,
+      "magic": 0.9,
+      "fire": 0.9,
+      "lightning": 0.9,
+      "dark": 0.9
+    },
+    "scalingRates": {
+      "str": 0.9,
+      "dex": 0.9,
+      "int": 0.9,
+      "fth": 0.9
+    }
+  },
+  "1201": {
+    "atkRates": {
+      "physical": 0.965,
+      "magic": 0.965,
+      "fire": 0.965,
+      "lightning": 0.965,
+      "dark": 0.965
+    },
+    "scalingRates": {
+      "str": 0.99,
+      "dex": 0.99,
+      "int": 0.99,
+      "fth": 0.99
+    }
+  },
+  "1202": {
+    "atkRates": {
+      "physical": 1.03,
+      "magic": 1.03,
+      "fire": 1.03,
+      "lightning": 1.03,
+      "dark": 1.03
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "1203": {
+    "atkRates": {
+      "physical": 1.095,
+      "magic": 1.095,
+      "fire": 1.095,
+      "lightning": 1.095,
+      "dark": 1.095
+    },
+    "scalingRates": {
+      "str": 1.17,
+      "dex": 1.17,
+      "int": 1.17,
+      "fth": 1.17
+    }
+  },
+  "1204": {
+    "atkRates": {
+      "physical": 1.16,
+      "magic": 1.16,
+      "fire": 1.16,
+      "lightning": 1.16,
+      "dark": 1.16
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "1205": {
+    "atkRates": {
+      "physical": 1.225,
+      "magic": 1.225,
+      "fire": 1.225,
+      "lightning": 1.225,
+      "dark": 1.225
+    },
+    "scalingRates": {
+      "str": 1.28,
+      "dex": 1.28,
+      "int": 1.28,
+      "fth": 1.28
+    }
+  },
+  "1206": {
+    "atkRates": {
+      "physical": 1.29,
+      "magic": 1.29,
+      "fire": 1.29,
+      "lightning": 1.29,
+      "dark": 1.29
+    },
+    "scalingRates": {
+      "str": 1.3,
+      "dex": 1.3,
+      "int": 1.3,
+      "fth": 1.3
+    }
+  },
+  "1207": {
+    "atkRates": {
+      "physical": 1.355,
+      "magic": 1.355,
+      "fire": 1.355,
+      "lightning": 1.355,
+      "dark": 1.355
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "1208": {
+    "atkRates": {
+      "physical": 1.42,
+      "magic": 1.42,
+      "fire": 1.42,
+      "lightning": 1.42,
+      "dark": 1.42
+    },
+    "scalingRates": {
+      "str": 1.34,
+      "dex": 1.34,
+      "int": 1.34,
+      "fth": 1.34
+    }
+  },
+  "1209": {
+    "atkRates": {
+      "physical": 1.485,
+      "magic": 1.485,
+      "fire": 1.485,
+      "lightning": 1.485,
+      "dark": 1.485
+    },
+    "scalingRates": {
+      "str": 1.36,
+      "dex": 1.36,
+      "int": 1.36,
+      "fth": 1.36
+    }
+  },
+  "1210": {
+    "atkRates": {
+      "physical": 1.55,
+      "magic": 1.55,
+      "fire": 1.55,
+      "lightning": 1.55,
+      "dark": 1.55
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "1300": {
+    "atkRates": {
+      "physical": 1.15,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1301": {
+    "atkRates": {
+      "physical": 1.32,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1302": {
+    "atkRates": {
+      "physical": 1.49,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1303": {
+    "atkRates": {
+      "physical": 1.66,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1304": {
+    "atkRates": {
+      "physical": 1.81,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1305": {
+    "atkRates": {
+      "physical": 1.94,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1306": {
+    "atkRates": {
+      "physical": 2.07,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1307": {
+    "atkRates": {
+      "physical": 2.2,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1308": {
+    "atkRates": {
+      "physical": 2.33,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1309": {
+    "atkRates": {
+      "physical": 2.46,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1310": {
+    "atkRates": {
+      "physical": 2.6,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "1400": {
+    "atkRates": {
+      "physical": 0.8,
+      "magic": 0.8,
+      "fire": 0.8,
+      "lightning": 0.8,
+      "dark": 0.8
+    },
+    "scalingRates": {
+      "str": 0.7,
+      "dex": 0.7,
+      "int": 0.7,
+      "fth": 1.0
+    }
+  },
+  "1401": {
+    "atkRates": {
+      "physical": 0.85,
+      "magic": 0.85,
+      "fire": 0.85,
+      "lightning": 0.85,
+      "dark": 0.85
+    },
+    "scalingRates": {
+      "str": 0.76,
+      "dex": 0.76,
+      "int": 0.84,
+      "fth": 1.1
+    }
+  },
+  "1402": {
+    "atkRates": {
+      "physical": 0.9,
+      "magic": 0.9,
+      "fire": 0.9,
+      "lightning": 0.9,
+      "dark": 0.9
+    },
+    "scalingRates": {
+      "str": 0.82,
+      "dex": 0.82,
+      "int": 0.98,
+      "fth": 1.2
+    }
+  },
+  "1403": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 0.95,
+      "fire": 0.95,
+      "lightning": 0.95,
+      "dark": 0.95
+    },
+    "scalingRates": {
+      "str": 0.88,
+      "dex": 0.88,
+      "int": 1.12,
+      "fth": 1.3
+    }
+  },
+  "1404": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.95,
+      "dex": 0.95,
+      "int": 1.25,
+      "fth": 1.4
+    }
+  },
+  "1405": {
+    "atkRates": {
+      "physical": 1.05,
+      "magic": 1.05,
+      "fire": 1.05,
+      "lightning": 1.05,
+      "dark": 1.05
+    },
+    "scalingRates": {
+      "str": 0.99,
+      "dex": 0.99,
+      "int": 1.34,
+      "fth": 1.47
+    }
+  },
+  "1406": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.03,
+      "dex": 1.03,
+      "int": 1.43,
+      "fth": 1.54
+    }
+  },
+  "1407": {
+    "atkRates": {
+      "physical": 1.15,
+      "magic": 1.15,
+      "fire": 1.15,
+      "lightning": 1.15,
+      "dark": 1.15
+    },
+    "scalingRates": {
+      "str": 1.07,
+      "dex": 1.07,
+      "int": 1.52,
+      "fth": 1.61
+    }
+  },
+  "1408": {
+    "atkRates": {
+      "physical": 1.2,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.11,
+      "dex": 1.11,
+      "int": 1.61,
+      "fth": 1.68
+    }
+  },
+  "1409": {
+    "atkRates": {
+      "physical": 1.25,
+      "magic": 1.25,
+      "fire": 1.25,
+      "lightning": 1.25,
+      "dark": 1.25
+    },
+    "scalingRates": {
+      "str": 1.15,
+      "dex": 1.15,
+      "int": 1.7,
+      "fth": 1.75
+    }
+  },
+  "1410": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.2,
+      "dex": 1.2,
+      "int": 1.8,
+      "fth": 1.8
+    }
+  },
+  "1500": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 0.95,
+      "fire": 0.95,
+      "lightning": 0.95,
+      "dark": 0.95
+    },
+    "scalingRates": {
+      "str": 0.9,
+      "dex": 0.9,
+      "int": 0.9,
+      "fth": 0.9
+    }
+  },
+  "1501": {
+    "atkRates": {
+      "physical": 1.045,
+      "magic": 1.045,
+      "fire": 1.045,
+      "lightning": 1.045,
+      "dark": 1.045
+    },
+    "scalingRates": {
+      "str": 0.99,
+      "dex": 0.99,
+      "int": 0.99,
+      "fth": 0.99
+    }
+  },
+  "1502": {
+    "atkRates": {
+      "physical": 1.14,
+      "magic": 1.14,
+      "fire": 1.14,
+      "lightning": 1.14,
+      "dark": 1.14
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "1503": {
+    "atkRates": {
+      "physical": 1.235,
+      "magic": 1.235,
+      "fire": 1.235,
+      "lightning": 1.235,
+      "dark": 1.235
+    },
+    "scalingRates": {
+      "str": 1.17,
+      "dex": 1.17,
+      "int": 1.17,
+      "fth": 1.17
+    }
+  },
+  "1504": {
+    "atkRates": {
+      "physical": 1.33,
+      "magic": 1.33,
+      "fire": 1.33,
+      "lightning": 1.33,
+      "dark": 1.33
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "1505": {
+    "atkRates": {
+      "physical": 1.425,
+      "magic": 1.425,
+      "fire": 1.425,
+      "lightning": 1.425,
+      "dark": 1.425
+    },
+    "scalingRates": {
+      "str": 1.28,
+      "dex": 1.28,
+      "int": 1.28,
+      "fth": 1.28
+    }
+  },
+  "1506": {
+    "atkRates": {
+      "physical": 1.52,
+      "magic": 1.52,
+      "fire": 1.52,
+      "lightning": 1.52,
+      "dark": 1.52
+    },
+    "scalingRates": {
+      "str": 1.3,
+      "dex": 1.3,
+      "int": 1.3,
+      "fth": 1.3
+    }
+  },
+  "1507": {
+    "atkRates": {
+      "physical": 1.615,
+      "magic": 1.615,
+      "fire": 1.615,
+      "lightning": 1.615,
+      "dark": 1.615
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "1508": {
+    "atkRates": {
+      "physical": 1.71,
+      "magic": 1.71,
+      "fire": 1.71,
+      "lightning": 1.71,
+      "dark": 1.71
+    },
+    "scalingRates": {
+      "str": 1.34,
+      "dex": 1.34,
+      "int": 1.34,
+      "fth": 1.34
+    }
+  },
+  "1509": {
+    "atkRates": {
+      "physical": 1.805,
+      "magic": 1.805,
+      "fire": 1.805,
+      "lightning": 1.805,
+      "dark": 1.805
+    },
+    "scalingRates": {
+      "str": 1.36,
+      "dex": 1.36,
+      "int": 1.36,
+      "fth": 1.36
+    }
+  },
+  "1510": {
+    "atkRates": {
+      "physical": 1.9,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2000": {
+    "atkRates": {
+      "physical": 0.8,
+      "magic": 0.8,
+      "fire": 0.8,
+      "lightning": 0.8,
+      "dark": 0.8
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2001": {
+    "atkRates": {
+      "physical": 0.9,
+      "magic": 0.9,
+      "fire": 0.9,
+      "lightning": 0.9,
+      "dark": 0.9
+    },
+    "scalingRates": {
+      "str": 1.07,
+      "dex": 1.07,
+      "int": 1.07,
+      "fth": 1.07
+    }
+  },
+  "2002": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.14,
+      "dex": 1.14,
+      "int": 1.14,
+      "fth": 1.14
+    }
+  },
+  "2003": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.21,
+      "dex": 1.21,
+      "int": 1.21,
+      "fth": 1.21
+    }
+  },
+  "2004": {
+    "atkRates": {
+      "physical": 1.2,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "2005": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.31,
+      "dex": 1.31,
+      "int": 1.31,
+      "fth": 1.31
+    }
+  },
+  "2006": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.33,
+      "dex": 1.33,
+      "int": 1.33,
+      "fth": 1.33
+    }
+  },
+  "2007": {
+    "atkRates": {
+      "physical": 1.5,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "2008": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.37,
+      "dex": 1.37,
+      "int": 1.37,
+      "fth": 1.37
+    }
+  },
+  "2009": {
+    "atkRates": {
+      "physical": 1.7,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.39,
+      "dex": 1.39,
+      "int": 1.39,
+      "fth": 1.39
+    }
+  },
+  "2010": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2100": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2101": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "2102": {
+    "atkRates": {
+      "physical": 1.46,
+      "magic": 1.46,
+      "fire": 1.46,
+      "lightning": 1.46,
+      "dark": 1.46
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "2103": {
+    "atkRates": {
+      "physical": 1.64,
+      "magic": 1.64,
+      "fire": 1.64,
+      "lightning": 1.64,
+      "dark": 1.64
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "2104": {
+    "atkRates": {
+      "physical": 1.82,
+      "magic": 1.82,
+      "fire": 1.82,
+      "lightning": 1.82,
+      "dark": 1.82
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "2105": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2200": {
+    "atkRates": {
+      "physical": 1.15,
+      "magic": 1.15,
+      "fire": 1.15,
+      "lightning": 1.15,
+      "dark": 1.15
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2201": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "2202": {
+    "atkRates": {
+      "physical": 1.37,
+      "magic": 1.37,
+      "fire": 1.37,
+      "lightning": 1.37,
+      "dark": 1.37
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "2203": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "2204": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "2205": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2300": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2301": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "2302": {
+    "atkRates": {
+      "physical": 1.46,
+      "magic": 1.46,
+      "fire": 1.46,
+      "lightning": 1.46,
+      "dark": 1.46
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "2303": {
+    "atkRates": {
+      "physical": 1.64,
+      "magic": 1.64,
+      "fire": 1.64,
+      "lightning": 1.64,
+      "dark": 1.64
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "2304": {
+    "atkRates": {
+      "physical": 1.82,
+      "magic": 1.82,
+      "fire": 1.82,
+      "lightning": 1.82,
+      "dark": 1.82
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "2305": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2400": {
+    "atkRates": {
+      "physical": 1.15,
+      "magic": 1.15,
+      "fire": 1.15,
+      "lightning": 1.15,
+      "dark": 1.15
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2401": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "2402": {
+    "atkRates": {
+      "physical": 1.37,
+      "magic": 1.37,
+      "fire": 1.37,
+      "lightning": 1.37,
+      "dark": 1.37
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "2403": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "2404": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "2405": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2500": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2501": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "2502": {
+    "atkRates": {
+      "physical": 1.46,
+      "magic": 1.46,
+      "fire": 1.46,
+      "lightning": 1.46,
+      "dark": 1.46
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "2503": {
+    "atkRates": {
+      "physical": 1.64,
+      "magic": 1.64,
+      "fire": 1.64,
+      "lightning": 1.64,
+      "dark": 1.64
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "2504": {
+    "atkRates": {
+      "physical": 1.82,
+      "magic": 1.82,
+      "fire": 1.82,
+      "lightning": 1.82,
+      "dark": 1.82
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "2505": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2600": {
+    "atkRates": {
+      "physical": 1.15,
+      "magic": 1.15,
+      "fire": 1.15,
+      "lightning": 1.15,
+      "dark": 1.15
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2601": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "2602": {
+    "atkRates": {
+      "physical": 1.37,
+      "magic": 1.37,
+      "fire": 1.37,
+      "lightning": 1.37,
+      "dark": 1.37
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "2603": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "2604": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "2605": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2700": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2701": {
+    "atkRates": {
+      "physical": 1.17,
+      "magic": 1.17,
+      "fire": 1.17,
+      "lightning": 1.17,
+      "dark": 1.17
+    },
+    "scalingRates": {
+      "str": 1.07,
+      "dex": 1.07,
+      "int": 1.07,
+      "fth": 1.07
+    }
+  },
+  "2702": {
+    "atkRates": {
+      "physical": 1.24,
+      "magic": 1.24,
+      "fire": 1.24,
+      "lightning": 1.24,
+      "dark": 1.24
+    },
+    "scalingRates": {
+      "str": 1.14,
+      "dex": 1.14,
+      "int": 1.14,
+      "fth": 1.14
+    }
+  },
+  "2703": {
+    "atkRates": {
+      "physical": 1.31,
+      "magic": 1.31,
+      "fire": 1.31,
+      "lightning": 1.31,
+      "dark": 1.31
+    },
+    "scalingRates": {
+      "str": 1.21,
+      "dex": 1.21,
+      "int": 1.21,
+      "fth": 1.21
+    }
+  },
+  "2704": {
+    "atkRates": {
+      "physical": 1.38,
+      "magic": 1.38,
+      "fire": 1.38,
+      "lightning": 1.38,
+      "dark": 1.38
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "2705": {
+    "atkRates": {
+      "physical": 1.45,
+      "magic": 1.45,
+      "fire": 1.45,
+      "lightning": 1.45,
+      "dark": 1.45
+    },
+    "scalingRates": {
+      "str": 1.31,
+      "dex": 1.31,
+      "int": 1.31,
+      "fth": 1.31
+    }
+  },
+  "2706": {
+    "atkRates": {
+      "physical": 1.52,
+      "magic": 1.52,
+      "fire": 1.52,
+      "lightning": 1.52,
+      "dark": 1.52
+    },
+    "scalingRates": {
+      "str": 1.33,
+      "dex": 1.33,
+      "int": 1.33,
+      "fth": 1.33
+    }
+  },
+  "2707": {
+    "atkRates": {
+      "physical": 1.59,
+      "magic": 1.59,
+      "fire": 1.59,
+      "lightning": 1.59,
+      "dark": 1.59
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "2708": {
+    "atkRates": {
+      "physical": 1.66,
+      "magic": 1.66,
+      "fire": 1.66,
+      "lightning": 1.66,
+      "dark": 1.66
+    },
+    "scalingRates": {
+      "str": 1.37,
+      "dex": 1.37,
+      "int": 1.37,
+      "fth": 1.37
+    }
+  },
+  "2709": {
+    "atkRates": {
+      "physical": 1.73,
+      "magic": 1.73,
+      "fire": 1.73,
+      "lightning": 1.73,
+      "dark": 1.73
+    },
+    "scalingRates": {
+      "str": 1.39,
+      "dex": 1.39,
+      "int": 1.39,
+      "fth": 1.39
+    }
+  },
+  "2710": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "2800": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "2801": {
+    "atkRates": {
+      "physical": 1.08,
+      "magic": 1.08,
+      "fire": 1.08,
+      "lightning": 1.08,
+      "dark": 1.08
+    },
+    "scalingRates": {
+      "str": 1.07,
+      "dex": 1.07,
+      "int": 1.07,
+      "fth": 1.07
+    }
+  },
+  "2802": {
+    "atkRates": {
+      "physical": 1.16,
+      "magic": 1.16,
+      "fire": 1.16,
+      "lightning": 1.16,
+      "dark": 1.16
+    },
+    "scalingRates": {
+      "str": 1.14,
+      "dex": 1.14,
+      "int": 1.14,
+      "fth": 1.14
+    }
+  },
+  "2803": {
+    "atkRates": {
+      "physical": 1.24,
+      "magic": 1.24,
+      "fire": 1.24,
+      "lightning": 1.24,
+      "dark": 1.24
+    },
+    "scalingRates": {
+      "str": 1.21,
+      "dex": 1.21,
+      "int": 1.21,
+      "fth": 1.21
+    }
+  },
+  "2804": {
+    "atkRates": {
+      "physical": 1.32,
+      "magic": 1.32,
+      "fire": 1.32,
+      "lightning": 1.32,
+      "dark": 1.32
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "2805": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.31,
+      "dex": 1.31,
+      "int": 1.31,
+      "fth": 1.31
+    }
+  },
+  "2806": {
+    "atkRates": {
+      "physical": 1.48,
+      "magic": 1.48,
+      "fire": 1.48,
+      "lightning": 1.48,
+      "dark": 1.48
+    },
+    "scalingRates": {
+      "str": 1.33,
+      "dex": 1.33,
+      "int": 1.33,
+      "fth": 1.33
+    }
+  },
+  "2807": {
+    "atkRates": {
+      "physical": 1.56,
+      "magic": 1.56,
+      "fire": 1.56,
+      "lightning": 1.56,
+      "dark": 1.56
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "2808": {
+    "atkRates": {
+      "physical": 1.64,
+      "magic": 1.64,
+      "fire": 1.64,
+      "lightning": 1.64,
+      "dark": 1.64
+    },
+    "scalingRates": {
+      "str": 1.37,
+      "dex": 1.37,
+      "int": 1.37,
+      "fth": 1.37
+    }
+  },
+  "2809": {
+    "atkRates": {
+      "physical": 1.72,
+      "magic": 1.72,
+      "fire": 1.72,
+      "lightning": 1.72,
+      "dark": 1.72
+    },
+    "scalingRates": {
+      "str": 1.39,
+      "dex": 1.39,
+      "int": 1.39,
+      "fth": 1.39
+    }
+  },
+  "2810": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "3000": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "3100": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3101": {
+    "atkRates": {
+      "physical": 1.25,
+      "magic": 1.25,
+      "fire": 1.25,
+      "lightning": 1.25,
+      "dark": 1.25
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3102": {
+    "atkRates": {
+      "physical": 1.5,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3103": {
+    "atkRates": {
+      "physical": 1.75,
+      "magic": 1.75,
+      "fire": 1.75,
+      "lightning": 1.75,
+      "dark": 1.75
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3104": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3105": {
+    "atkRates": {
+      "physical": 2.25,
+      "magic": 2.25,
+      "fire": 2.25,
+      "lightning": 2.25,
+      "dark": 2.25
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3106": {
+    "atkRates": {
+      "physical": 2.5,
+      "magic": 2.5,
+      "fire": 2.5,
+      "lightning": 2.5,
+      "dark": 2.5
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3107": {
+    "atkRates": {
+      "physical": 2.75,
+      "magic": 2.75,
+      "fire": 2.75,
+      "lightning": 2.75,
+      "dark": 2.75
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3108": {
+    "atkRates": {
+      "physical": 3.0,
+      "magic": 3.0,
+      "fire": 3.0,
+      "lightning": 3.0,
+      "dark": 3.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3109": {
+    "atkRates": {
+      "physical": 3.25,
+      "magic": 3.25,
+      "fire": 3.25,
+      "lightning": 3.25,
+      "dark": 3.25
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3110": {
+    "atkRates": {
+      "physical": 3.5,
+      "magic": 3.5,
+      "fire": 3.5,
+      "lightning": 3.5,
+      "dark": 3.5
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3200": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3201": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3202": {
+    "atkRates": {
+      "physical": 1.2,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3203": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3204": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3205": {
+    "atkRates": {
+      "physical": 1.5,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3206": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3207": {
+    "atkRates": {
+      "physical": 1.7,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3208": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3209": {
+    "atkRates": {
+      "physical": 1.9,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3210": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 0.0,
+      "dex": 0.0,
+      "int": 0.0,
+      "fth": 0.0
+    }
+  },
+  "3300": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "3301": {
+    "atkRates": {
+      "physical": 1.48,
+      "magic": 1.48,
+      "fire": 1.48,
+      "lightning": 1.48,
+      "dark": 1.48
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "3302": {
+    "atkRates": {
+      "physical": 1.86,
+      "magic": 1.86,
+      "fire": 1.86,
+      "lightning": 1.86,
+      "dark": 1.86
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "3303": {
+    "atkRates": {
+      "physical": 2.24,
+      "magic": 2.24,
+      "fire": 2.24,
+      "lightning": 2.24,
+      "dark": 2.24
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "3304": {
+    "atkRates": {
+      "physical": 2.62,
+      "magic": 2.62,
+      "fire": 2.62,
+      "lightning": 2.62,
+      "dark": 2.62
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "3305": {
+    "atkRates": {
+      "physical": 3.0,
+      "magic": 3.0,
+      "fire": 3.0,
+      "lightning": 3.0,
+      "dark": 3.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "4000": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.5,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4001": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.59,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4002": {
+    "atkRates": {
+      "physical": 1.13,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.68,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4003": {
+    "atkRates": {
+      "physical": 1.22,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.77,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4004": {
+    "atkRates": {
+      "physical": 1.31,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.86,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4005": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.88,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4006": {
+    "atkRates": {
+      "physical": 1.49,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.9,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4007": {
+    "atkRates": {
+      "physical": 1.58,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.92,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4008": {
+    "atkRates": {
+      "physical": 1.67,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.94,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4009": {
+    "atkRates": {
+      "physical": 1.76,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.96,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4010": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 2.0,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4100": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4101": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.13,
+      "dex": 1.13,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4102": {
+    "atkRates": {
+      "physical": 1.13,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4103": {
+    "atkRates": {
+      "physical": 1.22,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.19,
+      "dex": 1.19,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4104": {
+    "atkRates": {
+      "physical": 1.31,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.21,
+      "dex": 1.21,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4105": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.22,
+      "dex": 1.22,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4106": {
+    "atkRates": {
+      "physical": 1.49,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.23,
+      "dex": 1.23,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4107": {
+    "atkRates": {
+      "physical": 1.58,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4108": {
+    "atkRates": {
+      "physical": 1.67,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.25,
+      "dex": 1.25,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4109": {
+    "atkRates": {
+      "physical": 1.76,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4110": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.25,
+      "dex": 1.25,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4500": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4501": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "4502": {
+    "atkRates": {
+      "physical": 1.46,
+      "magic": 1.46,
+      "fire": 1.46,
+      "lightning": 1.46,
+      "dark": 1.46
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "4503": {
+    "atkRates": {
+      "physical": 1.64,
+      "magic": 1.64,
+      "fire": 1.64,
+      "lightning": 1.64,
+      "dark": 1.64
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "4504": {
+    "atkRates": {
+      "physical": 1.82,
+      "magic": 1.82,
+      "fire": 1.82,
+      "lightning": 1.82,
+      "dark": 1.82
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "4505": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "4600": {
+    "atkRates": {
+      "physical": 1.15,
+      "magic": 1.15,
+      "fire": 1.15,
+      "lightning": 1.15,
+      "dark": 1.15
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "4601": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "4602": {
+    "atkRates": {
+      "physical": 1.37,
+      "magic": 1.37,
+      "fire": 1.37,
+      "lightning": 1.37,
+      "dark": 1.37
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "4603": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "4604": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "4605": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "5000": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.95,
+      "dex": 1.6,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "5001": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 0.98,
+      "dex": 1.73,
+      "int": 1.07,
+      "fth": 1.07
+    }
+  },
+  "5002": {
+    "atkRates": {
+      "physical": 1.13,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.01,
+      "dex": 1.86,
+      "int": 1.14,
+      "fth": 1.14
+    }
+  },
+  "5003": {
+    "atkRates": {
+      "physical": 1.22,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.04,
+      "dex": 1.99,
+      "int": 1.21,
+      "fth": 1.21
+    }
+  },
+  "5004": {
+    "atkRates": {
+      "physical": 1.31,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.06,
+      "dex": 2.11,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "5005": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.07,
+      "dex": 2.14,
+      "int": 1.31,
+      "fth": 1.31
+    }
+  },
+  "5006": {
+    "atkRates": {
+      "physical": 1.49,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 2.17,
+      "int": 1.33,
+      "fth": 1.33
+    }
+  },
+  "5007": {
+    "atkRates": {
+      "physical": 1.58,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.09,
+      "dex": 2.2,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "5008": {
+    "atkRates": {
+      "physical": 1.67,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 2.23,
+      "int": 1.37,
+      "fth": 1.37
+    }
+  },
+  "5009": {
+    "atkRates": {
+      "physical": 1.76,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.11,
+      "dex": 2.26,
+      "int": 1.39,
+      "fth": 1.39
+    }
+  },
+  "5010": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 2.31,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "6000": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.5,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6001": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.59,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6002": {
+    "atkRates": {
+      "physical": 1.13,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.68,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6003": {
+    "atkRates": {
+      "physical": 1.22,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.77,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6004": {
+    "atkRates": {
+      "physical": 1.31,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.86,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6005": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.9,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6006": {
+    "atkRates": {
+      "physical": 1.49,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.94,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6007": {
+    "atkRates": {
+      "physical": 1.58,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.98,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6008": {
+    "atkRates": {
+      "physical": 1.67,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 2.02,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6009": {
+    "atkRates": {
+      "physical": 1.76,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 2.06,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6010": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 2.1,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6100": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.3,
+      "dex": 1.3,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6101": {
+    "atkRates": {
+      "physical": 1.03,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.39,
+      "dex": 1.39,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6102": {
+    "atkRates": {
+      "physical": 1.11,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.48,
+      "dex": 1.48,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6103": {
+    "atkRates": {
+      "physical": 1.19,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.57,
+      "dex": 1.57,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6104": {
+    "atkRates": {
+      "physical": 1.27,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.66,
+      "dex": 1.66,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6105": {
+    "atkRates": {
+      "physical": 1.35,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.68,
+      "dex": 1.68,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6106": {
+    "atkRates": {
+      "physical": 1.43,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.7,
+      "dex": 1.7,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6107": {
+    "atkRates": {
+      "physical": 1.51,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.72,
+      "dex": 1.72,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6108": {
+    "atkRates": {
+      "physical": 1.59,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.74,
+      "dex": 1.74,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6109": {
+    "atkRates": {
+      "physical": 1.67,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.76,
+      "dex": 1.76,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6110": {
+    "atkRates": {
+      "physical": 1.75,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.8,
+      "dex": 1.8,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6200": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.5,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6201": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.63,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6202": {
+    "atkRates": {
+      "physical": 1.13,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.76,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6203": {
+    "atkRates": {
+      "physical": 1.22,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.89,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6204": {
+    "atkRates": {
+      "physical": 1.31,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 2.03,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6205": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 2.09,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6206": {
+    "atkRates": {
+      "physical": 1.49,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 2.15,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6207": {
+    "atkRates": {
+      "physical": 1.58,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 2.21,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6208": {
+    "atkRates": {
+      "physical": 1.67,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 2.27,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6209": {
+    "atkRates": {
+      "physical": 1.76,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 2.33,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6210": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 2.4,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6300": {
+    "atkRates": {
+      "physical": 0.95,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 0.95,
+      "dex": 1.5,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "6301": {
+    "atkRates": {
+      "physical": 1.04,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 0.98,
+      "dex": 1.61,
+      "int": 1.07,
+      "fth": 1.07
+    }
+  },
+  "6302": {
+    "atkRates": {
+      "physical": 1.13,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.01,
+      "dex": 1.72,
+      "int": 1.14,
+      "fth": 1.14
+    }
+  },
+  "6303": {
+    "atkRates": {
+      "physical": 1.22,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.04,
+      "dex": 1.83,
+      "int": 1.21,
+      "fth": 1.21
+    }
+  },
+  "6304": {
+    "atkRates": {
+      "physical": 1.31,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.06,
+      "dex": 1.93,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "6305": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.07,
+      "dex": 1.96,
+      "int": 1.31,
+      "fth": 1.31
+    }
+  },
+  "6306": {
+    "atkRates": {
+      "physical": 1.49,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.99,
+      "int": 1.33,
+      "fth": 1.33
+    }
+  },
+  "6307": {
+    "atkRates": {
+      "physical": 1.58,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.09,
+      "dex": 2.02,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "6308": {
+    "atkRates": {
+      "physical": 1.67,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 2.05,
+      "int": 1.37,
+      "fth": 1.37
+    }
+  },
+  "6309": {
+    "atkRates": {
+      "physical": 1.76,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.11,
+      "dex": 2.08,
+      "int": 1.39,
+      "fth": 1.39
+    }
+  },
+  "6310": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 2.1,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "7000": {
+    "atkRates": {
+      "physical": 0.98,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.6,
+      "dex": 0.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "7001": {
+    "atkRates": {
+      "physical": 1.067,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.66,
+      "dex": 0.0,
+      "int": 1.05,
+      "fth": 1.05
+    }
+  },
+  "7002": {
+    "atkRates": {
+      "physical": 1.154,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.72,
+      "dex": 0.0,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "7003": {
+    "atkRates": {
+      "physical": 1.241,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.78,
+      "dex": 0.0,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "7004": {
+    "atkRates": {
+      "physical": 1.328,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.85,
+      "dex": 0.0,
+      "int": 1.2,
+      "fth": 1.2
+    }
+  },
+  "7005": {
+    "atkRates": {
+      "physical": 1.415,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.89,
+      "dex": 0.0,
+      "int": 1.23,
+      "fth": 1.23
+    }
+  },
+  "7006": {
+    "atkRates": {
+      "physical": 1.502,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.93,
+      "dex": 0.0,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "7007": {
+    "atkRates": {
+      "physical": 1.589,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.97,
+      "dex": 0.0,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "7008": {
+    "atkRates": {
+      "physical": 1.676,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 2.01,
+      "dex": 0.0,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "7009": {
+    "atkRates": {
+      "physical": 1.763,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 2.05,
+      "dex": 0.0,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "7010": {
+    "atkRates": {
+      "physical": 1.85,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 2.1,
+      "dex": 0.0,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "8000": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "8001": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 1.05,
+      "int": 1.05,
+      "fth": 1.05
+    }
+  },
+  "8002": {
+    "atkRates": {
+      "physical": 1.2,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "8003": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.15,
+      "dex": 1.15,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "8004": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.2,
+      "dex": 1.2,
+      "int": 1.2,
+      "fth": 1.2
+    }
+  },
+  "8005": {
+    "atkRates": {
+      "physical": 1.5,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.23,
+      "dex": 1.23,
+      "int": 1.23,
+      "fth": 1.23
+    }
+  },
+  "8006": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "8007": {
+    "atkRates": {
+      "physical": 1.7,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "8008": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "8009": {
+    "atkRates": {
+      "physical": 1.9,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "8010": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "8100": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "8101": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 1.05,
+      "int": 1.05,
+      "fth": 1.05
+    }
+  },
+  "8102": {
+    "atkRates": {
+      "physical": 1.2,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "8103": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.15,
+      "dex": 1.15,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "8104": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.2,
+      "dex": 1.2,
+      "int": 1.2,
+      "fth": 1.2
+    }
+  },
+  "8105": {
+    "atkRates": {
+      "physical": 1.5,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.23,
+      "dex": 1.23,
+      "int": 1.23,
+      "fth": 1.23
+    }
+  },
+  "8106": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "8107": {
+    "atkRates": {
+      "physical": 1.7,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "8108": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "8109": {
+    "atkRates": {
+      "physical": 1.9,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "8110": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "8200": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "8201": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 1.05,
+      "int": 1.05,
+      "fth": 1.05
+    }
+  },
+  "8202": {
+    "atkRates": {
+      "physical": 1.2,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "8203": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.15,
+      "dex": 1.15,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "8204": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.2,
+      "dex": 1.2,
+      "int": 1.2,
+      "fth": 1.2
+    }
+  },
+  "8205": {
+    "atkRates": {
+      "physical": 1.5,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.23,
+      "dex": 1.23,
+      "int": 1.23,
+      "fth": 1.23
+    }
+  },
+  "8206": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "8207": {
+    "atkRates": {
+      "physical": 1.7,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "8208": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "8209": {
+    "atkRates": {
+      "physical": 1.9,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "8210": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "8300": {
+    "atkRates": {
+      "physical": 1.15,
+      "magic": 1.15,
+      "fire": 1.15,
+      "lightning": 1.15,
+      "dark": 1.15
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "8301": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "8302": {
+    "atkRates": {
+      "physical": 1.37,
+      "magic": 1.37,
+      "fire": 1.37,
+      "lightning": 1.37,
+      "dark": 1.37
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "8303": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "8304": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "8305": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "8400": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "8401": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "8402": {
+    "atkRates": {
+      "physical": 1.46,
+      "magic": 1.46,
+      "fire": 1.46,
+      "lightning": 1.46,
+      "dark": 1.46
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "8403": {
+    "atkRates": {
+      "physical": 1.64,
+      "magic": 1.64,
+      "fire": 1.64,
+      "lightning": 1.64,
+      "dark": 1.64
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "8404": {
+    "atkRates": {
+      "physical": 1.82,
+      "magic": 1.82,
+      "fire": 1.82,
+      "lightning": 1.82,
+      "dark": 1.82
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "8405": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "8500": {
+    "atkRates": {
+      "physical": 1.15,
+      "magic": 1.15,
+      "fire": 1.15,
+      "lightning": 1.15,
+      "dark": 1.15
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "8501": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "8502": {
+    "atkRates": {
+      "physical": 1.37,
+      "magic": 1.37,
+      "fire": 1.37,
+      "lightning": 1.37,
+      "dark": 1.37
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "8503": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "8504": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "8505": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "8600": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "8601": {
+    "atkRates": {
+      "physical": 1.28,
+      "magic": 1.28,
+      "fire": 1.28,
+      "lightning": 1.28,
+      "dark": 1.28
+    },
+    "scalingRates": {
+      "str": 1.08,
+      "dex": 1.08,
+      "int": 1.08,
+      "fth": 1.08
+    }
+  },
+  "8602": {
+    "atkRates": {
+      "physical": 1.46,
+      "magic": 1.46,
+      "fire": 1.46,
+      "lightning": 1.46,
+      "dark": 1.46
+    },
+    "scalingRates": {
+      "str": 1.16,
+      "dex": 1.16,
+      "int": 1.16,
+      "fth": 1.16
+    }
+  },
+  "8603": {
+    "atkRates": {
+      "physical": 1.64,
+      "magic": 1.64,
+      "fire": 1.64,
+      "lightning": 1.64,
+      "dark": 1.64
+    },
+    "scalingRates": {
+      "str": 1.24,
+      "dex": 1.24,
+      "int": 1.24,
+      "fth": 1.24
+    }
+  },
+  "8604": {
+    "atkRates": {
+      "physical": 1.82,
+      "magic": 1.82,
+      "fire": 1.82,
+      "lightning": 1.82,
+      "dark": 1.82
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "8605": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "9000": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "9001": {
+    "atkRates": {
+      "physical": 1.1,
+      "magic": 1.1,
+      "fire": 1.1,
+      "lightning": 1.1,
+      "dark": 1.1
+    },
+    "scalingRates": {
+      "str": 1.05,
+      "dex": 1.05,
+      "int": 1.05,
+      "fth": 1.05
+    }
+  },
+  "9002": {
+    "atkRates": {
+      "physical": 1.2,
+      "magic": 1.2,
+      "fire": 1.2,
+      "lightning": 1.2,
+      "dark": 1.2
+    },
+    "scalingRates": {
+      "str": 1.1,
+      "dex": 1.1,
+      "int": 1.1,
+      "fth": 1.1
+    }
+  },
+  "9003": {
+    "atkRates": {
+      "physical": 1.3,
+      "magic": 1.3,
+      "fire": 1.3,
+      "lightning": 1.3,
+      "dark": 1.3
+    },
+    "scalingRates": {
+      "str": 1.15,
+      "dex": 1.15,
+      "int": 1.15,
+      "fth": 1.15
+    }
+  },
+  "9004": {
+    "atkRates": {
+      "physical": 1.4,
+      "magic": 1.4,
+      "fire": 1.4,
+      "lightning": 1.4,
+      "dark": 1.4
+    },
+    "scalingRates": {
+      "str": 1.2,
+      "dex": 1.2,
+      "int": 1.2,
+      "fth": 1.2
+    }
+  },
+  "9005": {
+    "atkRates": {
+      "physical": 1.5,
+      "magic": 1.5,
+      "fire": 1.5,
+      "lightning": 1.5,
+      "dark": 1.5
+    },
+    "scalingRates": {
+      "str": 1.23,
+      "dex": 1.23,
+      "int": 1.23,
+      "fth": 1.23
+    }
+  },
+  "9006": {
+    "atkRates": {
+      "physical": 1.6,
+      "magic": 1.6,
+      "fire": 1.6,
+      "lightning": 1.6,
+      "dark": 1.6
+    },
+    "scalingRates": {
+      "str": 1.26,
+      "dex": 1.26,
+      "int": 1.26,
+      "fth": 1.26
+    }
+  },
+  "9007": {
+    "atkRates": {
+      "physical": 1.7,
+      "magic": 1.7,
+      "fire": 1.7,
+      "lightning": 1.7,
+      "dark": 1.7
+    },
+    "scalingRates": {
+      "str": 1.29,
+      "dex": 1.29,
+      "int": 1.29,
+      "fth": 1.29
+    }
+  },
+  "9008": {
+    "atkRates": {
+      "physical": 1.8,
+      "magic": 1.8,
+      "fire": 1.8,
+      "lightning": 1.8,
+      "dark": 1.8
+    },
+    "scalingRates": {
+      "str": 1.32,
+      "dex": 1.32,
+      "int": 1.32,
+      "fth": 1.32
+    }
+  },
+  "9009": {
+    "atkRates": {
+      "physical": 1.9,
+      "magic": 1.9,
+      "fire": 1.9,
+      "lightning": 1.9,
+      "dark": 1.9
+    },
+    "scalingRates": {
+      "str": 1.35,
+      "dex": 1.35,
+      "int": 1.35,
+      "fth": 1.35
+    }
+  },
+  "9010": {
+    "atkRates": {
+      "physical": 2.0,
+      "magic": 2.0,
+      "fire": 2.0,
+      "lightning": 2.0,
+      "dark": 2.0
+    },
+    "scalingRates": {
+      "str": 1.4,
+      "dex": 1.4,
+      "int": 1.4,
+      "fth": 1.4
+    }
+  },
+  "9998": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  },
+  "9999": {
+    "atkRates": {
+      "physical": 1.0,
+      "magic": 1.0,
+      "fire": 1.0,
+      "lightning": 1.0,
+      "dark": 1.0
+    },
+    "scalingRates": {
+      "str": 1.0,
+      "dex": 1.0,
+      "int": 1.0,
+      "fth": 1.0
+    }
+  }
+}
