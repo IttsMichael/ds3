@@ -44,38 +44,39 @@ INFUSION_OFFSETS = {
     1500: "Hollow",
 }
 
-# Weapon category ID -> display name
-WEAPON_CATEGORIES = {
-    0: "Dagger",
-    1: "Straight Sword",
-    2: "Greatsword",
-    3: "Ultra Greatsword",
-    4: "Curved Sword",
-    5: "Curved Greatsword",
-    6: "Katana",
-    7: "Thrusting Sword",
-    8: "Hammer",
-    9: "Great Hammer",
-    10: "Fist",
-    11: "Spear",
-    12: "Halberd",
-    13: "Reaper",
-    14: "Whip",
-    15: "Axe",
-    16: "Greataxe",
-    17: "Dagger",  # duplicate? Some sources list differently
-    18: "Bow",
-    19: "Greatbow",
-    20: "Crossbow",
-    21: "Staff",
-    22: "Pyromancy Flame",
-    23: "Talisman",
-    24: "Sacred Chime",
-    # Shields
-    25: "Small Shield",
-    26: "Shield",
-    27: "Greatshield",
-    28: "Torch",
+# Weapon type derived from sortId prefix (sortId // 10000).
+# More reliable than weaponCategory which uses broad groupings.
+SORT_PREFIX_TO_TYPE = {
+    4: "Dagger",
+    5: "Straight Sword",
+    6: "Greatsword",
+    7: "Ultra Greatsword",
+    8: "Curved Sword",
+    9: "Piercing Sword",
+    10: "Curved Greatsword",
+    11: "Thrusting Sword",
+    12: "Katana",
+    13: "Axe",
+    14: "Greataxe",
+    15: "Hammer",
+    16: "Great Hammer",
+    17: "Spear",
+    18: "Pike",
+    19: "Halberd",
+    20: "Reaper",
+    21: "Whip",
+    22: "Fist",
+    24: "Bow",
+    25: "Greatbow",
+    26: "Crossbow",
+    27: "Staff",
+    28: "Flame",
+    29: "Talisman",
+    30: "Chime",
+    31: "Torch",
+    50: "Small Shield",
+    51: "Shield",
+    52: "Greatshield",
 }
 
 
@@ -244,32 +245,26 @@ def build_weapons(
         if not has_damage:
             continue
 
-        # Skip if not a real weapon (check for valid category)
-        wep_cat = row.get("weaponCategory", -1)
-        if wep_cat not in WEAPON_CATEGORIES:
+        # Classify weapon type from sortId prefix
+        sort_id = row.get("sortId", 0)
+        sort_prefix = sort_id // 10000
+        weapon_type = SORT_PREFIX_TO_TYPE.get(sort_prefix)
+        if weapon_type is None:
             continue
 
         name = weapon_names.get(row_id, f"Weapon {row_id}")
 
         # Build infusions dict
         infusions = {}
-        base_offset = row_id % 10000
 
         # Check this weapon and known infusion offsets
         for inf_offset, inf_name in INFUSION_OFFSETS.items():
-            variant_id = row_id + inf_offset - base_offset + base_offset
-            # Actually, infused variants are at base_id + offset
-            # where base_id = row_id for the Normal variant
             variant_id = row_id + inf_offset
             if inf_offset == 0:
                 variant_id = row_id
 
             variant = all_weapons.get(variant_id)
             if variant is None:
-                continue
-
-            # Only include if this variant has the same weapon category
-            if variant.get("weaponCategory", -1) != wep_cat:
                 continue
 
             seen_ids.add(variant_id)
@@ -281,7 +276,7 @@ def build_weapons(
         weapon = {
             "id": row_id,
             "name": name,
-            "weaponType": WEAPON_CATEGORIES.get(wep_cat, f"Unknown ({wep_cat})"),
+            "weaponType": weapon_type,
             "weight": round(row.get("weight", 0), 1),
             "requirements": {
                 "str": row.get("properStrength", 0),

@@ -1,728 +1,8 @@
 [
   {
-    "id": 91000,
-    "name": "(Load Check) memory Check 1",
-    "weaponType": "Fist",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(load-check)-memory-check-1"
-  },
-  {
-    "id": 91100,
-    "name": "(Load Check) memory Check 1",
-    "weaponType": "Spear",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(load-check)-memory-check-1"
-  },
-  {
-    "id": 93000,
-    "name": "(Load Check) memory Check 3",
-    "weaponType": "Fist",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(load-check)-memory-check-3"
-  },
-  {
-    "id": 93100,
-    "name": "(Load Check) memory Check 3",
-    "weaponType": "Spear",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(load-check)-memory-check-3"
-  },
-  {
-    "id": 95000,
-    "name": "(Load Check) memory Check 5",
-    "weaponType": "Fist",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(load-check)-memory-check-5"
-  },
-  {
-    "id": 95100,
-    "name": "(Load Check) memory Check 5",
-    "weaponType": "Spear",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(load-check)-memory-check-5"
-  },
-  {
-    "id": 98000,
-    "name": "(Load Check) Quiver 1",
-    "weaponType": "Reaper",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 45,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 45,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 45,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 45,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 45,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Crystal": {
-        "baseDamage": {
-          "physical": 45,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(load-check)-quiver-1"
-  },
-  {
-    "id": 98600,
-    "name": "(Load check) bolt cylinder 1",
-    "weaponType": "Whip",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 48,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 48,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 48,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 48,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 48,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Crystal": {
-        "baseDamage": {
-          "physical": 48,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(load-check)-bolt-cylinder-1"
-  },
-  {
     "id": 110000,
     "name": "Fists",
-    "weaponType": "Great Hammer",
+    "weaponType": "Fist",
     "weight": 0.0,
     "requirements": {
       "str": 0,
@@ -758,2251 +38,6 @@
       }
     },
     "slug": "fists"
-  },
-  {
-    "id": 400000,
-    "name": "Standard Arrow",
-    "weaponType": "Reaper",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 45,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 25,
-          "magic": 0,
-          "fire": 40,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 10,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 55,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 40,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Crystal": {
-        "baseDamage": {
-          "physical": 0,
-          "magic": 75,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Fire": {
-        "baseDamage": {
-          "physical": 30,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Chaos": {
-        "baseDamage": {
-          "physical": 0,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 65
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "standard-arrow"
-  },
-  {
-    "id": 402000,
-    "name": "Dragonslayer Greatarrow",
-    "weaponType": "Reaper",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 90,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 0,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 90,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 60,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 97,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "dragonslayer-greatarrow"
-  },
-  {
-    "id": 404000,
-    "name": "Standard Bolt",
-    "weaponType": "Whip",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 48,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 64,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 53,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 38,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 0,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 110,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Crystal": {
-        "baseDamage": {
-          "physical": 20,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Fire": {
-        "baseDamage": {
-          "physical": 0,
-          "magic": 0,
-          "fire": 140,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 0.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "standard-bolt"
-  },
-  {
-    "id": 800000,
-    "name": "Test Greatbow",
-    "weaponType": "Fist",
-    "weight": 10.0,
-    "requirements": {
-      "str": 13,
-      "dex": 14,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 35.0,
-          "dex": 50.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 24.0
-        },
-        "reinforceId": 0,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "test-greatbow"
-  },
-  {
-    "id": 890000,
-    "name": "Test-Glow",
-    "weaponType": "Straight Sword",
-    "weight": 3.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 0
-      }
-    },
-    "slug": "test-glow"
-  },
-  {
-    "id": 890010,
-    "name": "Test-Glow +10",
-    "weaponType": "Straight Sword",
-    "weight": 3.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 0
-      }
-    },
-    "slug": "test-glow-+10"
-  },
-  {
-    "id": 890020,
-    "name": "Test-Glow +20",
-    "weaponType": "Straight Sword",
-    "weight": 3.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 0
-      }
-    },
-    "slug": "test-glow-+20"
-  },
-  {
-    "id": 890030,
-    "name": "Test-Glow +30",
-    "weaponType": "Straight Sword",
-    "weight": 3.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 0
-      }
-    },
-    "slug": "test-glow-+30"
-  },
-  {
-    "id": 890040,
-    "name": "Test-Glow +40",
-    "weaponType": "Straight Sword",
-    "weight": 3.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 0
-      }
-    },
-    "slug": "test-glow-+40"
-  },
-  {
-    "id": 890050,
-    "name": "Test-Glow +50",
-    "weaponType": "Straight Sword",
-    "weight": 3.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 0
-      }
-    },
-    "slug": "test-glow-+50"
-  },
-  {
-    "id": 890060,
-    "name": "Test-Glow +60",
-    "weaponType": "Straight Sword",
-    "weight": 3.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 0
-      }
-    },
-    "slug": "test-glow-+60"
-  },
-  {
-    "id": 890070,
-    "name": "Test-Glow +70",
-    "weaponType": "Straight Sword",
-    "weight": 3.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 110,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 50.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 0
-      }
-    },
-    "slug": "test-glow-+70"
-  },
-  {
-    "id": 930000,
-    "name": "Ghost Dagger",
-    "weaponType": "Dagger",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-dagger"
-  },
-  {
-    "id": 930100,
-    "name": "Ghost Sword",
-    "weaponType": "Straight Sword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-sword"
-  },
-  {
-    "id": 930310,
-    "name": "Ghost Ultralongsword+10",
-    "weaponType": "Straight Sword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-ultralongsword+10"
-  },
-  {
-    "id": 930400,
-    "name": "Ghost Rapier",
-    "weaponType": "Greatsword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-rapier"
-  },
-  {
-    "id": 930500,
-    "name": "Ghost Curved Sword",
-    "weaponType": "Ultra Greatsword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-curved-sword"
-  },
-  {
-    "id": 930900,
-    "name": "Ghost Axe",
-    "weaponType": "Curved Sword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-axe"
-  },
-  {
-    "id": 931100,
-    "name": "Ghos Club",
-    "weaponType": "Curved Greatsword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghos-club"
-  },
-  {
-    "id": 931300,
-    "name": "Ghost Spear",
-    "weaponType": "Katana",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-spear"
-  },
-  {
-    "id": 931400,
-    "name": "Ghost Halberd",
-    "weaponType": "Thrusting Sword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-halberd"
-  },
-  {
-    "id": 931600,
-    "name": "Ghost Staff",
-    "weaponType": "Hammer",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 2000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 2000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 2000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-staff"
-  },
-  {
-    "id": 931900,
-    "name": "Ghost Whip",
-    "weaponType": "Straight Sword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-whip"
-  },
-  {
-    "id": 932000,
-    "name": "Ghost Bow",
-    "weaponType": "Fist",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-bow"
-  },
-  {
-    "id": 932200,
-    "name": "Ghost Arbalet",
-    "weaponType": "Spear",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-arbalet"
-  },
-  {
-    "id": 932300,
-    "name": "Ghost Fist",
-    "weaponType": "Great Hammer",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Deep": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-fist"
-  },
-  {
-    "id": 932600,
-    "name": "Ghost PairedCurvedSwords",
-    "weaponType": "Ultra Greatsword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-pairedcurvedswords"
-  },
-  {
-    "id": 932700,
-    "name": "Ghost PairedAxes",
-    "weaponType": "Curved Sword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-pairedaxes"
-  },
-  {
-    "id": 932800,
-    "name": "Ghost PairedDaggers",
-    "weaponType": "Dagger",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-paireddaggers"
-  },
-  {
-    "id": 933100,
-    "name": "Ghost PairedSpears",
-    "weaponType": "Katana",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-pairedspears"
-  },
-  {
-    "id": 933400,
-    "name": "Ghost PairedMace",
-    "weaponType": "Curved Greatsword",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-pairedmace"
-  },
-  {
-    "id": 933600,
-    "name": "Ghost SmallShield",
-    "weaponType": "Halberd",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-smallshield"
-  },
-  {
-    "id": 933610,
-    "name": "Ghost SmallShield +10",
-    "weaponType": "Halberd",
-    "weight": 0.0,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 52,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 31.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 0.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 0.0,
-          "magic": 0.0,
-          "fire": 0.0,
-          "lightning": 0.0,
-          "dark": 0.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "ghost-smallshield-+10"
   },
   {
     "id": 1000000,
@@ -8187,7 +5222,7 @@
   {
     "id": 2120000,
     "name": "Rotten Ghru Curved Sword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 2.0,
     "requirements": {
       "str": 10,
@@ -9552,7 +6587,7 @@
   {
     "id": 2220000,
     "name": "Executioner's Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 9.0,
     "requirements": {
       "str": 19,
@@ -9632,7 +6667,7 @@
   {
     "id": 2240000,
     "name": "Onyx Blade",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 9.0,
     "requirements": {
       "str": 14,
@@ -9712,7 +6747,7 @@
   {
     "id": 2260000,
     "name": "Gael's Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 9.0,
     "requirements": {
       "str": 19,
@@ -9752,7 +6787,7 @@
   {
     "id": 3000000,
     "name": "Estoc",
-    "weaponType": "Greatsword",
+    "weaponType": "Thrusting Sword",
     "weight": 3.5,
     "requirements": {
       "str": 10,
@@ -10582,7 +7617,7 @@
   {
     "id": 3020000,
     "name": "Rapier",
-    "weaponType": "Greatsword",
+    "weaponType": "Thrusting Sword",
     "weight": 2.0,
     "requirements": {
       "str": 7,
@@ -10997,7 +8032,7 @@
   {
     "id": 3030000,
     "name": "Ricard's Rapier",
-    "weaponType": "Greatsword",
+    "weaponType": "Thrusting Sword",
     "weight": 2.5,
     "requirements": {
       "str": 8,
@@ -11412,7 +8447,7 @@
   {
     "id": 3040000,
     "name": "Crystal Sage's Rapier",
-    "weaponType": "Greatsword",
+    "weaponType": "Thrusting Sword",
     "weight": 2.5,
     "requirements": {
       "str": 13,
@@ -11452,7 +8487,7 @@
   {
     "id": 3050000,
     "name": "Irithyll Rapier",
-    "weaponType": "Greatsword",
+    "weaponType": "Thrusting Sword",
     "weight": 3.0,
     "requirements": {
       "str": 10,
@@ -11492,7 +8527,7 @@
   {
     "id": 4010000,
     "name": "Shotel",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 2.5,
     "requirements": {
       "str": 9,
@@ -11907,7 +8942,7 @@
   {
     "id": 4030000,
     "name": "Scimitar",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 2.5,
     "requirements": {
       "str": 7,
@@ -12322,7 +9357,7 @@
   {
     "id": 4040000,
     "name": "Falchion",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 4.0,
     "requirements": {
       "str": 9,
@@ -12737,7 +9772,7 @@
   {
     "id": 4050000,
     "name": "Carthus Curved Sword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 5.5,
     "requirements": {
       "str": 15,
@@ -13152,7 +10187,7 @@
   {
     "id": 4060000,
     "name": "Carthus Curved Greatsword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Greatsword",
     "weight": 10.5,
     "requirements": {
       "str": 18,
@@ -13567,7 +10602,7 @@
   {
     "id": 4070000,
     "name": "Pontiff Knight Curved Sword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 3.5,
     "requirements": {
       "str": 12,
@@ -13607,7 +10642,7 @@
   {
     "id": 4080000,
     "name": "Storm Curved Sword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 5.0,
     "requirements": {
       "str": 14,
@@ -13647,7 +10682,7 @@
   {
     "id": 4090000,
     "name": "Painting Guardian's Curved Sword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 1.5,
     "requirements": {
       "str": 7,
@@ -14062,7 +11097,7 @@
   {
     "id": 4100000,
     "name": "Crescent Moon Sword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 2.5,
     "requirements": {
       "str": 10,
@@ -14102,7 +11137,7 @@
   {
     "id": 4110000,
     "name": "Carthus Shotel",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 3.0,
     "requirements": {
       "str": 12,
@@ -14517,7 +11552,7 @@
   {
     "id": 4120000,
     "name": "Follower Sabre",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 4.0,
     "requirements": {
       "str": 9,
@@ -14932,7 +11967,7 @@
   {
     "id": 4130000,
     "name": "Demon's Scar",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 0.5,
     "requirements": {
       "str": 0,
@@ -14972,7 +12007,7 @@
   {
     "id": 5000000,
     "name": "Uchigatana",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Katana",
     "weight": 5.5,
     "requirements": {
       "str": 11,
@@ -15387,7 +12422,7 @@
   {
     "id": 5010000,
     "name": "Washing Pole",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Katana",
     "weight": 8.5,
     "requirements": {
       "str": 18,
@@ -15802,7 +12837,7 @@
   {
     "id": 5020000,
     "name": "Chaos Blade",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Katana",
     "weight": 6.0,
     "requirements": {
       "str": 16,
@@ -15842,7 +12877,7 @@
   {
     "id": 5030000,
     "name": "Black Blade",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Katana",
     "weight": 6.5,
     "requirements": {
       "str": 18,
@@ -16257,7 +13292,7 @@
   {
     "id": 5040000,
     "name": "Bloodlust",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Katana",
     "weight": 5.0,
     "requirements": {
       "str": 11,
@@ -16297,7 +13332,7 @@
   {
     "id": 5050000,
     "name": "Darkdrift",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Katana",
     "weight": 3.5,
     "requirements": {
       "str": 10,
@@ -16337,7 +13372,7 @@
   {
     "id": 5060000,
     "name": "Frayed Blade",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Katana",
     "weight": 8.0,
     "requirements": {
       "str": 11,
@@ -16377,7 +13412,7 @@
   {
     "id": 6000000,
     "name": "Bastard Sword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 8.0,
     "requirements": {
       "str": 16,
@@ -16792,7 +13827,7 @@
   {
     "id": 6020000,
     "name": "Claymore",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 9.0,
     "requirements": {
       "str": 16,
@@ -17207,7 +14242,7 @@
   {
     "id": 6040000,
     "name": "Zweihander",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 10.0,
     "requirements": {
       "str": 19,
@@ -17622,7 +14657,7 @@
   {
     "id": 6050000,
     "name": "Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 20.0,
     "requirements": {
       "str": 28,
@@ -18037,7 +15072,7 @@
   {
     "id": 6070000,
     "name": "Astora Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 8.0,
     "requirements": {
       "str": 16,
@@ -18452,7 +15487,7 @@
   {
     "id": 6080000,
     "name": "Murakumo",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Greatsword",
     "weight": 11.0,
     "requirements": {
       "str": 20,
@@ -18867,7 +15902,7 @@
   {
     "id": 6100000,
     "name": "Lothric Knight Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 16.5,
     "requirements": {
       "str": 24,
@@ -19282,7 +16317,7 @@
   {
     "id": 6130000,
     "name": "Black Knight Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 16.0,
     "requirements": {
       "str": 30,
@@ -19322,7 +16357,7 @@
   {
     "id": 6140000,
     "name": "Flamberge",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 8.5,
     "requirements": {
       "str": 15,
@@ -19737,7 +16772,7 @@
   {
     "id": 6150000,
     "name": "Exile Greatsword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Greatsword",
     "weight": 17.0,
     "requirements": {
       "str": 24,
@@ -20152,7 +17187,7 @@
   {
     "id": 6170000,
     "name": "Greatsword of Judgment",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 9.0,
     "requirements": {
       "str": 17,
@@ -20192,7 +17227,7 @@
   {
     "id": 6180000,
     "name": "Profaned Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 13.5,
     "requirements": {
       "str": 22,
@@ -20232,7 +17267,7 @@
   {
     "id": 6190000,
     "name": "Cathedral Knight Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 15.0,
     "requirements": {
       "str": 26,
@@ -20647,7 +17682,7 @@
   {
     "id": 6200000,
     "name": "Farron Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 12.5,
     "requirements": {
       "str": 18,
@@ -20687,7 +17722,7 @@
   {
     "id": 6230000,
     "name": "Yhorm's Great Machete",
-    "weaponType": "Curved Sword",
+    "weaponType": "Greataxe",
     "weight": 19.0,
     "requirements": {
       "str": 38,
@@ -21142,7 +18177,7 @@
   {
     "id": 6250000,
     "name": "Black Knight Sword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 10.0,
     "requirements": {
       "str": 20,
@@ -21182,7 +18217,7 @@
   {
     "id": 6260000,
     "name": "Lorian's Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 14.0,
     "requirements": {
       "str": 26,
@@ -21222,7 +18257,7 @@
   {
     "id": 6270000,
     "name": "Twin Princes' Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 9.5,
     "requirements": {
       "str": 22,
@@ -21302,7 +18337,7 @@
   {
     "id": 6290000,
     "name": "Wolnir's Holy Sword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 7.5,
     "requirements": {
       "str": 13,
@@ -21342,7 +18377,7 @@
   {
     "id": 6300000,
     "name": "Wolf Knight's Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 11.5,
     "requirements": {
       "str": 24,
@@ -21382,7 +18417,7 @@
   {
     "id": 6310000,
     "name": "Hollowslayer Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 8.5,
     "requirements": {
       "str": 14,
@@ -21422,7 +18457,7 @@
   {
     "id": 6320000,
     "name": "Moonlight Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 10.5,
     "requirements": {
       "str": 16,
@@ -21462,7 +18497,7 @@
   {
     "id": 6330000,
     "name": "Drakeblood Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 6.0,
     "requirements": {
       "str": 18,
@@ -21877,7 +18912,7 @@
   {
     "id": 6340000,
     "name": "Firelink Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 9.0,
     "requirements": {
       "str": 20,
@@ -21917,7 +18952,7 @@
   {
     "id": 6350000,
     "name": "Fume Ultra Greatsword",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 25.5,
     "requirements": {
       "str": 50,
@@ -21957,7 +18992,7 @@
   {
     "id": 6360000,
     "name": "Old Wolf Curved Sword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Greatsword",
     "weight": 13.0,
     "requirements": {
       "str": 19,
@@ -21997,7 +19032,7 @@
   {
     "id": 6370000,
     "name": "Storm Ruler",
-    "weaponType": "Straight Sword",
+    "weaponType": "Greatsword",
     "weight": 8.0,
     "requirements": {
       "str": 0,
@@ -22037,7 +19072,7 @@
   {
     "id": 6380000,
     "name": "Harald Curved Greatsword",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Greatsword",
     "weight": 14.0,
     "requirements": {
       "str": 22,
@@ -22452,7 +19487,7 @@
   {
     "id": 7000000,
     "name": "Hand Axe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 2.5,
     "requirements": {
       "str": 9,
@@ -22867,7 +19902,7 @@
   {
     "id": 7010000,
     "name": "Battle Axe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 4.0,
     "requirements": {
       "str": 12,
@@ -23282,7 +20317,7 @@
   {
     "id": 7020000,
     "name": "Brigand Axe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 3.0,
     "requirements": {
       "str": 14,
@@ -23697,7 +20732,7 @@
   {
     "id": 7040000,
     "name": "Crescent Axe",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 6.0,
     "requirements": {
       "str": 14,
@@ -24112,7 +21147,7 @@
   {
     "id": 7050000,
     "name": "Greataxe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Greataxe",
     "weight": 16.0,
     "requirements": {
       "str": 32,
@@ -24527,7 +21562,7 @@
   {
     "id": 7070000,
     "name": "Butcher Knife",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 7.0,
     "requirements": {
       "str": 24,
@@ -24567,7 +21602,7 @@
   {
     "id": 7080000,
     "name": "Dragonslayer's Axe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 4.0,
     "requirements": {
       "str": 18,
@@ -24982,7 +22017,7 @@
   {
     "id": 7100000,
     "name": "Thrall Axe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 1.5,
     "requirements": {
       "str": 8,
@@ -25397,7 +22432,7 @@
   {
     "id": 7110000,
     "name": "Dragonslayer Greataxe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Greataxe",
     "weight": 20.0,
     "requirements": {
       "str": 40,
@@ -25437,7 +22472,7 @@
   {
     "id": 7120000,
     "name": "Demon's Greataxe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Greataxe",
     "weight": 14.5,
     "requirements": {
       "str": 28,
@@ -25477,7 +22512,7 @@
   {
     "id": 7130000,
     "name": "Eleonora",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 6.5,
     "requirements": {
       "str": 20,
@@ -25517,7 +22552,7 @@
   {
     "id": 7150000,
     "name": "Man Serpent Hatchet",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 4.0,
     "requirements": {
       "str": 16,
@@ -25932,7 +22967,7 @@
   {
     "id": 7170000,
     "name": "Millwood Battle Axe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 6.5,
     "requirements": {
       "str": 15,
@@ -26347,7 +23382,7 @@
   {
     "id": 7180000,
     "name": "Earth Seeker",
-    "weaponType": "Curved Sword",
+    "weaponType": "Greataxe",
     "weight": 17.0,
     "requirements": {
       "str": 24,
@@ -26387,7 +23422,7 @@
   {
     "id": 8000000,
     "name": "Club",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Hammer",
     "weight": 2.5,
     "requirements": {
       "str": 10,
@@ -26802,7 +23837,7 @@
   {
     "id": 8010000,
     "name": "Mace",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Hammer",
     "weight": 5.0,
     "requirements": {
       "str": 12,
@@ -27217,7 +24252,7 @@
   {
     "id": 8020000,
     "name": "Morning Star",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Hammer",
     "weight": 5.0,
     "requirements": {
       "str": 11,
@@ -27632,7 +24667,7 @@
   {
     "id": 8030000,
     "name": "Reinforced Club",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Hammer",
     "weight": 4.0,
     "requirements": {
       "str": 12,
@@ -28047,7 +25082,7 @@
   {
     "id": 8060000,
     "name": "Large Club",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 10.0,
     "requirements": {
       "str": 22,
@@ -28462,7 +25497,7 @@
   {
     "id": 8080000,
     "name": "Great Club",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 12.0,
     "requirements": {
       "str": 28,
@@ -28877,7 +25912,7 @@
   {
     "id": 8110000,
     "name": "Great Mace",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 18.0,
     "requirements": {
       "str": 32,
@@ -29292,7 +26327,7 @@
   {
     "id": 8160000,
     "name": "Great Wooden Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 6.0,
     "requirements": {
       "str": 18,
@@ -29707,7 +26742,7 @@
   {
     "id": 8170000,
     "name": "Gargoyle Flame Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 11.0,
     "requirements": {
       "str": 22,
@@ -29747,7 +26782,7 @@
   {
     "id": 8180000,
     "name": "Vordt's Great Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 17.0,
     "requirements": {
       "str": 30,
@@ -29787,7 +26822,7 @@
   {
     "id": 8190000,
     "name": "Old King's Great Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 18.5,
     "requirements": {
       "str": 30,
@@ -29827,7 +26862,7 @@
   {
     "id": 8220000,
     "name": "Heysel Pick",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Hammer",
     "weight": 4.5,
     "requirements": {
       "str": 12,
@@ -29867,7 +26902,7 @@
   {
     "id": 8240000,
     "name": "Warpick",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Hammer",
     "weight": 4.5,
     "requirements": {
       "str": 12,
@@ -30282,7 +27317,7 @@
   {
     "id": 8250000,
     "name": "Pickaxe",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 8.0,
     "requirements": {
       "str": 18,
@@ -30697,7 +27732,7 @@
   {
     "id": 8260000,
     "name": "Dragon Tooth",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 21.0,
     "requirements": {
       "str": 40,
@@ -30737,7 +27772,7 @@
   {
     "id": 8270000,
     "name": "Smough's Great Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 24.0,
     "requirements": {
       "str": 45,
@@ -30777,7 +27812,7 @@
   {
     "id": 8280000,
     "name": "Blacksmith Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Hammer",
     "weight": 5.0,
     "requirements": {
       "str": 13,
@@ -31192,7 +28227,7 @@
   {
     "id": 8290000,
     "name": "Morne's Great Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 24.0,
     "requirements": {
       "str": 50,
@@ -31232,7 +28267,7 @@
   {
     "id": 8300000,
     "name": "Spiked Mace",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 16.0,
     "requirements": {
       "str": 21,
@@ -31647,7 +28682,7 @@
   {
     "id": 8310000,
     "name": "Quakestone Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 15.0,
     "requirements": {
       "str": 40,
@@ -31687,7 +28722,7 @@
   {
     "id": 8320000,
     "name": "Ledo's Great Hammer",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Great Hammer",
     "weight": 28.0,
     "requirements": {
       "str": 60,
@@ -31727,7 +28762,7 @@
   {
     "id": 9000000,
     "name": "Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 4.5,
     "requirements": {
       "str": 11,
@@ -32142,7 +29177,7 @@
   {
     "id": 9010000,
     "name": "Winged Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 6.0,
     "requirements": {
       "str": 12,
@@ -32557,7 +29592,7 @@
   {
     "id": 9030000,
     "name": "Partizan",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 6.5,
     "requirements": {
       "str": 14,
@@ -32972,7 +30007,7 @@
   {
     "id": 9080000,
     "name": "Greatlance",
-    "weaponType": "Katana",
+    "weaponType": "Pike",
     "weight": 10.5,
     "requirements": {
       "str": 21,
@@ -33387,7 +30422,7 @@
   {
     "id": 9090000,
     "name": "Lothric Knight Long Spear",
-    "weaponType": "Katana",
+    "weaponType": "Pike",
     "weight": 8.0,
     "requirements": {
       "str": 14,
@@ -33802,7 +30837,7 @@
   {
     "id": 9100000,
     "name": "Four-Pronged Plow",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 6.5,
     "requirements": {
       "str": 13,
@@ -34217,7 +31252,7 @@
   {
     "id": 9110000,
     "name": "Gargoyle Flame Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 9.5,
     "requirements": {
       "str": 15,
@@ -34257,7 +31292,7 @@
   {
     "id": 9120000,
     "name": "Rotten Ghru Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 5.5,
     "requirements": {
       "str": 10,
@@ -34672,7 +31707,7 @@
   {
     "id": 9130000,
     "name": "Tailbone Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 4.5,
     "requirements": {
       "str": 13,
@@ -34712,7 +31747,7 @@
   {
     "id": 9140000,
     "name": "Soldering Iron",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 5.0,
     "requirements": {
       "str": 10,
@@ -34752,7 +31787,7 @@
   {
     "id": 9160000,
     "name": "Dragonslayer Swordspear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 14.5,
     "requirements": {
       "str": 16,
@@ -34792,7 +31827,7 @@
   {
     "id": 9170000,
     "name": "Arstor's Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 6.5,
     "requirements": {
       "str": 11,
@@ -34832,7 +31867,7 @@
   {
     "id": 9180000,
     "name": "Saint Bident",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 8.5,
     "requirements": {
       "str": 12,
@@ -35247,7 +32282,7 @@
   {
     "id": 9190000,
     "name": "Yorshka's Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 6.5,
     "requirements": {
       "str": 18,
@@ -35287,7 +32322,7 @@
   {
     "id": 9200000,
     "name": "Pike",
-    "weaponType": "Katana",
+    "weaponType": "Pike",
     "weight": 7.5,
     "requirements": {
       "str": 18,
@@ -35702,7 +32737,7 @@
   {
     "id": 9220000,
     "name": "Dragonslayer Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 9.5,
     "requirements": {
       "str": 20,
@@ -35742,7 +32777,7 @@
   {
     "id": 9230000,
     "name": "Follower Javelin",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 4.0,
     "requirements": {
       "str": 12,
@@ -36157,7 +33192,7 @@
   {
     "id": 9240000,
     "name": "Ringed Knight Spear",
-    "weaponType": "Katana",
+    "weaponType": "Pike",
     "weight": 9.0,
     "requirements": {
       "str": 15,
@@ -36197,7 +33232,7 @@
   {
     "id": 9250000,
     "name": "Lothric War Banner",
-    "weaponType": "Katana",
+    "weaponType": "Pike",
     "weight": 5.0,
     "requirements": {
       "str": 14,
@@ -36612,7 +33647,7 @@
   {
     "id": 9260000,
     "name": "Crucifix of the Mad King",
-    "weaponType": "Katana",
+    "weaponType": "Halberd",
     "weight": 12.0,
     "requirements": {
       "str": 19,
@@ -36652,7 +33687,7 @@
   {
     "id": 10000000,
     "name": "Great Scythe",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Reaper",
     "weight": 7.0,
     "requirements": {
       "str": 14,
@@ -37067,7 +34102,7 @@
   {
     "id": 10010000,
     "name": "Lucerne",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 7.5,
     "requirements": {
       "str": 15,
@@ -37482,7 +34517,7 @@
   {
     "id": 10020000,
     "name": "Glaive",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 11.0,
     "requirements": {
       "str": 17,
@@ -37897,7 +34932,7 @@
   {
     "id": 10030000,
     "name": "Halberd",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 8.0,
     "requirements": {
       "str": 16,
@@ -38312,7 +35347,7 @@
   {
     "id": 10050000,
     "name": "Black Knight Greataxe",
-    "weaponType": "Curved Sword",
+    "weaponType": "Greataxe",
     "weight": 19.5,
     "requirements": {
       "str": 36,
@@ -38352,7 +35387,7 @@
   {
     "id": 10070000,
     "name": "Pontiff Knight Great Scythe",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Reaper",
     "weight": 7.5,
     "requirements": {
       "str": 14,
@@ -38392,7 +35427,7 @@
   {
     "id": 10080000,
     "name": "Great Corvian Scythe",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Reaper",
     "weight": 9.0,
     "requirements": {
       "str": 16,
@@ -38807,7 +35842,7 @@
   {
     "id": 10090000,
     "name": "Winged Knight Halberd",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 14.0,
     "requirements": {
       "str": 26,
@@ -39222,7 +36257,7 @@
   {
     "id": 10100000,
     "name": "Gundyr's Halberd",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 13.0,
     "requirements": {
       "str": 30,
@@ -39262,7 +36297,7 @@
   {
     "id": 10140000,
     "name": "Red Hilted Halberd",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 8.0,
     "requirements": {
       "str": 14,
@@ -39677,7 +36712,7 @@
   {
     "id": 10150000,
     "name": "Black Knight Glaive",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 9.0,
     "requirements": {
       "str": 28,
@@ -39717,7 +36752,7 @@
   {
     "id": 10160000,
     "name": "Immolation Tinder",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 10.0,
     "requirements": {
       "str": 18,
@@ -39757,7 +36792,7 @@
   {
     "id": 10170000,
     "name": "Splitleaf Greatsword",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Halberd",
     "weight": 13.5,
     "requirements": {
       "str": 26,
@@ -40172,7 +37207,7 @@
   {
     "id": 10180000,
     "name": "Friede's Great Scythe",
-    "weaponType": "Thrusting Sword",
+    "weaponType": "Reaper",
     "weight": 13.0,
     "requirements": {
       "str": 12,
@@ -40210,424 +37245,9 @@
     "slug": "friedes-great-scythe"
   },
   {
-    "id": 11000000,
-    "name": "Claw",
-    "weaponType": "Great Hammer",
-    "weight": 1.5,
-    "requirements": {
-      "str": 6,
-      "dex": 14,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 86,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 0,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 86,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 42.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 100,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 86,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 8.0,
-          "dex": 57.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 5000,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 86,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 45.0,
-          "dex": 50.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 300,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 92,
-          "magic": 92,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 71.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 500,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Crystal": {
-        "baseDamage": {
-          "physical": 92,
-          "magic": 92,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 71.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 400,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Fire": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 91,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 600,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Chaos": {
-        "baseDamage": {
-          "physical": 92,
-          "magic": 0,
-          "fire": 92,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 71.0,
-          "fth": 71.0,
-          "lck": 23.0
-        },
-        "reinforceId": 700,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Lightning": {
-        "baseDamage": {
-          "physical": 92,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 92,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 71.0,
-          "lck": 23.0
-        },
-        "reinforceId": 800,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Deep": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 91
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 900,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 92,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 92
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 71.0,
-          "fth": 71.0,
-          "lck": 23.0
-        },
-        "reinforceId": 1000,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Poison": {
-        "baseDamage": {
-          "physical": 86,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 1100,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Blood": {
-        "baseDamage": {
-          "physical": 86,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 1200,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Raw": {
-        "baseDamage": {
-          "physical": 96,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 1300,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Blessed": {
-        "baseDamage": {
-          "physical": 92,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 71.0,
-          "lck": 23.0
-        },
-        "reinforceId": 1400,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10014
-      },
-      "Hollow": {
-        "baseDamage": {
-          "physical": 86,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 16.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 23.0
-        },
-        "reinforceId": 1500,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10015
-      }
-    },
-    "slug": "claw"
-  },
-  {
     "id": 11010000,
     "name": "Caestus",
-    "weaponType": "Great Hammer",
+    "weaponType": "Fist",
     "weight": 0.5,
     "requirements": {
       "str": 5,
@@ -41040,424 +37660,9 @@
     "slug": "caestus"
   },
   {
-    "id": 11020000,
-    "name": "Manikin Claws",
-    "weaponType": "Great Hammer",
-    "weight": 1.5,
-    "requirements": {
-      "str": 8,
-      "dex": 18,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 81,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 0,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 81,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 43.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 100,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 81,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 7.0,
-          "dex": 60.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 5000,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 81,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 51.0,
-          "dex": 51.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 300,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 87,
-          "magic": 87,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 72.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 500,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Crystal": {
-        "baseDamage": {
-          "physical": 87,
-          "magic": 87,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 72.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 400,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Fire": {
-        "baseDamage": {
-          "physical": 89,
-          "magic": 0,
-          "fire": 89,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 600,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Chaos": {
-        "baseDamage": {
-          "physical": 87,
-          "magic": 0,
-          "fire": 87,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 72.0,
-          "fth": 72.0,
-          "lck": 21.0
-        },
-        "reinforceId": 700,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Lightning": {
-        "baseDamage": {
-          "physical": 87,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 87,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 72.0,
-          "lck": 21.0
-        },
-        "reinforceId": 800,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Deep": {
-        "baseDamage": {
-          "physical": 89,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 89
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 900,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 87,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 87
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 72.0,
-          "fth": 72.0,
-          "lck": 21.0
-        },
-        "reinforceId": 1000,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Poison": {
-        "baseDamage": {
-          "physical": 81,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 1100,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Blood": {
-        "baseDamage": {
-          "physical": 81,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 1200,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Raw": {
-        "baseDamage": {
-          "physical": 92,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 1300,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Blessed": {
-        "baseDamage": {
-          "physical": 87,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 72.0,
-          "lck": 21.0
-        },
-        "reinforceId": 1400,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10014
-      },
-      "Hollow": {
-        "baseDamage": {
-          "physical": 81,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 14.0,
-          "dex": 58.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 1500,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10015
-      }
-    },
-    "slug": "manikin-claws"
-  },
-  {
     "id": 11030000,
     "name": "Demon's Fist",
-    "weaponType": "Great Hammer",
+    "weaponType": "Fist",
     "weight": 5.5,
     "requirements": {
       "str": 20,
@@ -41497,7 +37702,7 @@
   {
     "id": 11040000,
     "name": "Dark Hand",
-    "weaponType": "Great Hammer",
+    "weaponType": "Fist",
     "weight": 0.0,
     "requirements": {
       "str": 0,
@@ -41535,424 +37740,9 @@
     "slug": "dark-hand"
   },
   {
-    "id": 11050000,
-    "name": "Crow Talons",
-    "weaponType": "Great Hammer",
-    "weight": 3.0,
-    "requirements": {
-      "str": 6,
-      "dex": 19,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 0,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Heavy": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 38.0,
-          "dex": 0.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 100,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Sharp": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 7.0,
-          "dex": 49.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 200,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Refined": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 45.0,
-          "dex": 50.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 300,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Simple": {
-        "baseDamage": {
-          "physical": 97,
-          "magic": 97,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 70.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 500,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Crystal": {
-        "baseDamage": {
-          "physical": 97,
-          "magic": 97,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 70.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 400,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Fire": {
-        "baseDamage": {
-          "physical": 96,
-          "magic": 0,
-          "fire": 96,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 600,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Chaos": {
-        "baseDamage": {
-          "physical": 97,
-          "magic": 0,
-          "fire": 97,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 70.0,
-          "fth": 70.0,
-          "lck": 22.0
-        },
-        "reinforceId": 700,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Lightning": {
-        "baseDamage": {
-          "physical": 97,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 97,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 70.0,
-          "lck": 22.0
-        },
-        "reinforceId": 800,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Deep": {
-        "baseDamage": {
-          "physical": 96,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 96
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 900,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Dark": {
-        "baseDamage": {
-          "physical": 97,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 97
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 70.0,
-          "fth": 70.0,
-          "lck": 22.0
-        },
-        "reinforceId": 1000,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Poison": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 1100,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Blood": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 1200,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Raw": {
-        "baseDamage": {
-          "physical": 101,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 1300,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      },
-      "Blessed": {
-        "baseDamage": {
-          "physical": 97,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 70.0,
-          "lck": 22.0
-        },
-        "reinforceId": 1400,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10014
-      },
-      "Hollow": {
-        "baseDamage": {
-          "physical": 91,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 15.0,
-          "dex": 55.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 22.0
-        },
-        "reinforceId": 1500,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10015
-      }
-    },
-    "slug": "crow-talons"
-  },
-  {
     "id": 12000000,
     "name": "Whip",
-    "weaponType": "Straight Sword",
+    "weaponType": "Whip",
     "weight": 2.0,
     "requirements": {
       "str": 6,
@@ -42367,7 +38157,7 @@
   {
     "id": 12040000,
     "name": "Witch's Locks",
-    "weaponType": "Straight Sword",
+    "weaponType": "Whip",
     "weight": 3.0,
     "requirements": {
       "str": 9,
@@ -42407,7 +38197,7 @@
   {
     "id": 12050000,
     "name": "Notched Whip",
-    "weaponType": "Straight Sword",
+    "weaponType": "Whip",
     "weight": 2.0,
     "requirements": {
       "str": 6,
@@ -42822,7 +38612,7 @@
   {
     "id": 12060000,
     "name": "Spotted Whip",
-    "weaponType": "Straight Sword",
+    "weaponType": "Whip",
     "weight": 2.5,
     "requirements": {
       "str": 9,
@@ -42862,7 +38652,7 @@
   {
     "id": 12070000,
     "name": "Rose of Ariandel",
-    "weaponType": "Great Hammer",
+    "weaponType": "Whip",
     "weight": 3.5,
     "requirements": {
       "str": 10,
@@ -42902,7 +38692,7 @@
   {
     "id": 13050000,
     "name": "Talisman",
-    "weaponType": "Hammer",
+    "weaponType": "Talisman",
     "weight": 0.5,
     "requirements": {
       "str": 4,
@@ -42942,7 +38732,7 @@
   {
     "id": 13060000,
     "name": "Sorcerer's Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 2.0,
     "requirements": {
       "str": 6,
@@ -42982,7 +38772,7 @@
   {
     "id": 13070000,
     "name": "Storyteller's Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 2.5,
     "requirements": {
       "str": 6,
@@ -43022,7 +38812,7 @@
   {
     "id": 13080000,
     "name": "Mendicant's Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 2.5,
     "requirements": {
       "str": 7,
@@ -43062,7 +38852,7 @@
   {
     "id": 13100000,
     "name": "Man-grub's Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 3.0,
     "requirements": {
       "str": 9,
@@ -43102,7 +38892,7 @@
   {
     "id": 13110000,
     "name": "Archdeacon's Great Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 2.5,
     "requirements": {
       "str": 8,
@@ -43142,7 +38932,7 @@
   {
     "id": 13120000,
     "name": "Golden Ritual Spear",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 3.0,
     "requirements": {
       "str": 10,
@@ -43182,7 +38972,7 @@
   {
     "id": 13140000,
     "name": "Yorshka's Chime",
-    "weaponType": "Hammer",
+    "weaponType": "Chime",
     "weight": 0.5,
     "requirements": {
       "str": 3,
@@ -43222,7 +39012,7 @@
   {
     "id": 13160000,
     "name": "Sage's Crystal Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 2.5,
     "requirements": {
       "str": 7,
@@ -43262,7 +39052,7 @@
   {
     "id": 13170000,
     "name": "Heretic's Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 3.0,
     "requirements": {
       "str": 8,
@@ -43302,7 +39092,7 @@
   {
     "id": 13180000,
     "name": "Court Sorcerer's Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 2.0,
     "requirements": {
       "str": 6,
@@ -43342,7 +39132,7 @@
   {
     "id": 13190000,
     "name": "Witchtree Branch",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 2.0,
     "requirements": {
       "str": 7,
@@ -43382,7 +39172,7 @@
   {
     "id": 13200000,
     "name": "Izalith Staff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 3.0,
     "requirements": {
       "str": 12,
@@ -43422,7 +39212,7 @@
   {
     "id": 13210000,
     "name": "Cleric's Sacred Chime",
-    "weaponType": "Hammer",
+    "weaponType": "Chime",
     "weight": 0.5,
     "requirements": {
       "str": 3,
@@ -43462,7 +39252,7 @@
   {
     "id": 13220000,
     "name": "Priest's Chime",
-    "weaponType": "Hammer",
+    "weaponType": "Chime",
     "weight": 0.5,
     "requirements": {
       "str": 3,
@@ -43502,7 +39292,7 @@
   {
     "id": 13230000,
     "name": "Saint-tree Bellvine",
-    "weaponType": "Hammer",
+    "weaponType": "Chime",
     "weight": 0.5,
     "requirements": {
       "str": 3,
@@ -43542,7 +39332,7 @@
   {
     "id": 13240000,
     "name": "Caitha's Chime",
-    "weaponType": "Hammer",
+    "weaponType": "Chime",
     "weight": 0.5,
     "requirements": {
       "str": 3,
@@ -43582,7 +39372,7 @@
   {
     "id": 13250000,
     "name": "Crystal Chime",
-    "weaponType": "Hammer",
+    "weaponType": "Chime",
     "weight": 0.5,
     "requirements": {
       "str": 3,
@@ -43622,7 +39412,7 @@
   {
     "id": 13260000,
     "name": "Sunlight Talisman",
-    "weaponType": "Hammer",
+    "weaponType": "Talisman",
     "weight": 0.5,
     "requirements": {
       "str": 4,
@@ -43662,7 +39452,7 @@
   {
     "id": 13270000,
     "name": "Canvas Talisman",
-    "weaponType": "Hammer",
+    "weaponType": "Talisman",
     "weight": 0.5,
     "requirements": {
       "str": 4,
@@ -43702,7 +39492,7 @@
   {
     "id": 13280000,
     "name": "Sunless Talisman",
-    "weaponType": "Hammer",
+    "weaponType": "Talisman",
     "weight": 0.5,
     "requirements": {
       "str": 4,
@@ -43742,7 +39532,7 @@
   {
     "id": 13290000,
     "name": "Saint's Talisman",
-    "weaponType": "Hammer",
+    "weaponType": "Talisman",
     "weight": 0.5,
     "requirements": {
       "str": 4,
@@ -43782,7 +39572,7 @@
   {
     "id": 13300000,
     "name": "White Hair Talisman",
-    "weaponType": "Hammer",
+    "weaponType": "Talisman",
     "weight": 0.5,
     "requirements": {
       "str": 4,
@@ -43822,7 +39612,7 @@
   {
     "id": 13400000,
     "name": "Pyromancy Flame",
-    "weaponType": "Hammer",
+    "weaponType": "Flame",
     "weight": 0.0,
     "requirements": {
       "str": 0,
@@ -43862,7 +39652,7 @@
   {
     "id": 13410000,
     "name": "Pyromancer's Parting Flame",
-    "weaponType": "Hammer",
+    "weaponType": "Flame",
     "weight": 0.0,
     "requirements": {
       "str": 15,
@@ -43902,7 +39692,7 @@
   {
     "id": 13420000,
     "name": "Murky Longstaff",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 3.0,
     "requirements": {
       "str": 6,
@@ -43942,7 +39732,7 @@
   {
     "id": 13430000,
     "name": "Sacred Chime of Filianore",
-    "weaponType": "Hammer",
+    "weaponType": "Chime",
     "weight": 0.5,
     "requirements": {
       "str": 4,
@@ -43982,7 +39772,7 @@
   {
     "id": 13440000,
     "name": "Preacher's Right Arm",
-    "weaponType": "Hammer",
+    "weaponType": "Staff",
     "weight": 2.0,
     "requirements": {
       "str": 12,
@@ -44022,7 +39812,7 @@
   {
     "id": 13600000,
     "name": "Dragonslayer Greatbow",
-    "weaponType": "Fist",
+    "weaponType": "Greatbow",
     "weight": 10.0,
     "requirements": {
       "str": 20,
@@ -44062,7 +39852,7 @@
   {
     "id": 14010000,
     "name": "Short Bow",
-    "weaponType": "Fist",
+    "weaponType": "Bow",
     "weight": 2.0,
     "requirements": {
       "str": 7,
@@ -44102,7 +39892,7 @@
   {
     "id": 14020000,
     "name": "Composite Bow",
-    "weaponType": "Fist",
+    "weaponType": "Bow",
     "weight": 3.5,
     "requirements": {
       "str": 12,
@@ -44142,7 +39932,7 @@
   {
     "id": 14040000,
     "name": "Light Crossbow",
-    "weaponType": "Spear",
+    "weaponType": "Crossbow",
     "weight": 3.0,
     "requirements": {
       "str": 10,
@@ -44182,7 +39972,7 @@
   {
     "id": 14050000,
     "name": "Arbalest",
-    "weaponType": "Spear",
+    "weaponType": "Crossbow",
     "weight": 6.0,
     "requirements": {
       "str": 18,
@@ -44222,7 +40012,7 @@
   {
     "id": 14060000,
     "name": "Longbow",
-    "weaponType": "Fist",
+    "weaponType": "Bow",
     "weight": 4.0,
     "requirements": {
       "str": 9,
@@ -44262,7 +40052,7 @@
   {
     "id": 14070000,
     "name": "Dragonrider Bow",
-    "weaponType": "Fist",
+    "weaponType": "Bow",
     "weight": 6.5,
     "requirements": {
       "str": 19,
@@ -44302,7 +40092,7 @@
   {
     "id": 14090000,
     "name": "Avelyn",
-    "weaponType": "Spear",
+    "weaponType": "Crossbow",
     "weight": 7.5,
     "requirements": {
       "str": 16,
@@ -44342,7 +40132,7 @@
   {
     "id": 14100000,
     "name": "Knight's Crossbow",
-    "weaponType": "Spear",
+    "weaponType": "Crossbow",
     "weight": 4.0,
     "requirements": {
       "str": 12,
@@ -44382,7 +40172,7 @@
   {
     "id": 14110000,
     "name": "Heavy Crossbow",
-    "weaponType": "Spear",
+    "weaponType": "Crossbow",
     "weight": 4.5,
     "requirements": {
       "str": 14,
@@ -44422,7 +40212,7 @@
   {
     "id": 14120000,
     "name": "White Birch Bow",
-    "weaponType": "Fist",
+    "weaponType": "Bow",
     "weight": 2.5,
     "requirements": {
       "str": 8,
@@ -44462,7 +40252,7 @@
   {
     "id": 14130000,
     "name": "Darkmoon Longbow",
-    "weaponType": "Fist",
+    "weaponType": "Bow",
     "weight": 4.5,
     "requirements": {
       "str": 7,
@@ -44502,7 +40292,7 @@
   {
     "id": 14140000,
     "name": "Onislayer Greatbow",
-    "weaponType": "Fist",
+    "weaponType": "Greatbow",
     "weight": 7.5,
     "requirements": {
       "str": 18,
@@ -44542,7 +40332,7 @@
   {
     "id": 14150000,
     "name": "Black Bow of Pharis",
-    "weaponType": "Fist",
+    "weaponType": "Bow",
     "weight": 3.0,
     "requirements": {
       "str": 9,
@@ -44582,7 +40372,7 @@
   {
     "id": 14170000,
     "name": "Sniper Crossbow",
-    "weaponType": "Spear",
+    "weaponType": "Crossbow",
     "weight": 7.5,
     "requirements": {
       "str": 18,
@@ -44622,7 +40412,7 @@
   {
     "id": 14180000,
     "name": "Millwood Greatbow",
-    "weaponType": "Fist",
+    "weaponType": "Greatbow",
     "weight": 9.0,
     "requirements": {
       "str": 28,
@@ -44662,7 +40452,7 @@
   {
     "id": 14190000,
     "name": "Repeating Crossbow",
-    "weaponType": "Spear",
+    "weaponType": "Crossbow",
     "weight": 7.5,
     "requirements": {
       "str": 16,
@@ -44702,7 +40492,7 @@
   {
     "id": 16000000,
     "name": "Sellsword Twinblades",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 5.5,
     "requirements": {
       "str": 10,
@@ -45117,7 +40907,7 @@
   {
     "id": 16020000,
     "name": "Warden Twinblades",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 6.5,
     "requirements": {
       "str": 10,
@@ -45532,7 +41322,7 @@
   {
     "id": 16030000,
     "name": "Winged Knight Twinaxes",
-    "weaponType": "Curved Sword",
+    "weaponType": "Axe",
     "weight": 8.5,
     "requirements": {
       "str": 20,
@@ -45947,7 +41737,7 @@
   {
     "id": 16040000,
     "name": "Dancer's Enchanted Swords",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Curved Sword",
     "weight": 8.5,
     "requirements": {
       "str": 12,
@@ -45987,7 +41777,7 @@
   {
     "id": 16050000,
     "name": "Great Machete",
-    "weaponType": "Curved Sword",
+    "weaponType": "Greataxe",
     "weight": 14.0,
     "requirements": {
       "str": 24,
@@ -47232,7 +43022,7 @@
   {
     "id": 16090000,
     "name": "Onikiri and Ubadachi",
-    "weaponType": "Ultra Greatsword",
+    "weaponType": "Katana",
     "weight": 8.5,
     "requirements": {
       "str": 13,
@@ -47647,7 +43437,7 @@
   {
     "id": 16100000,
     "name": "Drang Twinspears",
-    "weaponType": "Katana",
+    "weaponType": "Spear",
     "weight": 8.0,
     "requirements": {
       "str": 14,
@@ -48062,7 +43852,7 @@
   {
     "id": 16120000,
     "name": "Giant Door Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 21.5,
     "requirements": {
       "str": 45,
@@ -48477,7 +44267,7 @@
   {
     "id": 16130000,
     "name": "Drang Hammers",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Hammer",
     "weight": 9.0,
     "requirements": {
       "str": 18,
@@ -48932,7 +44722,7 @@
   {
     "id": 16150000,
     "name": "Crow Quills",
-    "weaponType": "Greatsword",
+    "weaponType": "Thrusting Sword",
     "weight": 4.0,
     "requirements": {
       "str": 9,
@@ -49347,7 +45137,7 @@
   {
     "id": 16160000,
     "name": "Ringed Knight Paired Greatswords",
-    "weaponType": "Straight Sword",
+    "weaponType": "Ultra Greatsword",
     "weight": 22.5,
     "requirements": {
       "str": 40,
@@ -49387,7 +45177,7 @@
   {
     "id": 20000000,
     "name": "Buckler",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 7,
@@ -49802,7 +45592,7 @@
   {
     "id": 20010000,
     "name": "Small Leather Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 2.0,
     "requirements": {
       "str": 7,
@@ -50217,7 +46007,7 @@
   {
     "id": 20030000,
     "name": "Round Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 3.5,
     "requirements": {
       "str": 8,
@@ -50632,7 +46422,7 @@
   {
     "id": 20040000,
     "name": "Large Leather Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 3.5,
     "requirements": {
       "str": 8,
@@ -51047,7 +46837,7 @@
   {
     "id": 20070000,
     "name": "Hawkwood's Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 2.0,
     "requirements": {
       "str": 5,
@@ -51462,7 +47252,7 @@
   {
     "id": 20080000,
     "name": "Iron Round Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 2.0,
     "requirements": {
       "str": 5,
@@ -51877,7 +47667,7 @@
   {
     "id": 20110000,
     "name": "Wooden Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 2.5,
     "requirements": {
       "str": 8,
@@ -52292,7 +48082,7 @@
   {
     "id": 20120000,
     "name": "Kite Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 4.5,
     "requirements": {
       "str": 12,
@@ -52707,7 +48497,7 @@
   {
     "id": 20130000,
     "name": "Ghru Rotshield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 5,
@@ -53122,7 +48912,7 @@
   {
     "id": 20150000,
     "name": "Havel's Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 28.0,
     "requirements": {
       "str": 40,
@@ -53162,7 +48952,7 @@
   {
     "id": 20160000,
     "name": "Target Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 2.0,
     "requirements": {
       "str": 8,
@@ -53577,7 +49367,7 @@
   {
     "id": 20170000,
     "name": "Elkhorn Round Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 8,
@@ -53992,7 +49782,7 @@
   {
     "id": 20180000,
     "name": "Warrior's Round Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 10,
@@ -54407,7 +50197,7 @@
   {
     "id": 20190000,
     "name": "Caduceus Round Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 10,
@@ -54822,7 +50612,7 @@
   {
     "id": 20200000,
     "name": "Red and White Round Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 10,
@@ -55237,7 +51027,7 @@
   {
     "id": 20210000,
     "name": "Plank Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.0,
     "requirements": {
       "str": 8,
@@ -55652,7 +51442,7 @@
   {
     "id": 20220000,
     "name": "Leather Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 7,
@@ -56067,7 +51857,7 @@
   {
     "id": 20230000,
     "name": "Crimson Parma",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 7,
@@ -56482,7 +52272,7 @@
   {
     "id": 20240000,
     "name": "Eastern Iron Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 3.0,
     "requirements": {
       "str": 8,
@@ -56897,7 +52687,7 @@
   {
     "id": 20250000,
     "name": "Llewellyn Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 3.0,
     "requirements": {
       "str": 12,
@@ -57312,7 +53102,7 @@
   {
     "id": 20270000,
     "name": "Golden Falcon Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 2.5,
     "requirements": {
       "str": 10,
@@ -57727,7 +53517,7 @@
   {
     "id": 20280000,
     "name": "Sacred Bloom Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 1.5,
     "requirements": {
       "str": 10,
@@ -57767,7 +53557,7 @@
   {
     "id": 20290000,
     "name": "Ancient Dragon Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 6.5,
     "requirements": {
       "str": 16,
@@ -57807,7 +53597,7 @@
   {
     "id": 20300000,
     "name": "Follower Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 3.5,
     "requirements": {
       "str": 9,
@@ -58222,7 +54012,7 @@
   {
     "id": 20310000,
     "name": "Dragonhead Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Small Shield",
     "weight": 4.5,
     "requirements": {
       "str": 12,
@@ -58262,7 +54052,7 @@
   {
     "id": 21010000,
     "name": "Lothric Knight Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 6.0,
     "requirements": {
       "str": 18,
@@ -58677,7 +54467,7 @@
   {
     "id": 21040000,
     "name": "Knight Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 4.5,
     "requirements": {
       "str": 13,
@@ -59092,7 +54882,7 @@
   {
     "id": 21060000,
     "name": "Pontiff Knight Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 3.5,
     "requirements": {
       "str": 8,
@@ -59132,7 +54922,7 @@
   {
     "id": 21070000,
     "name": "Carthus Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 2.5,
     "requirements": {
       "str": 8,
@@ -59547,7 +55337,7 @@
   {
     "id": 21100000,
     "name": "Black Knight Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 7.5,
     "requirements": {
       "str": 18,
@@ -59587,7 +55377,7 @@
   {
     "id": 21120000,
     "name": "Silver Knight Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 6.5,
     "requirements": {
       "str": 16,
@@ -59627,7 +55417,7 @@
   {
     "id": 21130000,
     "name": "Spiked Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 3.5,
     "requirements": {
       "str": 12,
@@ -60042,7 +55832,7 @@
   {
     "id": 21140000,
     "name": "Pierce Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 3.5,
     "requirements": {
       "str": 10,
@@ -60457,7 +56247,7 @@
   {
     "id": 21150000,
     "name": "East-West Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 2.0,
     "requirements": {
       "str": 8,
@@ -60872,7 +56662,7 @@
   {
     "id": 21160000,
     "name": "Sunlight Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.5,
     "requirements": {
       "str": 12,
@@ -61287,7 +57077,7 @@
   {
     "id": 21170000,
     "name": "Crest Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.0,
     "requirements": {
       "str": 14,
@@ -61327,7 +57117,7 @@
   {
     "id": 21180000,
     "name": "Dragon Crest Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.0,
     "requirements": {
       "str": 14,
@@ -61367,7 +57157,7 @@
   {
     "id": 21190000,
     "name": "Spider Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 3.5,
     "requirements": {
       "str": 10,
@@ -61782,7 +57572,7 @@
   {
     "id": 21200000,
     "name": "Grass Crest Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 4.5,
     "requirements": {
       "str": 10,
@@ -61822,7 +57612,7 @@
   {
     "id": 21210000,
     "name": "Sunset Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.0,
     "requirements": {
       "str": 12,
@@ -62237,7 +58027,7 @@
   {
     "id": 21220000,
     "name": "Golden Wing Crest Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.5,
     "requirements": {
       "str": 14,
@@ -62277,7 +58067,7 @@
   {
     "id": 21230000,
     "name": "Blue Wooden Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 2.5,
     "requirements": {
       "str": 8,
@@ -62692,7 +58482,7 @@
   {
     "id": 21240000,
     "name": "Silver Eagle Kite Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.0,
     "requirements": {
       "str": 11,
@@ -63107,7 +58897,7 @@
   {
     "id": 21250000,
     "name": "Stone Parma",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 7.0,
     "requirements": {
       "str": 17,
@@ -63522,7 +59312,7 @@
   {
     "id": 21260000,
     "name": "Spirit Tree Crest Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.0,
     "requirements": {
       "str": 14,
@@ -63562,7 +59352,7 @@
   {
     "id": 21270000,
     "name": "Porcine Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 4.5,
     "requirements": {
       "str": 8,
@@ -63977,7 +59767,7 @@
   {
     "id": 21280000,
     "name": "Shield of Want",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.5,
     "requirements": {
       "str": 18,
@@ -64017,7 +59807,7 @@
   {
     "id": 21290000,
     "name": "Wargod Wooden Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 4.0,
     "requirements": {
       "str": 12,
@@ -64432,7 +60222,7 @@
   {
     "id": 21300000,
     "name": "Ethereal Oak Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 5.0,
     "requirements": {
       "str": 12,
@@ -64472,7 +60262,7 @@
   {
     "id": 21310000,
     "name": "Dragonhead Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 18.0,
     "requirements": {
       "str": 35,
@@ -64512,7 +60302,7 @@
   {
     "id": 22010000,
     "name": "Lothric Knight Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 15.0,
     "requirements": {
       "str": 36,
@@ -64927,7 +60717,7 @@
   {
     "id": 22020000,
     "name": "Cathedral Knight Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 15.5,
     "requirements": {
       "str": 32,
@@ -65342,7 +61132,7 @@
   {
     "id": 22040000,
     "name": "Dragonslayer Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 26.0,
     "requirements": {
       "str": 38,
@@ -65382,7 +61172,7 @@
   {
     "id": 22050000,
     "name": "Moaning Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 21.5,
     "requirements": {
       "str": 50,
@@ -65422,7 +61212,7 @@
   {
     "id": 22070000,
     "name": "Yhorm's Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 20.5,
     "requirements": {
       "str": 40,
@@ -65462,7 +61252,7 @@
   {
     "id": 22080000,
     "name": "Black Iron Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 14.5,
     "requirements": {
       "str": 32,
@@ -65877,7 +61667,7 @@
   {
     "id": 22090000,
     "name": "Wolf Knight's Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 11.0,
     "requirements": {
       "str": 30,
@@ -65917,7 +61707,7 @@
   {
     "id": 22100000,
     "name": "Twin Dragon Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 7.0,
     "requirements": {
       "str": 16,
@@ -66332,7 +62122,7 @@
   {
     "id": 22110000,
     "name": "Greatshield of Glory",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 18.5,
     "requirements": {
       "str": 40,
@@ -66372,7 +62162,7 @@
   {
     "id": 22120000,
     "name": "Curse Ward Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 17.0,
     "requirements": {
       "str": 34,
@@ -66412,7 +62202,7 @@
   {
     "id": 22130000,
     "name": "Bonewheel Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 15.0,
     "requirements": {
       "str": 30,
@@ -66827,7 +62617,7 @@
   {
     "id": 22140000,
     "name": "Stone Greatshield",
-    "weaponType": "Halberd",
+    "weaponType": "Greatshield",
     "weight": 18.0,
     "requirements": {
       "str": 38,
@@ -67242,7 +63032,7 @@
   {
     "id": 23000000,
     "name": "Torch",
-    "weaponType": "Halberd",
+    "weaponType": "Torch",
     "weight": 1.0,
     "requirements": {
       "str": 5,
@@ -67282,7 +63072,7 @@
   {
     "id": 23010000,
     "name": "Follower Torch",
-    "weaponType": "Curved Greatsword",
+    "weaponType": "Torch",
     "weight": 6.0,
     "requirements": {
       "str": 14,
@@ -67320,89 +63110,9 @@
     "slug": "follower-torch"
   },
   {
-    "id": 90040000,
-    "name": "(Debug) Daggers",
-    "weaponType": "Dagger",
-    "weight": 2.5,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 70,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 35.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(debug)-daggers"
-  },
-  {
-    "id": 90050000,
-    "name": "(Debug) Twinswords",
-    "weaponType": "Dagger",
-    "weight": 2.5,
-    "requirements": {
-      "str": 0,
-      "dex": 0,
-      "int": 0,
-      "fth": 0
-    },
-    "infusions": {
-      "Normal": {
-        "baseDamage": {
-          "physical": 70,
-          "magic": 0,
-          "fire": 0,
-          "lightning": 0,
-          "dark": 0
-        },
-        "scaling": {
-          "str": 35.0,
-          "dex": 35.0,
-          "int": 0.0,
-          "fth": 0.0,
-          "lck": 21.0
-        },
-        "reinforceId": 3000,
-        "calcCorrectGraphIds": {
-          "physical": 15.0,
-          "magic": 15.0,
-          "fire": 15.0,
-          "lightning": 15.0,
-          "dark": 15.0
-        },
-        "attackElementCorrectId": 10000
-      }
-    },
-    "slug": "(debug)-twinswords"
-  },
-  {
     "id": 90060000,
     "name": "(Debug) Shield",
-    "weaponType": "Halberd",
+    "weaponType": "Shield",
     "weight": 4.5,
     "requirements": {
       "str": 10,

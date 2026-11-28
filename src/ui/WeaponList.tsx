@@ -30,12 +30,20 @@ const WEAPON_TYPES = [
   'Hammer',
   'Great Hammer',
   'Fist',
+  'Axe',
+  'Greataxe',
   'Spear',
+  'Pike',
   'Halberd',
   'Reaper',
   'Whip',
-  'Axe',
-  'Greataxe',
+  'Bow',
+  'Greatbow',
+  'Crossbow',
+  'Staff',
+  'Flame',
+  'Talisman',
+  'Chime',
 ];
 
 export function WeaponList({ weapons, stats, upgradeLevel, twoHanding, tables }: WeaponListProps) {
