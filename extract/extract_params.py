@@ -171,13 +171,15 @@ def parse_paramdex_xml(xml_path: Path) -> list[dict]:
     root = tree.getroot()
     fields = []
 
-    # Pattern: type name[:bits][[arraylen]] [= default]
+    # Pattern: type name[:bits][[arraylen]] [[ENUM]] [= default]
     # Name can be a word or hex like 0x00
+    # [N] is array notation; [NAME] is enum annotation (ignored)
     pattern = re.compile(
         r'^(\w+)\s+'           # type
         r'([\w.]+|0x[0-9a-fA-F]+)'  # name (word, dotted, or hex)
         r'(?::(\d+))?'         # optional :bitsize
-        r'(?:\[(\d+)\])?'     # optional [arraylen]
+        r'(?:\[(\d+)\])?'     # optional [arraylen] (digits only)
+        r'(?:\s+\[[A-Za-z_]\w*\])?' # optional [ENUM] annotation (ignored)
         r'(?:\s*=\s*(.+))?$'  # optional = default
     )
 
