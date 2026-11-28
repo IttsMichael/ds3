@@ -56,7 +56,7 @@ TABLES_TO_EXTRACT = [
 PARAM_TYPE_MAP = {
     "EquipParamWeapon": "EQUIP_PARAM_WEAPON_ST",
     "ReinforceParamWeapon": "REINFORCE_PARAM_WEAPON_ST",
-    "CalcCorrectGraph": "CALC_CORRECT_GRAPH_ST",
+    "CalcCorrectGraph": "CACL_CORRECT_GRAPH_ST",
     "AttackElementCorrectParam": "ATK_ELEMENT_CORRECT_PARAM_ST",
     "SpEffectParam": "SP_EFFECT_PARAM_ST",
     "EquipParamAccessory": "EQUIP_PARAM_ACCESSORY_ST",
