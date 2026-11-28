@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a1a1a;
+  --bg-light: #252525;
+  --bg-hover: #2a2a2a;
+  --text: #e0e0e0;
+  --text-dim: #888;
+  --accent: #c8a84e;
+  --border: #333;
+  --phys: #c8b88a;
+  --mag: #7898c8;
+  --fire: #c87850;
+  --ltn: #d0c850;
+  --dark: #9070a0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+header h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+header h1 a {
+  color: var(--text);
+}
+header nav {
+  display: flex;
+  gap: 16px;
+}
+
+/* Stat bar */
+.stat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.stat-inputs {
+  display: flex;
+  gap: 8px;
+}
+.stat-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.stat-field input[type='number'] {
+  width: 48px;
+  padding: 4px 6px;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  text-align: center;
+  border-radius: 3px;
+}
+.stat-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stat-field input[type='range'] {
+  width: 100px;
+  accent-color: var(--accent);
+}
+.upgrade-value {
+  font-size: 14px;
+  min-width: 24px;
+}
+.two-hand-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.two-hand-toggle input {
+  accent-color: var(--accent);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 8px;
+  padding: 12px 0;
+}
+.search-input {
+  flex: 1;
+  max-width: 300px;
+  padding: 6px 10px;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  border-radius: 3px;
+}
+.filters select {
+  padding: 6px 8px;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.weapon-row,
+.ring-row {
+  cursor: pointer;
+}
+.weapon-row:hover,
+.ring-row:hover {
+  background: var(--bg-hover);
+}
+.rank-col {
+  width: 40px;
+  text-align: right;
+  color: var(--text-dim);
+}
+.ar-col {
+  font-weight: 600;
+  color: var(--accent);
+}
+.type-col,
+.infusion-col {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.phys-col { color: var(--phys); }
+.mag-col { color: var(--mag); }
+.fire-col { color: var(--fire); }
+.ltn-col { color: var(--ltn); }
+.dark-col { color: var(--dark); }
+
+.no-results {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+/* Weapon detail page */
+.weapon-page,
+.ring-page {
+  padding: 16px 0;
+}
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 0;
+  margin-bottom: 12px;
+}
+.back-btn:hover {
+  text-decoration: underline;
+}
+.weapon-page h2,
+.ring-page h2 {
+  margin-bottom: 12px;
+}
+.weapon-info dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-bottom: 20px;
+}
+.weapon-info dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.weapon-info dd {
+  margin-bottom: 4px;
+}
+.infusion-table {
+  margin-top: 8px;
+}
+
+/* Ring pages */
+.ring-page dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.ring-page dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
