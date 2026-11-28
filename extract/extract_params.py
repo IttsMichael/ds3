@@ -13,8 +13,8 @@ Usage:
     python extract/extract_params.py <game_dir> <paramdex_dir>
 
 Example:
-    python extract/extract_params.py \
-        ~/.steam/steam/steamapps/common/DARK\ SOULS\ III/Game \
+    python extract/extract_params.py \\
+        "~/.steam/steam/steamapps/common/DARK SOULS III/Game" \\
         ~/Paramdex
 """
 
@@ -57,7 +57,7 @@ PARAM_TYPE_MAP = {
     "EquipParamWeapon": "EQUIP_PARAM_WEAPON_ST",
     "ReinforceParamWeapon": "REINFORCE_PARAM_WEAPON_ST",
     "CalcCorrectGraph": "CACL_CORRECT_GRAPH_ST",
-    "AttackElementCorrectParam": "ATK_ELEMENT_CORRECT_PARAM_ST",
+    "AttackElementCorrectParam": "ATTACK_ELEMENT_CORRECT_PARAM_ST",
     "SpEffectParam": "SP_EFFECT_PARAM_ST",
     "EquipParamAccessory": "EQUIP_PARAM_ACCESSORY_ST",
 }
@@ -366,6 +366,9 @@ def main():
     print("Parsing BND4 archive...")
     param_files = parse_bnd4(decompressed)
     print(f"  Found {len(param_files)} param files")
+    # Print all param names for debugging
+    for name in sorted(param_files.keys()):
+        print(f"    {name}")
 
     for table_name in TABLES_TO_EXTRACT:
         if table_name not in param_files:
