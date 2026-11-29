@@ -44,6 +44,13 @@ INFUSION_OFFSETS = {
     1500: "Hollow",
 }
 
+# displayTypeId values of paired weapons (fists, claws, twin weapons).
+# These ids are the menu weapon-type entries; the set matches every weapon
+# soulsplanner treats as paired, and the in-game reading that two-handing
+# Sellsword Twinblades does not change its AR. 121 (Friede's Great Scythe
+# only) is not paired there; that is unverified in game.
+PAIRED_DISPLAY_TYPES = {35, 37, 101, 103, 105, 107, 109, 111, 113, 115, 117, 119, 133}
+
 # Weapon type derived from sortId prefix (sortId // 10000).
 # More reliable than weaponCategory which uses broad groupings.
 SORT_PREFIX_TO_TYPE = {
@@ -155,7 +162,17 @@ def build_reinforce_param(raw: dict) -> dict:
                 "dex": row.get("correctAgilityRate", 1.0),
                 "int": row.get("correctMagicRate", 1.0),
                 "fth": row.get("correctFaithRate", 1.0),
+                # Paramdex names this field "StabilityAtkRate", but it is the
+                # luck scaling multiplier: it fits soulsplanner on every
+                # luck-scaling weapon (1.5 for Hollow +10, 1.4 for unique +5).
+                "lck": row.get("StabilityAtkRate", 1.0),
             },
+            # Offsets added to a weapon's spEffectBehaviorId0..2 at this level.
+            "spEffectOffsets": [
+                row.get("spEffectId1", 0),
+                row.get("spEffectId2", 0),
+                row.get("spEffectId3", 0),
+            ],
         }
         result[row_id] = entry
     return result
@@ -196,9 +213,19 @@ def build_attack_element_correct(raw: dict) -> dict:
     return result
 
 
+def max_upgrade(reinforce_id: int, raw_reinforce: dict) -> int:
+    """Highest upgrade level that has a ReinforceParamWeapon row."""
+    level = 0
+    while str(reinforce_id + level + 1) in raw_reinforce and level < 10:
+        level += 1
+    return level
+
+
 def build_weapons(
     raw_weapons: dict,
     weapon_names: dict[int, str],
+    raw_reinforce: dict,
+    raw_sp_effects: dict,
 ) -> list[dict]:
     """Build denormalized weapons.json.
 
@@ -267,16 +294,25 @@ def build_weapons(
                 continue
 
             seen_ids.add(variant_id)
-            infusions[inf_name] = _extract_infusion_data(variant)
+            infusions[inf_name] = _extract_infusion_data(variant, raw_reinforce, raw_sp_effects)
 
         if not infusions:
             continue
+
+        levels = {max_upgrade(i["reinforceId"], raw_reinforce) for i in infusions.values()}
+        if len(levels) != 1:
+            raise ValueError(f"{name}: infusions have different max levels {levels}")
 
         weapon = {
             "id": row_id,
             "name": name,
             "weaponType": weapon_type,
             "weight": round(row.get("weight", 0), 1),
+            "maxUpgrade": levels.pop(),
+            "paired": row.get("displayTypeId") in PAIRED_DISPLAY_TYPES,
+            "castsSpells": bool(
+                row.get("enableMagic") or row.get("enableMiracle") or row.get("enablePyromancy")
+            ),
             "requirements": {
                 "str": row.get("properStrength", 0),
                 "dex": row.get("properAgility", 0),
@@ -290,7 +326,35 @@ def build_weapons(
     return weapons
 
 
-def _extract_infusion_data(row: dict) -> dict:
+STATUS_FIELDS = {"bleed": "registBlood", "poison": "registPoison", "frost": "registFrost"}
+
+
+def _status_by_level(row: dict, raw_reinforce: dict, raw_sp_effects: dict) -> list[dict]:
+    """Base status buildup per upgrade level, before luck scaling.
+
+    Each spEffectBehaviorId slot plus the reinforce row's spEffectId offset
+    points to a SpEffectParam row. For each status the first slot that has
+    it counts (Great Corvian Scythe has a second bleed slot that soulsplanner
+    ignores).
+    """
+    out = []
+    reinforce_id = row.get("reinforceTypeId", 0)
+    for level in range(max_upgrade(reinforce_id, raw_reinforce) + 1):
+        rp = raw_reinforce[str(reinforce_id + level)]
+        status = {}
+        for slot in range(3):
+            effect_id = row.get(f"spEffectBehaviorId{slot}", -1)
+            if effect_id <= 0:
+                continue
+            sp = raw_sp_effects.get(str(effect_id + rp.get(f"spEffectId{slot + 1}", 0)), {})
+            for key, field in STATUS_FIELDS.items():
+                if key not in status and sp.get(field, 0) > 0:
+                    status[key] = sp[field]
+        out.append(status)
+    return out
+
+
+def _extract_infusion_data(row: dict, raw_reinforce: dict, raw_sp_effects: dict) -> dict:
     """Extract damage/scaling/link data for one weapon infusion variant."""
     return {
         "baseDamage": {
@@ -308,14 +372,21 @@ def _extract_infusion_data(row: dict) -> dict:
             "lck": row.get("correctLuck", 0),
         },
         "reinforceId": row.get("reinforceTypeId", 0),
+        # CalcCorrectGraph id per damage type. Paramdex names only the
+        # physical one (correctType); the others are unnamed u8 fields.
+        # Mapping fits soulsplanner on every weapon/infusion (e.g. Chaos sets
+        # Unk22 = fire curve 4, Dark sets Unk26 = dark curve 4). The
+        # CalcCorrectVal* f32 fields are NOT curve ids (15.0 on every row).
+        # Spell buff uses the magic curve for Int and lightning curve for Fth.
         "calcCorrectGraphIds": {
-            "physical": row.get("CalcCorrectVal0", 0),
-            "magic": row.get("CalcCorrectVal1", 0),
-            "fire": row.get("CalcCorrectVal2", 0),
-            "lightning": row.get("CalcCorrectVal3", 0),
-            "dark": row.get("CalcCorrectVal4", 0),
+            "physical": row.get("correctType", 0),
+            "magic": row.get("Unk21", 0),
+            "fire": row.get("Unk22", 0),
+            "lightning": row.get("Unk23", 0),
+            "dark": row.get("Unk26", 0),
         },
         "attackElementCorrectId": row.get("attackElementCorrectId", 0),
+        "statusByLevel": _status_by_level(row, raw_reinforce, raw_sp_effects),
     }
 
 
@@ -434,7 +505,7 @@ def main():
     print(f"  attackElementCorrect.json: {len(atk_elem)} entries")
 
     print("Building weapons.json...")
-    weapons = build_weapons(raw_weapons, weapon_names)
+    weapons = build_weapons(raw_weapons, weapon_names, raw_reinforce, raw_sp_effects)
     # Add slug for URL routing
     for w in weapons:
         w["slug"] = slugify(w["name"])
