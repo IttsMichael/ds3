@@ -8,6 +8,8 @@ interface Column {
   title: string;
   cls: string;
   cell: (r: Row) => preact.ComponentChildren;
+  /** Only in the detailed table (weapon page), not in the main list. */
+  detail?: boolean;
 }
 
 const blank = (v: number | null | undefined) => (v ? v : '');
@@ -34,7 +36,12 @@ const scale = (stat: ScalingStat, label: string): Column => ({
   },
 });
 
-const COLUMN_GROUPS: { label: string; columns: Column[] }[] = [
+interface ColumnGroup {
+  label: string;
+  columns: Column[];
+}
+
+const ALL_COLUMN_GROUPS: ColumnGroup[] = [
   {
     label: 'Requirements',
     columns: [req('str', 'Str'), req('dex', 'Dex'), req('int', 'Int'), req('fth', 'Fth')],
@@ -46,34 +53,46 @@ const COLUMN_GROUPS: { label: string; columns: Column[] }[] = [
   {
     label: 'Attack rating',
     columns: [
-      { key: 'ar.physical', label: 'Phy', title: 'Physical', cls: 'num el-phys', cell: (r) => blank(r.ar.perType.physical) },
-      { key: 'ar.magic', label: 'Mag', title: 'Magic', cls: 'num el-mag', cell: (r) => blank(r.ar.perType.magic) },
-      { key: 'ar.fire', label: 'Fir', title: 'Fire', cls: 'num el-fire', cell: (r) => blank(r.ar.perType.fire) },
-      { key: 'ar.lightning', label: 'Lig', title: 'Lightning', cls: 'num el-ltn', cell: (r) => blank(r.ar.perType.lightning) },
-      { key: 'ar.dark', label: 'Drk', title: 'Dark', cls: 'num el-dark', cell: (r) => blank(r.ar.perType.dark) },
+      { key: 'ar.physical', label: 'Phy', title: 'Physical', cls: 'num', cell: (r) => blank(r.ar.perType.physical) },
+      { key: 'ar.magic', label: 'Mag', title: 'Magic', cls: 'num', cell: (r) => blank(r.ar.perType.magic) },
+      { key: 'ar.fire', label: 'Fir', title: 'Fire', cls: 'num', cell: (r) => blank(r.ar.perType.fire) },
+      { key: 'ar.lightning', label: 'Lig', title: 'Lightning', cls: 'num', cell: (r) => blank(r.ar.perType.lightning) },
+      { key: 'ar.dark', label: 'Drk', title: 'Dark', cls: 'num', cell: (r) => blank(r.ar.perType.dark) },
       { key: 'ar.total', label: 'Total', title: 'Total attack rating', cls: 'num total', cell: (r) => r.ar.total },
     ],
   },
   {
     label: 'Status',
     columns: [
-      { key: 'bleed', label: 'Ble', title: 'Bleed buildup', cls: 'num st-bleed', cell: (r) => blank(r.status.bleed) },
-      { key: 'poison', label: 'Poi', title: 'Poison buildup', cls: 'num st-poison', cell: (r) => blank(r.status.poison) },
-      { key: 'frost', label: 'Fro', title: 'Frost buildup', cls: 'num st-frost', cell: (r) => blank(r.status.frost) },
+      { key: 'bleed', label: 'Ble', title: 'Bleed buildup', cls: 'num', cell: (r) => blank(r.status.bleed), detail: true },
+      { key: 'poison', label: 'Poi', title: 'Poison buildup', cls: 'num', cell: (r) => blank(r.status.poison), detail: true },
+      { key: 'frost', label: 'Fro', title: 'Frost buildup', cls: 'num', cell: (r) => blank(r.status.frost), detail: true },
     ],
   },
   {
     label: '',
     columns: [
-      { key: 'spellBuff', label: 'Buff', title: 'Spell buff (catalysts)', cls: 'num', cell: (r) => r.spellBuff ?? '' },
+      { key: 'spellBuff', label: 'Buff', title: 'Spell buff (catalysts)', cls: 'num', cell: (r) => r.spellBuff ?? '', detail: true },
       { key: 'weight', label: 'Wt', title: 'Weight', cls: 'num dim', cell: (r) => r.weapon.weight.toFixed(1) },
     ],
   },
 ];
 
-// First column of each group gets a divider line.
-const COLUMNS = COLUMN_GROUPS.flatMap((g) => g.columns.map((c, i) => (i === 0 ? { ...c, cls: `${c.cls} gstart` } : c)));
-const COLUMN_COUNT = COLUMNS.length + 1;
+/** Column layout for one table mode; the first column of each group gets a divider line. */
+function layout(detailed: boolean) {
+  const groups = ALL_COLUMN_GROUPS.map((g) => ({
+    ...g,
+    columns: g.columns
+      .filter((c) => detailed || !c.detail)
+      .map((c, i) => (i === 0 ? { ...c, cls: `${c.cls} gstart` } : c)),
+  })).filter((g) => g.columns.length > 0);
+  const columns = groups.flatMap((g) => g.columns);
+  return { groups, columns, count: columns.length + 1 };
+}
+
+const MAIN = layout(false);
+const DETAILED = layout(true);
+type Layout = typeof MAIN;
 
 interface WeaponTableProps {
   groups: Group[];
@@ -81,7 +100,7 @@ interface WeaponTableProps {
   onSort: (sort: Sort) => void;
   /** Show the weapon class under the name (when rows are not grouped). */
   showType: boolean;
-  /** Weapon page: first column shows only the infusion, no link. */
+  /** Weapon page: first column shows only the infusion, no link, and all columns (status, spell buff). */
   singleWeapon?: boolean;
   /** Changes when sort or filters change: rendering restarts at the top. */
   resetKey?: string;
@@ -94,15 +113,17 @@ interface WeaponTableProps {
  */
 const BATCH = 150;
 
-function SortHeader({ col, sort, onSort, children }: {
+function SortHeader({ col, sort, onSort, children, rowSpan }: {
   col: { key: SortKey; title: string; cls: string };
   sort: Sort | null;
   onSort: (s: Sort) => void;
   children: preact.ComponentChildren;
+  rowSpan?: number;
 }) {
   const active = sort?.key === col.key;
   return (
     <th
+      rowSpan={rowSpan}
       class={`${col.cls} sortable${active ? ' active' : ''}`}
       title={col.title}
       aria-sort={active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : undefined}
@@ -115,7 +136,7 @@ function SortHeader({ col, sort, onSort, children }: {
   );
 }
 
-function TableRow({ r, singleWeapon, showType }: { r: Row; singleWeapon: boolean; showType: boolean }) {
+function TableRow({ r, singleWeapon, showType, cols }: { r: Row; singleWeapon: boolean; showType: boolean; cols: Layout }) {
   return (
     <tr>
       <td class="name">
@@ -130,7 +151,7 @@ function TableRow({ r, singleWeapon, showType }: { r: Row; singleWeapon: boolean
         <span class="level">+{r.level}</span>
         {showType && <span class="type">{r.weapon.weaponType}</span>}
       </td>
-      {COLUMNS.map((c) => (
+      {cols.columns.map((c) => (
         <td key={c.key} class={c.cls}>{c.cell(r)}</td>
       ))}
     </tr>
@@ -147,15 +168,17 @@ export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = fal
     lastReset.current = resetKey;
     shown = BATCH;
     if (limit !== BATCH) setLimit(BATCH);
-    if (wrap.current) wrap.current.scrollTop = 0;
+    // back to the top of the table, if the page was scrolled past it
+    if (wrap.current && wrap.current.getBoundingClientRect().top < 0) wrap.current.scrollIntoView({ block: 'start' });
   }
   const total = groups.reduce((n, g) => n + g.rows.length, 0);
+  const cols = singleWeapon ? DETAILED : MAIN;
 
   useEffect(() => {
     if (shown >= total || !sentinel.current || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(
       (entries) => entries[0].isIntersecting && setLimit((l) => l + BATCH),
-      { root: wrap.current, rootMargin: '600px' },
+      { rootMargin: '600px' }, // the page scrolls, so watch the window
     );
     io.observe(sentinel.current);
     return () => io.disconnect();
@@ -175,16 +198,17 @@ export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = fal
       <table class="weapon-table">
         <thead>
           <tr class="col-groups">
-            <th />
-            {COLUMN_GROUPS.map((g, i) => (
-              <th key={i} colSpan={g.columns.length} class="col-group gstart">{g.label}</th>
-            ))}
-          </tr>
-          <tr>
-            <SortHeader col={{ key: 'name', title: 'Weapon', cls: 'name' }} sort={sort} onSort={onSort}>
+            <SortHeader col={{ key: 'name', title: 'Weapon', cls: 'name' }} sort={sort} onSort={onSort} rowSpan={2}>
               {singleWeapon ? 'Infusion' : 'Weapon'}
             </SortHeader>
-            {COLUMNS.map((c) => (
+            {cols.groups.map((g, i) => (
+              <th key={i} colSpan={g.columns.length} class="col-group gstart">
+                {g.label && <span>{g.label}</span>}
+              </th>
+            ))}
+          </tr>
+          <tr class="col-names">
+            {cols.columns.map((c) => (
               <SortHeader key={c.key} col={c} sort={sort} onSort={onSort}>
                 {c.label}
               </SortHeader>
@@ -195,13 +219,13 @@ export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = fal
           <tbody key={g.type ?? 'all'}>
             {g.type && (
               <tr class="group-row">
-                <th colSpan={COLUMN_COUNT}>
+                <th colSpan={cols.count}>
                   {g.type} <span class="count">{g.rows.length}</span>
                 </th>
               </tr>
             )}
             {g.shownRows.map((r) => (
-              <TableRow key={r.key} r={r} singleWeapon={singleWeapon} showType={showType} />
+              <TableRow key={r.key} r={r} singleWeapon={singleWeapon} showType={showType} cols={cols} />
             ))}
           </tbody>
         ))}

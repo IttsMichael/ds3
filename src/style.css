@@ -1,3 +1,75 @@
+/* ==========================================================================
+   Design tokens: every colour, size and space used below lives here.
+   Brand colours: charcoal #0C0A08, gold #E0B65C, parchment #F4EFE4;
+   all other colours are shades of these. Measured WCAG contrast:
+   text >= 10.1:1, secondary >= 6.1:1, gold >= 5.8:1 on every background
+   they appear on; control borders >= 4.0:1, selected chip text 10.4:1.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* brand */
+  --charcoal: #0c0a08;
+  --gold: #e0b65c;
+  --parchment: #f4efe4;
+
+  /* surfaces */
+  --bg: var(--charcoal);
+  --surface: #17130f; /* table and sidebar panels */
+  --surface-alt: #221e1a; /* every second table row */
+  --raised: #221c15; /* table header, class rows, inputs */
+  --line: #3a3226; /* row dividers */
+  --line-strong: #6b5d45; /* column group dividers */
+  --control-border: #8a7a5c; /* inputs, buttons, checkboxes */
+
+  /* text */
+  --text: var(--parchment);
+  --text-dim: #c9c0b0; /* infusion, upgrade level, helper text */
+  --text-on-gold: var(--charcoal);
+
+  /* gold shades */
+  --gold-soft: #433720; /* unmet requirement cell */
+  --gold-hover: #372d1b; /* table row hover */
+  --haze: #4a3a1f; /* top of the page gradient */
+
+  /* the one gradient: gold haze fading into charcoal within the first screen */
+  --page-gradient: linear-gradient(180deg, var(--haze) 0, var(--charcoal) 100vh);
+
+  /* type */
+  --font-ui: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-title: 'Cinzel', Georgia, serif;
+  --size-label: 11px;
+  --size-ui: 13px;
+  --size-wordmark: 16px;
+  --size-title: 18px;
+  --tracking-label: 0.08em;
+
+  /* spacing scale: nothing else is used */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  /* shapes */
+  --radius: 3px;
+  --control-h: 24px;
+  --header-h: 48px;
+  --sidebar-w: 232px;
+  --row-h: 24px;
+  --page-max: 1600px;
+  --search-w: 320px;
+  --name-w: 200px;
+  --name-w-narrow: 150px;
+  --focus-w: 2px;
+  --arrow-size: 8px;
+  --check-size: 14px;
+  /* check mark for the custom checkbox (colour = --text-on-gold; data URIs cannot use variables) */
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.2 5.8 10 11 4.2' fill='none' stroke='%230c0a08' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -6,65 +78,25 @@
   padding: 0;
 }
 
-:root {
-  color-scheme: dark;
-  --bg: #141414;
-  --panel: #1b1b1b;
-  --row-hover: #222;
-  --line: #2a2a2a;
-  --line-strong: #3a3a3a;
-  --text: #ddd;
-  --dim: #8a8a8a;
-  --faint: #5c5c5c;
-  --accent: #d4b35f;
-  --bad: #e0675c;
-  --phys: #cfc2a0;
-  --mag: #7fa6e0;
-  --fire: #e08a5c;
-  --ltn: #e0d260;
-  --dark: #a888c8;
-  --bleed: #d06060;
-  --poison: #8cc070;
-  --frost: #80c8e0;
-  --header-h: 49px;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg: #fafaf8;
-    --panel: #f1f0ec;
-    --row-hover: #ecebe6;
-    --line: #e2e0da;
-    --line-strong: #cfccc4;
-    --text: #222;
-    --dim: #6b6b6b;
-    --faint: #a0a0a0;
-    --accent: #8a6a12;
-    --bad: #c0392b;
-    --phys: #6e5f3a;
-    --mag: #2f5fa8;
-    --fire: #b5531f;
-    --ltn: #8a7a00;
-    --dark: #6a4a90;
-    --bleed: #a83232;
-    --poison: #3f7f2a;
-    --frost: #2a7f9f;
-  }
-}
-
-body {
+html {
   background: var(--bg);
+}
+body {
+  min-height: 100vh;
+  background: var(--page-gradient) no-repeat, var(--bg);
   color: var(--text);
-  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-ui);
+  font-size: var(--size-ui);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 
 a {
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
 }
 a:hover {
-  text-decoration: underline;
+  color: var(--gold);
 }
 
 button,
@@ -74,431 +106,489 @@ select {
   color: inherit;
 }
 
+:focus-visible {
+  outline: var(--focus-w) solid var(--gold);
+  outline-offset: 1px;
+}
+
 .dim {
-  color: var(--dim);
+  color: var(--text-dim);
 }
 .empty {
-  padding: 32px 0;
-  color: var(--dim);
+  padding: var(--space-5) 0;
+  color: var(--text-dim);
 }
 
-/* Shell */
-.app {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-header {
-  display: flex;
-  align-items: baseline;
-  gap: 24px;
-  height: var(--header-h);
-  padding-top: 12px;
-  border-bottom: 1px solid var(--line);
-}
-header h1 {
-  font-size: 16px;
-  font-weight: 600;
-}
-header h1 a {
-  color: var(--text);
-}
-header nav {
-  display: flex;
-  gap: 16px;
-}
-header nav a {
-  color: var(--dim);
-}
-header nav a.current {
-  color: var(--text);
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
-  gap: 24px;
-  padding-top: 16px;
-}
-
-/* Sidebar */
-.sidebar {
-  position: sticky;
-  top: 16px;
-  align-self: start;
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  padding-right: 4px;
-  font-size: 13px;
-}
-.sidebar section,
-.sidebar details {
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
+/* Small uppercase labels (section headings, column groups, class rows) */
 .sidebar h2,
-.sidebar summary {
-  font-size: 11px;
+.sidebar summary,
+.facts dt,
+.ring-table th,
+.ring-page dt {
+  font-size: var(--size-label);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--dim);
-  margin-bottom: 8px;
+  color: var(--text-dim);
 }
-.sidebar summary {
+
+/* ---------- The one button style ---------- */
+.bulk button,
+.chip,
+.reset,
+.back,
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-h);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--size-ui);
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  list-style-position: outside;
 }
-.count {
-  color: var(--faint);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
+.bulk button:hover,
+.chip:hover,
+.reset:hover,
+.back:hover,
+.back-btn:hover {
+  border-color: var(--gold);
+  color: var(--text);
 }
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+.chip[aria-pressed='true'] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--text-on-gold);
+  font-weight: 600;
 }
-.stat-grid label {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 11px;
-  color: var(--dim);
-  text-align: center;
+.chip[aria-pressed='true']:hover {
+  color: var(--text-on-gold);
+  border-color: var(--parchment);
 }
+
+/* ---------- Form controls ---------- */
 input[type='number'],
 input[type='search'],
 select {
   width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  padding: 4px 6px;
+  height: var(--control-h);
+  padding: 0 var(--space-2);
+  background: var(--raised);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+}
+input[type='number']:hover,
+input[type='search']:hover,
+select:hover {
+  border-color: var(--gold);
 }
 input[type='number'] {
+  padding: 0 var(--space-1);
   text-align: center;
-  font-variant-numeric: tabular-nums;
-  -moz-appearance: textfield;
   appearance: textfield;
+  -moz-appearance: textfield;
 }
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
 }
-input:focus-visible,
-select:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
+/* checkbox in our palette: dark box with a visible border, solid gold when checked */
 input[type='checkbox'] {
-  accent-color: var(--accent);
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: var(--check-size);
+  height: var(--check-size);
+  background: var(--raised);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+input[type='checkbox']:hover {
+  border-color: var(--gold);
+}
+input[type='checkbox']:checked {
+  background: var(--gold) var(--check-icon) center / 100% no-repeat;
+  border-color: var(--gold);
+}
+
+/* ---------- Shell ---------- */
+.app {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-4);
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: var(--header-h);
+}
+header h1 {
+  font-family: var(--font-title);
+  font-size: var(--size-wordmark);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+header h1 a:hover {
+  color: var(--text);
+}
+header nav {
+  display: flex;
+  gap: var(--space-4);
+  align-self: stretch;
+}
+header nav a {
+  display: flex;
+  align-items: center;
+  color: var(--text-dim);
+  border-bottom: var(--focus-w) solid transparent;
+}
+header nav a:hover {
+  color: var(--text);
+}
+header nav a.current {
+  color: var(--text);
+  border-bottom-color: var(--gold);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: var(--space-4);
+  align-self: start;
+  max-height: calc(100vh - 2 * var(--space-4));
+  overflow-y: auto;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.sidebar section,
+.sidebar details {
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.sidebar > :last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+.sidebar h2,
+.sidebar summary {
+  margin-bottom: var(--space-2);
+  color: var(--text);
+}
+.sidebar summary {
+  cursor: pointer;
+}
+.count {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-1);
+}
+.stat-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--size-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-dim);
+  text-align: center;
+}
+.stat-grid input {
+  color: var(--text);
+  font-size: var(--size-ui);
 }
 .hint {
-  margin-top: 4px;
-  font-size: 11px;
-  color: var(--faint);
+  margin-top: var(--space-1);
+  font-size: var(--size-label);
+  color: var(--text-dim);
+}
+.options {
+  display: grid;
+  gap: var(--space-1);
 }
 .options label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 0;
+  gap: var(--space-2);
   cursor: pointer;
 }
+.bulk,
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-}
-.chip {
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: none;
-  padding: 1px 8px;
-  font-size: 12px;
-  color: var(--faint);
-  cursor: pointer;
-}
-.chip:hover {
-  border-color: var(--dim);
-}
-.chip[aria-pressed='true'] {
-  color: var(--text);
-  background: var(--panel);
-  border-color: var(--dim);
+  gap: var(--space-1);
 }
 .bulk {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 6px;
-}
-.bulk button,
-.reset {
-  background: none;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  padding: 1px 8px;
-  font-size: 12px;
-  color: var(--dim);
-  cursor: pointer;
-}
-.bulk button:hover,
-.reset:hover {
-  color: var(--text);
-  border-color: var(--dim);
+  margin-bottom: var(--space-2);
 }
 
-/* Toolbar */
+/* ---------- Toolbar ---------- */
 .toolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.calculator,
+.weapon-page {
+  min-width: 0;
+}
+.toolbar .search {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--search-w);
 }
 .toolbar .dim {
   white-space: nowrap;
 }
-.toolbar .search {
-  max-width: 320px;
-}
 
-/* Weapon table */
+/* ---------- Weapon table ---------- */
+/* The page scrolls, not the table: the header rows stick to the top of the window. */
 .table-wrap {
-  overflow: auto;
-  max-height: calc(100vh - var(--header-h) - 70px);
+  width: fit-content;
+  max-width: 100%;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .weapon-table {
   border-collapse: separate;
   border-spacing: 0;
-  width: 100%;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
 }
 .weapon-table th,
 .weapon-table td {
-  padding: 3px 7px;
+  height: var(--row-h);
+  padding: 0 var(--space-1);
   white-space: nowrap;
   border-bottom: 1px solid var(--line);
 }
+.weapon-table td {
+  background: var(--surface);
+}
+
+/* two header rows, both sticky, same type as the body */
 .weapon-table thead th {
   position: sticky;
-  background: var(--panel);
   z-index: 2;
-  font-size: 11px;
+  background: var(--raised);
   font-weight: 600;
-  color: var(--dim);
+  color: var(--text);
 }
 .weapon-table thead tr:first-child th {
   top: 0;
-  height: 22px;
   border-bottom: none;
 }
-.weapon-table thead tr:last-child th {
-  top: 22px;
+.weapon-table thead tr.col-names th {
+  top: var(--row-h);
   border-bottom: 1px solid var(--line-strong);
 }
+.weapon-table thead th.name {
+  vertical-align: bottom;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--line-strong);
+}
+/* group label centred over its columns, with a gold rule under it */
 .col-group {
-  text-align: left;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint) !important;
+  padding: var(--space-1) var(--space-2) 0;
+  text-align: center;
+  vertical-align: bottom;
 }
-.sortable button {
-  all: unset;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-.sortable:hover,
-.sortable.active {
-  color: var(--text) !important;
-}
-.arrow {
-  font-size: 8px;
-  width: 8px;
+.col-group span {
+  display: block;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--line-strong);
 }
 .gstart {
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--line-strong);
 }
+
+/* sort headers */
+.sortable button {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+}
+.sortable:hover {
+  color: var(--text);
+}
+.sortable.active {
+  color: var(--gold);
+}
+.arrow {
+  width: var(--arrow-size);
+  font-size: var(--arrow-size);
+}
+/* labels end flush right over their values, arrow on the left (all value columns alike) */
+th.num button,
+th.grade button {
+  flex-direction: row-reverse;
+}
+
+/* cells */
 .num,
 .grade {
   text-align: right;
 }
-th.num button {
-  flex-direction: row-reverse;
+td.total {
+  font-weight: 600;
 }
-.grade {
-  text-align: center;
-  color: var(--dim);
+td .unmet {
+  color: var(--gold);
+  font-weight: 600;
 }
-.more {
-  position: sticky;
-  left: 0;
-  padding: 8px;
-  font-size: 12px;
-  color: var(--faint);
+/* order of strength: alternating shade < row hover < unmet requirement
+   (:where keeps the alternating rule weak so the other two always win) */
+.weapon-table tbody tr:where(:nth-child(even of :not(.group-row))) td {
+  background: var(--surface-alt);
 }
 .weapon-table tbody tr:hover td {
-  background: var(--row-hover);
+  background: var(--gold-hover);
+}
+.weapon-table tbody tr:hover td:has(> .unmet),
+.weapon-table tbody td:has(> .unmet) {
+  background: var(--gold-soft);
 }
 
-/* Name column stays visible when scrolling sideways */
+/* name column stays visible when scrolling sideways */
 .weapon-table .name {
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--bg);
+  min-width: var(--name-w);
+  padding: 0 var(--space-2);
   text-align: left;
-  min-width: 220px;
+  border-right: 1px solid var(--line-strong);
 }
 .weapon-table thead .name {
   z-index: 3;
-  background: var(--panel);
 }
-td.name a {
-  color: var(--text);
-}
-td.name a:hover {
-  color: var(--accent);
-}
-td.name .infusion {
-  margin-left: 6px;
-  color: var(--text);
-  opacity: 0.75;
-}
-td.name .level {
-  margin-left: 6px;
-  color: var(--faint);
-}
+td.name .infusion,
+td.name .level,
 td.name .type {
-  margin-left: 8px;
-  font-size: 11px;
-  color: var(--faint);
+  margin-left: var(--space-2);
+  color: var(--text-dim);
 }
+
+/* weapon class rows */
 .group-row th {
   position: sticky;
   left: 0;
+  padding-left: var(--space-2);
+  height: calc(var(--row-h) + var(--space-2));
+  padding-top: var(--space-2);
   text-align: left;
-  padding-top: 10px;
-  font-size: 11px;
+  vertical-align: bottom;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--dim);
-  background: var(--bg);
+  color: var(--gold);
+  background: var(--raised);
+  border-bottom: 1px solid var(--line-strong);
 }
-.unmet {
-  color: var(--bad);
-  font-weight: 600;
-}
-.total {
-  font-weight: 600;
-  color: var(--accent);
-}
-.el-phys { color: var(--phys); }
-.el-mag { color: var(--mag); }
-.el-fire { color: var(--fire); }
-.el-ltn { color: var(--ltn); }
-.el-dark { color: var(--dark); }
-.st-bleed { color: var(--bleed); }
-.st-poison { color: var(--poison); }
-.st-frost { color: var(--frost); }
-th.el-phys, th.el-mag, th.el-fire, th.el-ltn, th.el-dark,
-th.st-bleed, th.st-poison, th.st-frost {
-  opacity: 0.85;
+.group-row .count {
+  margin-left: var(--space-1);
 }
 
-/* Weapon page */
-.weapon-page h2 {
-  font-size: 20px;
-  margin: 4px 0 10px;
+.more {
+  position: sticky;
+  left: 0;
+  padding: var(--space-2);
+  color: var(--text-dim);
 }
-.back {
-  font-size: 13px;
+
+/* ---------- Weapon page ---------- */
+.weapon-page h2 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-family: var(--font-title);
+  font-size: var(--size-title);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 28px;
-  margin-bottom: 14px;
-}
-.facts dt {
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--dim);
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
 }
 
-/* Rings (unchanged pages) */
-.ring-list,
-.ring-page {
-  padding: 16px 0;
-}
+/* ---------- Rings ---------- */
 .ring-list h2,
 .ring-page h2 {
-  margin-bottom: 12px;
+  margin: var(--space-2) 0 var(--space-3);
+  font-family: var(--font-title);
+  font-size: var(--size-title);
+  font-weight: 600;
 }
 .ring-table {
   width: 100%;
   border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.ring-table th,
+.ring-table td {
+  height: var(--row-h);
+  padding: 0 var(--space-2);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
 }
 .ring-table th {
-  text-align: left;
-  font-size: 11px;
-  color: var(--dim);
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--line-strong);
-}
-.ring-table td {
-  padding: 5px 8px;
-  border-bottom: 1px solid var(--line);
+  background: var(--raised);
 }
 .ring-row {
   cursor: pointer;
 }
-.ring-row:hover {
-  background: var(--row-hover);
+.ring-row:hover td {
+  background: var(--raised);
 }
 .back-btn {
-  background: none;
-  border: none;
-  color: var(--accent);
-  cursor: pointer;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 .ring-page dl {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
-}
-.ring-page dt {
-  font-size: 11px;
-  text-transform: uppercase;
-  color: var(--dim);
+  gap: var(--space-2) var(--space-5);
 }
 
-/* Narrow screens: sidebar on top, table scrolls inside its box */
+/* Window too narrow for sidebar + table: the table scrolls sideways in its box.
+   (A sideways scroll box also ends the sticky header, so only here.) */
+@media (max-width: 1199px) {
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+/* ---------- Narrow screens: sidebar above the table ---------- */
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: var(--space-3);
   }
   .sidebar {
     position: static;
     max-height: none;
     overflow: visible;
-    padding-right: 0;
-  }
-  .table-wrap {
-    max-height: 75vh;
   }
   .weapon-table .name {
-    min-width: 160px;
+    min-width: var(--name-w-narrow);
   }
 }
