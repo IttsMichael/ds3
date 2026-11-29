@@ -22,6 +22,11 @@ describe('calculateStatus: in-game readings', () => {
 });
 
 describe('calculateStatus: rules', () => {
+  it('uses the first effect slot when a status appears twice', () => {
+    // Great Corvian Scythe has bleed 38 in slot 0 and 18 in slot 2 (SpEffectParam).
+    expect(weapon('Great Corvian Scythe').infusions.Normal.statusByLevel[10].bleed).toBe(38);
+  });
+
   it('weapons without status return nothing', () => {
     expect(status('Long Sword', 'Normal', 30, 10)).toEqual({});
   });

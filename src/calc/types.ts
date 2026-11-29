@@ -47,6 +47,8 @@ export interface Weapon {
   maxUpgrade: number;
   /** Paired weapons (fists, claws, twin weapons): two-handing gives no STR bonus. */
   paired: boolean;
+  /** Can take resins and weapon buff spells. */
+  buffable: boolean;
   /** Can cast sorceries, miracles or pyromancies (has a spell buff). */
   castsSpells: boolean;
   requirements: { str: number; dex: number; int: number; fth: number };
@@ -74,8 +76,6 @@ export interface CalcCorrectGraphEntry {
 export interface ReinforceEntry {
   atkRates: DamageValues;
   scalingRates: ScalingValues;
-  /** Offsets added to spEffectBehaviorId0..2 at this level. */
-  spEffectOffsets: [number, number, number];
 }
 
 /** AttackElementCorrect entry — which stats scale which damage types. */

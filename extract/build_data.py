@@ -167,12 +167,6 @@ def build_reinforce_param(raw: dict) -> dict:
                 # luck-scaling weapon (1.5 for Hollow +10, 1.4 for unique +5).
                 "lck": row.get("StabilityAtkRate", 1.0),
             },
-            # Offsets added to a weapon's spEffectBehaviorId0..2 at this level.
-            "spEffectOffsets": [
-                row.get("spEffectId1", 0),
-                row.get("spEffectId2", 0),
-                row.get("spEffectId3", 0),
-            ],
         }
         result[row_id] = entry
     return result
@@ -310,6 +304,10 @@ def build_weapons(
             "weight": round(row.get("weight", 0), 1),
             "maxUpgrade": levels.pop(),
             "paired": row.get("displayTypeId") in PAIRED_DISPLAY_TYPES,
+            # isEnhance: can take resins and weapon buff spells. Matches
+            # soulsplanner's "Buffable only" filter (e.g. Butcher Knife no,
+            # Dragonslayer's Axe yes despite its lightning damage).
+            "buffable": bool(row.get("isEnhance")),
             "castsSpells": bool(
                 row.get("enableMagic") or row.get("enableMiracle") or row.get("enablePyromancy")
             ),
