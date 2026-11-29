@@ -1,11 +1,11 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 // Fonts (OFL-1.1, bundled; latin subset only)
-import '@fontsource/barlow-semi-condensed/latin-400.css';
-import '@fontsource/barlow-semi-condensed/latin-500.css';
-import '@fontsource/barlow-semi-condensed/latin-600.css';
-import '@fontsource/barlow-semi-condensed/latin-700.css';
 import '@fontsource/cinzel/latin-600.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
 import './style.css';
 import { weapons, rings, lookupTables } from './data';
 import { useRoute } from './ui/Router';

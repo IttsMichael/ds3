@@ -34,7 +34,7 @@
   --accent-line: rgb(217 199 167 / 0.6); /* outlined buttons: >= 3:1 */
 
   /* type */
-  --font-ui: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-ui: 'Inter', 'Arial Narrow', sans-serif;
   --font-logo: 'Cinzel', Georgia, serif;
   --weight: 500;
   --weight-bold: 600;

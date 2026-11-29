@@ -21,7 +21,7 @@
     "esbuild@0.21.5": true
   },
   "dependencies": {
-    "@fontsource/barlow-semi-condensed": "^5.3.0",
-    "@fontsource/cinzel": "^5.3.0"
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/inter": "^5.3.0"
   }
 }
