@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ScalingStat } from '../calc/types';
 import { Icon, type IconName } from '../icons';
+import { pluralType } from './labels';
 import { nextSort, type Group, type Row, type Sort, type SortKey } from './tableModel';
 
 interface Column {
@@ -225,7 +226,7 @@ export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = fal
             {g.type && (
               <tr class="group-row">
                 <th colSpan={cols.count}>
-                  {g.type} <span class="count">{g.rows.length}</span>
+                  {pluralType(g.type)} <span class="count">{g.rows.length}</span>
                 </th>
               </tr>
             )}

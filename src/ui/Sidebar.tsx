@@ -1,4 +1,5 @@
 import { INFUSION_ORDER } from './tableModel';
+import { pluralType } from './labels';
 import { DEFAULT_SETTINGS, type Settings } from './settings';
 
 interface SidebarProps {
@@ -89,7 +90,7 @@ export function Sidebar({ settings, allGroups, onChange }: SidebarProps) {
               {p.types.map((t) => (
                 <label key={t} class="child">
                   <input type="checkbox" checked={groups.includes(t)} onChange={() => setGroups(toggle(groups, t))} />
-                  {t}
+                  {pluralType(t)}
                 </label>
               ))}
             </div>

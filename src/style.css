@@ -3,7 +3,7 @@
    Layout inspired by the Elden Ring weapon calculator; own font and
    background ("dying ember"). WCAG contrast at the lightest point of the
    background (top of the window): text >= 13.2:1, secondary >= 7.6:1,
-   unmet red >= 6.1:1, control borders >= 3.7:1; pale bone accent
+   unmet red >= 4.96:1 (on a hovered row), control borders >= 3.7:1; pale bone accent
    >= 6.3:1 (weapon names on a hovered row).
    ========================================================================== */
 :root {
@@ -30,7 +30,6 @@
   --row-alt: rgb(255 255 255 / 0.05);
   --row-hover: rgb(255 255 255 / 0.08);
   --group-bg: rgb(255 255 255 / 0.08);
-  --unmet-bg: rgb(0 0 0 / 0.25); /* darkened cell behind an unmet requirement */
   --button-hover-bg: rgb(217 199 167 / 0.12);
   --accent-line: rgb(217 199 167 / 0.6); /* outlined buttons: >= 3:1 */
 
@@ -39,10 +38,12 @@
   --font-logo: 'Cinzel', Georgia, serif;
   --weight: 500;
   --weight-bold: 600;
+  --weight-heavy: 700; /* weapon category rows */
   --size-small: 12px;
   --size-name: 15px;
   --size-ui: 16px;
   --size-heading: 20px;
+  --size-group: 18px; /* weapon category rows */
 
   /* spacing scale: nothing else is used */
   --space-1: 4px;
@@ -437,6 +438,7 @@ header nav a.current {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  vertical-align: middle; /* icon headers would otherwise sit on the text baseline, higher than text labels */
   cursor: pointer;
 }
 .sortable:hover,
@@ -451,16 +453,12 @@ header nav a.current {
   display: none;
 }
 
-/* rows: alternating shade < hover < unmet requirement */
+/* rows: alternating shade < hover */
 .weapon-table tbody tr:where(:nth-child(even of :not(.group-row))) td {
   background: var(--row-alt);
 }
 .weapon-table tbody tr:hover td {
   background: var(--row-hover);
-}
-.weapon-table tbody tr:hover td:has(> .unmet),
-.weapon-table tbody td:has(> .unmet) {
-  background: var(--unmet-bg);
 }
 td .unmet {
   color: var(--unmet);
@@ -499,13 +497,25 @@ td.name .type {
   color: var(--text-dim);
 }
 
-/* weapon class rows */
+/* weapon category rows: bigger, heavier, with space and a line above */
 .group-row th {
   position: sticky;
   left: 0;
-  padding: 0 var(--space-3);
+  height: calc(var(--row-h) + var(--space-4));
+  padding: var(--space-4) var(--space-3) 0;
+  vertical-align: middle;
   text-align: left;
-  font-weight: var(--weight-bold);
+  font-size: var(--size-group);
+  font-weight: var(--weight-heavy);
+  /* transparent gap on top, then a shaded band with a line along its top edge */
+  background:
+    linear-gradient(var(--line), var(--line)) 0 var(--space-4) / 100% 1px no-repeat,
+    linear-gradient(var(--group-bg), var(--group-bg)) 0 100% / 100% var(--row-h) no-repeat;
+}
+/* the first category sits right under the table header: no gap */
+.weapon-table thead + tbody .group-row th {
+  height: var(--row-h);
+  padding-top: 0;
   background: var(--group-bg);
 }
 

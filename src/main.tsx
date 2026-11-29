@@ -4,6 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 import '@fontsource/barlow-semi-condensed/latin-400.css';
 import '@fontsource/barlow-semi-condensed/latin-500.css';
 import '@fontsource/barlow-semi-condensed/latin-600.css';
+import '@fontsource/barlow-semi-condensed/latin-700.css';
 import '@fontsource/cinzel/latin-600.css';
 import './style.css';
 import { weapons, rings, lookupTables } from './data';
