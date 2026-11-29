@@ -1,0 +1,56 @@
+import { useMemo } from 'preact/hooks';
+import type { LookupTables, Weapon } from '../calc/types';
+import { buildRows, filterRows, groupRows, sortRows } from './tableModel';
+import type { Settings } from './settings';
+import { WeaponTable } from './WeaponTable';
+
+interface CalculatorPageProps {
+  weapons: Weapon[];
+  tables: LookupTables;
+  settings: Settings;
+  allGroups: string[];
+  onChange: (patch: Partial<Settings>) => void;
+}
+
+export function CalculatorPage({ weapons, tables, settings: s, allGroups, onChange }: CalculatorPageProps) {
+  // Heavy part (AR for every weapon × infusion) only reruns when stats, level or grip change.
+  const rows = useMemo(
+    () => buildRows(weapons, { stats: s.stats, level: s.level, twoHanding: s.twoHanding }, tables),
+    [weapons, tables, s.stats, s.level, s.twoHanding],
+  );
+
+  const groups = useMemo(() => {
+    const filtered = filterRows(rows, {
+      groups: new Set(s.groups ?? allGroups),
+      infusions: new Set(s.infusions),
+      effectiveOnly: s.effectiveOnly,
+      buffableOnly: s.buffableOnly,
+      bestOnly: s.bestOnly,
+      search: s.search,
+    });
+    return groupRows(sortRows(filtered, s.sort), s.showGroups);
+  }, [rows, allGroups, s.groups, s.infusions, s.effectiveOnly, s.buffableOnly, s.bestOnly, s.search, s.sort, s.showGroups]);
+
+  const count = groups.reduce((n, g) => n + g.rows.length, 0);
+  const resetKey = JSON.stringify([s.sort, s.groups, s.infusions, s.effectiveOnly, s.buffableOnly, s.bestOnly, s.search, s.showGroups]);
+
+  return (
+    <div class="calculator">
+      <div class="toolbar">
+        <input
+          type="search"
+          class="search"
+          placeholder="Search, e.g. sharp uchi"
+          value={s.search}
+          onInput={(e) => onChange({ search: (e.target as HTMLInputElement).value })}
+        />
+        <span class="dim">{count} {count === 1 ? 'row' : 'rows'}</span>
+      </div>
+      {count > 0 ? (
+        <WeaponTable groups={groups} sort={s.sort} onSort={(sort) => onChange({ sort })} showType={!s.showGroups} resetKey={resetKey} />
+      ) : (
+        <p class="empty">No weapons match these filters.</p>
+      )}
+    </div>
+  );
+}

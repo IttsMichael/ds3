@@ -1,61 +1,46 @@
 import { render } from 'preact';
-import { useState } from 'preact/hooks';
-import type { Stats } from './calc/types';
+import { useEffect, useState } from 'preact/hooks';
 import './style.css';
 import { weapons, rings, lookupTables } from './data';
 import { useRoute } from './ui/Router';
-import { StatBar } from './ui/StatBar';
-import { WeaponList } from './ui/WeaponList';
+import { Sidebar } from './ui/Sidebar';
+import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
+import { loadSettings, saveSettings, type Settings } from './ui/settings';
+import { weaponTypes } from './ui/tableModel';
+
+const ALL_GROUPS = weaponTypes(weapons);
 
 function App() {
   const route = useRoute();
-  const [stats, setStats] = useState<Stats>({ str: 20, dex: 20, int: 10, fth: 10, lck: 10 });
-  const [upgradeLevel, setUpgradeLevel] = useState(10);
-  const [twoHanding, setTwoHanding] = useState(false);
+  const [settings, setSettings] = useState<Settings>(loadSettings);
+  const update = (patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch }));
+  useEffect(() => saveSettings(settings), [settings]);
+
+  const weapon = route.page === 'weapon' ? weapons.find((w) => w.slug === route.slug) : undefined;
+  const calcPage = route.page === 'home' || route.page === 'weapon';
 
   return (
     <div class="app">
       <header>
         <h1><a href="#/">DS3 Toolkit</a></h1>
         <nav>
-          <a href="#/">Weapons</a>
-          <a href="#/rings">Rings</a>
+          <a href="#/" class={calcPage ? 'current' : undefined}>Weapons</a>
+          <a href="#/rings" class={calcPage ? undefined : 'current'}>Rings</a>
         </nav>
       </header>
 
-      <StatBar
-        stats={stats}
-        upgradeLevel={upgradeLevel}
-        twoHanding={twoHanding}
-        onStatsChange={setStats}
-        onUpgradeLevelChange={setUpgradeLevel}
-        onTwoHandingChange={setTwoHanding}
-      />
-
-      <main>
+      <main class={calcPage ? 'layout' : undefined}>
+        {calcPage && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} compact={route.page === 'weapon'} />}
         {route.page === 'home' && (
-          <WeaponList
-            weapons={weapons}
-            stats={stats}
-            upgradeLevel={upgradeLevel}
-            twoHanding={twoHanding}
-            tables={lookupTables}
-          />
+          <CalculatorPage weapons={weapons} tables={lookupTables} settings={settings} allGroups={ALL_GROUPS} onChange={update} />
         )}
-        {route.page === 'weapon' && (() => {
-          const weapon = weapons.find((w) => w.slug === route.slug);
-          if (!weapon) return <p>Weapon not found.</p>;
-          return (
-            <WeaponPage
-              weapon={weapon}
-              stats={stats}
-              upgradeLevel={upgradeLevel}
-              twoHanding={twoHanding}
-              tables={lookupTables}
-            />
-          );
-        })()}
+        {route.page === 'weapon' &&
+          (weapon ? (
+            <WeaponPage weapon={weapon} tables={lookupTables} settings={settings} onChange={update} />
+          ) : (
+            <p class="empty">Weapon not found.</p>
+          ))}
         {route.page === 'rings' && (
           <div class="ring-list">
             <h2>Rings</h2>

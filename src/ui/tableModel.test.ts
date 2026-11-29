@@ -33,6 +33,17 @@ describe('buildRows', () => {
     expect(rows.find((r) => r.weapon.name === 'Long Sword')!.level).toBe(10);
   });
 
+  it('shows scaling only for stats that affect the weapon', () => {
+    const ls = rows.find((x) => x.weapon.name === 'Long Sword' && x.infusion === 'Normal')!;
+    expect(ls.weapon.infusions.Normal.scaling.lck).toBeGreaterThan(0); // unused luck coefficient
+    expect(ls.scaling.lck.grade).toBeNull();
+    expect(ls.scaling.str.grade).toBe('C');
+    const hollow = rows.find((x) => x.weapon.name === 'Long Sword' && x.infusion === 'Hollow')!;
+    expect(hollow.scaling.lck.grade).not.toBeNull();
+    const blood = rows.find((x) => x.weapon.name === 'Uchigatana' && x.infusion === 'Blood')!;
+    expect(blood.scaling.lck.grade).not.toBeNull(); // luck raises bleed
+  });
+
   it('marks unmet requirements', () => {
     const r = rows.find((x) => x.weapon.name === 'Claymore' && x.infusion === 'Normal')!;
     expect([...r.unmet]).toEqual(['str', 'dex']);

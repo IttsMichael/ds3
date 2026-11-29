@@ -1,0 +1,216 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { ScalingStat } from '../calc/types';
+import { nextSort, type Group, type Row, type Sort, type SortKey } from './tableModel';
+
+interface Column {
+  key: SortKey;
+  label: string;
+  title: string;
+  cls: string;
+  cell: (r: Row) => preact.ComponentChildren;
+}
+
+const blank = (v: number | null | undefined) => (v ? v : '');
+
+const req = (stat: 'str' | 'dex' | 'int' | 'fth', label: string): Column => ({
+  key: `req.${stat}`,
+  label,
+  title: `${label} requirement`,
+  cls: 'num req',
+  cell: (r) => {
+    const v = r.weapon.requirements[stat];
+    return v ? <span class={r.unmet.has(stat) ? 'unmet' : undefined}>{v}</span> : '';
+  },
+});
+
+const scale = (stat: ScalingStat, label: string): Column => ({
+  key: `scale.${stat}`,
+  label,
+  title: `${label} scaling`,
+  cls: 'grade',
+  cell: (r) => {
+    const s = r.scaling[stat];
+    return s.grade ? <span title={s.value.toFixed(1)}>{s.grade}</span> : '';
+  },
+});
+
+const COLUMN_GROUPS: { label: string; columns: Column[] }[] = [
+  {
+    label: 'Requirements',
+    columns: [req('str', 'Str'), req('dex', 'Dex'), req('int', 'Int'), req('fth', 'Fth')],
+  },
+  {
+    label: 'Scaling',
+    columns: [scale('str', 'Str'), scale('dex', 'Dex'), scale('int', 'Int'), scale('fth', 'Fth'), scale('lck', 'Lck')],
+  },
+  {
+    label: 'Attack rating',
+    columns: [
+      { key: 'ar.physical', label: 'Phy', title: 'Physical', cls: 'num el-phys', cell: (r) => blank(r.ar.perType.physical) },
+      { key: 'ar.magic', label: 'Mag', title: 'Magic', cls: 'num el-mag', cell: (r) => blank(r.ar.perType.magic) },
+      { key: 'ar.fire', label: 'Fir', title: 'Fire', cls: 'num el-fire', cell: (r) => blank(r.ar.perType.fire) },
+      { key: 'ar.lightning', label: 'Lig', title: 'Lightning', cls: 'num el-ltn', cell: (r) => blank(r.ar.perType.lightning) },
+      { key: 'ar.dark', label: 'Drk', title: 'Dark', cls: 'num el-dark', cell: (r) => blank(r.ar.perType.dark) },
+      { key: 'ar.total', label: 'Total', title: 'Total attack rating', cls: 'num total', cell: (r) => r.ar.total },
+    ],
+  },
+  {
+    label: 'Status',
+    columns: [
+      { key: 'bleed', label: 'Ble', title: 'Bleed buildup', cls: 'num st-bleed', cell: (r) => blank(r.status.bleed) },
+      { key: 'poison', label: 'Poi', title: 'Poison buildup', cls: 'num st-poison', cell: (r) => blank(r.status.poison) },
+      { key: 'frost', label: 'Fro', title: 'Frost buildup', cls: 'num st-frost', cell: (r) => blank(r.status.frost) },
+    ],
+  },
+  {
+    label: '',
+    columns: [
+      { key: 'spellBuff', label: 'Buff', title: 'Spell buff (catalysts)', cls: 'num', cell: (r) => r.spellBuff ?? '' },
+      { key: 'weight', label: 'Wt', title: 'Weight', cls: 'num dim', cell: (r) => r.weapon.weight.toFixed(1) },
+    ],
+  },
+];
+
+// First column of each group gets a divider line.
+const COLUMNS = COLUMN_GROUPS.flatMap((g) => g.columns.map((c, i) => (i === 0 ? { ...c, cls: `${c.cls} gstart` } : c)));
+const COLUMN_COUNT = COLUMNS.length + 1;
+
+interface WeaponTableProps {
+  groups: Group[];
+  sort: Sort | null;
+  onSort: (sort: Sort) => void;
+  /** Show the weapon class under the name (when rows are not grouped). */
+  showType: boolean;
+  /** Weapon page: first column shows only the infusion, no link. */
+  singleWeapon?: boolean;
+  /** Changes when sort or filters change: rendering restarts at the top. */
+  resetKey?: string;
+}
+
+/**
+ * Rows are rendered in batches: a full table (1709 rows × 22 cells) takes
+ * ~250 ms to lay out on every sort, a batch ~30 ms. More rows are added as
+ * the user scrolls near the end.
+ */
+const BATCH = 150;
+
+function SortHeader({ col, sort, onSort, children }: {
+  col: { key: SortKey; title: string; cls: string };
+  sort: Sort | null;
+  onSort: (s: Sort) => void;
+  children: preact.ComponentChildren;
+}) {
+  const active = sort?.key === col.key;
+  return (
+    <th
+      class={`${col.cls} sortable${active ? ' active' : ''}`}
+      title={col.title}
+      aria-sort={active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : undefined}
+    >
+      <button type="button" onClick={() => onSort(nextSort(sort, col.key))}>
+        {children}
+        <span class="arrow">{active ? (sort!.dir === 'asc' ? '▲' : '▼') : ''}</span>
+      </button>
+    </th>
+  );
+}
+
+function TableRow({ r, singleWeapon, showType }: { r: Row; singleWeapon: boolean; showType: boolean }) {
+  return (
+    <tr>
+      <td class="name">
+        {singleWeapon ? (
+          r.infusion === 'Normal' ? 'Uninfused' : r.infusion
+        ) : (
+          <>
+            <a href={`#/weapon/${r.weapon.slug}`}>{r.weapon.name}</a>
+            {r.infusion !== 'Normal' && <span class="infusion">{r.infusion}</span>}
+          </>
+        )}
+        <span class="level">+{r.level}</span>
+        {showType && <span class="type">{r.weapon.weaponType}</span>}
+      </td>
+      {COLUMNS.map((c) => (
+        <td key={c.key} class={c.cls}>{c.cell(r)}</td>
+      ))}
+    </tr>
+  );
+}
+
+export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = false, resetKey = '' }: WeaponTableProps) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const [limit, setLimit] = useState(BATCH);
+  const lastReset = useRef(resetKey);
+  let shown = limit;
+  if (lastReset.current !== resetKey) {
+    lastReset.current = resetKey;
+    shown = BATCH;
+    if (limit !== BATCH) setLimit(BATCH);
+    if (wrap.current) wrap.current.scrollTop = 0;
+  }
+  const total = groups.reduce((n, g) => n + g.rows.length, 0);
+
+  useEffect(() => {
+    if (shown >= total || !sentinel.current || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => entries[0].isIntersecting && setLimit((l) => l + BATCH),
+      { root: wrap.current, rootMargin: '600px' },
+    );
+    io.observe(sentinel.current);
+    return () => io.disconnect();
+  }, [shown, total]);
+
+  let budget = shown;
+  const visible = groups
+    .map((g) => {
+      const rows = g.rows.slice(0, Math.max(0, budget));
+      budget -= rows.length;
+      return { ...g, shownRows: rows };
+    })
+    .filter((g) => g.shownRows.length > 0);
+
+  return (
+    <div class="table-wrap" ref={wrap}>
+      <table class="weapon-table">
+        <thead>
+          <tr class="col-groups">
+            <th />
+            {COLUMN_GROUPS.map((g, i) => (
+              <th key={i} colSpan={g.columns.length} class="col-group gstart">{g.label}</th>
+            ))}
+          </tr>
+          <tr>
+            <SortHeader col={{ key: 'name', title: 'Weapon', cls: 'name' }} sort={sort} onSort={onSort}>
+              {singleWeapon ? 'Infusion' : 'Weapon'}
+            </SortHeader>
+            {COLUMNS.map((c) => (
+              <SortHeader key={c.key} col={c} sort={sort} onSort={onSort}>
+                {c.label}
+              </SortHeader>
+            ))}
+          </tr>
+        </thead>
+        {visible.map((g) => (
+          <tbody key={g.type ?? 'all'}>
+            {g.type && (
+              <tr class="group-row">
+                <th colSpan={COLUMN_COUNT}>
+                  {g.type} <span class="count">{g.rows.length}</span>
+                </th>
+              </tr>
+            )}
+            {g.shownRows.map((r) => (
+              <TableRow key={r.key} r={r} singleWeapon={singleWeapon} showType={showType} />
+            ))}
+          </tbody>
+        ))}
+      </table>
+      {shown < total && (
+        <div class="more" ref={sentinel}>
+          Showing {shown} of {total}…
+        </div>
+      )}
+    </div>
+  );
+}

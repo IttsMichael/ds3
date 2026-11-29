@@ -43,6 +43,7 @@ export interface Row {
   ar: ARResult;
   status: StatusValues;
   spellBuff: number | null;
+  /** Scaling per stat; zero/null when the stat affects nothing on this weapon. */
   scaling: Record<ScalingStat, { value: number; grade: Grade | null }>;
   /** Requirement stats not met with the current stats and grip. */
   unmet: Set<string>;
@@ -58,9 +59,11 @@ export function buildRows(weapons: Weapon[], s: CalcSettings, tables: LookupTabl
       const inf = weapon.infusions[infusion];
       if (!inf) continue;
       const reinforce = getReinforce(weapon, infusion, level, tables);
+      const status = calculateStatus(weapon, infusion, stats, level, tables);
+      const used = usedStats(weapon, infusion, status, tables);
       const scaling = {} as Row['scaling'];
       for (const stat of SCALING_STATS) {
-        const coeff = inf.scaling[stat];
+        const coeff = used.has(stat) ? inf.scaling[stat] : 0;
         scaling[stat] = {
           value: coeff > 0 ? scalingValue(coeff, reinforce.scalingRates[stat]) : 0,
           grade: scalingGrade(coeff, reinforce.scalingRates[stat]),
@@ -72,7 +75,7 @@ export function buildRows(weapons: Weapon[], s: CalcSettings, tables: LookupTabl
         infusion,
         level,
         ar: calculateAR(weapon, infusion, s.stats, level, s.twoHanding, tables),
-        status: calculateStatus(weapon, infusion, stats, level, tables),
+        status,
         spellBuff: calculateSpellBuff(weapon, infusion, stats, level, tables),
         scaling,
         unmet,
@@ -80,6 +83,23 @@ export function buildRows(weapons: Weapon[], s: CalcSettings, tables: LookupTabl
     }
   }
   return rows;
+}
+
+/**
+ * Stats that change something on this weapon: a damage type it has that
+ * AttackElementCorrect lets the stat scale, or (luck) bleed/poison buildup.
+ * Many weapons carry a luck coefficient that nothing uses.
+ */
+function usedStats(weapon: Weapon, infusion: string, status: StatusValues, tables: LookupTables): Set<ScalingStat> {
+  const inf = weapon.infusions[infusion];
+  const flags = tables.attackElementCorrect[String(inf.attackElementCorrectId)];
+  const used = new Set<ScalingStat>();
+  for (const [dmg, base] of Object.entries(inf.baseDamage) as [DamageType, number][]) {
+    if (base <= 0) continue;
+    for (const stat of SCALING_STATS) if (flags[dmg][stat]) used.add(stat);
+  }
+  if (status.bleed || status.poison) used.add('lck');
+  return used;
 }
 
 export interface Filters {
