@@ -23,6 +23,8 @@ Long-term plan: create builds and immediately write them into the user's own upl
 ## Copyright and licenses
 
 - Copy no wiki text, images or official item descriptions.
+- Use only images I have approved that are openly licensed (e.g. CC BY, CC0), stored locally in the repo, and credit each one (author, license, changes) on the site's Credits page. Never use images from game files, wikis or other calculators.
+  - Exception I approved: the eight damage/status icons in `src/icons/game/` are original Dark Souls III interface icons I provided. They are not openly licensed; keep them credited to FromSoftware / Bandai Namco on the Credits page and don't add more game images without asking me.
 - Check the license of any project before using its code or data, and tell me before adding it.
 - Possible references: soulsmods/Paramdex, heyobi/ds3-frame-dps (MIT), Phil25/DS3InventoryBuilder (GPL-3.0).
 

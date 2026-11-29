@@ -1,48 +1,49 @@
 /* ==========================================================================
    Design tokens: every colour, size and space used below lives here.
-   Brand colours: charcoal #0C0A08, gold #E0B65C, parchment #F4EFE4;
-   all other colours are shades of these. Measured WCAG contrast:
-   text >= 10.1:1, secondary >= 6.1:1, gold >= 5.8:1 on every background
-   they appear on; control borders >= 4.0:1, selected chip text 10.4:1.
+   Look modelled on the Elden Ring weapon calculator (eldenring.tclark.io),
+   built from our own values. WCAG contrast at the lightest point of the
+   background (top of the window): text >= 7.9:1, secondary >= 5.4:1,
+   accent >= 4.86:1 (on hover and unmet cells), control borders >= 3.3:1.
    ========================================================================== */
 :root {
   color-scheme: dark;
 
-  /* brand */
-  --charcoal: #0c0a08;
-  --gold: #e0b65c;
-  --parchment: #f4efe4;
-
-  /* surfaces */
-  --bg: var(--charcoal);
-  --surface: #17130f; /* table and sidebar panels */
-  --surface-alt: #221e1a; /* every second table row */
-  --raised: #221c15; /* table header, class rows, inputs */
-  --line: #3a3226; /* row dividers */
-  --line-strong: #6b5d45; /* column group dividers */
-  --control-border: #8a7a5c; /* inputs, buttons, checkboxes */
+  /* page background: warm, lighter at the top, near black at the bottom */
+  --bg-top: #443b2a;
+  --bg-upper: #3f3127;
+  --bg-lower: #2b1d14;
+  --bg-bottom: #120a05;
+  --bg-side: rgb(34 24 16 / 0.4); /* darkened left and right edges */
+  --page-gradient:
+    linear-gradient(to right, var(--bg-side) 0, transparent 22%, transparent 78%, var(--bg-side) 100%),
+    linear-gradient(to bottom, var(--bg-top) 0, var(--bg-upper) 22%, var(--bg-lower) 62%, var(--bg-bottom) 100%);
+  --header-bg: #3b3225; /* sticky table header: matches the top of the page */
 
   /* text */
-  --text: var(--parchment);
-  --text-dim: #c9c0b0; /* infusion, upgrade level, helper text */
-  --text-on-gold: var(--charcoal);
+  --text: #ffffff;
+  --text-dim: rgb(255 255 255 / 0.72);
+  --accent: #ffb452; /* weapon names, checked boxes, active sort, unmet values */
+  --text-on-accent: #1a1208;
 
-  /* gold shades */
-  --gold-soft: #433720; /* unmet requirement cell */
-  --gold-hover: #372d1b; /* table row hover */
-  --haze: #4a3a1f; /* top of the page gradient */
-
-  /* the one gradient: gold haze fading into charcoal within the first screen */
-  --page-gradient: linear-gradient(180deg, var(--haze) 0, var(--charcoal) 100vh);
+  /* lines and shades (white over the background) */
+  --line: rgb(255 255 255 / 0.23); /* table border and group dividers (decorative) */
+  --control-line: rgb(255 255 255 / 0.5); /* input outlines: >= 3:1 */
+  --checkbox-line: rgb(255 255 255 / 0.7);
+  --row-alt: rgb(255 255 255 / 0.05);
+  --row-hover: rgb(255 255 255 / 0.08);
+  --group-bg: rgb(255 255 255 / 0.08);
+  --unmet-bg: rgb(255 180 82 / 0.12);
+  --accent-line: rgb(255 180 82 / 0.6); /* outlined buttons */
 
   /* type */
-  --font-ui: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
-  --font-title: 'Cinzel', Georgia, serif;
-  --size-label: 11px;
-  --size-ui: 13px;
-  --size-wordmark: 16px;
-  --size-title: 18px;
-  --tracking-label: 0.08em;
+  --font-ui: 'Prompt', 'Segoe UI', sans-serif;
+  --font-logo: 'Cinzel', Georgia, serif;
+  --weight: 500;
+  --weight-bold: 600;
+  --size-small: 12px;
+  --size-name: 14px;
+  --size-ui: 16px;
+  --size-heading: 20px;
 
   /* spacing scale: nothing else is used */
   --space-1: 4px;
@@ -52,20 +53,23 @@
   --space-5: 24px;
 
   /* shapes */
-  --radius: 3px;
-  --control-h: 24px;
-  --header-h: 48px;
-  --sidebar-w: 232px;
-  --row-h: 24px;
-  --page-max: 1600px;
+  --radius: 4px;
+  --control-h: 36px;
+  --header-h: 56px;
+  --sidebar-w: 260px;
+  --row-h: 36px;
+  --field-w: 88px;
   --search-w: 320px;
-  --name-w: 200px;
+  --name-w: 220px;
   --name-w-narrow: 150px;
+  --page-max: 1600px;
   --focus-w: 2px;
-  --arrow-size: 8px;
-  --check-size: 14px;
-  /* check mark for the custom checkbox (colour = --text-on-gold; data URIs cannot use variables) */
-  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.2 5.8 10 11 4.2' fill='none' stroke='%230c0a08' stroke-width='2'/%3E%3C/svg%3E");
+  --arrow-size: 9px;
+  --check-size: 18px;
+  --icon-size: 22px;
+  /* check mark and dash for the custom checkbox (colour = --text-on-accent; data URIs cannot use variables) */
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.4 7.5 13 14 5.6' fill='none' stroke='%231a1208' stroke-width='2.2'/%3E%3C/svg%3E");
+  --dash-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9h9' stroke='%231a1208' stroke-width='2.2'/%3E%3C/svg%3E");
 }
 
 /* ========================================================================== */
@@ -79,24 +83,26 @@
 }
 
 html {
-  background: var(--bg);
+  background: var(--bg-bottom);
 }
 body {
   min-height: 100vh;
-  background: var(--page-gradient) no-repeat, var(--bg);
+  background: var(--page-gradient);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-ui);
+  font-weight: var(--weight);
   font-size: var(--size-ui);
-  line-height: 1.4;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
 a {
-  color: var(--text);
+  color: var(--accent);
   text-decoration: none;
 }
 a:hover {
-  color: var(--gold);
+  text-decoration: underline;
 }
 
 button,
@@ -107,7 +113,7 @@ select {
 }
 
 :focus-visible {
-  outline: var(--focus-w) solid var(--gold);
+  outline: var(--focus-w) solid var(--accent);
   outline-offset: 1px;
 }
 
@@ -118,56 +124,37 @@ select {
   padding: var(--space-5) 0;
   color: var(--text-dim);
 }
-
-/* Small uppercase labels (section headings, column groups, class rows) */
-.sidebar h2,
-.sidebar summary,
-.facts dt,
-.ring-table th,
-.ring-page dt {
-  font-size: var(--size-label);
-  font-weight: 600;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+.count {
+  margin-left: var(--space-1);
+  font-size: var(--size-small);
   color: var(--text-dim);
 }
 
-/* ---------- The one button style ---------- */
+/* ---------- The one button style (outlined) ---------- */
 .bulk button,
-.chip,
 .reset,
 .back,
 .back-btn {
   display: inline-flex;
   align-items: center;
-  height: var(--control-h);
-  padding: 0 var(--space-2);
-  border: 1px solid var(--control-border);
+  height: calc(var(--control-h) - var(--space-2));
+  padding: 0 var(--space-3);
+  border: 1px solid var(--accent-line);
   border-radius: var(--radius);
   background: transparent;
-  color: var(--text);
-  font-size: var(--size-ui);
+  color: var(--accent);
+  font-size: var(--size-name);
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
 }
 .bulk button:hover,
-.chip:hover,
 .reset:hover,
 .back:hover,
 .back-btn:hover {
-  border-color: var(--gold);
-  color: var(--text);
-}
-.chip[aria-pressed='true'] {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--text-on-gold);
-  font-weight: 600;
-}
-.chip[aria-pressed='true']:hover {
-  color: var(--text-on-gold);
-  border-color: var(--parchment);
+  border-color: var(--accent);
+  background: var(--unmet-bg);
+  text-decoration: none;
 }
 
 /* ---------- Form controls ---------- */
@@ -176,19 +163,15 @@ input[type='search'],
 select {
   width: 100%;
   height: var(--control-h);
-  padding: 0 var(--space-2);
-  background: var(--raised);
-  border: 1px solid var(--control-border);
+  padding: 0 var(--space-3);
+  background: transparent;
+  border: 1px solid var(--control-line);
   border-radius: var(--radius);
 }
-input[type='number']:hover,
-input[type='search']:hover,
-select:hover {
-  border-color: var(--gold);
+select option {
+  background: var(--bg-lower);
 }
 input[type='number'] {
-  padding: 0 var(--space-1);
-  text-align: center;
   appearance: textfield;
   -moz-appearance: textfield;
 }
@@ -196,24 +179,60 @@ input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
 }
-/* checkbox in our palette: dark box with a visible border, solid gold when checked */
+input[type='number']:hover,
+input[type='search']:hover,
+select:hover {
+  border-color: var(--text);
+}
+
+/* checkbox: outlined square, filled accent with a dark check when on */
 input[type='checkbox'] {
   appearance: none;
   -webkit-appearance: none;
   flex: none;
   width: var(--check-size);
   height: var(--check-size);
-  background: var(--raised);
-  border: 1px solid var(--control-border);
-  border-radius: var(--radius);
+  border: 2px solid var(--checkbox-line);
+  border-radius: 2px;
+  background: transparent;
   cursor: pointer;
 }
 input[type='checkbox']:hover {
-  border-color: var(--gold);
+  border-color: var(--text);
 }
 input[type='checkbox']:checked {
-  background: var(--gold) var(--check-icon) center / 100% no-repeat;
-  border-color: var(--gold);
+  background: var(--accent) var(--check-icon) center / 100% no-repeat;
+  border-color: var(--accent);
+}
+input[type='checkbox']:indeterminate {
+  background: var(--accent) var(--dash-icon) center / 100% no-repeat;
+  border-color: var(--accent);
+}
+
+/* outlined field with the label in the border (fieldset + legend) */
+.field {
+  width: var(--field-w);
+  height: calc(var(--control-h) + var(--space-2));
+  padding: 0 var(--space-2);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+}
+.field:hover,
+.field:focus-within {
+  border-color: var(--text);
+}
+.field legend {
+  padding: 0 var(--space-1);
+  font-size: var(--size-small);
+  line-height: 1;
+  color: var(--text-dim);
+}
+.field input,
+.field select {
+  height: calc(var(--control-h) - var(--space-2));
+  padding: 0 var(--space-1);
+  border: none;
+  background: transparent;
 }
 
 /* ---------- Shell ---------- */
@@ -227,15 +246,21 @@ header {
   align-items: center;
   gap: var(--space-5);
   height: var(--header-h);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
 }
 header h1 {
-  font-family: var(--font-title);
-  font-size: var(--size-wordmark);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  white-space: nowrap;
+  font-family: var(--font-logo);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.03em;
+}
+header h1 a {
+  color: var(--text);
 }
 header h1 a:hover {
-  color: var(--text);
+  text-decoration: none;
 }
 header nav {
   display: flex;
@@ -250,95 +275,86 @@ header nav a {
 }
 header nav a:hover {
   color: var(--text);
+  text-decoration: none;
 }
 header nav a.current {
   color: var(--text);
-  border-bottom-color: var(--gold);
+  border-bottom-color: var(--accent);
 }
 
 .layout {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
+}
+.content {
+  min-width: 0;
 }
 
-/* ---------- Sidebar ---------- */
+/* ---------- Sidebar (no panel: sits on the background) ---------- */
 .sidebar {
   position: sticky;
   top: var(--space-4);
   align-self: start;
   max-height: calc(100vh - 2 * var(--space-4));
   overflow-y: auto;
-  padding: var(--space-3);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding-right: var(--space-2);
 }
-.sidebar section,
 .sidebar details {
-  padding-bottom: var(--space-3);
-  margin-bottom: var(--space-3);
-  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-4);
 }
-.sidebar > :last-child {
-  padding-bottom: 0;
-  margin-bottom: 0;
-  border-bottom: none;
-}
-.sidebar h2,
 .sidebar summary {
   margin-bottom: var(--space-2);
-  color: var(--text);
+  font-size: var(--size-heading);
+  list-style: none; /* lists are always open on wide screens: no marker */
 }
-.sidebar summary {
-  cursor: pointer;
+.sidebar summary::-webkit-details-marker {
+  display: none;
 }
-.count {
-  color: var(--text-dim);
-  font-weight: 400;
-}
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--space-1);
-}
-.stat-grid label {
+.bulk {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  font-size: var(--size-label);
-  font-weight: 600;
-  letter-spacing: var(--tracking-label);
-  color: var(--text-dim);
-  text-align: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
 }
-.stat-grid input {
-  color: var(--text);
-  font-size: var(--size-ui);
-}
-.hint {
-  margin-top: var(--space-1);
-  font-size: var(--size-label);
-  color: var(--text-dim);
-}
-.options {
-  display: grid;
-  gap: var(--space-1);
-}
-.options label {
+.sidebar label,
+.toggles label {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: calc(var(--control-h) - var(--space-1));
   cursor: pointer;
 }
-.bulk,
-.chips {
+/* infusions: two columns of checkbox and name */
+.infusion-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-2);
+}
+/* weapon types: parent group with its types indented under it */
+.type-group .child {
+  padding-left: var(--space-5);
+}
+
+/* ---------- Control bar (stats, upgrade, toggles): no panel ---------- */
+.control-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-4);
 }
-.bulk {
-  margin-bottom: var(--space-2);
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-2);
+}
+.toggles {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0 var(--space-5);
+}
+.toggles label {
+  white-space: nowrap;
 }
 
 /* ---------- Toolbar ---------- */
@@ -346,7 +362,7 @@ header nav a.current {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 .calculator,
 .weapon-page {
@@ -361,12 +377,19 @@ header nav a.current {
   white-space: nowrap;
 }
 
+/* ---------- Icons ---------- */
+.icon {
+  display: inline-block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  vertical-align: middle;
+}
+
 /* ---------- Weapon table ---------- */
 /* The page scrolls, not the table: the header rows stick to the top of the window. */
 .table-wrap {
   width: fit-content;
   max-width: 100%;
-  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -379,46 +402,34 @@ header nav a.current {
   height: var(--row-h);
   padding: 0 var(--space-1);
   white-space: nowrap;
-  border-bottom: 1px solid var(--line);
-}
-.weapon-table td {
-  background: var(--surface);
+  text-align: center;
 }
 
-/* two header rows, both sticky, same type as the body */
+/* two header rows, both sticky */
 .weapon-table thead th {
   position: sticky;
   z-index: 2;
-  background: var(--raised);
-  font-weight: 600;
-  color: var(--text);
+  background: var(--header-bg);
+  font-size: var(--size-name);
+  font-weight: var(--weight);
 }
 .weapon-table thead tr:first-child th {
   top: 0;
-  border-bottom: none;
 }
 .weapon-table thead tr.col-names th {
   top: var(--row-h);
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 .weapon-table thead th.name {
-  vertical-align: bottom;
-  padding-bottom: var(--space-1);
-  border-bottom: 1px solid var(--line-strong);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
 }
-/* group label centred over its columns, with a gold rule under it */
 .col-group {
-  padding: var(--space-1) var(--space-2) 0;
-  text-align: center;
-  vertical-align: bottom;
-}
-.col-group span {
-  display: block;
-  padding-bottom: var(--space-1);
-  border-bottom: 1px solid var(--line-strong);
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid var(--line);
 }
 .gstart {
-  border-left: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
 }
 
 /* sort headers */
@@ -429,64 +440,61 @@ header nav a.current {
   gap: var(--space-1);
   cursor: pointer;
 }
-.sortable:hover {
-  color: var(--text);
-}
+.sortable:hover,
 .sortable.active {
-  color: var(--gold);
+  color: var(--accent);
 }
 .arrow {
   width: var(--arrow-size);
   font-size: var(--arrow-size);
 }
-/* labels end flush right over their values, arrow on the left (all value columns alike) */
-th.num button,
-th.grade button {
-  flex-direction: row-reverse;
+.sortable .arrow:empty {
+  display: none;
 }
 
-/* cells */
-.num,
-.grade {
-  text-align: right;
-}
-td.total {
-  font-weight: 600;
-}
-td .unmet {
-  color: var(--gold);
-  font-weight: 600;
-}
-/* order of strength: alternating shade < row hover < unmet requirement
-   (:where keeps the alternating rule weak so the other two always win) */
+/* rows: alternating shade < hover < unmet requirement */
 .weapon-table tbody tr:where(:nth-child(even of :not(.group-row))) td {
-  background: var(--surface-alt);
+  background: var(--row-alt);
 }
 .weapon-table tbody tr:hover td {
-  background: var(--gold-hover);
+  background: var(--row-hover);
 }
 .weapon-table tbody tr:hover td:has(> .unmet),
 .weapon-table tbody td:has(> .unmet) {
-  background: var(--gold-soft);
+  background: var(--unmet-bg);
+}
+td .unmet {
+  color: var(--accent);
+  font-weight: var(--weight-bold);
+}
+td .none {
+  color: var(--text-dim);
 }
 
-/* name column stays visible when scrolling sideways */
+/* weapon name column */
 .weapon-table .name {
   position: sticky;
   left: 0;
   z-index: 1;
   min-width: var(--name-w);
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
   text-align: left;
-  border-right: 1px solid var(--line-strong);
 }
 .weapon-table thead .name {
   z-index: 3;
 }
+td.name,
+td.name a {
+  font-size: var(--size-name);
+  color: var(--accent);
+}
 td.name .infusion,
-td.name .level,
+td.name .level {
+  margin-left: var(--space-1);
+}
 td.name .type {
   margin-left: var(--space-2);
+  font-size: var(--size-small);
   color: var(--text-dim);
 }
 
@@ -494,71 +502,84 @@ td.name .type {
 .group-row th {
   position: sticky;
   left: 0;
-  padding-left: var(--space-2);
-  height: calc(var(--row-h) + var(--space-2));
-  padding-top: var(--space-2);
+  padding: 0 var(--space-3);
   text-align: left;
-  vertical-align: bottom;
-  font-weight: 600;
-  color: var(--gold);
-  background: var(--raised);
-  border-bottom: 1px solid var(--line-strong);
-}
-.group-row .count {
-  margin-left: var(--space-1);
+  font-weight: var(--weight-bold);
+  background: var(--group-bg);
 }
 
 .more {
   position: sticky;
   left: 0;
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   color: var(--text-dim);
 }
 
 /* ---------- Weapon page ---------- */
-.weapon-page h2 {
-  margin: var(--space-3) 0 var(--space-2);
-  font-family: var(--font-title);
-  font-size: var(--size-title);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+.weapon-page h2,
+.ring-list h2,
+.ring-page h2,
+.credits-page h2 {
+  margin: var(--space-3) 0 var(--space-3);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
 }
 .facts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.facts dt,
+.ring-page dt {
+  font-size: var(--size-small);
+  color: var(--text-dim);
 }
 
-/* ---------- Rings ---------- */
-.ring-list h2,
-.ring-page h2 {
-  margin: var(--space-2) 0 var(--space-3);
-  font-family: var(--font-title);
-  font-size: var(--size-title);
-  font-weight: 600;
+/* ---------- Credits and rings ---------- */
+.credits-page p {
+  max-width: 72ch;
+  margin-bottom: var(--space-2);
+}
+.credits-page a {
+  text-decoration: underline;
+}
+.ring-table,
+.credits-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 .ring-table {
   width: 100%;
-  border-collapse: collapse;
-  background: var(--surface);
-  border: 1px solid var(--line);
+}
+.credits-table {
+  margin-top: var(--space-3);
 }
 .ring-table th,
-.ring-table td {
+.ring-table td,
+.credits-table th,
+.credits-table td {
   height: var(--row-h);
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
   text-align: left;
+}
+.ring-table th,
+.credits-table th {
+  font-size: var(--size-name);
+  font-weight: var(--weight);
   border-bottom: 1px solid var(--line);
 }
-.ring-table th {
-  background: var(--raised);
+.ring-table tbody tr:nth-child(even) td,
+.credits-table tbody tr:nth-child(even) td {
+  background: var(--row-alt);
 }
 .ring-row {
   cursor: pointer;
 }
 .ring-row:hover td {
-  background: var(--raised);
+  background: var(--row-hover);
 }
 .back-btn {
   margin-bottom: var(--space-3);
@@ -571,9 +592,13 @@ td.name .type {
 
 /* Window too narrow for sidebar + table: the table scrolls sideways in its box.
    (A sideways scroll box also ends the sticky header, so only here.) */
-@media (max-width: 1199px) {
+@media (max-width: 1349px) {
   .table-wrap {
     overflow-x: auto;
+  }
+  /* the pinned name column must hide what scrolls underneath it */
+  .weapon-table tbody td.name {
+    background-color: var(--bg-lower);
   }
 }
 
@@ -588,7 +613,21 @@ td.name .type {
     max-height: none;
     overflow: visible;
   }
+  /* on phones the lists can be collapsed: show the marker */
+  .sidebar summary {
+    list-style: revert;
+    cursor: pointer;
+  }
   .weapon-table .name {
     min-width: var(--name-w-narrow);
+  }
+  .toggles {
+    grid-template-columns: repeat(2, auto);
+  }
+  header {
+    gap: var(--space-4);
+  }
+  header nav {
+    gap: var(--space-3);
   }
 }

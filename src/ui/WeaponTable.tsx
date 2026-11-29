@@ -1,18 +1,23 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ScalingStat } from '../calc/types';
+import { Icon, type IconName } from '../icons';
 import { nextSort, type Group, type Row, type Sort, type SortKey } from './tableModel';
 
 interface Column {
   key: SortKey;
   label: string;
   title: string;
+  /** Header shows this icon (with `title` as tooltip and accessible name) instead of the label. */
+  icon?: IconName;
   cls: string;
   cell: (r: Row) => preact.ComponentChildren;
   /** Only in the detailed table (weapon page), not in the main list. */
   detail?: boolean;
 }
 
-const blank = (v: number | null | undefined) => (v ? v : '');
+/** Empty values show a dash (en dash), as a visible "none". */
+const DASH = <span class="none" aria-label="none">–</span>;
+const blank = (v: number | null | undefined) => (v ? v : DASH);
 
 const req = (stat: 'str' | 'dex' | 'int' | 'fth', label: string): Column => ({
   key: `req.${stat}`,
@@ -21,7 +26,7 @@ const req = (stat: 'str' | 'dex' | 'int' | 'fth', label: string): Column => ({
   cls: 'num req',
   cell: (r) => {
     const v = r.weapon.requirements[stat];
-    return v ? <span class={r.unmet.has(stat) ? 'unmet' : undefined}>{v}</span> : '';
+    return v ? <span class={r.unmet.has(stat) ? 'unmet' : undefined}>{v}</span> : DASH;
   },
 });
 
@@ -32,7 +37,7 @@ const scale = (stat: ScalingStat, label: string): Column => ({
   cls: 'grade',
   cell: (r) => {
     const s = r.scaling[stat];
-    return s.grade ? <span title={s.value.toFixed(1)}>{s.grade}</span> : '';
+    return s.grade ? <span title={s.value.toFixed(1)}>{s.grade}</span> : DASH;
   },
 });
 
@@ -43,36 +48,36 @@ interface ColumnGroup {
 
 const ALL_COLUMN_GROUPS: ColumnGroup[] = [
   {
-    label: 'Requirements',
-    columns: [req('str', 'Str'), req('dex', 'Dex'), req('int', 'Int'), req('fth', 'Fth')],
+    label: 'Attack power',
+    columns: [
+      { key: 'ar.physical', label: 'Phy', title: 'Physical', icon: 'physical', cls: 'num', cell: (r) => blank(r.ar.perType.physical) },
+      { key: 'ar.magic', label: 'Mag', title: 'Magic', icon: 'magic', cls: 'num', cell: (r) => blank(r.ar.perType.magic) },
+      { key: 'ar.fire', label: 'Fir', title: 'Fire', icon: 'fire', cls: 'num', cell: (r) => blank(r.ar.perType.fire) },
+      { key: 'ar.lightning', label: 'Lig', title: 'Lightning', icon: 'lightning', cls: 'num', cell: (r) => blank(r.ar.perType.lightning) },
+      { key: 'ar.dark', label: 'Drk', title: 'Dark', icon: 'dark', cls: 'num', cell: (r) => blank(r.ar.perType.dark) },
+      { key: 'ar.total', label: 'Total', title: 'Total attack power', cls: 'num total', cell: (r) => r.ar.total },
+    ],
+  },
+  {
+    label: 'Status effects',
+    columns: [
+      { key: 'bleed', label: 'Ble', title: 'Bleed buildup', icon: 'bleed', cls: 'num', cell: (r) => blank(r.status.bleed) },
+      { key: 'poison', label: 'Poi', title: 'Poison buildup', icon: 'poison', cls: 'num', cell: (r) => blank(r.status.poison) },
+      { key: 'frost', label: 'Fro', title: 'Frost buildup', icon: 'frost', cls: 'num', cell: (r) => blank(r.status.frost) },
+    ],
   },
   {
     label: 'Scaling',
     columns: [scale('str', 'Str'), scale('dex', 'Dex'), scale('int', 'Int'), scale('fth', 'Fth'), scale('lck', 'Lck')],
   },
   {
-    label: 'Attack rating',
-    columns: [
-      { key: 'ar.physical', label: 'Phy', title: 'Physical', cls: 'num', cell: (r) => blank(r.ar.perType.physical) },
-      { key: 'ar.magic', label: 'Mag', title: 'Magic', cls: 'num', cell: (r) => blank(r.ar.perType.magic) },
-      { key: 'ar.fire', label: 'Fir', title: 'Fire', cls: 'num', cell: (r) => blank(r.ar.perType.fire) },
-      { key: 'ar.lightning', label: 'Lig', title: 'Lightning', cls: 'num', cell: (r) => blank(r.ar.perType.lightning) },
-      { key: 'ar.dark', label: 'Drk', title: 'Dark', cls: 'num', cell: (r) => blank(r.ar.perType.dark) },
-      { key: 'ar.total', label: 'Total', title: 'Total attack rating', cls: 'num total', cell: (r) => r.ar.total },
-    ],
-  },
-  {
-    label: 'Status',
-    columns: [
-      { key: 'bleed', label: 'Ble', title: 'Bleed buildup', cls: 'num', cell: (r) => blank(r.status.bleed), detail: true },
-      { key: 'poison', label: 'Poi', title: 'Poison buildup', cls: 'num', cell: (r) => blank(r.status.poison), detail: true },
-      { key: 'frost', label: 'Fro', title: 'Frost buildup', cls: 'num', cell: (r) => blank(r.status.frost), detail: true },
-    ],
+    label: 'Requirements',
+    columns: [req('str', 'Str'), req('dex', 'Dex'), req('int', 'Int'), req('fth', 'Fth')],
   },
   {
     label: '',
     columns: [
-      { key: 'spellBuff', label: 'Buff', title: 'Spell buff (catalysts)', cls: 'num', cell: (r) => r.spellBuff ?? '', detail: true },
+      { key: 'spellBuff', label: 'Buff', title: 'Spell buff (catalysts)', cls: 'num', cell: (r) => r.spellBuff ?? DASH, detail: true },
       { key: 'weight', label: 'Wt', title: 'Weight', cls: 'num dim', cell: (r) => r.weapon.weight.toFixed(1) },
     ],
   },
@@ -210,7 +215,7 @@ export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = fal
           <tr class="col-names">
             {cols.columns.map((c) => (
               <SortHeader key={c.key} col={c} sort={sort} onSort={onSort}>
-                {c.label}
+                {c.icon ? <Icon name={c.icon} label={c.title} /> : c.label}
               </SortHeader>
             ))}
           </tr>

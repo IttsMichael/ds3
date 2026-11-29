@@ -1,14 +1,16 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 // Fonts (OFL-1.1, bundled; latin subset only)
-import '@fontsource/ibm-plex-sans-condensed/latin-400.css';
-import '@fontsource/ibm-plex-sans-condensed/latin-500.css';
-import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
+import '@fontsource/prompt/latin-400.css';
+import '@fontsource/prompt/latin-500.css';
+import '@fontsource/prompt/latin-600.css';
 import '@fontsource/cinzel/latin-600.css';
 import './style.css';
 import { weapons, rings, lookupTables } from './data';
 import { useRoute } from './ui/Router';
 import { Sidebar } from './ui/Sidebar';
+import { ControlBar } from './ui/ControlBar';
+import { CreditsPage } from './ui/CreditsPage';
 import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
 import { loadSettings, saveSettings, type Settings } from './ui/settings';
@@ -31,21 +33,28 @@ function App() {
         <h1><a href="#/">DS3 Toolkit</a></h1>
         <nav>
           <a href="#/" class={calcPage ? 'current' : undefined}>Weapons</a>
-          <a href="#/rings" class={calcPage ? undefined : 'current'}>Rings</a>
+          <a href="#/rings" class={route.page === 'rings' || route.page === 'ring' ? 'current' : undefined}>Rings</a>
+          <a href="#/credits" class={route.page === 'credits' ? 'current' : undefined}>Credits</a>
         </nav>
       </header>
 
-      <main class={calcPage ? 'layout' : undefined}>
-        {calcPage && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} compact={route.page === 'weapon'} />}
-        {route.page === 'home' && (
-          <CalculatorPage weapons={weapons} tables={lookupTables} settings={settings} allGroups={ALL_GROUPS} onChange={update} />
+      <main class={route.page === 'home' ? 'layout' : undefined}>
+        {route.page === 'home' && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} />}
+        {calcPage && (
+          <div class="content">
+            <ControlBar settings={settings} onChange={update} compact={route.page === 'weapon'} />
+            {route.page === 'home' && (
+              <CalculatorPage weapons={weapons} tables={lookupTables} settings={settings} allGroups={ALL_GROUPS} onChange={update} />
+            )}
+            {route.page === 'weapon' &&
+              (weapon ? (
+                <WeaponPage weapon={weapon} tables={lookupTables} settings={settings} onChange={update} />
+              ) : (
+                <p class="empty">Weapon not found.</p>
+              ))}
+          </div>
         )}
-        {route.page === 'weapon' &&
-          (weapon ? (
-            <WeaponPage weapon={weapon} tables={lookupTables} settings={settings} onChange={update} />
-          ) : (
-            <p class="empty">Weapon not found.</p>
-          ))}
+        {route.page === 'credits' && <CreditsPage />}
         {route.page === 'rings' && (
           <div class="ring-list">
             <h2>Rings</h2>
