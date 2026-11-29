@@ -42,6 +42,8 @@ export interface Weapon {
   name: string;
   slug: string;
   weaponType: string;
+  /** In-game menu order. */
+  sortId: number;
   weight: number;
   /** Highest upgrade level (10 for regular weapons, 5 for unique/boss weapons). */
   maxUpgrade: number;

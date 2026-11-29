@@ -301,6 +301,7 @@ def build_weapons(
             "id": row_id,
             "name": name,
             "weaponType": weapon_type,
+            "sortId": sort_id,  # in-game menu order
             "weight": round(row.get("weight", 0), 1),
             "maxUpgrade": levels.pop(),
             "paired": row.get("displayTypeId") in PAIRED_DISPLAY_TYPES,
