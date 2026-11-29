@@ -12,7 +12,7 @@ export function CreditsPage() {
       </p>
       <p>Changes: {ICON_CHANGES}</p>
       <p>
-        Fonts: Prompt (Cadson Demak) and Cinzel (Natanael Gama), both under the{' '}
+        Fonts: Barlow Semi Condensed (Jeremy Tribby) and Cinzel (Natanael Gama), both under the{' '}
         <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.
       </p>
       <table class="credits-table">

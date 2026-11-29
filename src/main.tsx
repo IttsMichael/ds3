@@ -1,9 +1,9 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 // Fonts (OFL-1.1, bundled; latin subset only)
-import '@fontsource/prompt/latin-400.css';
-import '@fontsource/prompt/latin-500.css';
-import '@fontsource/prompt/latin-600.css';
+import '@fontsource/barlow-semi-condensed/latin-400.css';
+import '@fontsource/barlow-semi-condensed/latin-500.css';
+import '@fontsource/barlow-semi-condensed/latin-600.css';
 import '@fontsource/cinzel/latin-600.css';
 import './style.css';
 import { weapons, rings, lookupTables } from './data';

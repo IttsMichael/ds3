@@ -1,28 +1,25 @@
 /* ==========================================================================
    Design tokens: every colour, size and space used below lives here.
-   Look modelled on the Elden Ring weapon calculator (eldenring.tclark.io),
-   built from our own values. WCAG contrast at the lightest point of the
-   background (top of the window): text >= 7.9:1, secondary >= 5.4:1,
-   accent >= 4.86:1 (on hover and unmet cells), control borders >= 3.3:1.
+   Layout inspired by the Elden Ring weapon calculator; own font and
+   background ("dying ember"). WCAG contrast at the lightest point of the
+   background (top of the window): text >= 13.2:1, secondary >= 7.6:1,
+   accent >= 5.9:1 (on hover), unmet red >= 6.1:1, control borders >= 3.7:1.
    ========================================================================== */
 :root {
   color-scheme: dark;
 
-  /* page background: warm, lighter at the top, near black at the bottom */
-  --bg-top: #443b2a;
-  --bg-upper: #3f3127;
-  --bg-lower: #2b1d14;
-  --bg-bottom: #120a05;
-  --bg-side: rgb(34 24 16 / 0.4); /* darkened left and right edges */
-  --page-gradient:
-    linear-gradient(to right, var(--bg-side) 0, transparent 22%, transparent 78%, var(--bg-side) 100%),
-    linear-gradient(to bottom, var(--bg-top) 0, var(--bg-upper) 22%, var(--bg-lower) 62%, var(--bg-bottom) 100%);
-  --header-bg: #3b3225; /* sticky table header: matches the top of the page */
+  /* page background "dying ember": dark red-brown fading to near black */
+  --bg-top: #4a2620;
+  --bg-bottom: #17110f;
+  --page-gradient: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+  --header-bg: var(--bg-top); /* sticky table header: matches the top of the page */
+  --bg-solid: #2b1916; /* where content scrolls underneath (pinned name column) */
 
   /* text */
   --text: #ffffff;
   --text-dim: rgb(255 255 255 / 0.72);
-  --accent: #ffb452; /* weapon names, checked boxes, active sort, unmet values */
+  --accent: #ffb452; /* weapon names, checked boxes, active sort */
+  --unmet: #ff7a6e; /* stat requirement not met */
   --text-on-accent: #1a1208;
 
   /* lines and shades (white over the background) */
@@ -32,16 +29,17 @@
   --row-alt: rgb(255 255 255 / 0.05);
   --row-hover: rgb(255 255 255 / 0.08);
   --group-bg: rgb(255 255 255 / 0.08);
-  --unmet-bg: rgb(255 180 82 / 0.12);
+  --unmet-bg: rgb(0 0 0 / 0.25); /* darkened cell behind an unmet requirement */
+  --button-hover-bg: rgb(255 180 82 / 0.12);
   --accent-line: rgb(255 180 82 / 0.6); /* outlined buttons */
 
   /* type */
-  --font-ui: 'Prompt', 'Segoe UI', sans-serif;
+  --font-ui: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
   --font-logo: 'Cinzel', Georgia, serif;
   --weight: 500;
   --weight-bold: 600;
   --size-small: 12px;
-  --size-name: 14px;
+  --size-name: 15px;
   --size-ui: 16px;
   --size-heading: 20px;
 
@@ -153,7 +151,7 @@ select {
 .back:hover,
 .back-btn:hover {
   border-color: var(--accent);
-  background: var(--unmet-bg);
+  background: var(--button-hover-bg);
   text-decoration: none;
 }
 
@@ -169,7 +167,7 @@ select {
   border-radius: var(--radius);
 }
 select option {
-  background: var(--bg-lower);
+  background: var(--bg-solid);
 }
 input[type='number'] {
   appearance: textfield;
@@ -464,7 +462,7 @@ header nav a.current {
   background: var(--unmet-bg);
 }
 td .unmet {
-  color: var(--accent);
+  color: var(--unmet);
   font-weight: var(--weight-bold);
 }
 td .none {
@@ -598,7 +596,7 @@ td.name .type {
   }
   /* the pinned name column must hide what scrolls underneath it */
   .weapon-table tbody td.name {
-    background-color: var(--bg-lower);
+    background-color: var(--bg-solid);
   }
 }
 
