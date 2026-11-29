@@ -66,6 +66,7 @@ SORT_PREFIX_TO_TYPE = {
     20: "Reaper",
     21: "Whip",
     22: "Fist",
+    23: "Claw",
     24: "Bow",
     25: "Greatbow",
     26: "Crossbow",
@@ -74,9 +75,7 @@ SORT_PREFIX_TO_TYPE = {
     29: "Talisman",
     30: "Chime",
     31: "Torch",
-    50: "Small Shield",
-    51: "Shield",
-    52: "Greatshield",
+    # Shields (50-52) are excluded from phase 1.
 }
 
 
