@@ -26,7 +26,15 @@ export interface InfusionData {
   reinforceId: number;
   calcCorrectGraphIds: DamageValues;
   attackElementCorrectId: number;
+  /** Base status buildup per upgrade level (index = level), before luck scaling. */
+  statusByLevel: StatusValues[];
 }
+
+/** Status effects that weapons build up. */
+export type StatusType = 'bleed' | 'poison' | 'frost';
+
+/** Status buildup values; missing = none. */
+export type StatusValues = Partial<Record<StatusType, number>>;
 
 /** A weapon with all its infusion variants. */
 export interface Weapon {
@@ -35,6 +43,12 @@ export interface Weapon {
   slug: string;
   weaponType: string;
   weight: number;
+  /** Highest upgrade level (10 for regular weapons, 5 for unique/boss weapons). */
+  maxUpgrade: number;
+  /** Paired weapons (fists, claws, twin weapons): two-handing gives no STR bonus. */
+  paired: boolean;
+  /** Can cast sorceries, miracles or pyromancies (has a spell buff). */
+  castsSpells: boolean;
   requirements: { str: number; dex: number; int: number; fth: number };
   infusions: Record<string, InfusionData>;
 }
@@ -59,7 +73,9 @@ export interface CalcCorrectGraphEntry {
 /** ReinforceParamWeapon entry — per-upgrade-level multipliers. */
 export interface ReinforceEntry {
   atkRates: DamageValues;
-  scalingRates: { str: number; dex: number; int: number; fth: number };
+  scalingRates: ScalingValues;
+  /** Offsets added to spEffectBehaviorId0..2 at this level. */
+  spEffectOffsets: [number, number, number];
 }
 
 /** AttackElementCorrect entry — which stats scale which damage types. */

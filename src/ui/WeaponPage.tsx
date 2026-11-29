@@ -1,6 +1,6 @@
 import { useMemo } from 'preact/hooks';
 import type { Weapon, Stats, LookupTables } from '../calc/types';
-import { calculateAR } from '../calc/ar';
+import { calculateAR, levelForWeapon } from '../calc/ar';
 import { navigate } from './Router';
 
 interface WeaponPageProps {
@@ -12,12 +12,13 @@ interface WeaponPageProps {
 }
 
 export function WeaponPage({ weapon, stats, upgradeLevel, twoHanding, tables }: WeaponPageProps) {
+  const level = levelForWeapon(weapon, upgradeLevel);
   const infusionResults = useMemo(() => {
-    return Object.entries(weapon.infusions).map(([name, infusion]) => ({
+    return Object.keys(weapon.infusions).map((name) => ({
       name,
-      ar: calculateAR(infusion, stats, upgradeLevel, twoHanding, tables),
+      ar: calculateAR(weapon, name, stats, level, twoHanding, tables),
     }));
-  }, [weapon, stats, upgradeLevel, twoHanding, tables]);
+  }, [weapon, stats, level, twoHanding, tables]);
 
   return (
     <div class="weapon-page">
@@ -40,7 +41,7 @@ export function WeaponPage({ weapon, stats, upgradeLevel, twoHanding, tables }: 
         </dl>
       </div>
 
-      <h3>Attack Rating at +{upgradeLevel}</h3>
+      <h3>Attack Rating at +{level}{weapon.maxUpgrade === 5 && ' (max +5: half the selected level)'}</h3>
       <table class="infusion-table">
         <thead>
           <tr>

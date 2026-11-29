@@ -16,11 +16,11 @@ import calcCorrectGraphData from '../data/calcCorrectGraph.json';
 import reinforceData from '../data/reinforceParamWeapon.json';
 import attackElementCorrectData from '../data/attackElementCorrect.json';
 
-export const weapons: Weapon[] = weaponsData as Weapon[];
+export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
 export const rings: Ring[] = ringsData as Ring[];
 
 export const lookupTables: LookupTables = {
-  calcCorrectGraph: calcCorrectGraphData as Record<string, CalcCorrectGraphEntry>,
-  reinforceParamWeapon: reinforceData as Record<string, ReinforceEntry>,
-  attackElementCorrect: attackElementCorrectData as Record<string, AttackElementCorrectEntry>,
+  calcCorrectGraph: calcCorrectGraphData as unknown as Record<string, CalcCorrectGraphEntry>,
+  reinforceParamWeapon: reinforceData as unknown as Record<string, ReinforceEntry>,
+  attackElementCorrect: attackElementCorrectData as unknown as Record<string, AttackElementCorrectEntry>,
 };

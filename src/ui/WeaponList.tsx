@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'preact/hooks';
 import type { Weapon, Stats, LookupTables } from '../calc/types';
-import { calculateAR, type ARResult } from '../calc/ar';
+import { calculateAR, levelForWeapon, type ARResult } from '../calc/ar';
 import { navigate } from './Router';
 
 interface WeaponListProps {
@@ -14,6 +14,7 @@ interface WeaponListProps {
 interface RankedWeapon {
   weapon: Weapon;
   bestInfusion: string;
+  level: number;
   ar: ARResult;
 }
 
@@ -30,6 +31,7 @@ const WEAPON_TYPES = [
   'Hammer',
   'Great Hammer',
   'Fist',
+  'Claw',
   'Axe',
   'Greataxe',
   'Spear',
@@ -55,24 +57,23 @@ export function WeaponList({ weapons, stats, upgradeLevel, twoHanding, tables }:
     const results: RankedWeapon[] = [];
 
     for (const weapon of weapons) {
+      const level = levelForWeapon(weapon, upgradeLevel);
       let bestInfusion = '';
       let bestAR: ARResult = { total: 0, perType: { physical: 0, magic: 0, fire: 0, lightning: 0, dark: 0 } };
 
-      const infusionEntries = Object.entries(weapon.infusions);
+      const infusionNames = Object.keys(weapon.infusions);
       if (infusionFilter !== 'Best') {
         // Filter to specific infusion
-        const entry = infusionEntries.find(([name]) => name === infusionFilter);
-        if (entry) {
-          const ar = calculateAR(entry[1], stats, upgradeLevel, twoHanding, tables);
-          bestInfusion = entry[0];
-          bestAR = ar;
+        if (infusionNames.includes(infusionFilter)) {
+          bestAR = calculateAR(weapon, infusionFilter, stats, level, twoHanding, tables);
+          bestInfusion = infusionFilter;
         } else {
           continue; // weapon doesn't have this infusion
         }
       } else {
         // Find best infusion by total AR
-        for (const [name, infusion] of infusionEntries) {
-          const ar = calculateAR(infusion, stats, upgradeLevel, twoHanding, tables);
+        for (const name of infusionNames) {
+          const ar = calculateAR(weapon, name, stats, level, twoHanding, tables);
           if (ar.total > bestAR.total) {
             bestAR = ar;
             bestInfusion = name;
@@ -81,7 +82,7 @@ export function WeaponList({ weapons, stats, upgradeLevel, twoHanding, tables }:
       }
 
       if (bestAR.total > 0) {
-        results.push({ weapon, bestInfusion, ar: bestAR });
+        results.push({ weapon, bestInfusion, level, ar: bestAR });
       }
     }
 
@@ -163,7 +164,7 @@ export function WeaponList({ weapons, stats, upgradeLevel, twoHanding, tables }:
               onClick={() => navigate(`weapon/${r.weapon.slug}`)}
             >
               <td class="rank-col">{i + 1}</td>
-              <td class="name-col">{r.weapon.name}</td>
+              <td class="name-col">{r.weapon.name} +{r.level}</td>
               <td class="type-col">{r.weapon.weaponType}</td>
               <td class="infusion-col">{r.bestInfusion}</td>
               <td class="ar-col">{r.ar.total}</td>
