@@ -20,15 +20,20 @@ export interface Settings {
   enemy: Enemy;
   /** Also show attack power as damage against the enemy. */
   enemyOnAR: boolean;
-  /** Best-stats search: soul level, starting class and points kept for Vigor etc. */
+  /** Best-stats search: starting class and free points, or (advanced) soul level and points kept for Vigor etc. */
   build: BuildSettings;
   /** Weapon page: best-stats section open. */
   showBestStats: boolean;
 }
 
 export interface BuildSettings {
-  soulLevel: number;
   className: string;
+  /** Free levels for STR/DEX/INT/FTH/LCK on top of the class start. */
+  points: number;
+  /** Advanced: count from soul level instead of free points. */
+  useSoulLevel: boolean;
+  soulLevel: number;
+  /** Advanced: levels put into Vigor, Attunement, Endurance or Vitality. */
   spare: number;
 }
 
@@ -46,7 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sort: { key: 'ar.total', dir: 'desc' },
   enemy: TYPICAL_ENEMY,
   enemyOnAR: false,
-  build: { soulLevel: 120, className: 'Deprived', spare: 0 },
+  build: { className: 'Deprived', points: 60, useSoulLevel: false, soulLevel: 120, spare: 0 },
   showBestStats: false,
 };
 

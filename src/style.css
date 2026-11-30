@@ -854,11 +854,127 @@ td.name .type {
 .best-table tr.current td {
   color: var(--accent);
 }
+.info-field {
+  width: auto;
+  min-width: var(--field-w);
+}
+.info-field legend {
+  white-space: nowrap;
+}
+.info-field input {
+  width: 9ch;
+}
+/* "i" in a field label: hover or focus shows the explanation */
+.info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  margin-left: var(--space-1);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  font-style: italic;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: help;
+}
+.info::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 10;
+  width: 280px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--bg-solid);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+  color: var(--text);
+  font-size: var(--size-small);
+  font-style: normal;
+  font-weight: var(--weight);
+  line-height: 1.4;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.info:hover::after,
+.info:focus-visible::after {
+  opacity: 1;
+}
+.info:focus-visible {
+  outline-offset: 2px;
+}
 .too-low {
   color: var(--unmet);
   font-weight: var(--weight-bold);
 }
-.best-table td.too-low {
+.best-table td.info-field {
+  width: auto;
+  min-width: var(--field-w);
+}
+.info-field legend {
+  white-space: nowrap;
+}
+.info-field input {
+  width: 9ch;
+}
+/* "i" in a field label: hover or focus shows the explanation */
+.info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  margin-left: var(--space-1);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  font-style: italic;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: help;
+}
+.info::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 10;
+  width: 280px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--bg-solid);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+  color: var(--text);
+  font-size: var(--size-small);
+  font-style: normal;
+  font-weight: var(--weight);
+  line-height: 1.4;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.info:hover::after,
+.info:focus-visible::after {
+  opacity: 1;
+}
+.info:focus-visible {
+  outline-offset: 2px;
+}
+.too-low {
   text-align: left;
 }
 /* control bar button with the same box as the stat fields */
