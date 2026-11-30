@@ -60,9 +60,9 @@
   --row-h: 36px;
   --field-w: 88px;
   --search-w: 320px;
-  --name-w: 340px;
-  --col-w: 44px;
-  --col-w-wide: 60px;
+  --name-w: 310px;
+  --col-w: 40px;
+  --col-w-wide: 55px;
   --name-w-narrow: 150px;
   --page-max: 1600px;
   --focus-w: 2px;
@@ -628,7 +628,7 @@ td.name .type {
 
 /* Window too narrow for sidebar + table: the table scrolls sideways in its box.
    (A sideways scroll box also ends the sticky header, so only here.) */
-@media (max-width: 1349px) {
+@media (max-width: 1439px) {
   .table-wrap {
     overflow-x: auto;
   }
