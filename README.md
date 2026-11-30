@@ -2,7 +2,7 @@
 
 A short, practical Dark Souls III toolkit for experienced players: a damage calculator and a compact weapon and ring wiki.
 
-**Live site:** https://ittsmichael.github.io/ds3/
+**Live site:** https://ittsmichael.github.io/ds3-toolkit/
 
 ## Features
 

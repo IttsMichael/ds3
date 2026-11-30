@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 
 export default defineConfig({
-  base: '/ds3/',
+  base: '/ds3-toolkit/',
   plugins: [preact()],
   resolve: {
     alias: {
