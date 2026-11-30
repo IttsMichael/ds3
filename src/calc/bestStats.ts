@@ -1,7 +1,8 @@
-import type { LookupTables, ScalingStat, Stats, Weapon } from './types';
+import type { Enemy, LookupTables, ScalingStat, Stats, Weapon } from './types';
 import { DAMAGE_TYPES, calculateAR, effectiveStats, getReinforce } from './ar';
 import { calculateSpellBuff } from './spellBuff';
 import { calcCorrect } from './scaling';
+import { damageAgainst } from './defense';
 
 const STATS: ScalingStat[] = ['str', 'dex', 'int', 'fth', 'lck'];
 const MAX_STAT = 99;
@@ -42,6 +43,13 @@ export function bestStatsGoal(weapon: Weapon): 'ar' | 'spellBuff' {
  * finds the best split. Ties go to the split using fewer points.
  * shortcut: optimises the unrounded value; the menu floors each damage type,
  * so a split up to 1 AR per damage type lower can exist. Fine unless exact ties matter.
+ *
+ * With an enemy (AR goal only), the value is one hit's damage against it
+ * (damageAgainst). That is not a sum per stat (each damage type goes through
+ * the defense curve), so the AR-best split is improved by moving points
+ * between stats while the damage rises.
+ * shortcut: local search, can miss a better split far away; upgrade to a search
+ * over the split between damage types if a brute-force check ever finds one.
  */
 export function bestStats(
   weapon: Weapon,
@@ -52,6 +60,7 @@ export function bestStats(
   soulLevel: number,
   spare: number,
   tables: LookupTables,
+  enemy?: Enemy,
 ): BestStats {
   const goal = bestStatsGoal(weapon);
   const gain = statGains(weapon, infusionName, upgradeLevel, twoHanding && goal === 'ar', tables, goal);
@@ -88,6 +97,27 @@ export function bestStats(
   for (let i = STATS.length - 1, b = used; i >= 0; i--) {
     stats[STATS[i]] = picks[i][b];
     b -= picks[i][b];
+  }
+  if (enemy && goal === 'ar') {
+    const ar = (x: Stats) => calculateAR(weapon, infusionName, x, upgradeLevel, twoHanding, tables);
+    const damage = (x: Stats) => Object.values(damageAgainst(ar(x), weapon.physType, enemy).exact).reduce((a, b) => a + b, 0);
+    let current = damage(stats);
+    for (let improved = true; improved; ) {
+      improved = false;
+      for (const step of [10, 5, 1])
+        for (const a of STATS)
+          for (const b of STATS) {
+            if (a === b || stats[a] - step < min[a] || stats[b] + step > MAX_STAT) continue;
+            const next = { ...stats, [a]: stats[a] - step, [b]: stats[b] + step };
+            const d = damage(next);
+            if (d > current + 1e-9) {
+              Object.assign(stats, next);
+              current = d;
+              improved = true;
+            }
+          }
+    }
+    return { ok: true, stats, value: damageAgainst(ar(stats), weapon.physType, enemy).total, unused: budget - used };
   }
   const value =
     goal === 'ar'

@@ -4,6 +4,7 @@ import { calculateAR } from './ar';
 import { calculateSpellBuff } from './spellBuff';
 import { weapons, lookupTables, classes } from '../data';
 import type { Stats, Weapon } from './types';
+import { NO_DEFENSE, TYPICAL_ENEMY, damageAgainst } from './defense';
 
 const weapon = (name: string): Weapon => weapons.find((w) => w.name === name)!;
 const cls = (name: string) => classes.find((c) => c.name === name)!;
@@ -101,5 +102,34 @@ describe('bestStats', () => {
     if (!r.ok) throw new Error('infeasible');
     expect(r.unused).toBeGreaterThan(0);
     expect(r.stats.int).toBe(10);
+  });
+});
+
+describe('bestStats against an enemy', () => {
+  const damage = (w: Weapon, inf: string, s: Stats, enemy: typeof TYPICAL_ENEMY) => damageAgainst(calculateAR(w, inf, s, 10, false, lookupTables), w.physType, enemy).total;
+
+  it('no defense: same split as the AR search', () => {
+    const w = weapon('Long Sword');
+    const ar = bestStats(w, 'Lightning', 10, false, deprived, 61, 0, lookupTables);
+    const vs = bestStats(w, 'Lightning', 10, false, deprived, 61, 0, lookupTables, NO_DEFENSE);
+    expect(vs).toEqual(ar);
+  });
+
+  it('split damage at defense 110: at least as good as every STR/FTH split (Long Sword Lightning, Dark, Fire)', () => {
+    for (const inf of ['Lightning', 'Dark', 'Fire']) {
+      const w = weapon('Long Sword');
+      const r = bestStats(w, inf, 10, false, deprived, 61, 0, lookupTables, TYPICAL_ENEMY);
+      if (!r.ok) throw new Error('infeasible');
+      const min = { ...deprived.stats, str: Math.max(10, w.requirements.str), dex: Math.max(10, w.requirements.dex) };
+      const points = 110 - sum(min);
+      let brute = 0;
+      for (const a of ['str', 'int'] as const)
+        for (let x = 0; x <= points; x++) {
+          const s = { ...min, [a]: min[a] + x, fth: min.fth + points - x };
+          if (s[a] <= 99 && s.fth <= 99) brute = Math.max(brute, damage(w, inf, s, TYPICAL_ENEMY));
+        }
+      expect(r.value).toBe(damage(w, inf, r.stats, TYPICAL_ENEMY));
+      expect(r.value).toBeGreaterThanOrEqual(brute);
+    }
   });
 });
