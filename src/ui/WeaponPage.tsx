@@ -1,5 +1,6 @@
 import { useMemo } from 'preact/hooks';
 import type { AttackChain, ChainName, Weapon, LookupTables } from '../calc/types';
+import { weaponNotes } from '../data';
 import { DpsSection } from './DpsSection';
 import { buildRows, groupRows, sortRows } from './tableModel';
 import type { Settings } from './settings';
@@ -23,6 +24,7 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
 
   const r = weapon.requirements;
   const hasDps = Object.keys(chains).length > 0;
+  const note = weaponNotes[weapon.id];
   return (
     <div class="weapon-page">
       <a class="back" href="#/">← All weapons</a>
@@ -34,6 +36,16 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
           {hasDps && <JumpLink to="chains">Attack chains</JumpLink>}
         </nav>
       </div>
+      {note && (
+        <div class="weapon-note">
+          <p>{note.summary} <a href={note.wiki} target="_blank" rel="noopener noreferrer">More ↗</a></p>
+          <dl class="facts">
+            <div><dt>Location</dt><dd>{note.location}</dd></div>
+            <div><dt>Skill</dt><dd>{note.skill}: {note.skillEffect}</dd></div>
+            <div><dt>Upgrade</dt><dd>{note.upgrade}</dd></div>
+          </dl>
+        </div>
+      )}
       <dl class="facts">
         <div><dt>Class</dt><dd>{weapon.weaponType}{weapon.paired && ' (paired)'}</dd></div>
         <div><dt>Weight</dt><dd>{weapon.weight.toFixed(1)}</dd></div>

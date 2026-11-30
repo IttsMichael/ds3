@@ -20,6 +20,7 @@ import reinforceData from '../data/reinforceParamWeapon.json';
 import attackElementCorrectData from '../data/attackElementCorrect.json';
 import attackChainsData from '../data/attackChains.json';
 import enemiesData from '../data/enemies.json';
+import weaponNotesData from '../data/weaponNotes.json';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
 export const rings: Ring[] = ringsData as Ring[];
@@ -36,3 +37,8 @@ export const lookupTables: LookupTables = {
 
 /** Bosses and enemies with their defense and absorption (NG). */
 export const enemies = enemiesData as Enemy[];
+
+export interface WeaponNote { summary: string; location: string; skill: string; skillEffect: string; upgrade: string; wiki: string }
+
+/** Hand-written notes per weapon id (only some weapons have one yet). */
+export const weaponNotes = weaponNotesData as unknown as Record<string, WeaponNote>;
