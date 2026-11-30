@@ -5,3 +5,13 @@ data/raw/
 .DS_Store
 .playwright-mcp/
 __pycache__/
+
+# Not part of the site: local notes, Claude Code files, loose reference files
+CLAUDE.md
+.claude/
+notes.txt
+/*.png
+/*.avif
+/*.webp
+/*.html
+!/index.html
