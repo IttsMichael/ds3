@@ -62,14 +62,10 @@ export function EnemyPicker({ enemies, current, onPick, onClose }: EnemyPickerPr
         <h2>Enemy defense</h2>
         <button type="button" class="back-btn" onClick={() => dialog.current?.close()}>Close</button>
       </div>
-      <p class="dim">
-        DPS is calculated against this target, and attack power too if "Affect attack power" is ticked. Picking an
-        enemy copies its defense and absorption (NG, with its area scaling).
-      </p>
 
       <div class="picker-quick">
         <button type="button" class="back-btn" onClick={() => pick(TYPICAL_ENEMY)}>
-          Typical enemy (defense 110, no absorption)
+          Typical enemy
         </button>
         <button type="button" class="back-btn" onClick={() => pick(NO_DEFENSE)}>No defense</button>
         <button type="button" class={`back-btn${advanced ? ' active' : ''}`} onClick={() => setAdvanced(!advanced)}>

@@ -10,6 +10,8 @@ interface ControlBarProps {
   compact?: boolean;
   /** Bosses and enemies for the enemy picker. */
   enemies: Enemy[];
+  /** Shows the "Optimize stats" button next to the stats. */
+  onOptimize?: () => void;
 }
 
 const STATS: { key: keyof Stats; label: string }[] = [
@@ -35,7 +37,7 @@ function clampStat(value: number): number {
 }
 
 /** Stats, upgrade level and main toggles, above the table. */
-export function ControlBar({ settings, onChange, compact = false, enemies }: ControlBarProps) {
+export function ControlBar({ settings, onChange, compact = false, enemies, onOptimize }: ControlBarProps) {
   const [picking, setPicking] = useState(false);
   return (
     <div class="control-bar">
@@ -77,6 +79,13 @@ export function ControlBar({ settings, onChange, compact = false, enemies }: Con
             ))}
           </select>
         </fieldset>
+        {onOptimize && (
+          <button type="button" class="field-btn" onClick={onOptimize} title="Best stat split for a weapon at your soul level">
+            Optimize stats
+          </button>
+        )}
+      </div>
+      <div class="defense">
         <fieldset class="field enemy-field" title="Target for DPS (and attack power, if ticked): click to choose an enemy or set values">
           <legend>Enemy</legend>
           <button type="button" onClick={() => setPicking(true)}>

@@ -16,6 +16,7 @@ import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
 import { DpsInfoPage } from './ui/DpsInfoPage';
 import { ScrollHint } from './ui/ScrollHint';
+import { BestStatsDialog } from './ui/BestStats';
 import { loadSettings, saveSettings, type Settings } from './ui/settings';
 import { weaponTypes } from './ui/tableModel';
 
@@ -26,6 +27,7 @@ function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const update = (patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch }));
   useEffect(() => saveSettings(settings), [settings]);
+  const [optimizing, setOptimizing] = useState(false);
 
   const weapon = route.page === 'weapon' ? weapons.find((w) => w.slug === route.slug) : undefined;
   const calcPage = route.page === 'home' || route.page === 'weapon';
@@ -44,7 +46,16 @@ function App() {
         {route.page === 'home' && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} />}
         {calcPage && (
           <div class="content">
-            <ControlBar settings={settings} onChange={update} compact={route.page === 'weapon'} enemies={enemies} />
+            <ControlBar
+              settings={settings}
+              onChange={update}
+              compact={route.page === 'weapon'}
+              enemies={enemies}
+              onOptimize={route.page === 'home' ? () => setOptimizing(true) : undefined}
+            />
+            {optimizing && (
+              <BestStatsDialog weapons={weapons} tables={lookupTables} settings={settings} onChange={update} onClose={() => setOptimizing(false)} />
+            )}
             {route.page === 'home' && (
               <CalculatorPage weapons={weapons} tables={lookupTables} settings={settings} allGroups={ALL_GROUPS} onChange={update} />
             )}

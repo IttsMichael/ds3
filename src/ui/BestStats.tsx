@@ -46,18 +46,22 @@ function NumberField({ label, value, min, max, onChange }: { label: string; valu
   );
 }
 
-/** Soul level, plus starting class and points kept for other stats under "Advanced". */
-function BuildForm({ build, onChange }: { build: BuildSettings; onChange: (b: BuildSettings) => void }) {
+/** Soul level; starting class and points kept for other stats behind "Advanced". */
+function BuildForm({ build, onChange, children }: { build: BuildSettings; onChange: (b: BuildSettings) => void; children?: preact.ComponentChildren }) {
+  const [advanced, setAdvanced] = useState(build.className !== 'Deprived' || build.spare > 0);
   const set = (patch: Partial<BuildSettings>) => onChange({ ...build, ...patch });
   return (
     <div class="build-form">
       <div class="fields">
+        {children}
         <NumberField label="Soul level" value={build.soulLevel} min={1} max={802} onChange={(soulLevel) => set({ soulLevel })} />
+        <button type="button" class={`back-btn advanced-btn${advanced ? ' active' : ''}`} aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
+          Advanced
+        </button>
       </div>
-      <details class="build-advanced" open={build.className !== 'Deprived' || build.spare > 0}>
-        <summary>Advanced</summary>
-        <div class="fields">
-          <fieldset class="field">
+      {advanced && (
+        <div class="fields build-advanced">
+          <fieldset class="field class-field">
             <legend>Starting class</legend>
             <select aria-label="Starting class" value={build.className} onChange={(e) => set({ className: (e.target as HTMLSelectElement).value })}>
               {classes.map((c) => (
@@ -65,10 +69,23 @@ function BuildForm({ build, onChange }: { build: BuildSettings; onChange: (b: Bu
               ))}
             </select>
           </fieldset>
-          <NumberField label="Points for other stats" value={build.spare} min={0} max={801} onChange={(spare) => set({ spare })} />
+          <fieldset class="field spare-field" title="Points in Vigor, Attunement, Endurance or Vitality above the class start">
+            <legend>Points for other stats</legend>
+            <input
+              aria-label="Points for other stats"
+              type="number"
+              min={0}
+              max={801}
+              inputMode="numeric"
+              value={build.spare}
+              onInput={(e) => {
+                const v = parseInt((e.target as HTMLInputElement).value, 10);
+                if (v >= 0 && v <= 801) set({ spare: v });
+              }}
+            />
+          </fieldset>
         </div>
-        <p class="dim">Points you put into Vigor, Attunement, Endurance or Vitality above the class start. Without these, every level goes into damage stats.</p>
-      </details>
+      )}
     </div>
   );
 }
@@ -80,10 +97,7 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
   return (
     <section id="best-stats" class="page-section best-stats">
       <h3>Best stats</h3>
-      <p class="note">
-        Stat split with the highest {spell ? 'spell buff' : 'total attack rating'} for each infusion, at the upgrade level{spell ? '' : ' and grip'} set above.
-        Requirements are always met.
-      </p>
+      <p class="note">Highest {spell ? 'spell buff' : 'AR'} per infusion, with the upgrade{spell ? '' : ' and grip'} set above.</p>
       <BuildForm build={s.build} onChange={(build) => onChange({ build })} />
       <table class="ring-table best-table">
         <thead>
@@ -113,7 +127,7 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
                     </td>
                   </>
                 ) : (
-                  <td colSpan={8} class="dim">Needs soul level {r.soulLevelNeeded}</td>
+                  <td colSpan={8} class="too-low" title={`Needs soul level ${r.soulLevelNeeded}`}>Soul level too low</td>
                 )}
               </tr>
             );
@@ -124,17 +138,21 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
   );
 }
 
+/** Rows shown before the search narrows the weapon list. */
+const MAX_ROWS = 40;
+
 /** Main page: pick weapon and level, apply the best stats and open the weapon. */
 export function BestStatsDialog({ weapons, tables, settings: s, onChange, onClose }: { weapons: Weapon[]; tables: LookupTables; settings: Settings; onChange: (patch: Partial<Settings>) => void; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [name, setName] = useState('');
+  const [search, setSearch] = useState('');
+  const [weapon, setWeapon] = useState<Weapon | null>(null);
   useEffect(() => dialog.current?.showModal(), []);
 
-  const weapon = weapons.find((w) => w.name.toLowerCase() === name.trim().toLowerCase());
   const stats = useMemo(() => (weapon ? overallBest(bestPerInfusion(weapon, s, tables)) : null), [weapon, tables, s.build, s.level, s.twoHanding]);
+  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = weapons.filter((w) => words.every((x) => w.name.toLowerCase().includes(x)));
 
-  const go = (e: Event) => {
-    e.preventDefault();
+  const go = () => {
     if (!weapon || !stats) return;
     onChange({ stats, showBestStats: true });
     dialog.current?.close();
@@ -144,30 +162,43 @@ export function BestStatsDialog({ weapons, tables, settings: s, onChange, onClos
   return (
     <dialog ref={dialog} class="enemy-picker best-dialog" onClose={onClose} onClick={(e) => e.target === dialog.current && dialog.current?.close()}>
       <div class="picker-head">
-        <h2>Best stats</h2>
+        <h2>Optimize stats</h2>
         <button type="button" class="back-btn" onClick={() => dialog.current?.close()}>Close</button>
       </div>
-      <p class="dim">Sets your stats to the best split for the weapon's strongest infusion and opens it. The stats stay when you go back to the list.</p>
-      <form onSubmit={go}>
-        <div class="fields">
-          <fieldset class="field weapon-field">
-            <legend>Weapon</legend>
-            <input aria-label="Weapon" list="best-weapons" value={name} placeholder="Type a weapon name" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
-            <datalist id="best-weapons">
-              {weapons.map((w) => <option key={w.id} value={w.name} />)}
-            </datalist>
-          </fieldset>
-          <fieldset class="field" title="Unique weapons (max +5) use half: +10 → +5">
-            <legend>Upgrade</legend>
-            <select aria-label="Upgrade level" value={s.level} onChange={(e) => onChange({ level: parseInt((e.target as HTMLSelectElement).value, 10) })}>
-              {Array.from({ length: 11 }, (_, i) => <option key={i} value={i}>+{i}</option>)}
-            </select>
-          </fieldset>
-        </div>
-        <BuildForm build={s.build} onChange={(build) => onChange({ build })} />
-        {weapon && !stats && <p class="dim">This soul level is too low for {weapon.name}'s requirements.</p>}
-        <button type="submit" class="back-btn" disabled={!weapon || !stats}>Apply and open weapon</button>
-      </form>
+      <BuildForm build={s.build} onChange={(build) => onChange({ build })}>
+        <fieldset class="field" title="Unique weapons (max +5) use half: +10 → +5">
+          <legend>Upgrade</legend>
+          <select aria-label="Upgrade level" value={s.level} onChange={(e) => onChange({ level: parseInt((e.target as HTMLSelectElement).value, 10) })}>
+            {Array.from({ length: 11 }, (_, i) => <option key={i} value={i}>+{i}</option>)}
+          </select>
+        </fieldset>
+      </BuildForm>
+      <input
+        type="search"
+        placeholder="Search weapon, e.g. claymore"
+        aria-label="Search weapons"
+        value={search}
+        onInput={(e) => setSearch((e.target as HTMLInputElement).value)}
+        autoFocus
+      />
+      <ul class="picker-list">
+        {matches.slice(0, MAX_ROWS).map((w) => (
+          <li key={w.id}>
+            <button type="button" class={w === weapon ? 'selected' : undefined} aria-pressed={w === weapon} onClick={() => setWeapon(w)}>
+              <span>{w.name}</span>
+              <span class="dim">{w.weaponType}</span>
+            </button>
+          </li>
+        ))}
+        {matches.length > MAX_ROWS && <li class="dim">{matches.length - MAX_ROWS} more, type to narrow the list.</li>}
+        {matches.length === 0 && <li class="dim">No weapon found.</li>}
+      </ul>
+      <div class="best-dialog-foot">
+        <button type="button" class="back-btn" disabled={!weapon || !stats} onClick={go}>
+          {weapon ? `Apply and open ${weapon.name}` : 'Choose a weapon'}
+        </button>
+        {weapon && !stats && <span class="too-low">Soul level too low</span>}
+      </div>
     </dialog>
   );
 }
