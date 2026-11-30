@@ -14,27 +14,22 @@ const POINTS_TIP =
 
 const startingClass = (b: BuildSettings) => classes.find((c) => c.name === b.className) ?? classes[classes.length - 1];
 
-/** Soul level and points kept for other stats, for either way of entering the build. */
-function levels(b: BuildSettings): { soulLevel: number; spare: number } {
-  return b.useSoulLevel ? { soulLevel: b.soulLevel, spare: b.spare } : { soulLevel: startingClass(b).soulLevel + b.points, spare: 0 };
-}
-
-/** Short message when the weapon's requirements cannot be met, with what is missing as a hover text. */
+/** Short message when the weapon's requirements cannot be met; hover shows the points needed. */
 function TooLow({ build, needed, cell }: { build: BuildSettings; needed: number; cell?: boolean }) {
-  const text = build.useSoulLevel ? 'Soul level too low' : 'Not enough points';
-  const tip = build.useSoulLevel ? `Needs soul level ${needed}` : `Needs ${needed - startingClass(build).soulLevel} points`;
-  return cell ? <td colSpan={8} class="too-low" title={tip}>{text}</td> : <span class="too-low" title={tip}>{text}</span>;
+  const tip = `Needs ${needed - startingClass(build).soulLevel} points`;
+  return cell ? <td colSpan={8} class="too-low" title={tip}>Not enough points</td> : <span class="too-low" title={tip}>Not enough points</span>;
 }
 
-/** Best split for every infusion of a weapon, in the usual infusion order. */
+/** Best split for every infusion, highest value first (unreachable ones last). */
 function bestPerInfusion(weapon: Weapon, s: Settings, tables: LookupTables): { infusion: string; result: BestStats }[] {
   const cls = startingClass(s.build);
-  const { soulLevel, spare } = levels(s.build);
   const level = levelForWeapon(weapon, s.level);
-  return INFUSION_ORDER.filter((inf) => weapon.infusions[inf]).map((infusion) => ({
+  const rows = INFUSION_ORDER.filter((inf) => weapon.infusions[inf]).map((infusion) => ({
     infusion,
-    result: bestStats(weapon, infusion, level, s.twoHanding, cls, soulLevel, spare, tables),
+    result: bestStats(weapon, infusion, level, s.twoHanding, cls, cls.soulLevel + s.build.points, 0, tables),
   }));
+  const value = (r: BestStats) => (r.ok ? r.value : -1);
+  return rows.sort((x, y) => value(y.result) - value(x.result));
 }
 
 /** Highest-value infusion's stats, or null if no infusion is reachable at this level. */
@@ -67,7 +62,7 @@ function NumberField({ label, value, min, max, onChange, info }: { label: string
   );
 }
 
-/** Starting class and free points; "Advanced" switches to soul level and points kept for other stats. */
+/** Starting class and free points for the five damage stats. */
 function BuildForm({ build, onChange, children }: { build: BuildSettings; onChange: (b: BuildSettings) => void; children?: preact.ComponentChildren }) {
   const set = (patch: Partial<BuildSettings>) => onChange({ ...build, ...patch });
   return (
@@ -82,30 +77,7 @@ function BuildForm({ build, onChange, children }: { build: BuildSettings; onChan
             ))}
           </select>
         </fieldset>
-        {build.useSoulLevel ? (
-          <>
-            <NumberField label="Soul level" value={build.soulLevel} min={1} max={802} onChange={(soulLevel) => set({ soulLevel })} />
-            <NumberField
-              label="Other stats"
-              info="Levels you put into Vigor, Attunement, Endurance or Vitality above your class start."
-              value={build.spare}
-              min={0}
-              max={801}
-              onChange={(spare) => set({ spare })}
-            />
-          </>
-        ) : (
-          <NumberField label="Points left" info={POINTS_TIP} value={build.points} min={0} max={500} onChange={(points) => set({ points })} />
-        )}
-        <button
-          type="button"
-          class={`field-btn advanced-btn${build.useSoulLevel ? ' active' : ''}`}
-          aria-pressed={build.useSoulLevel}
-          title="Enter soul level and levels in other stats instead"
-          onClick={() => set({ useSoulLevel: !build.useSoulLevel })}
-        >
-          Advanced
-        </button>
+        <NumberField label="Points left" info={POINTS_TIP} value={build.points} min={0} max={500} onChange={(points) => set({ points })} />
       </div>
     </div>
   );

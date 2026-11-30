@@ -833,10 +833,6 @@ td.name .type {
   width: auto;
   min-width: 190px;
 }
-.spare-field {
-  width: auto;
-  min-width: 170px;
-}
 .ring-table.best-table {
   width: auto;
 }
@@ -849,7 +845,12 @@ td.name .type {
 }
 .best-table .back-btn {
   margin: 0;
+  /* solid, so striped rows don't show through */
+  background: var(--bg-solid);
   height: calc(var(--control-h) - var(--space-3));
+}
+.best-table .back-btn:hover {
+  background: linear-gradient(var(--button-hover-bg), var(--button-hover-bg)), var(--bg-solid);
 }
 .best-table tr.current td {
   color: var(--accent);
