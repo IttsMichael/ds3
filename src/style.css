@@ -60,7 +60,9 @@
   --row-h: 36px;
   --field-w: 88px;
   --search-w: 320px;
-  --name-w: 220px;
+  --name-w: 340px;
+  --col-w: 44px;
+  --col-w-wide: 60px;
   --name-w-narrow: 150px;
   --page-max: 1600px;
   --focus-w: 2px;
@@ -394,6 +396,8 @@ header nav a.current {
   border-radius: var(--radius);
 }
 .weapon-table {
+  table-layout: fixed;
+  width: 0; /* fixed layout needs a width; the columns then set the real width */
   border-collapse: separate;
   border-spacing: 0;
 }
@@ -403,6 +407,21 @@ header nav a.current {
   padding: 0 var(--space-1);
   white-space: nowrap;
   text-align: center;
+}
+
+col {
+  width: var(--col-w);
+}
+col.name {
+  width: var(--name-w);
+}
+col.total,
+col.dim {
+  width: var(--col-w-wide);
+}
+/* long names wrap instead of widening the column */
+.weapon-table td.name {
+  white-space: normal;
 }
 
 /* two header rows, both sticky */
@@ -439,6 +458,7 @@ header nav a.current {
   align-items: center;
   gap: var(--space-1);
   vertical-align: middle; /* icon headers would otherwise sit on the text baseline, higher than text labels */
+  position: relative;
   cursor: pointer;
 }
 .sortable:hover,
@@ -448,6 +468,11 @@ header nav a.current {
 .arrow {
   width: var(--arrow-size);
   font-size: var(--arrow-size);
+}
+/* column headers: the arrow sits beside the label without moving it */
+.col-names .arrow {
+  position: absolute;
+  left: calc(100% + 2px);
 }
 .sortable .arrow:empty {
   display: none;
@@ -629,7 +654,9 @@ td.name .type {
     list-style: revert;
     cursor: pointer;
   }
-  .weapon-table .name {
+  .weapon-table .name,
+  col.name {
+    width: var(--name-w-narrow);
     min-width: var(--name-w-narrow);
   }
   .toggles {

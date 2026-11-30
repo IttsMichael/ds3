@@ -202,6 +202,11 @@ export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = fal
   return (
     <div class="table-wrap" ref={wrap}>
       <table class="weapon-table">
+        {/* fixed column widths: the table keeps its size whatever the settings or sort */}
+        <colgroup>
+          <col class="name" />
+          {cols.columns.map((c) => <col key={c.key} class={c.cls} />)}
+        </colgroup>
         <thead>
           <tr class="col-groups">
             <SortHeader col={{ key: 'name', title: 'Weapon', cls: 'name' }} sort={sort} onSort={onSort} rowSpan={2}>
