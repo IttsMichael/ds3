@@ -423,6 +423,18 @@ header nav a.current {
   color: var(--text);
   border-bottom-color: var(--accent);
 }
+header .github {
+  display: flex;
+  margin-left: auto;
+  padding: var(--space-2);
+  border-radius: 50%;
+  color: var(--text-dim);
+  transition: color 0.15s, background-color 0.15s;
+}
+header .github:hover {
+  color: var(--accent);
+  background-color: rgb(255 255 255 / 0.08);
+}
 
 .layout {
   display: grid;

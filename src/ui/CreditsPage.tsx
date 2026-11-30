@@ -21,6 +21,10 @@ export function CreditsPage() {
         <a href="https://github.com/Meowmaritus/DSAnimStudio">DSAnimStudio</a> TAE template. Param layouts and enemy
         names: <a href="https://github.com/soulsmods/Paramdex">soulsmods/Paramdex</a>.
       </p>
+      <p>
+        GitHub icon in the header: "mark-github" from <a href="https://github.com/primer/octicons">GitHub Octicons</a>{' '}
+        (MIT license), unchanged.
+      </p>
       <table class="credits-table">
         <thead>
           <tr>
