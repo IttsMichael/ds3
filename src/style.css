@@ -713,31 +713,6 @@ td.name .type {
   font-size: var(--size-heading);
   font-weight: var(--weight-bold);
 }
-.weapon-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-5);
-}
-.jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-.jump-link {
-  all: unset;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius);
-  color: var(--accent);
-  font-size: var(--size-name);
-  cursor: pointer;
-}
-.jump-link:hover,
-.jump-link:focus-visible {
-  border-color: var(--accent);
-  background: var(--button-hover-bg);
-}
 /* each part of the weapon page: heading with a line above, space between */
 .page-section {
   margin-top: var(--space-5);

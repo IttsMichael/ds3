@@ -22,8 +22,8 @@ export interface Settings {
   enemyOnAR: boolean;
   /** Best-stats search: starting class and free points for the five damage stats. */
   build: BuildSettings;
-  /** Weapon page: best-stats section open. */
-  showBestStats: boolean;
+  /** Weapon ids whose page has the best-stats section open. */
+  bestStatsOpen: number[];
 }
 
 export interface BuildSettings {
@@ -47,7 +47,7 @@ export const DEFAULT_SETTINGS: Settings = {
   enemy: TYPICAL_ENEMY,
   enemyOnAR: false,
   build: { className: 'Deprived', points: 60 },
-  showBestStats: false,
+  bestStatsOpen: [],
 };
 
 const KEY = 'ds3-toolkit.calculator.v1';
@@ -59,7 +59,7 @@ export function loadSettings(): Settings {
     if (!raw) return DEFAULT_SETTINGS;
     const saved = JSON.parse(raw) as Partial<Settings>;
     const enemy = isEnemy(saved.enemy) ? saved.enemy : DEFAULT_SETTINGS.enemy;
-    return { ...DEFAULT_SETTINGS, ...saved, stats: { ...DEFAULT_SETTINGS.stats, ...saved.stats }, enemy, build: { ...DEFAULT_SETTINGS.build, ...saved.build } };
+    return { ...DEFAULT_SETTINGS, ...saved, stats: { ...DEFAULT_SETTINGS.stats, ...saved.stats }, enemy, build: { ...DEFAULT_SETTINGS.build, ...saved.build }, bestStatsOpen: Array.isArray(saved.bestStatsOpen) ? saved.bestStatsOpen : [] };
   } catch {
     return DEFAULT_SETTINGS;
   }

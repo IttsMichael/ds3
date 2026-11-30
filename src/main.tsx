@@ -51,8 +51,8 @@ function App() {
               onChange={update}
               compact={route.page === 'weapon'}
               enemies={enemies}
-              onOptimize={route.page === 'home' ? () => setOptimizing(true) : () => update({ showBestStats: !settings.showBestStats })}
-              optimizeOpen={route.page === 'weapon' ? settings.showBestStats : undefined}
+              onOptimize={route.page === 'home' || !weapon ? () => setOptimizing(true) : () => update({ bestStatsOpen: toggle(settings.bestStatsOpen, weapon.id) })}
+              optimizeOpen={weapon ? settings.bestStatsOpen.includes(weapon.id) : undefined}
             />
             {optimizing && (
               <BestStatsDialog weapons={weapons} tables={lookupTables} settings={settings} onChange={update} onClose={() => setOptimizing(false)} />
@@ -124,5 +124,7 @@ function formatEffects(effects: Record<string, number>): string {
     })
     .join(', ');
 }
+
+const toggle = (ids: number[], id: number) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
 
 render(<App />, document.getElementById('app')!);

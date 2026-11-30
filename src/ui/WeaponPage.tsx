@@ -24,19 +24,11 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
   }, [weapon, tables, s.stats, s.level, s.twoHanding, s.enemy, s.enemyOnAR, s.sort]);
 
   const r = weapon.requirements;
-  const hasDps = Object.keys(chains).length > 0;
   const note = weaponNotes[weapon.id];
   return (
     <div class="weapon-page">
       <a class="back" href="#/">← All weapons</a>
-      <div class="weapon-head">
-        <h2>{weapon.name}</h2>
-        <nav class="jump" aria-label="On this page">
-          <JumpLink to="infusions">Infusions</JumpLink>
-          {hasDps && <JumpLink to="dps">DPS</JumpLink>}
-          {hasDps && <JumpLink to="chains">Attack chains</JumpLink>}
-        </nav>
-      </div>
+      <h2>{weapon.name}</h2>
       {note && (
         <div class="weapon-note">
           <p>{note.summary}{note.wiki && <> <a href={note.wiki} target="_blank" rel="noopener noreferrer">More ↗</a></>}</p>
@@ -54,7 +46,7 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
         <div><dt>Max upgrade</dt><dd>+{weapon.maxUpgrade}</dd></div>
         <div><dt>Buffable</dt><dd>{weapon.buffable ? 'Yes' : 'No'}</dd></div>
       </dl>
-      {s.showBestStats && <BestStatsSection weapon={weapon} tables={tables} settings={s} onChange={onChange} />}
+      {s.bestStatsOpen.includes(weapon.id) && <BestStatsSection weapon={weapon} tables={tables} settings={s} onChange={onChange} />}
       <section id="infusions" class="page-section">
         <h3>Infusions</h3>
         <WeaponTable groups={groups} sort={s.sort} onSort={(sort) => onChange({ sort })} showType={false} singleWeapon attackLabel={attackLabel(s)} />
@@ -64,11 +56,3 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
   );
 }
 
-/** Scrolls to a section of the page (plain #anchors would clash with the #/ routes). */
-function JumpLink({ to, children }: { to: string; children: preact.ComponentChildren }) {
-  return (
-    <button type="button" class="jump-link" onClick={() => document.getElementById(to)?.scrollIntoView({ behavior: 'smooth' })}>
-      {children} ↓
-    </button>
-  );
-}
