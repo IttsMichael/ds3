@@ -5,6 +5,9 @@ import type {
   ReinforceEntry,
   AttackElementCorrectEntry,
   LookupTables,
+  AttackChain,
+  ChainName,
+  Enemy,
 } from './calc/types';
 
 // JSON imports — these are bundled by Vite at build time.
@@ -15,12 +18,21 @@ import ringsData from '../data/rings.json';
 import calcCorrectGraphData from '../data/calcCorrectGraph.json';
 import reinforceData from '../data/reinforceParamWeapon.json';
 import attackElementCorrectData from '../data/attackElementCorrect.json';
+import attackChainsData from '../data/attackChains.json';
+import enemiesData from '../data/enemies.json';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
 export const rings: Ring[] = ringsData as Ring[];
+
+/** Repeatable attack chains per base weapon id, for DPS. */
+export const attackChains = attackChainsData as unknown as Record<string, Partial<Record<ChainName, AttackChain>>>;
 
 export const lookupTables: LookupTables = {
   calcCorrectGraph: calcCorrectGraphData as unknown as Record<string, CalcCorrectGraphEntry>,
   reinforceParamWeapon: reinforceData as unknown as Record<string, ReinforceEntry>,
   attackElementCorrect: attackElementCorrectData as unknown as Record<string, AttackElementCorrectEntry>,
+  attackChains,
 };
+
+/** Bosses and enemies with their defense and absorption (NG). */
+export const enemies = enemiesData as Enemy[];

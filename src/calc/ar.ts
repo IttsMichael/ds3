@@ -37,8 +37,14 @@ export function floorDisplay(value: number): number {
 export interface ARResult {
   /** Total AR (sum of the floored per-type values). */
   total: number;
-  /** Per-damage-type AR breakdown. */
+  /** Per-damage-type AR breakdown, floored as the menu shows it. */
   perType: DamageValues;
+  /**
+   * Per-damage-type AR before flooring. Damage is computed from these: in game
+   * Long Sword +0 at 13/12 (menu AR 124, real 124.76) hits Iudex Gundyr for 52
+   * and 64 (1H R1, R2), which only the unrounded values give (see defense.test.ts).
+   */
+  exact: DamageValues;
 }
 
 /** Throws if the level or infusion is not valid for this weapon. */
@@ -106,13 +112,15 @@ export function calculateAR(
   if (!flags) throw new Error(`Missing AttackElementCorrect ${infusion.attackElementCorrectId}`);
 
   const perType: DamageValues = { physical: 0, magic: 0, fire: 0, lightning: 0, dark: 0 };
+  const exact: DamageValues = { ...perType };
 
   for (const dmgType of DAMAGE_TYPES) {
     const base = infusion.baseDamage[dmgType] * reinforce.atkRates[dmgType];
     if (base <= 0) continue;
 
     if (unmet.some((s) => flags[dmgType][s])) {
-      perType[dmgType] = floorDisplay(base * REQUIREMENT_PENALTY);
+      exact[dmgType] = base * REQUIREMENT_PENALTY;
+      perType[dmgType] = floorDisplay(exact[dmgType]);
       continue;
     }
 
@@ -125,11 +133,12 @@ export function calculateAR(
       if (!flags[dmgType][stat] || coeff <= 0) continue;
       bonus += (coeff * reinforce.scalingRates[stat]) / 100 * (calcCorrect(st[stat], graph) / 100);
     }
-    perType[dmgType] = floorDisplay(base * (1 + bonus));
+    exact[dmgType] = base * (1 + bonus);
+    perType[dmgType] = floorDisplay(exact[dmgType]);
   }
 
   const total = DAMAGE_TYPES.reduce((sum, t) => sum + perType[t], 0);
-  return { total, perType };
+  return { total, perType, exact };
 }
 
 /**

@@ -49,6 +49,8 @@ export interface Weapon {
   maxUpgrade: number;
   /** Paired weapons (fists, claws, twin weapons): two-handing gives no STR bonus. */
   paired: boolean;
+  /** Default physical damage type (0 standard, 1 slash, 2 strike, 3 thrust), from the weapon's type flags. */
+  physType: PhysType;
   /** Can take resins and weapon buff spells. */
   buffable: boolean;
   /** Can cast sorceries, miracles or pyromancies (has a spell buff). */
@@ -88,4 +90,48 @@ export interface LookupTables {
   calcCorrectGraph: Record<string, CalcCorrectGraphEntry>;
   reinforceParamWeapon: Record<string, ReinforceEntry>;
   attackElementCorrect: Record<string, AttackElementCorrectEntry>;
+  /** Attack chains per base weapon id, for DPS (data/attackChains.json). */
+  attackChains: Record<string, Partial<Record<ChainName, AttackChain>>>;
+}
+
+/** One attack of a chain (data/attackChains.json). */
+export interface AttackStep {
+  /** Frames (60 fps) from the start of the attack until the next one can start: best estimate. */
+  frames: number;
+  /** Earliest and latest possible value of `frames` (equal when exact). */
+  framesMin: number;
+  framesMax: number;
+  /** Motion values per hit, in percent: [physical, magic, fire, lightning, dark]. */
+  hits: number[][];
+}
+
+export type ChainName = 'oneHandR1' | 'oneHandR2' | 'twoHandR1' | 'twoHandR2' | 'dualL1';
+
+/** Why a chain's timing is not exact. */
+export type ChainUncertainty = 'weight' | 'loop' | 'hits';
+
+/** A chain of attacks; `loop` (step indices) is what repeats in sustained attacking. */
+export interface AttackChain {
+  twoHanded: boolean;
+  steps: AttackStep[];
+  loop: number[];
+  /** Other possible loops, when the follow-up order is not known for certain. */
+  altLoops: number[][];
+  uncertain: ChainUncertainty[];
+}
+
+/** Physical damage type of a hit: 0 standard, 1 slash, 2 strike, 3 thrust. */
+export type PhysType = 0 | 1 | 2 | 3;
+
+/** A target for DPS (data/enemies.json, or set by hand). */
+export interface Enemy {
+  name: string;
+  boss?: boolean;
+  /** Defense per damage type: [physical, magic, fire, lightning, dark]. */
+  defense: number[];
+  /**
+   * Damage taken multiplier (1 - absorption):
+   * [standard, slash, strike, thrust, magic, fire, lightning, dark].
+   */
+  multiplier: number[];
 }
