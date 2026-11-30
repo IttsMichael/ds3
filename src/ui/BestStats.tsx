@@ -55,7 +55,7 @@ function BuildForm({ build, onChange, children }: { build: BuildSettings; onChan
       <div class="fields">
         {children}
         <NumberField label="Soul level" value={build.soulLevel} min={1} max={802} onChange={(soulLevel) => set({ soulLevel })} />
-        <button type="button" class={`back-btn advanced-btn${advanced ? ' active' : ''}`} aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
+        <button type="button" class={`field-btn advanced-btn${advanced ? ' active' : ''}`} aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
           Advanced
         </button>
       </div>

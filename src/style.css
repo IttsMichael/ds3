@@ -810,12 +810,6 @@ td.name .type {
   gap: var(--space-3);
   margin-bottom: var(--space-4);
 }
-.build-form .fields {
-  align-items: center;
-}
-.build-form .back-btn {
-  margin: 0;
-}
 .class-field {
   width: auto;
   min-width: 190px;
@@ -851,7 +845,8 @@ td.name .type {
 /* control bar button with the same box as the stat fields */
 .field-btn {
   align-self: flex-end;
-  height: calc(var(--control-h) + var(--space-2) - 7px);
+  /* a field's visible border starts at the middle of its legend (line-height 1) */
+  height: calc(var(--control-h) + var(--space-2) - var(--size-small) / 2);
   padding: 0 var(--space-4);
   border: 1px solid var(--accent-line);
   border-radius: var(--radius);
@@ -861,7 +856,8 @@ td.name .type {
   white-space: nowrap;
   cursor: pointer;
 }
-.field-btn:hover {
+.field-btn:hover,
+.field-btn.active {
   border-color: var(--accent);
   background: var(--button-hover-bg);
 }
