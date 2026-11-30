@@ -1,17 +1,19 @@
 import { describe, it, expect } from 'vitest';
 import { weapons, lookupTables } from '../data';
+import { TYPICAL_ENEMY } from '../calc/defense';
 import {
   buildRows,
   filterRows,
   groupRows,
   nextSort,
+  bestByForSort,
   sortRows,
   weaponTypes,
   INFUSION_ORDER,
   type Filters,
 } from './tableModel';
 
-const settings = { stats: { str: 10, dex: 10, int: 10, fth: 10, lck: 10 }, level: 10, twoHanding: false };
+const settings = { stats: { str: 10, dex: 10, int: 10, fth: 10, lck: 10 }, level: 10, twoHanding: false, enemy: TYPICAL_ENEMY, enemyOnAR: false };
 const rows = buildRows(weapons, settings, lookupTables);
 const allFilters = (): Filters => ({
   groups: new Set(weaponTypes(weapons)),
@@ -78,6 +80,20 @@ describe('filterRows', () => {
     expect(best.ar.total).toBe(Math.max(...ls.map((r) => r.ar.total)));
   });
 
+  it('best only by DPS keeps the infusion with the highest DPS', () => {
+    const out = filterRows(rows, { ...allFilters(), bestOnly: true, bestBy: 'dps' });
+    const ls = rows.filter((r) => r.weapon.name === 'Long Sword');
+    const best = out.find((r) => r.weapon.name === 'Long Sword')!;
+    expect(best.dps!.dps).toBe(Math.max(...ls.map((r) => r.dps!.dps)));
+  });
+
+  it('best infusion follows the sort: DPS only when sorting by DPS', () => {
+    expect(bestByForSort({ key: 'dps', dir: 'desc' })).toBe('dps');
+    expect(bestByForSort({ key: 'dps', dir: 'asc' })).toBe('dps');
+    expect(bestByForSort({ key: 'ar.total', dir: 'desc' })).toBe('ar');
+    expect(bestByForSort(null)).toBe('ar');
+  });
+
   it('search matches every word in name and infusion', () => {
     const out = filterRows(rows, { ...allFilters(), search: 'sharp uchi' });
     expect(out.map((r) => `${r.weapon.name} ${r.infusion}`)).toEqual(['Uchigatana Sharp']);
@@ -89,7 +105,7 @@ describe('sorting', () => {
     expect(nextSort(null, 'ar.total')).toEqual({ key: 'ar.total', dir: 'desc' });
     expect(nextSort(null, 'name')).toEqual({ key: 'name', dir: 'asc' });
     expect(nextSort({ key: 'ar.total', dir: 'desc' }, 'ar.total')).toEqual({ key: 'ar.total', dir: 'asc' });
-    expect(nextSort({ key: 'ar.total', dir: 'desc' }, 'weight')).toEqual({ key: 'weight', dir: 'asc' });
+    expect(nextSort({ key: 'ar.total', dir: 'desc' }, 'req.str')).toEqual({ key: 'req.str', dir: 'asc' });
   });
 
   it('sorts numbers both ways and puts missing values last', () => {

@@ -1,8 +1,8 @@
 import { useMemo } from 'preact/hooks';
 import type { LookupTables, Weapon } from '../calc/types';
-import { buildRows, filterRows, groupRows, sortRows } from './tableModel';
+import { bestByForSort, buildRows, filterRows, groupRows, sortRows } from './tableModel';
 import type { Settings } from './settings';
-import { WeaponTable } from './WeaponTable';
+import { WeaponTable, attackLabel } from './WeaponTable';
 
 interface CalculatorPageProps {
   weapons: Weapon[];
@@ -13,10 +13,10 @@ interface CalculatorPageProps {
 }
 
 export function CalculatorPage({ weapons, tables, settings: s, allGroups, onChange }: CalculatorPageProps) {
-  // Heavy part (AR for every weapon × infusion) only reruns when stats, level or grip change.
+  // Heavy part (AR and DPS for every weapon × infusion) only reruns when stats, level, grip or enemy change.
   const rows = useMemo(
-    () => buildRows(weapons, { stats: s.stats, level: s.level, twoHanding: s.twoHanding }, tables),
-    [weapons, tables, s.stats, s.level, s.twoHanding],
+    () => buildRows(weapons, { stats: s.stats, level: s.level, twoHanding: s.twoHanding, enemy: s.enemy, enemyOnAR: s.enemyOnAR }, tables),
+    [weapons, tables, s.stats, s.level, s.twoHanding, s.enemy, s.enemyOnAR],
   );
 
   const groups = useMemo(() => {
@@ -26,6 +26,7 @@ export function CalculatorPage({ weapons, tables, settings: s, allGroups, onChan
       effectiveOnly: s.effectiveOnly,
       buffableOnly: s.buffableOnly,
       bestOnly: s.bestOnly,
+      bestBy: bestByForSort(s.sort),
       search: s.search,
     });
     return groupRows(sortRows(filtered, s.sort), s.showGroups);
@@ -47,7 +48,7 @@ export function CalculatorPage({ weapons, tables, settings: s, allGroups, onChan
         <span class="dim">{count} {count === 1 ? 'row' : 'rows'}</span>
       </div>
       {count > 0 ? (
-        <WeaponTable groups={groups} sort={s.sort} onSort={(sort) => onChange({ sort })} showType={!s.showGroups} resetKey={resetKey} />
+        <WeaponTable groups={groups} sort={s.sort} onSort={(sort) => onChange({ sort })} showType={!s.showGroups} resetKey={resetKey} attackLabel={attackLabel(s)} />
       ) : (
         <p class="empty">No weapons match these filters.</p>
       )}

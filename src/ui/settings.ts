@@ -1,4 +1,5 @@
-import type { Stats } from '../calc/types';
+import type { Enemy, Stats } from '../calc/types';
+import { TYPICAL_ENEMY } from '../calc/defense';
 import type { Sort } from './tableModel';
 import { INFUSION_ORDER } from './tableModel';
 
@@ -15,6 +16,10 @@ export interface Settings {
   infusions: string[];
   search: string;
   sort: Sort | null;
+  /** Target for DPS. */
+  enemy: Enemy;
+  /** Also show attack power as damage against the enemy. */
+  enemyOnAR: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -29,6 +34,8 @@ export const DEFAULT_SETTINGS: Settings = {
   infusions: [...INFUSION_ORDER],
   search: '',
   sort: { key: 'ar.total', dir: 'desc' },
+  enemy: TYPICAL_ENEMY,
+  enemyOnAR: false,
 };
 
 const KEY = 'ds3-toolkit.calculator.v1';
@@ -39,7 +46,8 @@ export function loadSettings(): Settings {
     const raw = localStorage.getItem(KEY);
     if (!raw) return DEFAULT_SETTINGS;
     const saved = JSON.parse(raw) as Partial<Settings>;
-    return { ...DEFAULT_SETTINGS, ...saved, stats: { ...DEFAULT_SETTINGS.stats, ...saved.stats } };
+    const enemy = isEnemy(saved.enemy) ? saved.enemy : DEFAULT_SETTINGS.enemy;
+    return { ...DEFAULT_SETTINGS, ...saved, stats: { ...DEFAULT_SETTINGS.stats, ...saved.stats }, enemy };
   } catch {
     return DEFAULT_SETTINGS;
   }
@@ -51,4 +59,11 @@ export function saveSettings(s: Settings): void {
   } catch {
     // storage blocked (private mode etc.): settings just are not remembered
   }
+}
+
+/** Saved data may be old or edited by hand: check the enemy's shape. */
+function isEnemy(e: unknown): e is Enemy {
+  const x = e as Enemy | undefined;
+  const numbers = (a: unknown, n: number) => Array.isArray(a) && a.length === n && a.every((v) => Number.isFinite(v));
+  return !!x && typeof x.name === 'string' && numbers(x.defense, 5) && numbers(x.multiplier, 8);
 }

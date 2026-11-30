@@ -5,7 +5,11 @@ export type Route =
   | { page: 'weapon'; slug: string }
   | { page: 'rings' }
   | { page: 'ring'; slug: string }
-  | { page: 'credits' };
+  | { page: 'credits' }
+  | { page: 'dps-info' };
+
+/** Rings pages are hidden for now (code kept): their routes fall back to the weapon list. */
+const RINGS_ENABLED = false;
 
 function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '');
@@ -13,9 +17,10 @@ function parseHash(hash: string): Route {
 
   const parts = path.split('/');
   if (parts[0] === 'weapon' && parts[1]) return { page: 'weapon', slug: parts[1] };
-  if (parts[0] === 'rings' && !parts[1]) return { page: 'rings' };
-  if (parts[0] === 'ring' && parts[1]) return { page: 'ring', slug: parts[1] };
+  if (RINGS_ENABLED && parts[0] === 'rings' && !parts[1]) return { page: 'rings' };
+  if (RINGS_ENABLED && parts[0] === 'ring' && parts[1]) return { page: 'ring', slug: parts[1] };
   if (parts[0] === 'credits') return { page: 'credits' };
+  if (parts[0] === 'dps-info') return { page: 'dps-info' };
 
   return { page: 'home' };
 }

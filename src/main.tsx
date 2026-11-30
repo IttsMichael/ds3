@@ -7,13 +7,15 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import './style.css';
-import { weapons, rings, lookupTables } from './data';
+import { weapons, rings, lookupTables, attackChains, enemies } from './data';
 import { useRoute } from './ui/Router';
 import { Sidebar } from './ui/Sidebar';
 import { ControlBar } from './ui/ControlBar';
 import { CreditsPage } from './ui/CreditsPage';
 import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
+import { DpsInfoPage } from './ui/DpsInfoPage';
+import { ScrollHint } from './ui/ScrollHint';
 import { loadSettings, saveSettings, type Settings } from './ui/settings';
 import { weaponTypes } from './ui/tableModel';
 
@@ -34,7 +36,6 @@ function App() {
         <h1><a href="#/">DS3 Toolkit</a></h1>
         <nav>
           <a href="#/" class={calcPage ? 'current' : undefined}>Weapons</a>
-          <a href="#/rings" class={route.page === 'rings' || route.page === 'ring' ? 'current' : undefined}>Rings</a>
           <a href="#/credits" class={route.page === 'credits' ? 'current' : undefined}>Credits</a>
         </nav>
       </header>
@@ -43,19 +44,20 @@ function App() {
         {route.page === 'home' && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} />}
         {calcPage && (
           <div class="content">
-            <ControlBar settings={settings} onChange={update} compact={route.page === 'weapon'} />
+            <ControlBar settings={settings} onChange={update} compact={route.page === 'weapon'} enemies={enemies} />
             {route.page === 'home' && (
               <CalculatorPage weapons={weapons} tables={lookupTables} settings={settings} allGroups={ALL_GROUPS} onChange={update} />
             )}
             {route.page === 'weapon' &&
               (weapon ? (
-                <WeaponPage weapon={weapon} tables={lookupTables} settings={settings} onChange={update} />
+                <WeaponPage weapon={weapon} tables={lookupTables} chains={attackChains[weapon.id] ?? {}} settings={settings} onChange={update} />
               ) : (
                 <p class="empty">Weapon not found.</p>
               ))}
           </div>
         )}
         {route.page === 'credits' && <CreditsPage />}
+        {route.page === 'dps-info' && <DpsInfoPage />}
         {route.page === 'rings' && (
           <div class="ring-list">
             <h2>Rings</h2>
@@ -95,6 +97,7 @@ function App() {
           );
         })()}
       </main>
+      <ScrollHint />
     </div>
   );
 }

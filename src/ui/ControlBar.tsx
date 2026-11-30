@@ -1,4 +1,6 @@
-import type { Stats } from '../calc/types';
+import { useState } from 'preact/hooks';
+import type { Enemy, Stats } from '../calc/types';
+import { EnemyPicker, enemySummary } from './EnemyPicker';
 import type { Settings } from './settings';
 
 interface ControlBarProps {
@@ -6,6 +8,8 @@ interface ControlBarProps {
   onChange: (patch: Partial<Settings>) => void;
   /** Weapon page: only stats, upgrade and grip (list filters do not apply). */
   compact?: boolean;
+  /** Bosses and enemies for the enemy picker. */
+  enemies: Enemy[];
 }
 
 const STATS: { key: keyof Stats; label: string }[] = [
@@ -22,7 +26,7 @@ const TOGGLES: { key: Toggle; label: string; hint: string }[] = [
   { key: 'twoHanding', label: 'Two-handed', hint: 'STR × 1.5 (not for paired weapons, fists, claws)' },
   { key: 'effectiveOnly', label: 'Requirements met', hint: 'Hide weapons you cannot wield properly' },
   { key: 'buffableOnly', label: 'Buffable only', hint: 'Can take resins and buff spells' },
-  { key: 'bestOnly', label: 'Best infusion only', hint: 'One row per weapon: highest total AR' },
+  { key: 'bestOnly', label: 'Best infusion only', hint: 'One row per weapon: highest DPS when sorted by DPS, otherwise highest total AR' },
   { key: 'showGroups', label: 'Group by class', hint: 'Sort inside each weapon class' },
 ];
 
@@ -31,7 +35,8 @@ function clampStat(value: number): number {
 }
 
 /** Stats, upgrade level and main toggles, above the table. */
-export function ControlBar({ settings, onChange, compact = false }: ControlBarProps) {
+export function ControlBar({ settings, onChange, compact = false, enemies }: ControlBarProps) {
+  const [picking, setPicking] = useState(false);
   return (
     <div class="control-bar">
       <div class="fields">
@@ -72,6 +77,29 @@ export function ControlBar({ settings, onChange, compact = false }: ControlBarPr
             ))}
           </select>
         </fieldset>
+        <fieldset class="field enemy-field" title="Target for DPS (and attack power, if ticked): click to choose an enemy or set values">
+          <legend>Enemy</legend>
+          <button type="button" onClick={() => setPicking(true)}>
+            <span class="enemy-name">{settings.enemy.name}</span>
+            <span class="dim">{enemySummary(settings.enemy)}</span>
+          </button>
+        </fieldset>
+        <label class="enemy-ar" title="Attack power columns show the damage of one hit (100% motion value) against the enemy instead of the menu AR">
+          <input
+            type="checkbox"
+            checked={settings.enemyOnAR}
+            onChange={(e) => onChange({ enemyOnAR: (e.target as HTMLInputElement).checked })}
+          />
+          Affect attack power
+        </label>
+        {picking && (
+          <EnemyPicker
+            enemies={enemies}
+            current={settings.enemy}
+            onPick={(enemy) => onChange({ enemy })}
+            onClose={() => setPicking(false)}
+          />
+        )}
       </div>
       <div class="toggles">
         {(compact ? TOGGLES.slice(0, 1) : TOGGLES).map(({ key, label, hint }) => (

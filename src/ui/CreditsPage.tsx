@@ -15,6 +15,12 @@ export function CreditsPage() {
         Fonts: Inter (Rasmus Andersson) and Cinzel (Natanael Gama), both under the{' '}
         <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.
       </p>
+      <p>
+        DPS method, defense formula, main boss list, game archive and animation reading: ported from{' '}
+        <a href="https://github.com/heyobi/ds3-frame-dps">heyobi/ds3-frame-dps</a> (MIT license). Animation event names:{' '}
+        <a href="https://github.com/Meowmaritus/DSAnimStudio">DSAnimStudio</a> TAE template. Param layouts and enemy
+        names: <a href="https://github.com/soulsmods/Paramdex">soulsmods/Paramdex</a>.
+      </p>
       <table class="credits-table">
         <thead>
           <tr>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ScalingStat } from '../calc/types';
 import { Icon, type IconName } from '../icons';
-import { pluralType } from './labels';
+import { CHAIN_LABELS, pluralType } from './labels';
 import { nextSort, type Group, type Row, type Sort, type SortKey } from './tableModel';
 
 interface Column {
@@ -19,6 +19,20 @@ interface Column {
 /** Empty values show a dash (en dash), as a visible "none". */
 const DASH = <span class="none" aria-label="none">–</span>;
 const blank = (v: number | null | undefined) => (v ? v : DASH);
+
+/** Best DPS, ~ for estimates; links to the explanation. */
+function dpsCell(r: Row) {
+  const d = r.dps;
+  if (!d) return DASH;
+  const value = Math.round(d.dps);
+  const range = d.exact ? '' : ` (between ${Math.round(d.dpsMin)} and ${Math.round(d.dpsMax)})`;
+  return (
+    <a href="#/dps-info" title={`${CHAIN_LABELS[d.chain]}${range}. How DPS is calculated`}>
+      {!d.exact && <span class="approx">~</span>}
+      {value}
+    </a>
+  );
+}
 
 const req = (stat: 'str' | 'dex' | 'int' | 'fth', label: string): Column => ({
   key: `req.${stat}`,
@@ -79,7 +93,7 @@ const ALL_COLUMN_GROUPS: ColumnGroup[] = [
     label: '',
     columns: [
       { key: 'spellBuff', label: 'Buff', title: 'Spell buff (catalysts)', cls: 'num', cell: (r) => r.spellBuff ?? DASH, detail: true },
-      { key: 'weight', label: 'Wt', title: 'Weight', cls: 'num dim', cell: (r) => r.weapon.weight.toFixed(1) },
+      { key: 'dps', label: 'DPS', title: 'Highest sustained DPS against the chosen enemy (~ = estimate)', cls: 'num dps', cell: dpsCell },
     ],
   },
 ];
@@ -110,6 +124,8 @@ interface WeaponTableProps {
   singleWeapon?: boolean;
   /** Changes when sort or filters change: rendering restarts at the top. */
   resetKey?: string;
+  /** Heading of the attack power columns (they show damage when the enemy applies to them). */
+  attackLabel?: string;
 }
 
 /**
@@ -147,14 +163,17 @@ function TableRow({ r, singleWeapon, showType, cols }: { r: Row; singleWeapon: b
     <tr>
       <td class="name">
         {singleWeapon ? (
-          r.infusion === 'Normal' ? 'Uninfused' : r.infusion
-        ) : (
           <>
-            <a href={`#/weapon/${r.weapon.slug}`}>{r.weapon.name}</a>
-            {r.infusion !== 'Normal' && <span class="infusion">{r.infusion}</span>}
+            {r.infusion === 'Normal' ? 'Uninfused' : r.infusion}
+            <span class="level">+{r.level}</span>
           </>
+        ) : (
+          <a href={`#/weapon/${r.weapon.slug}`}>
+            {r.weapon.name}
+            {r.infusion !== 'Normal' && <span class="infusion">{r.infusion}</span>}
+            <span class="level">+{r.level}</span>
+          </a>
         )}
-        <span class="level">+{r.level}</span>
         {showType && <span class="type">{r.weapon.weaponType}</span>}
       </td>
       {cols.columns.map((c) => (
@@ -164,7 +183,12 @@ function TableRow({ r, singleWeapon, showType, cols }: { r: Row; singleWeapon: b
   );
 }
 
-export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = false, resetKey = '' }: WeaponTableProps) {
+/** Heading of the attack power group: menu AR, or damage against the chosen enemy. */
+export function attackLabel(s: { enemyOnAR: boolean }): string {
+  return s.enemyOnAR ? 'Damage per hit vs enemy' : 'Attack power';
+}
+
+export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = false, resetKey = '', attackLabel = 'Attack power' }: WeaponTableProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
   const [limit, setLimit] = useState(BATCH);
@@ -214,7 +238,7 @@ export function WeaponTable({ groups, sort, onSort, showType, singleWeapon = fal
             </SortHeader>
             {cols.groups.map((g, i) => (
               <th key={i} colSpan={g.columns.length} class="col-group gstart">
-                {g.label && <span>{g.label}</span>}
+                {g.label && <span>{g.label === 'Attack power' ? attackLabel : g.label}</span>}
               </th>
             ))}
           </tr>

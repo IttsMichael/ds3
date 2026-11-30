@@ -1,5 +1,6 @@
 import type {
   DamageType,
+  Enemy,
   LookupTables,
   ScalingStat,
   Stats,
@@ -17,6 +18,8 @@ import {
 } from '../calc/ar';
 import { calculateSpellBuff } from '../calc/spellBuff';
 import { calculateStatus } from '../calc/status';
+import { bestDps, type BestDps } from '../calc/dps';
+import { damageAgainst } from '../calc/defense';
 import { scalingGrade, scalingValue, type Grade } from '../calc/grade';
 
 /** Pure table logic for the weapon calculator: rows, filters, sorting, groups. */
@@ -33,6 +36,10 @@ export interface CalcSettings {
   /** Global upgrade level 0-10; +5 weapons use half (levelForWeapon). */
   level: number;
   twoHanding: boolean;
+  /** Target for DPS. */
+  enemy: Enemy;
+  /** Attack power as damage of one hit against the enemy instead of menu AR. */
+  enemyOnAR: boolean;
 }
 
 export interface Row {
@@ -43,6 +50,8 @@ export interface Row {
   ar: ARResult;
   status: StatusValues;
   spellBuff: number | null;
+  /** Highest sustained DPS of any attack chain; null without chains. */
+  dps: BestDps | null;
   /** Scaling per stat; zero/null when the stat affects nothing on this weapon. */
   scaling: Record<ScalingStat, { value: number; grade: Grade | null }>;
   /** Requirement stats not met with the current stats and grip. */
@@ -74,9 +83,12 @@ export function buildRows(weapons: Weapon[], s: CalcSettings, tables: LookupTabl
         weapon,
         infusion,
         level,
-        ar: calculateAR(weapon, infusion, s.stats, level, s.twoHanding, tables),
+        ar: s.enemyOnAR
+          ? damageAgainst(calculateAR(weapon, infusion, s.stats, level, s.twoHanding, tables), weapon.physType, s.enemy)
+          : calculateAR(weapon, infusion, s.stats, level, s.twoHanding, tables),
         status,
         spellBuff: calculateSpellBuff(weapon, infusion, stats, level, tables),
+        dps: bestDps(weapon, infusion, s.stats, level, tables, s.enemy),
         scaling,
         unmet,
       });
@@ -107,9 +119,15 @@ export interface Filters {
   infusions: Set<string>;
   effectiveOnly: boolean;
   buffableOnly: boolean;
-  /** Keep only the infusion with the highest total AR per weapon. */
+  /** Keep only the best infusion per weapon: highest total AR, or highest DPS with `bestBy: 'dps'`. */
   bestOnly: boolean;
+  bestBy?: 'ar' | 'dps';
   search: string;
+}
+
+/** "Best infusion" follows the sort: highest DPS when sorting by DPS, otherwise highest total AR. */
+export function bestByForSort(sort: Sort | null): 'ar' | 'dps' {
+  return sort?.key === 'dps' ? 'dps' : 'ar';
 }
 
 export function filterRows(rows: Row[], f: Filters): Row[] {
@@ -127,10 +145,11 @@ export function filterRows(rows: Row[], f: Filters): Row[] {
   });
   if (!f.bestOnly) return kept;
 
+  const value = f.bestBy === 'dps' ? (r: Row) => r.dps?.dps ?? -1 : (r: Row) => r.ar.total;
   const best = new Map<number, Row>();
   for (const r of kept) {
     const cur = best.get(r.weapon.id);
-    if (!cur || r.ar.total > cur.ar.total) best.set(r.weapon.id, r);
+    if (!cur || value(r) > value(cur)) best.set(r.weapon.id, r);
   }
   return kept.filter((r) => best.get(r.weapon.id) === r);
 }
@@ -143,7 +162,7 @@ export type SortKey =
   | 'ar.total'
   | StatusType
   | 'spellBuff'
-  | 'weight';
+  | 'dps';
 
 export type SortDir = 'asc' | 'desc';
 
@@ -154,7 +173,7 @@ export interface Sort {
 
 /** Direction of the first click: names and costs low first, everything else high first. */
 export function defaultDir(key: SortKey): SortDir {
-  return key === 'name' || key.startsWith('req.') || key === 'weight' ? 'asc' : 'desc';
+  return key === 'name' || key.startsWith('req.') ? 'asc' : 'desc';
 }
 
 /** Click on a header: new column starts with its default, same column flips. */
@@ -166,7 +185,7 @@ export function nextSort(current: Sort | null, key: SortKey): Sort {
 /** Sort value; null means "no value" (always sorted last). */
 export function sortValue(r: Row, key: SortKey): number | string | null {
   if (key === 'name') return `${r.weapon.name} ${INFUSION_ORDER.indexOf(r.infusion)}`;
-  if (key === 'weight') return r.weapon.weight;
+  if (key === 'dps') return r.dps?.dps ?? null;
   if (key === 'spellBuff') return r.spellBuff;
   if (key === 'ar.total') return r.ar.total;
   if (key === 'bleed' || key === 'poison' || key === 'frost') return r.status[key] ?? null;

@@ -237,6 +237,113 @@ input[type='checkbox']:indeterminate {
   background: transparent;
 }
 
+/* enemy (DPS target): a field that opens the picker */
+.enemy-field {
+  width: auto;
+  min-width: 180px;
+  max-width: 260px;
+  cursor: pointer;
+}
+.enemy-field button {
+  all: unset;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  height: calc(var(--control-h) - var(--space-2));
+  padding: 0 var(--space-1);
+  cursor: pointer;
+}
+.enemy-field .enemy-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.enemy-field .dim {
+  font-size: var(--size-small);
+  white-space: nowrap;
+}
+
+.enemy-ar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+/* ---------- Enemy picker (modal) ---------- */
+.enemy-picker {
+  width: min(640px, calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100vh - 2 * var(--space-5));
+  margin: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-solid);
+  color: var(--text);
+}
+.enemy-picker::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.enemy-picker h2 {
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+}
+.enemy-picker h3 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--size-name);
+  font-weight: var(--weight-bold);
+  color: var(--accent);
+}
+.enemy-picker > p {
+  margin: var(--space-2) 0 var(--space-3);
+}
+.picker-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.back-btn.active {
+  border-color: var(--accent);
+  background: var(--button-hover-bg);
+}
+.picker-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-top: var(--space-2);
+}
+.picker-list button {
+  all: unset;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.picker-list button:hover,
+.picker-list button:focus-visible {
+  background: var(--row-hover);
+}
+.picker-list .dim {
+  font-size: var(--size-small);
+  white-space: nowrap;
+}
+.picker-advanced .fields {
+  margin-bottom: var(--space-3);
+}
+.picker-advanced p {
+  margin-bottom: var(--space-2);
+}
+
 /* ---------- Shell ---------- */
 .app {
   max-width: var(--page-max);
@@ -416,7 +523,7 @@ col.name {
   width: var(--name-w);
 }
 col.total,
-col.dim {
+col.dps {
   width: var(--col-w-wide);
 }
 /* long names wrap instead of widening the column */
@@ -493,6 +600,16 @@ td .none {
   color: var(--text-dim);
 }
 
+/* DPS: clickable (opens the explanation); the ~ sits left of the number so numbers stay aligned */
+td.dps a {
+  position: relative;
+  text-decoration: underline;
+}
+td.dps .approx {
+  position: absolute;
+  right: 100%;
+}
+
 /* weapon name column */
 .weapon-table .name {
   position: sticky;
@@ -560,6 +677,77 @@ td.name .type {
   font-size: var(--size-heading);
   font-weight: var(--weight-bold);
 }
+.weapon-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.jump-link {
+  all: unset;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-size: var(--size-name);
+  cursor: pointer;
+}
+.jump-link:hover,
+.jump-link:focus-visible {
+  border-color: var(--accent);
+  background: var(--button-hover-bg);
+}
+/* each part of the weapon page: heading with a line above, space between */
+.page-section {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--space-4);
+}
+.page-section h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+}
+.page-section h4 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--size-name);
+  font-weight: var(--weight-bold);
+  color: var(--accent);
+}
+.dps-tables {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4) var(--space-5);
+}
+.dps-tables > div {
+  scroll-margin-top: var(--space-4);
+}
+
+/* "More below" hint at the bottom of the window */
+.scroll-hint {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-4);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--bg-solid);
+  color: var(--accent);
+  font-size: var(--size-name);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.5);
+  cursor: pointer;
+}
+.scroll-hint:hover {
+  background: var(--button-hover-bg);
+}
 .facts {
   display: flex;
   flex-wrap: wrap;
@@ -570,6 +758,61 @@ td.name .type {
 .ring-page dt {
   font-size: var(--size-small);
   color: var(--text-dim);
+}
+
+/* ---------- DPS (weapon page) ---------- */
+.dps .note {
+  max-width: 72ch;
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--text-dim);
+}
+.ring-table.dps-table {
+  width: auto;
+  margin-bottom: var(--space-4);
+}
+.dps-table td:not(.name),
+.dps-table th:not(.name) {
+  text-align: center;
+}
+.dps h3 .info-link {
+  margin-left: var(--space-2);
+  font-size: var(--size-small);
+  font-weight: normal;
+  color: var(--accent);
+  text-decoration: underline;
+}
+.dps-table td.best {
+  color: var(--accent);
+  font-weight: var(--weight-bold);
+}
+
+/* ---------- DPS info ---------- */
+.info-page {
+  max-width: 72ch;
+}
+.info-page h2 {
+  margin: var(--space-3) 0 var(--space-3);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+}
+.info-page h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--size-group);
+  font-weight: var(--weight-bold);
+  color: var(--accent);
+}
+.info-page p,
+.info-page li {
+  margin-bottom: var(--space-2);
+}
+.info-page ul {
+  padding-left: var(--space-4);
+}
+.info-page li {
+  list-style: disc;
+}
+.info-page table {
+  margin-bottom: var(--space-2);
 }
 
 /* ---------- Credits and rings ---------- */
