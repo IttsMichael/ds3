@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Knight",
+    "soulLevel": 9,
+    "stats": {
+      "str": 13,
+      "dex": 12,
+      "int": 9,
+      "fth": 9,
+      "lck": 7
+    }
+  },
+  {
+    "name": "Mercenary",
+    "soulLevel": 8,
+    "stats": {
+      "str": 10,
+      "dex": 16,
+      "int": 10,
+      "fth": 8,
+      "lck": 9
+    }
+  },
+  {
+    "name": "Warrior",
+    "soulLevel": 7,
+    "stats": {
+      "str": 16,
+      "dex": 9,
+      "int": 8,
+      "fth": 9,
+      "lck": 11
+    }
+  },
+  {
+    "name": "Herald",
+    "soulLevel": 9,
+    "stats": {
+      "str": 12,
+      "dex": 11,
+      "int": 8,
+      "fth": 13,
+      "lck": 11
+    }
+  },
+  {
+    "name": "Thief",
+    "soulLevel": 5,
+    "stats": {
+      "str": 9,
+      "dex": 13,
+      "int": 10,
+      "fth": 8,
+      "lck": 14
+    }
+  },
+  {
+    "name": "Assassin",
+    "soulLevel": 10,
+    "stats": {
+      "str": 10,
+      "dex": 14,
+      "int": 11,
+      "fth": 9,
+      "lck": 10
+    }
+  },
+  {
+    "name": "Sorcerer",
+    "soulLevel": 6,
+    "stats": {
+      "str": 7,
+      "dex": 12,
+      "int": 16,
+      "fth": 7,
+      "lck": 12
+    }
+  },
+  {
+    "name": "Pyromancer",
+    "soulLevel": 8,
+    "stats": {
+      "str": 12,
+      "dex": 9,
+      "int": 14,
+      "fth": 14,
+      "lck": 7
+    }
+  },
+  {
+    "name": "Cleric",
+    "soulLevel": 7,
+    "stats": {
+      "str": 12,
+      "dex": 8,
+      "int": 7,
+      "fth": 16,
+      "lck": 13
+    }
+  },
+  {
+    "name": "Deprived",
+    "soulLevel": 1,
+    "stats": {
+      "str": 10,
+      "dex": 10,
+      "int": 10,
+      "fth": 10,
+      "lck": 10
+    }
+  }
+]

@@ -21,6 +21,8 @@ import attackElementCorrectData from '../data/attackElementCorrect.json';
 import attackChainsData from '../data/attackChains.json';
 import enemiesData from '../data/enemies.json';
 import weaponNotesData from '../data/weaponNotes.json';
+import classesData from '../data/classes.json';
+import type { StartingClass } from './calc/bestStats';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
 export const rings: Ring[] = ringsData as Ring[];
@@ -42,3 +44,6 @@ export interface WeaponNote { summary: string; location: string; skill?: string;
 
 /** Hand-written notes per weapon id. */
 export const weaponNotes = weaponNotesData as unknown as Record<string, WeaponNote>;
+
+/** Starting classes from CharaInitParam (Knight … Deprived). */
+export const classes = classesData as StartingClass[];

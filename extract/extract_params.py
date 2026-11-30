@@ -53,6 +53,7 @@ TABLES_TO_EXTRACT = [
     "BehaviorParam_PC",
     "AtkParam_Pc",
     "NpcParam",
+    "CharaInitParam",
 ]
 
 # Mapping from BND4 file basename to Paramdex XML def name
@@ -66,6 +67,7 @@ PARAM_TYPE_MAP = {
     "BehaviorParam_PC": "BEHAVIOR_PARAM_ST",
     "AtkParam_Pc": "ATK_PARAM_ST",
     "NpcParam": "NPC_PARAM_ST",
+    "CharaInitParam": "CHARACTER_INIT_PARAM",
 }
 
 

@@ -1,4 +1,5 @@
-import { useMemo } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
+import { BestStatsDialog } from './BestStats';
 import type { LookupTables, Weapon } from '../calc/types';
 import { bestByForSort, buildRows, filterRows, groupRows, sortRows } from './tableModel';
 import type { Settings } from './settings';
@@ -35,6 +36,7 @@ export function CalculatorPage({ weapons, tables, settings: s, allGroups, onChan
   const count = groups.reduce((n, g) => n + g.rows.length, 0);
   const resetKey = JSON.stringify([s.sort, s.groups, s.infusions, s.effectiveOnly, s.buffableOnly, s.bestOnly, s.search, s.showGroups]);
 
+  const [bestOpen, setBestOpen] = useState(false);
   return (
     <div class="calculator">
       <div class="toolbar">
@@ -46,6 +48,10 @@ export function CalculatorPage({ weapons, tables, settings: s, allGroups, onChan
           onInput={(e) => onChange({ search: (e.target as HTMLInputElement).value })}
         />
         <span class="dim">{count} {count === 1 ? 'row' : 'rows'}</span>
+        <button type="button" class="back-btn" onClick={() => setBestOpen(true)} title="Best stat split for one weapon at a soul level">
+          Best stats…
+        </button>
+        {bestOpen && <BestStatsDialog weapons={weapons} tables={tables} settings={s} onChange={onChange} onClose={() => setBestOpen(false)} />}
       </div>
       {count > 0 ? (
         <WeaponTable groups={groups} sort={s.sort} onSort={(sort) => onChange({ sort })} showType={!s.showGroups} resetKey={resetKey} attackLabel={attackLabel(s)} />

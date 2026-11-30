@@ -2,6 +2,7 @@ import { useMemo } from 'preact/hooks';
 import type { AttackChain, ChainName, Weapon, LookupTables } from '../calc/types';
 import { weaponNotes } from '../data';
 import { DpsSection } from './DpsSection';
+import { BestStatsSection } from './BestStats';
 import { buildRows, groupRows, sortRows } from './tableModel';
 import type { Settings } from './settings';
 import { WeaponTable, attackLabel } from './WeaponTable';
@@ -31,6 +32,14 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
       <div class="weapon-head">
         <h2>{weapon.name}</h2>
         <nav class="jump" aria-label="On this page">
+          <button
+            type="button"
+            class={`jump-link${s.showBestStats ? ' active' : ''}`}
+            aria-expanded={s.showBestStats}
+            onClick={() => onChange({ showBestStats: !s.showBestStats })}
+          >
+            Best stats
+          </button>
           <JumpLink to="infusions">Infusions</JumpLink>
           {hasDps && <JumpLink to="dps">DPS</JumpLink>}
           {hasDps && <JumpLink to="chains">Attack chains</JumpLink>}
@@ -53,6 +62,7 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
         <div><dt>Max upgrade</dt><dd>+{weapon.maxUpgrade}</dd></div>
         <div><dt>Buffable</dt><dd>{weapon.buffable ? 'Yes' : 'No'}</dd></div>
       </dl>
+      {s.showBestStats && <BestStatsSection weapon={weapon} tables={tables} settings={s} onChange={onChange} />}
       <section id="infusions" class="page-section">
         <h3>Infusions</h3>
         <WeaponTable groups={groups} sort={s.sort} onSort={(sort) => onChange({ sort })} showType={false} singleWeapon attackLabel={attackLabel(s)} />

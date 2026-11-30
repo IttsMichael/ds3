@@ -9,6 +9,7 @@ name files, and produces:
   - data/calcCorrectGraph.json
   - data/reinforceParamWeapon.json
   - data/attackElementCorrect.json
+  - data/classes.json         (starting classes: soul level and damage stats)
 
 Usage:
     python extract/build_data.py <paramdex_dir>
@@ -694,6 +695,19 @@ def build_enemies(raw_npc: dict, raw_sp_effects: dict, npc_names: dict[int, str]
     return out
 
 
+def build_classes(raw_chara_init: dict, names: dict) -> list[dict]:
+    """Starting classes: CharaInitParam rows 3000-3009 (named "Class - X" in Paramdex)."""
+    out = []
+    for row_id in range(3000, 3010):
+        r = raw_chara_init[str(row_id)]
+        out.append({
+            "name": names[row_id].removeprefix("Class - "),
+            "soulLevel": r["soulLvl"],
+            "stats": {"str": r["baseStr"], "dex": r["baseDex"], "int": r["baseMag"], "fth": r["baseFai"], "lck": r["baseLuc"]},
+        })
+    return out
+
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: python extract/build_data.py <paramdex_dir>")
@@ -754,6 +768,11 @@ def main():
     with open(OUT_DIR / "enemies.json", "w") as f:
         json.dump(enemies, f, separators=(",", ":"), ensure_ascii=False)
     print(f"  enemies.json: {len(enemies)} entries ({sum(e['boss'] for e in enemies)} bosses)")
+
+    classes = build_classes(load_raw("CharaInitParam"), load_names(paramdex_dir, "CharaInitParam"))
+    with open(OUT_DIR / "classes.json", "w") as f:
+        json.dump(classes, f, indent=2)
+    print(f"  classes.json: {len(classes)} classes")
 
     print("Building attackChains.json...")
     chains = build_attack_chains(

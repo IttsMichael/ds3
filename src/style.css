@@ -764,6 +764,43 @@ td.name .type {
   color: var(--text-dim);
 }
 
+/* ---------- Best stats ---------- */
+.jump-link.active {
+  background: var(--button-hover-bg);
+}
+.best-stats .note {
+  max-width: 72ch;
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--text-dim);
+}
+.build-form {
+  margin-bottom: var(--space-3);
+}
+.build-advanced summary {
+  cursor: pointer;
+  margin: var(--space-2) 0;
+  color: var(--text-dim);
+}
+.build-advanced p {
+  max-width: 60ch;
+}
+.ring-table.best-table {
+  width: auto;
+}
+.best-table td:not(.name),
+.best-table th:not(.name) {
+  text-align: center;
+}
+.best-table tr.current td {
+  color: var(--accent, inherit);
+}
+.best-dialog .weapon-field input {
+  width: 22ch;
+}
+.best-dialog form > .back-btn {
+  margin-top: var(--space-3);
+}
+
 /* ---------- DPS (weapon page) ---------- */
 .dps .note {
   max-width: 72ch;

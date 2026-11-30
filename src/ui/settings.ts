@@ -20,6 +20,16 @@ export interface Settings {
   enemy: Enemy;
   /** Also show attack power as damage against the enemy. */
   enemyOnAR: boolean;
+  /** Best-stats search: soul level, starting class and points kept for Vigor etc. */
+  build: BuildSettings;
+  /** Weapon page: best-stats section open. */
+  showBestStats: boolean;
+}
+
+export interface BuildSettings {
+  soulLevel: number;
+  className: string;
+  spare: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -36,6 +46,8 @@ export const DEFAULT_SETTINGS: Settings = {
   sort: { key: 'ar.total', dir: 'desc' },
   enemy: TYPICAL_ENEMY,
   enemyOnAR: false,
+  build: { soulLevel: 120, className: 'Deprived', spare: 0 },
+  showBestStats: false,
 };
 
 const KEY = 'ds3-toolkit.calculator.v1';
@@ -47,7 +59,7 @@ export function loadSettings(): Settings {
     if (!raw) return DEFAULT_SETTINGS;
     const saved = JSON.parse(raw) as Partial<Settings>;
     const enemy = isEnemy(saved.enemy) ? saved.enemy : DEFAULT_SETTINGS.enemy;
-    return { ...DEFAULT_SETTINGS, ...saved, stats: { ...DEFAULT_SETTINGS.stats, ...saved.stats }, enemy };
+    return { ...DEFAULT_SETTINGS, ...saved, stats: { ...DEFAULT_SETTINGS.stats, ...saved.stats }, enemy, build: { ...DEFAULT_SETTINGS.build, ...saved.build } };
   } catch {
     return DEFAULT_SETTINGS;
   }
