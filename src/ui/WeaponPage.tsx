@@ -38,11 +38,11 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
       </div>
       {note && (
         <div class="weapon-note">
-          <p>{note.summary} <a href={note.wiki} target="_blank" rel="noopener noreferrer">More ↗</a></p>
+          <p>{note.summary}{note.wiki && <> <a href={note.wiki} target="_blank" rel="noopener noreferrer">More ↗</a></>}</p>
           <dl class="facts">
             <div><dt>Location</dt><dd>{note.location}</dd></div>
-            <div><dt>Skill</dt><dd>{note.skill}: {note.skillEffect}</dd></div>
-            <div><dt>Upgrade</dt><dd>{note.upgrade}</dd></div>
+            {note.skill && <div><dt>Skill</dt><dd>{note.skill}: {note.skillEffect}</dd></div>}
+            {note.upgrade && <div><dt>Upgrade</dt><dd>{note.upgrade}</dd></div>}
           </dl>
         </div>
       )}

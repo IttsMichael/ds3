@@ -38,7 +38,7 @@ export const lookupTables: LookupTables = {
 /** Bosses and enemies with their defense and absorption (NG). */
 export const enemies = enemiesData as Enemy[];
 
-export interface WeaponNote { summary: string; location: string; skill: string; skillEffect: string; upgrade: string; wiki: string }
+export interface WeaponNote { summary: string; location: string; skill?: string; skillEffect?: string; upgrade?: string; wiki?: string }
 
-/** Hand-written notes per weapon id (only some weapons have one yet). */
+/** Hand-written notes per weapon id. */
 export const weaponNotes = weaponNotesData as unknown as Record<string, WeaponNote>;
