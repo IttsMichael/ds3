@@ -346,10 +346,14 @@ input[type='search']:focus-visible {
   max-height: 50vh;
   overflow-y: auto;
   margin-top: var(--space-2);
+  /* keep the scrollbar off the text on the right */
+  padding-right: var(--space-2);
+  scrollbar-gutter: stable;
 }
 .picker-list button {
   all: unset;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   width: 100%;
@@ -1008,7 +1012,9 @@ td.name .type {
 }
 .picker-list button.selected {
   background: var(--button-hover-bg);
-  outline: 1px solid var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--accent);
+  font-weight: var(--weight-bold);
 }
 .best-dialog-foot {
   display: flex;
