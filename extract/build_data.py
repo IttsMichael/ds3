@@ -305,6 +305,8 @@ def build_weapons(
             "weight": round(row.get("weight", 0), 1),
             "maxUpgrade": levels.pop(),
             "paired": row.get("displayTypeId") in PAIRED_DISPLAY_TYPES,
+            # default physical damage type (0 standard, 1 slash, 2 strike, 3 thrust)
+            "physType": _phys_type(4, row),
             # isEnhance: can take resins and weapon buff spells. Matches
             # soulsplanner's "Buffable only" filter (e.g. Butcher Knife no,
             # Dragonslayer's Axe yes despite its lightning damage).
@@ -465,6 +467,233 @@ def slugify(name: str) -> str:
     return name.lower().replace("'", "").replace(" ", "-").replace("---", "-")
 
 
+# Attack chains for DPS. Sources:
+#  - Which attack follows which: the behavior script (c0000.hks), whose attack
+#    states pass their follow-up states to AttackCommonFunction: R1 goes
+#    Light1 -> Light2 -> Light3 -> Light2 (loop 2-3), dual L1 likewise
+#    (BothLeft 1 -> 2 -> 3 -> 2), R2 alternates Heavy1 <-> Heavy2. For 2H R1
+#    the script's 3rd attack is not decoded with certainty (loop 2-3 assumed,
+#    1-2-3 kept as the alternative).
+#  - Which animation a state plays: the behavior graph (c0000.hkx): a tapped
+#    R2 is HeavyNStart (anim 30320/30340, 2H 34320/34340) then HeavyNEnd
+#    (30321/30341, 34321/34341).
+#  - Timing: TAE events (extract_frames.py). A step ends at its cancel: the
+#    cancel flag, or earlier where an ActivateJumpTableEarly event opens it
+#    early by "weapon weight rate". The R2 start animation switches to its end
+#    animation where the charge window (event 67) opens.
+# Motion values: behavior judge id -> BehaviorParam_PC (the weapon's
+# behaviorVariationId, then its base variation rounded down to hundreds, then
+# the motion category's variation) -> AtkParam_Pc. The middle step is checked
+# against community motion values (e.g. Sellsword Twinblades 1H R2 = 70 + 85).
+# Method (cancel windows, dual L1 hits) after heyobi/ds3-frame-dps (MIT).
+CHAINS = {
+    # key: (steps: [start anim or None, swing anim], cancel kinds, two-handed, loop, alternative loops)
+    "oneHandR1": ([(None, 30000), (None, 30010), (None, 30020)], ("rh", "r1"), False, [1, 2], []),
+    "oneHandR2": ([(30320, 30321), (30340, 30341)], ("rh", "r2"), False, [0, 1], []),
+    "twoHandR1": ([(None, 34000), (None, 34010), (None, 34020)], ("rh", "r1"), True, [1, 2], [[0, 1, 2]]),
+    "twoHandR2": ([(34320, 34321), (34340, 34341)], ("rh", "r2"), True, [0, 1], []),
+    "dualL1": ([(None, 33000), (None, 33010), (None, 33020)], ("lh", "l1"), True, [1, 2], []),
+}
+# jump tables (cancel flags) per cancel kind, for ActivateJumpTableEarly
+JUMP_TABLES = {"rh": 4, "lh": 16, "r1": 115, "r2": 116, "l1": 117}
+MV_FIELDS = ["AtkPhysCorrection", "AtkMagCorrection", "AtkFireCorrection", "AtkThunCorrection", "atkDarkCorrection"]
+# AttackBehavior attack types that deal normal damage (0 Standard, 2 ForwardR1);
+# 62 (plunging) and 64 (parry) windows are not part of a chain
+DAMAGE_ATTACK_TYPES = {0, 2}
+# Early cancels by weapon weight rate: weapons up to this weight cancel at the
+# earliest frame of the window. Measured frame data (11 weapons, 2-24 weight)
+# shows this for every weapon of 8.5 or less; heavier ones land 2-4 frames
+# later, by a game-internal rule we cannot read. For those the estimate is the
+# middle of the window and the range the whole window.
+EARLY_CANCEL_MAX_WEIGHT = 8.5
+
+
+def _resolve_anim(tae: dict, files: list[int], anim: int) -> dict | None:
+    """The animation as used by this weapon: weapon-specific TAE first, then
+    the class TAE, following imports to other animations. None if no TAE has
+    it (or only an empty stub)."""
+    for f in files:
+        e, depth = tae.get(str(f), {}).get(str(anim)), 0
+        while e is not None and depth < 5:
+            if e["hits"] or e["early"] or "charge" in e or any(e[k] for k in JUMP_TABLES):
+                return e
+            ref = e.get("ref")
+            if not ref:
+                break
+            e = tae.get(str(ref // 1000000), {}).get(str(ref % 1000000))
+            depth += 1
+    return None
+
+
+def _swing_hits(hits: list[list]) -> list[list[int]]:
+    """R1/R2: hitbox events that overlap or touch are phases of one swing and
+    damage a target once, with the strongest phase; an event that starts after
+    the previous one ended is a separate hit (e.g. Scimitar 1H R2).
+    hits: [start, end, motion values], sorted by start."""
+    swings = []
+    for start, end, mv in hits:
+        if swings and start <= swings[-1][1]:
+            last = swings[-1]
+            swings[-1] = [last[0], max(last[1], end), max(last[2], mv, key=sum)]
+        else:
+            swings.append([start, end, mv])
+    return [sw[2] for sw in swings]
+
+
+def _phys_type(attribute: int, weapon_row: dict) -> int:
+    """Physical damage type of a hit: 0 standard, 1 slash, 2 strike, 3 thrust.
+    AtkParam_Pc AtkAttribute uses the same numbers; 4 means the weapon's own
+    type, taken from its type flags in the order standard, slash, strike,
+    thrust. Numbering as in heyobi/ds3-frame-dps; it fits the data (rapiers
+    and spears 3, maces 2, scimitars and katanas 1). Checked in game on Vordt
+    and Iudex: Club strike, Uchigatana/Scimitar/Sellsword slash, Long Sword R1
+    (type 4) standard and R2 thrust (src/calc/defense.test.ts)."""
+    if attribute in (0, 1, 2, 3):
+        return attribute
+    for t, flag in enumerate(("isNormalAttackType", "isSlashAttackType", "isBlowAttackType", "isThrustAttackType")):
+        if weapon_row[flag]:
+            return t
+    return 0
+
+
+def _cancel(e: dict, kinds: tuple, weight: float) -> tuple[int, int, int] | None:
+    """(estimate, earliest, latest) cancel frame of an animation."""
+    flag = min((e[k][0] for k in kinds if e[k]), default=None)
+    jts = {JUMP_TABLES[k] for k in kinds}
+    early = min((ev[0] for ev in e["early"] if ev[2] in jts and ev[3] == 2), default=None)
+    if flag is None:
+        return None
+    if early is None or early >= flag:
+        return flag, flag, flag
+    if weight <= EARLY_CANCEL_MAX_WEIGHT:
+        return early, early, early
+    return (early + flag) // 2, early, flag
+
+
+def build_attack_chains(raw_weapons: dict, raw_behavior: dict, raw_atk: dict, tae: dict, weapon_ids: list[int]) -> dict:
+    """{weapon id: {chain: {twoHanded, steps, loop, altLoops, uncertain}}}.
+
+    steps: [{frames, framesMin, framesMax, hits: [[phys, mag, fire, lightning, dark, physType]]}]
+    for every attack of the chain, frames at 60 fps from the attack's start to
+    the start of the next one; loop: the step indices repeated for sustained
+    DPS; uncertain: reasons the timing is not exact ("weight": heavy weapon's
+    early cancel, "loop": 2H R1 loop order, "hits": a step whose swing reads
+    several separate hits).
+    """
+    behaviors = {}
+    for row in raw_behavior.values():
+        if row["refType"] == 0 and str(row["refId"]) in raw_atk:
+            behaviors[(row["variationId"], row["behaviorJudgeId"])] = raw_atk[str(row["refId"])]
+
+    out = {}
+    for wid in weapon_ids:
+        row = raw_weapons[str(wid)]
+        cat, sp, var = row["wepmotionCategory"], row["spAtkCategory"], row["behaviorVariationId"]
+        files = [f for f in (sp, cat) if f]
+        weight = row["weight"]
+        chains = {}
+        for key, (anims, kinds, two_handed, loop, alt_loops) in CHAINS.items():
+            steps, reasons = [], set()
+            for start_anim, swing_anim in anims:
+                e = _resolve_anim(tae, files, swing_anim)
+                offset, raw_hits = 0, []
+                if start_anim is not None:
+                    st = _resolve_anim(tae, files, start_anim)
+                    if st is None or "charge" not in st:
+                        e = None
+                    else:
+                        # a tapped R2 leaves the start animation where the charge
+                        # window opens; hits before that (e.g. Black Knight
+                        # Greatsword's windup hit) belong to the attack
+                        offset = st["charge"]
+                        raw_hits = [h for h in st["hits"] if h[0] < offset]
+                c = _cancel(e, kinds, weight) if e else None
+                if c is None:
+                    steps = []
+                    break
+                raw_hits += [[h[0] + offset, h[1] + offset, *h[2:]] for h in e["hits"]]
+                hits = []
+                for start, end, atk_type, judge in raw_hits:
+                    if atk_type not in DAMAGE_ATTACK_TYPES or start >= offset + c[0]:
+                        continue
+                    atk = (behaviors.get((var, judge)) or behaviors.get((var // 100 * 100, judge))
+                           or behaviors.get((cat * 100, judge)))
+                    mv = [atk[f] for f in MV_FIELDS] if atk else None
+                    if mv and any(mv):
+                        hits.append([start, end, mv + [_phys_type(atk["AtkAttribute"], row)]])
+                if not hits:
+                    steps = []
+                    break
+                if key == "dualL1":
+                    hits = [h[2] for h in hits]
+                else:
+                    hits = _swing_hits(hits)
+                    if len(hits) > 1:
+                        reasons.add("hits")
+                if c[1] != c[2]:
+                    reasons.add("weight")
+                steps.append({"frames": offset + c[0], "framesMin": offset + c[1], "framesMax": offset + c[2], "hits": hits})
+            if not steps:
+                continue
+            if alt_loops:
+                reasons.add("loop")
+            chains[key] = {"twoHanded": two_handed, "steps": steps, "loop": loop, "altLoops": alt_loops,
+                           "uncertain": sorted(reasons)}
+        if chains:
+            out[str(wid)] = chains
+    return out
+
+
+# Main bosses: NpcParam id of the fight's main body and the boss's name, from
+# heyobi/ds3-frame-dps (MIT, tools/ds3_params.py). Other enemies use Paramdex names.
+BOSSES = {511000: "Iudex Gundyr", 224000: "Vordt of the Boreal Valley", 518000: "Curse-rotted Greatwood",
+          132000: "Crystal Sage", 522000: "Deacons of the Deep", 304000: "Abyss Watchers",
+          516000: "High Lord Wolnir", 305000: "Old Demon King", 514000: "Pontiff Sulyvahn",
+          515000: "Aldrich, Devourer of Gods", 526000: "Yhorm the Giant", 527000: "Dancer of the Boreal Valley",
+          316000: "Dragonslayer Armour", 209000: "Oceiros, the Consumed King", 511100: "Champion Gundyr",
+          525000: "Lorian, Elder Prince", 525100: "Lothric, Younger Prince", 503000: "King of the Storm",
+          501000: "Nameless King", 528000: "Soul of Cinder", 603000: "Gravetender's Greatwolf",
+          601000: "Father Ariandel", 602000: "Sister Friede", 602001: "Blackflame Friede",
+          502001: "Demon in Pain / from Below", 621100: "Darkeater Midir", 620000: "Slave Knight Gael"}
+BOSS_IDS = list(BOSSES)
+# Paramdex names of developer/test entries and objects, not enemies
+NOT_ENEMY = ("--", "test", "Test", "Do not erase", "Atarisawari", "Bonfire", "Menu", "Start Game", "End of game",
+             "ID Book", "patrol", "Sound character", "Production character", "Adjustment base", "dummy",
+             "Treasure", "Base", "Ballista")
+DEF_FIELDS = [("defPhys", "physDefRate"), ("defMag", "magicDefRate"), ("defFire", "fireDefRate"),
+              ("defThunder", "thunderDefRate"), ("defDark", "darkDefRate")]
+# damage multipliers (1 - absorption): standard, slash, strike, thrust, magic, fire, lightning, dark
+MUL_FIELDS = ["regainRate_PhysNeutral", "regainRate_PhysSlash", "regainRate_PhysBlow", "regainRate_PhysThrust",
+              "regainRate_Magic", "regainRate_Fire", "regainRate_Thunder", "regainRate_Dark"]
+
+
+def build_enemies(raw_npc: dict, raw_sp_effects: dict, npc_names: dict[int, str]) -> list[dict]:
+    """Enemies with defense after their area scaling (NG): [{name, boss,
+    defense: [phys, magic, fire, lightning, dark], multiplier: [8 x damage
+    taken rate]}]. Area scaling is the row's SpEffect 7000-7399 (as in
+    heyobi/ds3-frame-dps). Rows with the same name and values are merged."""
+    out, seen = [], set()
+    others = [i for i in sorted(int(k) for k in raw_npc) if i not in BOSS_IDS]
+    for rid in BOSS_IDS + others:
+        row = raw_npc.get(str(rid))
+        boss = rid in BOSSES
+        name = BOSSES[rid] if boss else npc_names.get(rid)
+        if not row or not name or row["Hp"] <= 1 or (not boss and any(x in name for x in NOT_ENEMY)):
+            continue
+        if not boss and name in BOSSES.values():
+            continue  # another row of a boss (e.g. a second phase) under the same name: the main one is listed
+        effects = [v for k, v in row.items() if k.startswith("spEffectId") and isinstance(v, int) and v > 0]
+        area = next((raw_sp_effects[str(e)] for e in effects if str(e) in raw_sp_effects and 7000 <= e < 7400), {})
+        defense = [round(row[d] * area.get(rate, 1.0), 1) for d, rate in DEF_FIELDS]
+        mul = [round(row[f], 3) for f in MUL_FIELDS]
+        key = (name, tuple(defense), tuple(mul))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"name": name, "boss": boss, "defense": defense, "multiplier": mul})
+    return out
+
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: python extract/build_data.py <paramdex_dir>")
@@ -519,6 +748,21 @@ def main():
     with open(OUT_DIR / "rings.json", "w") as f:
         json.dump(rings, f, indent=2, ensure_ascii=False)
     print(f"  rings.json: {len(rings)} rings")
+
+    print("Building enemies.json...")
+    enemies = build_enemies(load_raw("NpcParam"), raw_sp_effects, load_names(paramdex_dir, "NpcParam"))
+    with open(OUT_DIR / "enemies.json", "w") as f:
+        json.dump(enemies, f, separators=(",", ":"), ensure_ascii=False)
+    print(f"  enemies.json: {len(enemies)} entries ({sum(e['boss'] for e in enemies)} bosses)")
+
+    print("Building attackChains.json...")
+    chains = build_attack_chains(
+        raw_weapons, load_raw("BehaviorParam_PC"), load_raw("AtkParam_Pc"), load_raw("TaeAttacks"),
+        [w["id"] for w in weapons],
+    )
+    with open(OUT_DIR / "attackChains.json", "w") as f:
+        json.dump(chains, f, separators=(",", ":"))
+    print(f"  attackChains.json: {len(chains)} weapons")
 
     print("Done!")
 

@@ -7,6 +7,7 @@
     "weight": 0.0,
     "maxUpgrade": 0,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -55,6 +56,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -727,6 +729,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -1718,6 +1721,7 @@
     "weight": 1.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -2390,6 +2394,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -3381,6 +3386,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -4053,6 +4059,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -4111,6 +4118,7 @@
     "weight": 2.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -4164,6 +4172,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -4836,6 +4845,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -4894,6 +4904,7 @@
     "weight": 1.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -4947,6 +4958,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -5619,6 +5631,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -6291,6 +6304,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -6963,6 +6977,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -7635,6 +7650,7 @@
     "weight": 1.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -8307,6 +8323,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -8979,6 +8996,7 @@
     "weight": 3.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -9032,6 +9050,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -10023,6 +10042,7 @@
     "weight": 4.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -10088,6 +10108,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -10146,6 +10167,7 @@
     "weight": 4.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -10211,6 +10233,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -10883,6 +10906,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -11874,6 +11898,7 @@
     "weight": 9.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -11932,6 +11957,7 @@
     "weight": 3.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -11985,6 +12011,7 @@
     "weight": 9.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -12038,6 +12065,7 @@
     "weight": 4.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -12091,6 +12119,7 @@
     "weight": 9.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -12144,6 +12173,7 @@
     "weight": 3.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -12816,6 +12846,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -13488,6 +13519,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -14160,6 +14192,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -14832,6 +14865,7 @@
     "weight": 2.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -14885,6 +14919,7 @@
     "weight": 3.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -14950,6 +14985,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -15622,6 +15658,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -16294,6 +16331,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -16966,6 +17004,7 @@
     "weight": 5.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -17957,6 +17996,7 @@
     "weight": 10.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -18948,6 +18988,7 @@
     "weight": 3.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -19001,6 +19042,7 @@
     "weight": 5.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -19054,6 +19096,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -20045,6 +20088,7 @@
     "weight": 2.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -20098,6 +20142,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -21089,6 +21134,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -21761,6 +21807,7 @@
     "weight": 0.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -21814,6 +21861,7 @@
     "weight": 5.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -22805,6 +22853,7 @@
     "weight": 8.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -23796,6 +23845,7 @@
     "weight": 6.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -23861,6 +23911,7 @@
     "weight": 6.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -24852,6 +24903,7 @@
     "weight": 5.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -24917,6 +24969,7 @@
     "weight": 3.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -24982,6 +25035,7 @@
     "weight": 8.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -25047,6 +25101,7 @@
     "weight": 8.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -25719,6 +25774,7 @@
     "weight": 9.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -26391,6 +26447,7 @@
     "weight": 10.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -27063,6 +27120,7 @@
     "weight": 20.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -27735,6 +27793,7 @@
     "weight": 8.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -28407,6 +28466,7 @@
     "weight": 11.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -29079,6 +29139,7 @@
     "weight": 16.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -29751,6 +29812,7 @@
     "weight": 16.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -29804,6 +29866,7 @@
     "weight": 8.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -30795,6 +30858,7 @@
     "weight": 17.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -31467,6 +31531,7 @@
     "weight": 9.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -31520,6 +31585,7 @@
     "weight": 13.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -31573,6 +31639,7 @@
     "weight": 15.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -32245,6 +32312,7 @@
     "weight": 12.5,
     "maxUpgrade": 5,
     "paired": true,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -32298,6 +32366,7 @@
     "weight": 19.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -32351,6 +32420,7 @@
     "weight": 4.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -33023,6 +33093,7 @@
     "weight": 10.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -33076,6 +33147,7 @@
     "weight": 14.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -33129,6 +33201,7 @@
     "weight": 9.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -33182,6 +33255,7 @@
     "weight": 4.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -33235,6 +33309,7 @@
     "weight": 7.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -33288,6 +33363,7 @@
     "weight": 11.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -33341,6 +33417,7 @@
     "weight": 8.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -33394,6 +33471,7 @@
     "weight": 10.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -33447,6 +33525,7 @@
     "weight": 6.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -34119,6 +34198,7 @@
     "weight": 9.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -34172,6 +34252,7 @@
     "weight": 25.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -34225,6 +34306,7 @@
     "weight": 13.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -34278,6 +34360,7 @@
     "weight": 8.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -34331,6 +34414,7 @@
     "weight": 14.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -35003,6 +35087,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -35675,6 +35760,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -36347,6 +36433,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -37019,6 +37106,7 @@
     "weight": 6.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -37691,6 +37779,7 @@
     "weight": 16.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -38363,6 +38452,7 @@
     "weight": 7.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -38421,6 +38511,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -39093,6 +39184,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -39765,6 +39857,7 @@
     "weight": 20.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -39818,6 +39911,7 @@
     "weight": 14.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -39871,6 +39965,7 @@
     "weight": 6.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -39924,6 +40019,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -40596,6 +40692,7 @@
     "weight": 6.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -41268,6 +41365,7 @@
     "weight": 17.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -41321,6 +41419,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -41993,6 +42092,7 @@
     "weight": 5.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -42665,6 +42765,7 @@
     "weight": 5.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -43656,6 +43757,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -44647,6 +44749,7 @@
     "weight": 10.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -45319,6 +45422,7 @@
     "weight": 12.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -45991,6 +46095,7 @@
     "weight": 18.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -46663,6 +46768,7 @@
     "weight": 6.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -47335,6 +47441,7 @@
     "weight": 11.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -47393,6 +47500,7 @@
     "weight": 17.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -47458,6 +47566,7 @@
     "weight": 18.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -47511,6 +47620,7 @@
     "weight": 4.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -47564,6 +47674,7 @@
     "weight": 4.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -48236,6 +48347,7 @@
     "weight": 8.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -48908,6 +49020,7 @@
     "weight": 21.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -48961,6 +49074,7 @@
     "weight": 24.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -49014,6 +49128,7 @@
     "weight": 5.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -49686,6 +49801,7 @@
     "weight": 24.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -49739,6 +49855,7 @@
     "weight": 16.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -50730,6 +50847,7 @@
     "weight": 15.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -50783,6 +50901,7 @@
     "weight": 28.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -50836,6 +50955,7 @@
     "weight": 4.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -51508,6 +51628,7 @@
     "weight": 6.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -52180,6 +52301,7 @@
     "weight": 6.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -52852,6 +52974,7 @@
     "weight": 10.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -53524,6 +53647,7 @@
     "weight": 8.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -54196,6 +54320,7 @@
     "weight": 6.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -54868,6 +54993,7 @@
     "weight": 9.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -54926,6 +55052,7 @@
     "weight": 5.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -55917,6 +56044,7 @@
     "weight": 4.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -55970,6 +56098,7 @@
     "weight": 5.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -56028,6 +56157,7 @@
     "weight": 14.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -56081,6 +56211,7 @@
     "weight": 6.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -56146,6 +56277,7 @@
     "weight": 8.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -56818,6 +56950,7 @@
     "weight": 6.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -56871,6 +57004,7 @@
     "weight": 7.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -57543,6 +57677,7 @@
     "weight": 9.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -57596,6 +57731,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -58268,6 +58404,7 @@
     "weight": 9.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -58321,6 +58458,7 @@
     "weight": 5.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -58993,6 +59131,7 @@
     "weight": 12.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -59046,6 +59185,7 @@
     "weight": 7.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -60037,6 +60177,7 @@
     "weight": 7.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 3,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -60709,6 +60850,7 @@
     "weight": 11.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -61381,6 +61523,7 @@
     "weight": 8.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -62053,6 +62196,7 @@
     "weight": 19.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -62106,6 +62250,7 @@
     "weight": 7.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -62171,6 +62316,7 @@
     "weight": 9.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -63162,6 +63308,7 @@
     "weight": 14.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -63834,6 +63981,7 @@
     "weight": 13.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -63887,6 +64035,7 @@
     "weight": 8.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -64559,6 +64708,7 @@
     "weight": 9.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -64612,6 +64762,7 @@
     "weight": 10.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -64665,6 +64816,7 @@
     "weight": 13.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -65337,6 +65489,7 @@
     "weight": 13.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -65402,6 +65555,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -66393,6 +66547,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -67065,6 +67220,7 @@
     "weight": 1.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -68056,6 +68212,7 @@
     "weight": 5.5,
     "maxUpgrade": 5,
     "paired": true,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -68109,6 +68266,7 @@
     "weight": 0.0,
     "maxUpgrade": 0,
     "paired": true,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -68157,6 +68315,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -69148,6 +69307,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -69820,6 +69980,7 @@
     "weight": 3.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -69873,6 +70034,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -70864,6 +71026,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -70944,6 +71107,7 @@
     "weight": 3.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71009,6 +71173,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71067,6 +71232,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71125,6 +71291,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71183,6 +71350,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71241,6 +71409,7 @@
     "weight": 3.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71294,6 +71463,7 @@
     "weight": 2.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71347,6 +71517,7 @@
     "weight": 3.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 3,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71400,6 +71571,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71458,6 +71630,7 @@
     "weight": 2.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71511,6 +71684,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71569,6 +71743,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71627,6 +71802,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71685,6 +71861,7 @@
     "weight": 3.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71738,6 +71915,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71796,6 +71974,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71854,6 +72033,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71912,6 +72092,7 @@
     "weight": 0.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -71965,6 +72146,7 @@
     "weight": 0.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72018,6 +72200,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72076,6 +72259,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72134,6 +72318,7 @@
     "weight": 0.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72187,6 +72372,7 @@
     "weight": 0.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72245,6 +72431,7 @@
     "weight": 0.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72298,6 +72485,7 @@
     "weight": 0.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72356,6 +72544,7 @@
     "weight": 0.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72414,6 +72603,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72472,6 +72662,7 @@
     "weight": 0.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72525,6 +72716,7 @@
     "weight": 2.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": true,
     "requirements": {
@@ -72578,6 +72770,7 @@
     "weight": 10.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -72631,6 +72824,7 @@
     "weight": 2.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -72689,6 +72883,7 @@
     "weight": 3.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -72747,6 +72942,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -72805,6 +73001,7 @@
     "weight": 6.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -72863,6 +73060,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -72921,6 +73119,7 @@
     "weight": 6.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -72974,6 +73173,7 @@
     "weight": 7.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73032,6 +73232,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73090,6 +73291,7 @@
     "weight": 4.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73148,6 +73350,7 @@
     "weight": 2.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73201,6 +73404,7 @@
     "weight": 4.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73254,6 +73458,7 @@
     "weight": 7.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73307,6 +73512,7 @@
     "weight": 3.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73365,6 +73571,7 @@
     "weight": 7.5,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73423,6 +73630,7 @@
     "weight": 9.0,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73476,6 +73684,7 @@
     "weight": 7.5,
     "maxUpgrade": 5,
     "paired": false,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -73529,6 +73738,7 @@
     "weight": 5.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -74201,6 +74411,7 @@
     "weight": 6.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -75192,6 +75403,7 @@
     "weight": 8.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -75864,6 +76076,7 @@
     "weight": 8.5,
     "maxUpgrade": 5,
     "paired": true,
+    "physType": 1,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -75917,6 +76130,7 @@
     "weight": 14.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -76589,6 +76803,7 @@
     "weight": 2.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -77261,6 +77476,7 @@
     "weight": 6.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -77933,6 +78149,7 @@
     "weight": 8.5,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -78924,6 +79141,7 @@
     "weight": 8.0,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 0,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -79596,6 +79814,7 @@
     "weight": 9.0,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 2,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -80268,6 +80487,7 @@
     "weight": 5.5,
     "maxUpgrade": 5,
     "paired": true,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -80321,6 +80541,7 @@
     "weight": 4.0,
     "maxUpgrade": 10,
     "paired": true,
+    "physType": 1,
     "buffable": true,
     "castsSpells": false,
     "requirements": {
@@ -80993,6 +81214,7 @@
     "weight": 22.5,
     "maxUpgrade": 5,
     "paired": true,
+    "physType": 0,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -81046,6 +81268,7 @@
     "weight": 1.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {
@@ -81104,6 +81327,7 @@
     "weight": 6.0,
     "maxUpgrade": 10,
     "paired": false,
+    "physType": 2,
     "buffable": false,
     "castsSpells": false,
     "requirements": {

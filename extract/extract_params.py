@@ -50,6 +50,9 @@ TABLES_TO_EXTRACT = [
     "AttackElementCorrectParam",
     "SpEffectParam",
     "EquipParamAccessory",
+    "BehaviorParam_PC",
+    "AtkParam_Pc",
+    "NpcParam",
 ]
 
 # Mapping from BND4 file basename to Paramdex XML def name
@@ -60,6 +63,9 @@ PARAM_TYPE_MAP = {
     "AttackElementCorrectParam": "ATTACK_ELEMENT_CORRECT_PARAM_ST",
     "SpEffectParam": "SP_EFFECT_PARAM_ST",
     "EquipParamAccessory": "EQUIP_PARAM_ACCESSORY_ST",
+    "BehaviorParam_PC": "BEHAVIOR_PARAM_ST",
+    "AtkParam_Pc": "ATK_PARAM_ST",
+    "NpcParam": "NPC_PARAM_ST",
 }
 
 
@@ -176,7 +182,7 @@ def parse_paramdex_xml(xml_path: Path) -> list[dict]:
     # [N] is array notation; [NAME] is enum annotation (ignored)
     pattern = re.compile(
         r'^(\w+)\s+'           # type
-        r'([\w.]+|0x[0-9a-fA-F]+)'  # name (word, dotted, or hex)
+        r'([^\s:\[=]+(?: [^\s:\[=]+)*)'  # name: may contain spaces ("Blowing Correction") or "&" ("HP&MP_RestoreId0")
         r'(?::(\d+))?'         # optional :bitsize
         r'(?:\[(\d+)\])?'     # optional [arraylen] (digits only)
         r'(?:\s+\[[A-Za-z_]\w*\])?' # optional [ENUM] annotation (ignored)
@@ -188,7 +194,8 @@ def parse_paramdex_xml(xml_path: Path) -> list[dict]:
         def_str = field_elem.get("Def", "").strip()
         m = pattern.match(def_str)
         if not m:
-            continue
+            # a skipped field would shift every later field to the wrong offset
+            raise ValueError(f"{xml_path.name}: cannot parse field {def_str!r}")
         ftype, fname, bits, arrlen, default = m.groups()
         # Make duplicate names unique by appending _N
         if fname in name_counts:
