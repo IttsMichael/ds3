@@ -94,9 +94,13 @@ function BuildForm({ build, onChange, children }: { build: BuildSettings; onChan
 export function BestStatsSection({ weapon, tables, settings: s, onChange }: { weapon: Weapon; tables: LookupTables; settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
   const rows = useMemo(() => bestPerInfusion(weapon, s, tables), [weapon, tables, s.build, s.level, s.twoHanding]);
   const spell = bestStatsGoal(weapon) === 'spellBuff';
+  const ref = useRef<HTMLElement>(null);
+  // opened from the stat row at the top: bring the section into view if it is below the fold
+  useEffect(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), []);
   return (
-    <section id="best-stats" class="page-section best-stats">
-      <h3>Best stats</h3>
+    <section id="best-stats" class="page-section best-stats fold-out" ref={ref}>
+      <div class="fold-inner">
+      <h3>Optimize stats</h3>
       <p class="note">Highest {spell ? 'spell buff' : 'AR'} per infusion, with the upgrade{spell ? '' : ' and grip'} set above.</p>
       <BuildForm build={s.build} onChange={(build) => onChange({ build })} />
       <table class="ring-table best-table">
@@ -134,6 +138,7 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
           })}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }

@@ -32,14 +32,6 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
       <div class="weapon-head">
         <h2>{weapon.name}</h2>
         <nav class="jump" aria-label="On this page">
-          <button
-            type="button"
-            class={`jump-link${s.showBestStats ? ' active' : ''}`}
-            aria-expanded={s.showBestStats}
-            onClick={() => onChange({ showBestStats: !s.showBestStats })}
-          >
-            Best stats
-          </button>
           <JumpLink to="infusions">Infusions</JumpLink>
           {hasDps && <JumpLink to="dps">DPS</JumpLink>}
           {hasDps && <JumpLink to="chains">Attack chains</JumpLink>}

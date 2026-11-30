@@ -12,6 +12,8 @@ interface ControlBarProps {
   enemies: Enemy[];
   /** Shows the "Optimize stats" button next to the stats. */
   onOptimize?: () => void;
+  /** Weapon page: the button toggles the best-stats section, shown pressed while open. */
+  optimizeOpen?: boolean;
 }
 
 const STATS: { key: keyof Stats; label: string }[] = [
@@ -37,7 +39,7 @@ function clampStat(value: number): number {
 }
 
 /** Stats, upgrade level and main toggles, above the table. */
-export function ControlBar({ settings, onChange, compact = false, enemies, onOptimize }: ControlBarProps) {
+export function ControlBar({ settings, onChange, compact = false, enemies, onOptimize, optimizeOpen }: ControlBarProps) {
   const [picking, setPicking] = useState(false);
   return (
     <div class="control-bar">
@@ -80,7 +82,13 @@ export function ControlBar({ settings, onChange, compact = false, enemies, onOpt
           </select>
         </fieldset>
         {onOptimize && (
-          <button type="button" class="field-btn" onClick={onOptimize} title="Best stat split for a weapon at your soul level">
+          <button
+            type="button"
+            class={`field-btn${optimizeOpen ? ' active' : ''}`}
+            aria-expanded={optimizeOpen}
+            onClick={onOptimize}
+            title="Best stat split at your soul level"
+          >
             Optimize stats
           </button>
         )}

@@ -222,10 +222,12 @@ input[type='checkbox']:indeterminate {
 .field:hover {
   border-color: var(--text);
 }
-/* focus ring on the whole field, not a second box inside it */
+/* focus: accent border and label (a ring would wrap the legend, above the visible border) */
 .field:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+}
+.field:focus-within legend {
+  color: var(--accent);
 }
 .field input:focus-visible,
 .field select:focus-visible {
@@ -795,9 +797,26 @@ td.name .type {
 }
 
 /* ---------- Best stats ---------- */
-.jump-link.active {
-  border-color: var(--accent);
-  background: var(--button-hover-bg);
+/* the section folds out below the facts, pushing the page down */
+.fold-out {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: fold-out 0.3s ease-out;
+}
+.fold-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+@keyframes fold-out {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-out {
+    animation: none;
+  }
 }
 .best-stats .note {
   max-width: 72ch;
