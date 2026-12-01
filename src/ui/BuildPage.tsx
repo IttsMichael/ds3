@@ -27,7 +27,6 @@ const WEAPON_OPTIONS = weaponTypes(weapons).map((type) => ({
 const weaponById = new Map(weapons.map((w) => [w.id, w]));
 const RING_OPTIONS = [...ringInfo].sort((a, b) => a.sortId - b.sortId).flatMap((r) => r.versions.map((v) => ({ value: String(v.id), label: v.name })));
 const CLASS_OPTIONS = classes.map((c) => ({ value: c.name, label: c.name }));
-const STAT_SHORT = { str: 'Str', dex: 'Dex', int: 'Int', fth: 'Fth' };
 const TYPE_LABELS = { physical: 'Physical', magic: 'Magic', fire: 'Fire', lightning: 'Lightning', dark: 'Dark' };
 const ringById = new Map<number, RingVersion>(ringInfo.flatMap((r) => r.versions.map((v) => [v.id, v] as [number, RingVersion])));
 
@@ -177,73 +176,78 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             <p class="secondary">Pick a weapon to see its attack rating.</p>
           ) : (
             <>
-              <div class="table-wrap build-table">
-                <table class="weapon-table">
+              <div class="ar-wrap">
+                <table class="ar-table">
                   <colgroup>
-                    <col class="name" />
-                    {DAMAGE_TYPES.map((t) => <col key={t} />)}
-                    <col class="total" />
-                    <col class="total" />
-                    {REQ_STATS.map((st) => <col key={st} />)}
+                    <col />
+                    {REQ_STATS.map((st) => <col key={st} class="c-req" />)}
+                    <col class="c-grip" /><col class="c-total" /><col class="c-split" />
                   </colgroup>
                   <thead>
-                    <tr class="col-groups">
-                      <th rowSpan={2} class="name">Weapon</th>
-                      <th colSpan={6} class="col-group gstart">One-handed</th>
-                      <th class="col-group gstart" title="Two-handed: STR × 1.5">2H</th>
-                      <th colSpan={4} class="col-group gstart">Requirements</th>
+                    <tr>
+                      <th rowSpan={2} class="t-left">Weapon</th>
+                      <th colSpan={4} class="t-group">Required</th>
+                      <th colSpan={3} class="t-group">Attack rating</th>
                     </tr>
-                    <tr class="col-names">
-                      {DAMAGE_TYPES.map((t, i) => (
-                        <th key={t} class={i === 0 ? 'gstart' : undefined}><Icon name={t} label={TYPE_LABELS[t]} /></th>
-                      ))}
-                      <th>Total</th>
-                      <th class="gstart">Total</th>
-                      {REQ_STATS.map((st, i) => <th key={st} class={i === 0 ? 'gstart' : undefined}>{STAT_SHORT[st]}</th>)}
+                    <tr>
+                      {REQ_STATS.map((st, i) => <th key={st} class={i === 0 ? 't-num g-start' : 't-num'} title={`${STAT_LABELS[st]} needed`}>{st[0].toUpperCase() + st.slice(1)}</th>)}
+                      <th class="t-left g-start">Grip</th>
+                      <th class="t-num">Total</th>
+                      <th class="t-left">By type</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {filled.map(({ label, slot }) => {
-                      const w = weaponById.get(slot!.weaponId)!;
-                      const ar1 = calculateAR(w, slot!.infusion, stats, slot!.level, false, lookupTables);
-                      const ar2 = calculateAR(w, slot!.infusion, stats, slot!.level, true, lookupTables);
-                      const unmet1 = unmetRequirements(w, effectiveStats(w, stats, false));
-                      const unmet2 = unmetRequirements(w, effectiveStats(w, stats, true));
-                      return (
-                        <tr key={label}>
-                          <td class="name">
-                            <a href={`#/weapon/${w.slug}`}>
-                              {w.name}
-                              {slot!.infusion !== 'Normal' && <span class="infusion">{slot!.infusion}</span>}
-                              <span class="level">+{slot!.level}</span>
-                            </a>
-                            <span class="type">{label}</span>
+                  {filled.map(({ label, slot }) => {
+                    const w = weaponById.get(slot!.weaponId)!;
+                    const unmet1 = unmetRequirements(w, effectiveStats(w, stats, false));
+                    return (
+                      <tbody key={label}>
+                        <tr>
+                          <td rowSpan={2} class="t-left">
+                            <a class="ar-name" href={`#/weapon/${w.slug}`} title={w.name}>{w.name}</a>
+                            <span class="ar-sub">{label} · {slot!.infusion} +{slot!.level}</span>
                           </td>
-                          {DAMAGE_TYPES.map((t, i) => (
-                            <td key={t} class={i === 0 ? 'gstart' : undefined}>{ar1.perType[t] || <span class="none">–</span>}</td>
-                          ))}
-                          <td><span class={unmet1.length ? 'unmet' : undefined}>{ar1.total}</span></td>
-                          <td class="gstart"><span class={unmet2.length ? 'unmet' : undefined}>{ar2.total}</span></td>
                           {REQ_STATS.map((st, i) => (
-                            <td key={st} class={i === 0 ? 'gstart' : undefined}>
-                              {w.requirements[st] ? <span class={unmet1.includes(st) ? 'unmet' : undefined}>{w.requirements[st]}</span> : <span class="none">–</span>}
+                            <td key={st} rowSpan={2} class={i === 0 ? 't-num g-start' : 't-num'}>
+                              {w.requirements[st] ? <span class={unmet1.includes(st) ? 'unmet' : undefined}>{w.requirements[st]}</span> : <span class="secondary">–</span>}
                             </td>
                           ))}
+                          <ArCells weapon={w} slot={slot!} stats={stats} twoHanding={false} />
                         </tr>
-                      );
-                    })}
-                  </tbody>
+                        <tr>
+                          <ArCells weapon={w} slot={slot!} stats={stats} twoHanding={true} />
+                        </tr>
+                      </tbody>
+                    );
+                  })}
                 </table>
               </div>
               <p class="secondary ar-note">
-                Requirements in red are not met one-handed (stats include ring bonuses). 2H: two-handed, STR × 1.5; red when a
-                requirement is not met two-handed.
+                Required: the weapon's stat requirements, red when your stats (with rings, one-handed) are below them.
+                1H one-handed, 2H two-handed (STR × 1.5). A red total means a requirement is not met with that grip.
               </p>
             </>
           )}
         </section>
       </div>
     </div>
+  );
+}
+
+function ArCells({ weapon, slot, stats, twoHanding }: { weapon: Weapon; slot: WeaponSlot; stats: BuildStats; twoHanding: boolean }) {
+  const ar = calculateAR(weapon, slot.infusion, stats, slot.level, twoHanding, lookupTables);
+  const unmet = unmetRequirements(weapon, effectiveStats(weapon, stats, twoHanding)).length > 0;
+  return (
+    <>
+      <td class="t-left g-start grip">{twoHanding ? '2H' : '1H'}</td>
+      <td class="t-num"><strong class={unmet ? 'unmet' : undefined}>{ar.total}</strong></td>
+      <td class="t-left">
+        <span class="ar-split">
+          {DAMAGE_TYPES.filter((t) => ar.perType[t] > 0).map((t) => (
+            <span key={t}><Icon name={t} label={TYPE_LABELS[t]} />{ar.perType[t]}</span>
+          ))}
+        </span>
+      </td>
+    </>
   );
 }
 
