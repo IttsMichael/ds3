@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { classes, lookupTables, ringInfo, weapons } from '../data';
+import { classes, lookupTables, otherBuffs, ringInfo, weaponBuffs, weapons } from '../data';
 import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '../calc/ar';
 import { BUILD_STATS, classStats, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
 import type { Weapon } from '../calc/types';
@@ -9,7 +9,16 @@ import { decodeBuild, defaultBuild, encodeBuild } from './buildCode';
 import { INFUSION_ORDER, REQ_STATS, weaponTypes } from './tableModel';
 import type { Route } from './Router';
 
-const DATA = { classes, weapons, rings: ringInfo };
+/** Buff spells and items we have data for (Buffs page): the only choices in the spell and item slots. */
+export const SPELLS = [
+  ...weaponBuffs.filter((b) => b.kind !== 'consumable').map((b) => ({ id: b.spEffectId, name: b.name, kind: b.kind, fp: b.fpCost, duration: b.duration })),
+  ...otherBuffs.filter((b) => b.kind !== 'item' && b.kind !== 'weapon art').map((b) => ({ id: b.spEffectId, name: b.name, kind: b.kind, fp: b.fpCost, duration: b.duration })),
+].sort((a, b) => a.name.localeCompare(b.name));
+export const ITEMS = [
+  ...weaponBuffs.filter((b) => b.kind === 'consumable').map((b) => ({ id: b.spEffectId, name: b.name, duration: b.duration })),
+  ...otherBuffs.filter((b) => b.kind === 'item').map((b) => ({ id: b.spEffectId, name: b.name, duration: b.duration })),
+].sort((a, b) => a.name.localeCompare(b.name));
+const DATA = { classes, weapons, rings: ringInfo, spellIds: new Set(SPELLS.map((s) => s.id)), itemIds: new Set(ITEMS.map((i) => i.id)) };
 const KEY = 'ds3-toolkit.build.v1';
 
 const STAT_LABELS: Record<keyof BuildStats, string> = {

@@ -1,29 +1,41 @@
 import type { RingInfo, Weapon } from '../calc/types';
 import type { StartingClass } from '../calc/bestStats';
-import { BUILD_STATS, classStats, type Build, type WeaponSlot } from '../calc/build';
+import { BUILD_STATS, MAX_ITEMS, MAX_SPELLS, classStats, type Build, type WeaponSlot } from '../calc/build';
 
 /**
- * Share-link format, version 1, parts joined by "_":
- *   1 _ class name _ 9 stats (menu order, ".") _ R1 _ R2 _ R3 _ L1 _ L2 _ L3 _ ring1..4
- * A weapon is "id.Infusion.level", a ring its version id; empty = nothing equipped.
- * Old links must keep decoding: change the format only with a new version number.
+ * Share-link format, parts joined by "_":
+ *   version _ class name _ 9 stats (menu order, ".") _ R1 _ R2 _ R3 _ L1 _ L2 _ L3 _ ring1..4
+ *   version 2 adds: _ gender (m/f) _ hollowing _ two-handed (0/1) _ spells (".") _ items (".")
+ * A weapon is "id.Infusion.level", a ring its version id, a spell or item its
+ * SpEffect id; empty = nothing equipped. Old links must keep decoding: change
+ * the format only with a new version number.
  */
-const VERSION = '1';
+const VERSION = '2';
 
 export interface BuildData {
   classes: StartingClass[];
   weapons: Weapon[];
   rings: RingInfo[];
+  /** SpEffect ids that can go in the spell and item slots. */
+  spellIds: Set<number>;
+  itemIds: Set<number>;
 }
 
 export function defaultBuild(cls: StartingClass): Build {
-  return { className: cls.name, stats: classStats(cls), right: [null, null, null], left: [null, null, null], rings: [null, null, null, null] };
+  return {
+    className: cls.name, stats: classStats(cls), right: [null, null, null], left: [null, null, null], rings: [null, null, null, null],
+    gender: 'male', hollowing: 0, twoHanded: false, spells: [], items: [],
+  };
 }
 
 const slotCode = (s: WeaponSlot | null) => (s ? `${s.weaponId}.${s.infusion}.${s.level}` : '');
 
 export function encodeBuild(b: Build): string {
-  return [VERSION, b.className, BUILD_STATS.map((k) => b.stats[k]).join('.'), ...b.right.map(slotCode), ...b.left.map(slotCode), ...b.rings.map((r) => (r == null ? '' : String(r)))].join('_');
+  return [
+    VERSION, b.className, BUILD_STATS.map((k) => b.stats[k]).join('.'),
+    ...b.right.map(slotCode), ...b.left.map(slotCode), ...b.rings.map((r) => (r == null ? '' : String(r))),
+    b.gender === 'female' ? 'f' : 'm', String(b.hollowing), b.twoHanded ? '1' : '0', b.spells.join('.'), b.items.join('.'),
+  ].join('_');
 }
 
 /** Whole number in [min, max], else null. */
@@ -45,11 +57,12 @@ export function decodeBuild(code: string, data: BuildData): { build: Build; inva
   } catch {
     return null; // broken %-escape
   }
-  if (parts[0] !== VERSION) return null;
+  const version = parts[0];
+  if (version !== '1' && version !== '2') return null;
   const cls = data.classes.find((c) => c.name === parts[1]);
   if (!cls) return null;
 
-  let invalid = parts.length !== 13;
+  let invalid = parts.length !== (version === '1' ? 13 : 18);
   const build = defaultBuild(cls);
   const base = classStats(cls);
 
@@ -81,6 +94,29 @@ export function decodeBuild(code: string, data: BuildData): { build: Build; inva
     if (!ok) invalid = true;
     return ok ? Number(text) : null;
   });
+
+  if (version === '1') return { build, invalid };
+
+  if (parts[13] === 'f') build.gender = 'female';
+  else if (parts[13] !== 'm') invalid = true;
+  const hollowing = int(parts[14], 0, 99);
+  if (hollowing == null) invalid = true;
+  else build.hollowing = hollowing;
+  if (parts[15] === '1') build.twoHanded = true;
+  else if (parts[15] !== '0') invalid = true;
+
+  const list = (text: string | undefined, ids: Set<number>, max: number): number[] => {
+    if (!text) return [];
+    const out: number[] = [];
+    for (const t of text.split('.')) {
+      const id = int(t, 0, Number.MAX_SAFE_INTEGER);
+      if (id == null || !ids.has(id) || out.length >= max) invalid = true;
+      else out.push(id);
+    }
+    return out;
+  };
+  build.spells = list(parts[16], data.spellIds, MAX_SPELLS);
+  build.items = list(parts[17], data.itemIds, MAX_ITEMS);
 
   return { build, invalid };
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classStats, ringStatBonus, soulLevel, withBonus } from './build';
+import { classStats, optimalClass, ringStatBonus, soulLevel, withBonus } from './build';
 import { classes, ringInfo } from '../data';
 
 const cls = (name: string) => classes.find((c) => c.name === name)!;
@@ -26,5 +26,23 @@ describe('ring stat bonus', () => {
     expect(bonus).toEqual({ str: 5, vig: 5, end: 5, vit: 5 });
     const knight = classStats(cls('Knight'));
     expect(withBonus(knight, bonus)).toEqual({ ...knight, str: 18, vig: 17, end: 16, vit: 20 });
+  });
+});
+
+describe('optimalClass', () => {
+  it("Knight's own start stays Knight (SL 9); Deprived would need SL 14", () => {
+    const knight = classStats(cls('Knight'));
+    const best = optimalClass(classes, knight);
+    expect(best.cls.name).toBe('Knight');
+    expect(best.soulLevel).toBe(9);
+    expect(soulLevel(cls('Deprived'), { ...knight, int: 10, fth: 10, lck: 10 })).toBe(14);
+  });
+
+  it('pure INT build: Sorcerer (16 INT start) is cheapest', () => {
+    const stats = { vig: 20, att: 20, end: 15, vit: 10, str: 10, dex: 12, int: 40, fth: 8, lck: 12 };
+    const best = optimalClass(classes, stats);
+    const levels = classes.map((c) => optimalClass([c], stats).soulLevel);
+    expect(best.soulLevel).toBe(Math.min(...levels));
+    expect(best.cls.name).toBe('Sorcerer');
   });
 });

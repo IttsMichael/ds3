@@ -21,7 +21,19 @@ export interface Build {
   left: (WeaponSlot | null)[];
   /** Ring version ids (RingInfo versions[].id), 4 slots. */
   rings: (number | null)[];
+  gender: 'male' | 'female';
+  /** No effect on any value yet. */
+  hollowing: number;
+  /** Requirements are checked with two-handed STR. */
+  twoHanded: boolean;
+  /** Buff spells and items by SpEffect id, in slot order (no gaps). */
+  spells: number[];
+  items: number[];
 }
+
+/** shortcut: fixed cap, the real spell slot count depends on attunement (not in our data). */
+export const MAX_SPELLS = 10;
+export const MAX_ITEMS = 10;
 
 export const classStats = (cls: StartingClass): BuildStats => ({ ...cls.otherStats, ...cls.stats });
 
@@ -61,4 +73,20 @@ export function withBonus(stats: BuildStats, bonus: Partial<BuildStats>): BuildS
   const out = { ...stats };
   for (const k of BUILD_STATS) out[k] += bonus[k] ?? 0;
   return out;
+}
+
+/**
+ * Starting class that reaches these stats at the lowest soul level. Stats below
+ * a class's start are raised to it. Ties keep the earlier class (menu order).
+ */
+export function optimalClass(classes: StartingClass[], stats: BuildStats): { cls: StartingClass; stats: BuildStats; soulLevel: number } {
+  let best: { cls: StartingClass; stats: BuildStats; soulLevel: number } | null = null;
+  for (const cls of classes) {
+    const base = classStats(cls);
+    const s = { ...stats };
+    for (const k of BUILD_STATS) s[k] = Math.max(s[k], base[k]);
+    const sl = soulLevel(cls, s);
+    if (!best || sl < best.soulLevel) best = { cls, stats: s, soulLevel: sl };
+  }
+  return best!;
 }
