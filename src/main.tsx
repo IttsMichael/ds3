@@ -15,6 +15,7 @@ import { CreditsPage } from './ui/CreditsPage';
 import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
 import { DpsInfoPage } from './ui/DpsInfoPage';
+import { BuffListPage, BuffPage } from './ui/BuffPages';
 import { ScrollHint } from './ui/ScrollHint';
 import { BestStatsDialog } from './ui/BestStats';
 import { loadSettings, saveSettings, type Settings } from './ui/settings';
@@ -38,6 +39,7 @@ function App() {
         <h1><a href="#/">DS3 Toolkit</a></h1>
         <nav>
           <a href="#/" class={calcPage ? 'current' : undefined}>Weapons</a>
+          <a href="#/buffs" class={route.page === 'buffs' || route.page === 'buff' ? 'current' : undefined}>Buffs</a>
           <a href="#/credits" class={route.page === 'credits' ? 'current' : undefined}>Credits</a>
         </nav>
         <a class="github" href="https://github.com/IttsMichael/ds3-toolkit" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" title="Source code on GitHub">
@@ -74,6 +76,8 @@ function App() {
               ))}
           </div>
         )}
+        {route.page === 'buffs' && <BuffListPage />}
+        {route.page === 'buff' && <BuffPage slug={route.slug} />}
         {route.page === 'credits' && <CreditsPage />}
         {route.page === 'dps-info' && <DpsInfoPage />}
         {route.page === 'rings' && (

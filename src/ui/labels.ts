@@ -1,4 +1,4 @@
-import type { ChainName } from '../calc/types';
+import type { ChainName, WeaponBuff } from '../calc/types';
 /** Display names that differ from the data. The data keeps singular weapon types. */
 
 const IRREGULAR_PLURALS: Record<string, string> = {
@@ -20,3 +20,22 @@ export const CHAIN_LABELS: Record<ChainName, string> = {
   twoHandR2: '2H R2',
   dualL1: 'L1 dual',
 };
+
+const BUFF_KINDS: Record<WeaponBuff['kind'], string> = { consumable: 'Consumable', sorcery: 'Sorcery', miracle: 'Miracle', pyromancy: 'Pyromancy' };
+
+/** "Consumable", "Sorcery", "Miracle" or "Pyromancy". */
+export const buffKind = (b: WeaponBuff): string => BUFF_KINDS[b.kind];
+
+/** What the buff does, e.g. "+95 lightning", "45 poison per hit", "Physical ×1.075". */
+export function buffEffect(b: WeaponBuff): string {
+  if (b.element) return `+${b.base} ${b.element}`;
+  if (b.status) return `${b.status.buildup} ${b.status.type} per hit`;
+  if (b.physRate !== 1) return `Physical ×${b.physRate}`;
+  return 'Invisible weapon';
+}
+
+/** Which spell buff term the added AR scales with. */
+export function buffScaling(b: WeaponBuff): string {
+  if (b.scalesInt && b.scalesFth) return 'INT × FTH';
+  return b.scalesInt ? 'INT' : b.scalesFth ? 'FTH' : '–';
+}

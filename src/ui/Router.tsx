@@ -3,6 +3,8 @@ import { useState, useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 export type Route =
   | { page: 'home' }
   | { page: 'weapon'; slug: string }
+  | { page: 'buffs' }
+  | { page: 'buff'; slug: string }
   | { page: 'rings' }
   | { page: 'ring'; slug: string }
   | { page: 'credits' }
@@ -17,6 +19,8 @@ function parseHash(hash: string): Route {
 
   const parts = path.split('/');
   if (parts[0] === 'weapon' && parts[1]) return { page: 'weapon', slug: parts[1] };
+  if (parts[0] === 'buffs' && !parts[1]) return { page: 'buffs' };
+  if (parts[0] === 'buff' && parts[1]) return { page: 'buff', slug: parts[1] };
   if (RINGS_ENABLED && parts[0] === 'rings' && !parts[1]) return { page: 'rings' };
   if (RINGS_ENABLED && parts[0] === 'ring' && parts[1]) return { page: 'ring', slug: parts[1] };
   if (parts[0] === 'credits') return { page: 'credits' };
