@@ -1,17 +1,20 @@
-import type { WeaponBuff } from '../calc/types';
+import type { BuffEffect, WeaponBuff } from '../calc/types';
 import { catalystExamples } from '../calc/weaponBuff';
 import { floorDisplay } from '../calc/ar';
-import { buffNotes, lookupTables, weaponBuffs, weapons } from '../data';
-import { buffEffect, buffKind, buffScaling } from './labels';
-import { BUFF_KINDS, BUFF_SCALES, filterBuffs, nextBuffSort, sortBuffs, type BuffSort, type BuffSortKey } from './buffModel';
+import { buffNotes, lookupTables, otherBuffs, weaponBuffs, weaponNotes, weapons } from '../data';
+import {
+  BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectExamples, effectText, filterBuffs, nextBuffSort, otherBuffRow, ratesText, sortBuffs, weaponBuffRow,
+  type BuffRow, type BuffSort, type BuffSortKey, type ExampleTable,
+} from './buffModel';
 import { DEFAULT_SETTINGS, type Settings } from './settings';
 
 
 const COLUMNS: { key: BuffSortKey; label: string; title?: string; cls: string }[] = [
-  { key: 'kind', label: 'Type', cls: 'buff-wide' },
-  { key: 'effect', label: 'Effect', cls: 'buff-effect' },
+  { key: 'category', label: 'Category', cls: 'buff-wide' },
+  { key: 'type', label: 'Type', cls: 'buff-wide' },
+  { key: 'effect', label: 'Effect', title: 'Main effect; sorts by its size', cls: 'buff-effect' },
   { key: 'scales', label: 'Scales', title: 'Spell buff term of the catalyst the added AR scales with', cls: 'buff-wide' },
-  { key: 'duration', label: 'Time', title: 'Duration in seconds', cls: 'buff-col' },
+  { key: 'duration', label: 'Time', title: 'Duration in seconds; ∞ until cancelled', cls: 'buff-col' },
   { key: 'int', label: 'Int', title: 'Intelligence requirement', cls: 'buff-col' },
   { key: 'fth', label: 'Fth', title: 'Faith requirement', cls: 'buff-col' },
   { key: 'fp', label: 'FP', title: 'FP cost', cls: 'buff-col' },
@@ -19,7 +22,9 @@ const COLUMNS: { key: BuffSortKey; label: string; title?: string; cls: string }[
 ];
 
 const DASH = <span class="none" aria-label="none">–</span>;
-const req = (b: WeaponBuff, s: 'int' | 'fth') => (b.kind === 'consumable' ? DASH : b.requirements[s]);
+const time = (d: number) => (d === -1 ? '∞' : d === 0 ? DASH : d);
+
+const ROWS: BuffRow[] = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map(otherBuffRow)];
 
 function Header({ k, label, title, cls, sort, onSort }: { k: BuffSortKey; label: string; title?: string; cls: string; sort: BuffSort | null; onSort?: (s: BuffSort) => void }) {
   if (!onSort) return <th class={cls} title={title}>{label}</th>;
@@ -35,7 +40,7 @@ function Header({ k, label, title, cls, sort, onSort }: { k: BuffSortKey; label:
 }
 
 /** Stats table in the weapon table's style: every buff on the list page, one row on a buff's page. */
-function BuffTable({ buffs, links, sort = null, onSort }: { buffs: WeaponBuff[]; links: boolean; sort?: BuffSort | null; onSort?: (s: BuffSort) => void }) {
+function BuffTable({ rows, links, sort = null, onSort }: { rows: BuffRow[]; links: boolean; sort?: BuffSort | null; onSort?: (s: BuffSort) => void }) {
   return (
     <div class="table-wrap">
       <table class="weapon-table buff-table">
@@ -50,17 +55,18 @@ function BuffTable({ buffs, links, sort = null, onSort }: { buffs: WeaponBuff[];
           </tr>
         </thead>
         <tbody>
-          {buffs.map((b) => (
-            <tr key={b.slug}>
-              <td class="name">{links ? <a href={`#/buff/${b.slug}`}>{b.name}</a> : b.name}</td>
-              <td>{buffKind(b)}</td>
-              <td>{buffEffect(b)}</td>
-              <td>{buffScaling(b)}</td>
-              <td>{b.duration}</td>
-              <td>{req(b, 'int')}</td>
-              <td>{req(b, 'fth')}</td>
-              <td>{b.fpCost ?? DASH}</td>
-              <td>{b.slots ?? DASH}</td>
+          {rows.map((r) => (
+            <tr key={r.slug}>
+              <td class="name">{links ? <a href={`#/buff/${r.slug}`}>{r.name}</a> : r.name}</td>
+              <td>{r.category}</td>
+              <td>{r.type}</td>
+              <td class="effect">{r.effect}</td>
+              <td>{r.scales}</td>
+              <td>{time(r.duration)}</td>
+              <td>{r.int ?? DASH}</td>
+              <td>{r.fth ?? DASH}</td>
+              <td>{r.fp ?? DASH}</td>
+              <td>{r.slots ?? DASH}</td>
             </tr>
           ))}
         </tbody>
@@ -90,18 +96,19 @@ function FilterList({ title, options, label = (o) => o, checked, onChange }: { t
   );
 }
 
-/** Every resin, bundle and buff spell: filters, search and sortable columns. */
+/** Every buff: filters, search and sortable columns. */
 export function BuffListPage({ settings: s, onChange }: { settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
-  const shown = sortBuffs(filterBuffs(weaponBuffs, { kinds: s.buffKinds, scales: s.buffScales, search: s.buffSearch }), s.buffSort);
+  const shown = sortBuffs(filterBuffs(ROWS, { categories: s.buffCategories, types: s.buffTypes, scales: s.buffScales, search: s.buffSearch }), s.buffSort);
   return (
     <>
       <aside class="sidebar">
-        <FilterList title="Type" options={BUFF_KINDS} checked={s.buffKinds} onChange={(buffKinds) => onChange({ buffKinds })} />
-        <FilterList title="Scales with" options={BUFF_SCALES} label={(o) => (o === '–' ? 'Nothing (flat or status)' : o)} checked={s.buffScales} onChange={(buffScales) => onChange({ buffScales })} />
+        <FilterList title="Category" options={BUFF_CATEGORIES} checked={s.buffCategories} onChange={(buffCategories) => onChange({ buffCategories })} />
+        <FilterList title="Type" options={BUFF_TYPES} checked={s.buffTypes} onChange={(buffTypes) => onChange({ buffTypes })} />
+        <FilterList title="Scales with" options={BUFF_SCALES} label={(o) => (o === '–' ? 'Nothing' : o)} checked={s.buffScales} onChange={(buffScales) => onChange({ buffScales })} />
         <button
           type="button"
           class="reset"
-          onClick={() => onChange({ buffKinds: DEFAULT_SETTINGS.buffKinds, buffScales: DEFAULT_SETTINGS.buffScales, buffSearch: '', buffSort: null })}
+          onClick={() => onChange({ buffCategories: DEFAULT_SETTINGS.buffCategories, buffTypes: DEFAULT_SETTINGS.buffTypes, buffScales: DEFAULT_SETTINGS.buffScales, buffSearch: '', buffSort: null })}
         >
           Reset all
         </button>
@@ -111,7 +118,7 @@ export function BuffListPage({ settings: s, onChange }: { settings: Settings; on
           <input type="search" class="search" placeholder="Search, e.g. pine" value={s.buffSearch} onInput={(e) => onChange({ buffSearch: (e.target as HTMLInputElement).value })} />
           <span class="dim">{shown.length} {shown.length === 1 ? 'buff' : 'buffs'}</span>
         </div>
-        {shown.length > 0 ? <BuffTable buffs={shown} links sort={s.buffSort} onSort={(buffSort) => onChange({ buffSort })} /> : <p class="empty">No buffs match these filters.</p>}
+        {shown.length > 0 ? <BuffTable rows={shown} links sort={s.buffSort} onSort={(buffSort) => onChange({ buffSort })} /> : <p class="empty">No buffs match these filters.</p>}
       </div>
     </>
   );
@@ -196,34 +203,86 @@ function scalingText(b: WeaponBuff): string | null {
   return `Added AR = ${b.base} × ${terms}, using the catalyst's spell buff parts (spell buff = 100 + INT part + FTH part).`;
 }
 
+/** Example tables of an info-only buff (same layout as the weapon buff tables). */
+function OtherExamples({ tables }: { tables: ExampleTable[] }) {
+  if (!tables.length) return <p class="note">No numbers to show: see the description above.</p>;
+  return (
+    <>
+      {tables.map((t) => (
+        <div class="table-wrap buff-example-table" key={t.axis}>
+          <table class="weapon-table buff-table">
+            <colgroup>
+              <col class="name" />
+              {t.columns.map((c) => <col key={c} class="buff-example" />)}
+            </colgroup>
+            <thead>
+              <tr class="col-names">
+                <th class="name">{t.axis}</th>
+                {t.columns.map((c) => <th key={c}>{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {t.rows.map((r) => (
+                <tr key={r.label}>
+                  <td class="name">{r.label}</td>
+                  {r.values.map((v, i) => <td key={i}>{v}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** Effect fields, with the multiplayer value where the data has one. */
+function effectLine(e: BuffEffect): string {
+  const mp = 'multiplayer' in e && e.multiplayer ? ` (multiplayer ${ratesText(e.multiplayer)}, unverified)` : '';
+  return effectText(e) + mp;
+}
+
+/** Weapons with a weapon art: the weapon of that name, else weapons whose noted skill matches. */
+function artWeapons(skill: string): string[] {
+  if (weapons.some((w) => w.name === skill)) return [skill];
+  return weapons.filter((w) => weaponNotes[w.id]?.skill === skill).map((w) => w.name);
+}
+
 /** One buff: summary, location and every number. */
 export function BuffPage({ slug }: { slug: string }) {
-  const b = weaponBuffs.find((x) => x.slug === slug);
-  if (!b) return <p class="empty">Buff not found.</p>;
-  const note = buffNotes[b.spEffectId];
-  const scaling = scalingText(b);
+  const row = ROWS.find((r) => r.slug === slug);
+  if (!row) return <p class="empty">Buff not found.</p>;
+  const id = row.weapon?.spEffectId ?? row.other!.spEffectId;
+  const note = buffNotes[id];
+  const scaling = row.weapon ? scalingText(row.weapon) : null;
+  const wielders = row.other?.skill ? artWeapons(row.other.skill) : [];
   return (
     <div class="weapon-page buff-page">
       <a class="back" href="#/buffs">← All buffs</a>
-      <h2>{b.name}</h2>
+      <h2>{row.name}</h2>
       {note && (
         <div class="weapon-note">
           <p>{note.summary}{note.wiki && <> <a href={note.wiki} target="_blank" rel="noopener noreferrer">More ↗</a></>}</p>
-          {note.location && (
-            <dl class="facts">
-              <div><dt>Location</dt><dd>{note.location}</dd></div>
-            </dl>
-          )}
+          {note.details && <p class="details">{note.details}</p>}
+          <dl class="facts">
+            {note.location && <div><dt>Location</dt><dd>{note.location}</dd></div>}
+            {wielders.length > 0 && <div><dt>Weapons</dt><dd>{wielders.join(', ')}</dd></div>}
+          </dl>
         </div>
       )}
       <section class="page-section">
         <h3>Stats</h3>
-        <BuffTable buffs={[b]} links={false} />
+        <BuffTable rows={[row]} links={false} />
         {scaling && <p class="note">{scaling}</p>}
+        {row.other && row.other.effects.length > 0 && (
+          <dl class="facts effects">
+            {row.other.effects.map((e, i) => <div key={i}><dt>Effect</dt><dd>{effectLine(e)}</dd></div>)}
+          </dl>
+        )}
       </section>
       <section class="page-section">
         <h3>Examples</h3>
-        <Examples b={b} />
+        {row.weapon ? <Examples b={row.weapon} /> : <OtherExamples tables={effectExamples(row.other!)} />}
       </section>
     </div>
   );

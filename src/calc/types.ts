@@ -90,6 +90,49 @@ export interface WeaponBuff {
   slots: number | null;
 }
 
+/** Per-element rates (1 = unchanged). */
+export type ElementRates = Record<DamageType, number>;
+
+/** One effect of an info-only buff, read from SpEffectParam (see build_data.py _buff_effects). */
+export type BuffEffect =
+  /** Damage dealt multiplier; multiplayer = the other value in the data (likely PvP, unverified). */
+  | { kind: 'damageDealt'; rates: ElementRates; multiplayer: ElementRates | null }
+  /** Attack power multiplier (weapon art buffs). */
+  | { kind: 'attackRate'; rates: ElementRates }
+  | { kind: 'flatAttack'; element: Exclude<DamageType, 'physical'>; value: number }
+  /** Damage taken multiplier. */
+  | { kind: 'damageTaken'; rates: ElementRates; multiplayer: ElementRates | null }
+  /** Damage taken through a block (shield buffs). */
+  | { kind: 'guardTaken'; rates: ElementRates; multiplayer: null }
+  | { kind: 'guardStability'; rate: number }
+  /** amount HP every interval seconds. */
+  | { kind: 'hpRegen'; amount: number; interval: number }
+  /** percent of max HP lost every interval seconds. */
+  | { kind: 'hpDrain'; percent: number; interval: number }
+  /** Extra stamina per second. */
+  | { kind: 'staminaRegen'; value: number }
+  | { kind: 'itemDiscovery'; value: number }
+  /** sightSearchEnemyCut: how much enemy sight is cut (game value). */
+  | { kind: 'sight'; value: number }
+  | { kind: 'silent' };
+
+/** Body, defense, regen and utility buffs: info page only, never the calculator (data/otherBuffs.json). */
+export interface OtherBuff {
+  name: string;
+  slug: string;
+  spEffectId: number;
+  kind: SpellKind | 'item' | 'weapon art';
+  category: 'damage' | 'weapon' | 'defense' | 'regen' | 'utility';
+  /** Weapon arts: skill name in weaponNotes, or the one weapon's name. */
+  skill: string | null;
+  /** Seconds; -1 until cancelled, 0 until triggered. */
+  duration: number;
+  effects: BuffEffect[];
+  requirements: { int: number; fth: number };
+  fpCost: number | null;
+  slots: number | null;
+}
+
 /** A ring. */
 export interface Ring {
   id: number;

@@ -1197,10 +1197,24 @@ col.buff-wide {
   width: 100px;
 }
 col.buff-effect {
-  width: 160px;
+  width: 200px;
+}
+/* long effects (shields, Iron Flesh) wrap instead of running into the next column */
+.buff-table td.effect {
+  white-space: normal;
+  line-height: 1.25;
 }
 .buff-page .note {
   max-width: 72ch;
   margin: var(--space-2) 0;
   color: var(--text-dim);
+}
+.buff-page .details {
+  color: var(--text-dim);
+}
+.buff-example-table + .buff-example-table {
+  margin-top: var(--space-4);
+}
+.buff-page .facts.effects {
+  margin-top: var(--space-3);
 }

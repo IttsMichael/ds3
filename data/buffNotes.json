@@ -1,21 +1,420 @@
 {
-  "_source": "Hand-written summaries for every weapon buff. Locations taken from the Fextralife wiki (2026-12-01), not yet verified in game. The wiki has no separate Charcoal Pine Resin entry, so its location is left out.",
-  "2100": { "summary": "Cheap minute-long fire buff that needs no stats.", "location": "", "wiki": "https://darksouls3.wiki.fextralife.com/Charcoal+Pine+Resin" },
-  "2110": { "summary": "Stronger fire buff that lasts only 11 seconds, for a quick burst.", "location": "Shrine Handmaid (300 souls) after Mortician's Ashes; Undead Settlement: 4 in the house left of the bonfire, dropped by red-eyed sickle hollows", "wiki": "https://darksouls3.wiki.fextralife.com/Charcoal+Pine+Bundle" },
-  "2120": { "summary": "Minute-long lightning buff that needs no stats.", "location": "Shrine Handmaid (1,000 souls): 3 after Dreamchaser's Ashes, unlimited after Xanthous Ashes; High Wall of Lothric: 2 in the room below the dead wyvern", "wiki": "https://darksouls3.wiki.fextralife.com/Gold+Pine+Resin" },
-  "2130": { "summary": "Highest flat value of any consumable buff, but only for 11 seconds.", "location": "Shrine Handmaid (600 souls): 6 after Dreamchaser's Ashes, more after Xanthous Ashes; Farron Keep: 6 near the white birch and the large crab", "wiki": "https://darksouls3.wiki.fextralife.com/Gold+Pine+Bundle" },
-  "2190": { "summary": "Minute-long magic buff that needs no stats.", "location": "Shrine Handmaid (1,000 souls) after Prisoner Chief's Ashes; Irithyll Dungeon: 2 on a body in the far cell corridor before the portcullis", "wiki": "https://darksouls3.wiki.fextralife.com/Pale+Pine+Resin" },
-  "2170": { "summary": "Minute-long dark buff that needs no stats.", "location": "Unbreakable Patches (1,500 souls); Shrine Handmaid: 3, unlimited after Patches' Ashes; Undead Settlement: 4 in the chest at the Siegward demon fight; Consumed King's Garden: 3 near the slugs", "wiki": "https://darksouls3.wiki.fextralife.com/Human+Pine+Resin" },
-  "2150": { "summary": "Adds poison buildup to every hit instead of damage.", "location": "Shrine Handmaid (500 souls) after Dreamchaser's Ashes; Road of Sacrifices: dropped by Poisonhorn Bugs and Ghru Grunts; Farron Keep: 6 in the swamp near the first bonfire's flame", "wiki": "https://darksouls3.wiki.fextralife.com/Rotten+Pine+Resin" },
-  "2180": { "summary": "Adds bleed buildup to every hit instead of damage.", "location": "Shrine Handmaid (1,000 souls) after Grave Warden's Ashes; Catacombs of Carthus: 3, dropped by curved-sword skeletons", "wiki": "https://darksouls3.wiki.fextralife.com/Carthus+Rouge" },
-  "101310000": { "summary": "Weakest magic buff, but cheap in FP and lasts 90 seconds.", "location": "Yoel or Yuria of Londor (4,500 souls); Orbeck of Vinheim (3,000 souls)", "wiki": "https://darksouls3.wiki.fextralife.com/Magic+Weapon" },
-  "101311000": { "summary": "Mid-tier magic buff for early INT builds.", "location": "Road of Sacrifices: corpse at the Farron Keep shortcut gate, near the Ravenous Crystal Lizard", "wiki": "https://darksouls3.wiki.fextralife.com/Great+Magic+Weapon" },
-  "101312000": { "summary": "Strongest sorcery buff; scales with the staff's INT spell buff.", "location": "Orbeck of Vinheim (10,000 souls) after the Crystal Scroll", "wiki": "https://darksouls3.wiki.fextralife.com/Crystal+Magic+Weapon" },
-  "101313000": { "summary": "Adds frost buildup to every hit instead of damage.", "location": "Painted World of Ariandel (DLC): near the Giant Flies by the Rope Bridge Cave bonfire", "wiki": "https://darksouls3.wiki.fextralife.com/Frozen+Weapon" },
-  "101340000": { "summary": "Makes your weapon invisible to hide its moveset; adds no damage.", "location": "Orbeck of Vinheim (1,500 souls) after the Golden Scroll", "wiki": "https://darksouls3.wiki.fextralife.com/Hidden+Weapon" },
-  "102435000": { "summary": "Fire buff that scales with both INT and FTH, multiplied, so it rewards hybrid builds.", "location": "Cornyx of the Great Swamp (10,000 souls) after the Carthus Pyromancy Tome", "wiki": "https://darksouls3.wiki.fextralife.com/Carthus+Flame+Arc" },
-  "103590000": { "summary": "Strongest buff for most faith builds; scales with the catalyst's FTH spell buff.", "location": "Irithyll Dungeon: corpse on a window ledge, via the shortcut elevator, a ladder and a second elevator", "wiki": "https://darksouls3.wiki.fextralife.com/Lightning+Blade" },
-  "103591000": { "summary": "Magic counterpart of Lightning Blade, same value; pick it against lightning-resistant enemies.", "location": "Blades of the Darkmoon covenant: rank 2 (30 Proof of a Concord Kept)", "wiki": "https://darksouls3.wiki.fextralife.com/Darkmoon+Blade" },
-  "103640000": { "summary": "Dark buff with a lower FTH requirement than Lightning Blade but less damage.", "location": "Irina of Carim or Karla (10,000 souls) after the Londor Braille Divine Tome", "wiki": "https://darksouls3.wiki.fextralife.com/Dark+Blade" },
-  "103760000": { "summary": "Raises physical AR by 7.5% instead of adding an element; doesn't scale with spell buff.", "location": "Irina of Carim (8,000 souls) after the Braille Divine Tome of Lothric", "wiki": "https://darksouls3.wiki.fextralife.com/Blessed+Weapon" }
+  "_source": "Hand-written summaries for every buff. Locations, weapon lists and the longer descriptions are taken from the Fextralife wiki (2026-12-01), not yet verified in game; numbers on the page come from the game files. The wiki has no separate Charcoal Pine Resin entry, so its location is left out.",
+  "2100": {
+    "summary": "Cheap minute-long fire buff that needs no stats.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Charcoal+Pine+Resin"
+  },
+  "2110": {
+    "summary": "Stronger fire buff that lasts only 11 seconds, for a quick burst.",
+    "location": "Shrine Handmaid (300 souls) after Mortician's Ashes; Undead Settlement: 4 in the house left of the bonfire, dropped by red-eyed sickle hollows",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Charcoal+Pine+Bundle"
+  },
+  "2120": {
+    "summary": "Minute-long lightning buff that needs no stats.",
+    "location": "Shrine Handmaid (1,000 souls): 3 after Dreamchaser's Ashes, unlimited after Xanthous Ashes; High Wall of Lothric: 2 in the room below the dead wyvern",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Gold+Pine+Resin"
+  },
+  "2130": {
+    "summary": "Highest flat value of any consumable buff, but only for 11 seconds.",
+    "location": "Shrine Handmaid (600 souls): 6 after Dreamchaser's Ashes, more after Xanthous Ashes; Farron Keep: 6 near the white birch and the large crab",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Gold+Pine+Bundle"
+  },
+  "2190": {
+    "summary": "Minute-long magic buff that needs no stats.",
+    "location": "Shrine Handmaid (1,000 souls) after Prisoner Chief's Ashes; Irithyll Dungeon: 2 on a body in the far cell corridor before the portcullis",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Pale+Pine+Resin"
+  },
+  "2170": {
+    "summary": "Minute-long dark buff that needs no stats.",
+    "location": "Unbreakable Patches (1,500 souls); Shrine Handmaid: 3, unlimited after Patches' Ashes; Undead Settlement: 4 in the chest at the Siegward demon fight; Consumed King's Garden: 3 near the slugs",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Human+Pine+Resin"
+  },
+  "2150": {
+    "summary": "Adds poison buildup to every hit instead of damage.",
+    "location": "Shrine Handmaid (500 souls) after Dreamchaser's Ashes; Road of Sacrifices: dropped by Poisonhorn Bugs and Ghru Grunts; Farron Keep: 6 in the swamp near the first bonfire's flame",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Rotten+Pine+Resin"
+  },
+  "2180": {
+    "summary": "Adds bleed buildup to every hit instead of damage.",
+    "location": "Shrine Handmaid (1,000 souls) after Grave Warden's Ashes; Catacombs of Carthus: 3, dropped by curved-sword skeletons",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Carthus+Rouge"
+  },
+  "101310000": {
+    "summary": "Weakest magic buff, but cheap in FP and lasts 90 seconds.",
+    "location": "Yoel or Yuria of Londor (4,500 souls); Orbeck of Vinheim (3,000 souls)",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Magic+Weapon"
+  },
+  "101311000": {
+    "summary": "Mid-tier magic buff for early INT builds.",
+    "location": "Road of Sacrifices: corpse at the Farron Keep shortcut gate, near the Ravenous Crystal Lizard",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Great+Magic+Weapon"
+  },
+  "101312000": {
+    "summary": "Strongest sorcery buff; scales with the staff's INT spell buff.",
+    "location": "Orbeck of Vinheim (10,000 souls) after the Crystal Scroll",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Crystal+Magic+Weapon"
+  },
+  "101313000": {
+    "summary": "Adds frost buildup to every hit instead of damage.",
+    "location": "Painted World of Ariandel (DLC): near the Giant Flies by the Rope Bridge Cave bonfire",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Frozen+Weapon"
+  },
+  "101340000": {
+    "summary": "Makes your weapon invisible to hide its moveset; adds no damage.",
+    "location": "Orbeck of Vinheim (1,500 souls) after the Golden Scroll",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Hidden+Weapon"
+  },
+  "102435000": {
+    "summary": "Fire buff that scales with both INT and FTH, multiplied, so it rewards hybrid builds.",
+    "location": "Cornyx of the Great Swamp (10,000 souls) after the Carthus Pyromancy Tome",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Carthus+Flame+Arc"
+  },
+  "103590000": {
+    "summary": "Strongest buff for most faith builds; scales with the catalyst's FTH spell buff.",
+    "location": "Irithyll Dungeon: corpse on a window ledge, via the shortcut elevator, a ladder and a second elevator",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Lightning+Blade"
+  },
+  "103591000": {
+    "summary": "Magic counterpart of Lightning Blade, same value; pick it against lightning-resistant enemies.",
+    "location": "Blades of the Darkmoon covenant: rank 2 (30 Proof of a Concord Kept)",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Darkmoon+Blade"
+  },
+  "103640000": {
+    "summary": "Dark buff with a lower FTH requirement than Lightning Blade but less damage.",
+    "location": "Irina of Carim or Karla (10,000 souls) after the Londor Braille Divine Tome",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Dark+Blade"
+  },
+  "103760000": {
+    "summary": "Raises physical AR by 7.5% instead of adding an element; doesn't scale with spell buff.",
+    "location": "Irina of Carim (8,000 souls) after the Braille Divine Tome of Lothric",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Blessed+Weapon"
+  },
+  "102440000": {
+    "summary": "Biggest self damage buff, paid for with HP drain.",
+    "location": "Grand Archives: corpse behind a bookshelf, opened by the lever near the second small staircase",
+    "details": "Drains about 1% of max HP per second for its 30 seconds and adds stamina regen. Doesn't stack with other body buffs (Carthus Beacon, Deep Protection, Iron Flesh, the Sweats).",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Power+Within"
+  },
+  "103563000": {
+    "summary": "Damage and absorption aura for you and nearby allies.",
+    "location": "Warrior of Sunlight covenant: rank 1 (10 Sunlight Medals)",
+    "details": "Holding the cast delays it so allies can step into range. Stacks with Deep Protection but not with Oath of Sunlight.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Sacred+Oath"
+  },
+  "102650000": {
+    "summary": "Damage buff that grows while you keep attacking.",
+    "location": "Cornyx of the Great Swamp (8,000 souls) after the Carthus Pyromancy Tome",
+    "details": "The data holds the starting boost; the wiki says it ramps up with continuous hits (7.5% to 15% PvE) and falls back when you stop. Bows and crossbows only get the starting boost.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Carthus+Beacon"
+  },
+  "103770000": {
+    "summary": "Small all-round body buff: damage, absorption and stamina regen.",
+    "location": "Irina of Carim or Karla (4,000 souls) after the Deep Braille Divine Tome",
+    "details": "Also raises status resistances (wiki: +20). Stacks with Sacred Oath; replaced by other body buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Deep+Protection"
+  },
+  "1062301": {
+    "summary": "Physical attack boost on many axes and clubs, with a small stun around you.",
+    "location": "",
+    "details": "Only boosts the weapon that used it and replaces other weapon buffs such as Magic Weapon.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Warcry"
+  },
+  "130070720": {
+    "summary": "Small physical boost that also heals you on every hit.",
+    "location": "",
+    "details": "The wiki says each hit restores HP based on your max HP; the data here only shows the attack boost.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Sharpen"
+  },
+  "130160501": {
+    "summary": "Physical attack boost for the Great Machete.",
+    "location": "",
+    "details": "Replaces other weapon buffs while active.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Sharpen"
+  },
+  "120500": {
+    "summary": "Raises the staff's sorcery and melee damage for a short time.",
+    "location": "",
+    "details": "Works for whichever staff you hold while it's active; it doesn't extend other buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Steady+Chant"
+  },
+  "130131601": {
+    "summary": "Stronger Steady Chant unique to the Sage's Crystal Staff.",
+    "location": "",
+    "details": "Same rules as Steady Chant, with a bigger boost.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Sage's+Crystal+Staff"
+  },
+  "130134201": {
+    "summary": "Short boost to dark sorceries from the Murky Longstaff.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Murky+Longstaff"
+  },
+  "130120701": {
+    "summary": "Two-minute boost to the Rose of Ariandel's damage and miracles.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Rose+of+Ariandel"
+  },
+  "130021100": {
+    "summary": "Damage and absorption aura from the Sunlight Straight Sword.",
+    "location": "",
+    "details": "Affects nearby allies too. Doesn't stack with Sacred Oath and replaces body buffs cast before it.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Oath+of+Sunlight"
+  },
+  "130092510": {
+    "summary": "Damage aura that lasts while you hold the banner.",
+    "location": "",
+    "details": "The game refreshes it every 2 seconds for you and allies in range; the wiki gives about 2 minutes in total. Another weapon buff removes it.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Lothric+War+Banner"
+  },
+  "130061702": {
+    "summary": "Flat magic damage from the Greatsword of Judgment's stance.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Greatsword+of+Judgment"
+  },
+  "130061801": {
+    "summary": "Flat fire damage from the Profaned Greatsword's skill.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Profaned+Greatsword"
+  },
+  "130022401": {
+    "summary": "Biggest flat weapon buff in the game, from the Onyx Blade.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Onyx+Blade"
+  },
+  "130091601": {
+    "summary": "Flat lightning damage on the Dragonslayer Swordspear after its skill.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Dragonslayer+Swordspear"
+  },
+  "130063401": {
+    "summary": "Flat fire damage from the Firelink Greatsword's skill.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Firelink+Greatsword"
+  },
+  "1092401": {
+    "summary": "Flat fire damage from the Ringed Knight Spear's skill.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Ringed+Knight+Spear"
+  },
+  "130069501": {
+    "summary": "Flat fire damage from Lorian's Greatsword's skill.",
+    "location": "",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Lorian's+Greatsword"
+  },
+  "101330000": {
+    "summary": "Makes your shield block more damage and stamina, best against magic.",
+    "location": "Yoel or Yuria of Londor (4,500 souls); Orbeck of Vinheim (3,000 souls)",
+    "details": "Only buffs the shield in your left hand; two-handing or swapping the shield ends it. Replaces Great Magic Shield.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Magic+Shield"
+  },
+  "101331000": {
+    "summary": "Shield blocks all damage for 30 seconds.",
+    "location": "Irithyll Dungeon: dropped by the Corpse-grub in the cell near the first bonfire",
+    "details": "Same rules as Magic Shield, half the duration.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Great+Magic+Shield"
+  },
+  "102430000": {
+    "summary": "Big physical absorption and stagger immunity, at the cost of speed and lightning weakness.",
+    "location": "Farron Keep: in the swamp right of the bonfire by the ladder, before the basilisks",
+    "details": "You move as if overloaded and roll as if over 70% load. Lightning damage taken goes up sharply.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Iron+Flesh"
+  },
+  "102431000": {
+    "summary": "Fire absorption for 30 seconds, handy for Smouldering Lake.",
+    "location": "Cornyx of the Great Swamp (2,000 souls)",
+    "details": "Stacks with Red Bug Pellet, so eat the pellet first and cast this last.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Flash+Sweat"
+  },
+  "102562000": {
+    "summary": "Raises status resistances for a minute.",
+    "location": "Cornyx of the Great Swamp (2,000 souls) after the Great Swamp Pyromancy Tome",
+    "details": "The resistance values aren't readable from the data; the wiki gives +80 poison, bleed, frost and curse resistance. It doesn't cure an active status. Replaced by other body buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Profuse+Sweat"
+  },
+  "103560000": {
+    "summary": "Magic absorption for 90 seconds.",
+    "location": "Irina of Carim (5,000 souls) after the Braille Divine Tome of Lothric",
+    "details": "Replaced by Great Magic Barrier, Deep Protection and Tears of Denial.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Magic+Barrier"
+  },
+  "103561000": {
+    "summary": "Strong magic absorption, upgrade of Magic Barrier.",
+    "location": "Archdragon Peak: corpse past the Rock Lizard, down the short stairs after the dead dragon",
+    "details": "Doesn't stack with Magic Barrier, Deep Protection or Tears of Denial.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Great+Magic+Barrier"
+  },
+  "103520000": {
+    "summary": "Survive one lethal hit with 1 HP.",
+    "location": "Irina of Carim (10,000 souls) after the Carim Braille Divine Tome",
+    "details": "Lasts until it saves you; the icon under the stamina bar shows it's active. Lost when you change areas or quit. Also saves you from most lethal falls, but not pits.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Tears+of+Denial"
+  },
+  "3910": {
+    "summary": "Magic absorption for two minutes.",
+    "location": "Shrine Handmaid (1,500 souls) after Excrement-covered Ashes; Road of Sacrifices near Orbeck; Irithyll of the Boreal Valley",
+    "details": "Replaces other item buffs like Green Blossom.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Blue+Bug+Pellet"
+  },
+  "3920": {
+    "summary": "Fire absorption for two minutes.",
+    "location": "Unbreakable Patches or Shrine Handmaid after Patches' Ashes (1,000 souls); Undead Settlement; Cathedral of the Deep",
+    "details": "Stacks with Flash Sweat; replaces other item buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Red+Bug+Pellet"
+  },
+  "3930": {
+    "summary": "Lightning absorption for two minutes.",
+    "location": "Shrine Handmaid (1,500 souls) after Grave Warden's Ashes; Catacombs of Carthus; Smouldering Lake",
+    "details": "Replaces other item buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Yellow+Bug+Pellet"
+  },
+  "3940": {
+    "summary": "Dark absorption for two minutes.",
+    "location": "Shrine Handmaid (1,500 souls) after Dreamchaser's Ashes; outside the Abyss Watchers; Catacombs of Carthus",
+    "details": "Replaces other item buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Black+Bug+Pellet"
+  },
+  "120700": {
+    "summary": "Brief burst of absorption and poise to tank one hit.",
+    "location": "",
+    "details": "The data holds the first 1.75 s at 45% absorption; great hammers get a 3.5 s version. The wiki adds infinite poise during it.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Perseverance"
+  },
+  "130092600": {
+    "summary": "One of the Crucifix of the Mad King's random effects: absorption for 7 seconds.",
+    "location": "",
+    "details": "The skill picks a roar, a blessing or a dark sphere at random; this is the blessing.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Crucifix+of+the+Mad+King"
+  },
+  "103504000": {
+    "summary": "Cheap heal over time.",
+    "location": "Irina of Carim (1,000 souls)",
+    "details": "Heals a fixed amount each second; Faith, spell buff and rings don't change it. Replaced by Bountiful Light and Bountiful Sunlight, stacks with Gentle Prayer.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Replenishment"
+  },
+  "103507000": {
+    "summary": "Stronger heal over time.",
+    "location": "Irina of Carim (5,000 souls) after the Braille Divine Tome of Lothric",
+    "details": "Fixed healing, not affected by Faith or spell buff. Replaced by Replenishment and Bountiful Sunlight, stacks with Gentle Prayer.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Bountiful+Light"
+  },
+  "103505000": {
+    "summary": "Strongest heal over time, also heals nearby allies.",
+    "location": "Transposed from the Soul of Rosaria after Leonhard's questline",
+    "details": "Fixed healing for you and allies in range. Replaced by Replenishment and Bountiful Light, stacks with Gentle Prayer.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Bountiful+Sunlight"
+  },
+  "102470000": {
+    "summary": "Healing circle on the ground.",
+    "location": "Mound-Maker covenant: rank 2 (30 Vertebra Shackles)",
+    "details": "The circle heals everyone standing in it, enemies and bosses included, in pulses of 35 HP; the wiki gives about 60 seconds per cast. Use it where enemies can't reach you.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Warmth"
+  },
+  "3040": {
+    "summary": "Faster stamina regen for a minute.",
+    "location": "Shrine Handmaid (1,000 souls) after Dreamchaser's Ashes; High Wall of Lothric, Road of Sacrifices, Irithyll",
+    "details": "Adds stamina per second on top of your normal regen. Doesn't stack with other item buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Green+Blossom"
+  },
+  "3042": {
+    "summary": "Stronger Green Blossom.",
+    "location": "Shrine Handmaid during Sirris' questline; Irithyll, Painted World of Ariandel, The Ringed City",
+    "details": "Replaces Green Blossom and other item buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Budding+Green+Blossom"
+  },
+  "130082401": {
+    "summary": "Stamina regen from the Warpick and Pickaxe.",
+    "location": "",
+    "details": "Counts as a weapon buff and replaces others.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Galvanize"
+  },
+  "150001001": {
+    "summary": "Heal over time from many chimes.",
+    "location": "",
+    "details": "Fixed healing; stacks with Replenishment and Bountiful heals.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Gentle+Prayer"
+  },
+  "150004001": {
+    "summary": "Heal over time from the Sacred Chime of Filianore.",
+    "location": "",
+    "details": "The data holds 6 HP per second for the right-hand cast and 4 for the left; the wiki gives 4.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Sacred+Chime+of+Filianore"
+  },
+  "3880": {
+    "summary": "More item drops from enemies for a minute.",
+    "location": "Unbreakable Patches, the Stone-humped Hag, or Shrine Handmaid after Old Woman's Ashes (200 souls); Undead Settlement, Cathedral of the Deep, Profaned Capital",
+    "details": "Adds to your Item Discovery. Ends on a loading screen; resting at a bonfire only refills held coins. Doesn't stack with Rusted Gold Coin, but stacks with Symbol of Avarice and the Covetous Gold Serpent Ring.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Rusted+Coin"
+  },
+  "3890": {
+    "summary": "Double the item discovery of a Rusted Coin.",
+    "location": "Stone-humped Hag or Shrine Handmaid after Old Woman's Ashes (1,800 souls); Burial Gift; Farron Keep, Irithyll, Profaned Capital",
+    "details": "Same rules as Rusted Coin; the two don't stack.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Rusted+Gold+Coin"
+  },
+  "101341000": {
+    "summary": "Makes you nearly invisible for 15 seconds.",
+    "location": "Orbeck of Vinheim (3,000 souls) after the Golden Scroll",
+    "details": "Enemies can still hear your footsteps and notice you up close; pair it with Spook to sneak past almost anything. Homing soulmasses can't hit you while it's active.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Hidden+Body"
+  },
+  "101355000": {
+    "summary": "Turn into a nearby object until you act.",
+    "location": "Irithyll: dropped by the Pilgrim from Londor hiding as a statue in the Church of Yorshka bonfire room",
+    "details": "Most enemies can't see you while you stand still; you can walk slowly. Rolling, attacking, using an item or taking a hit ends it. Enemies that already saw you lose interest after about 5 seconds.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Chameleon"
+  },
+  "3870": {
+    "summary": "Single-use item that works like Chameleon.",
+    "location": "Shrine Handmaid (1,000 souls) after Xanthous Ashes; Burial Gift; Undead Settlement, Cathedral of the Deep, Farron Keep",
+    "details": "Same rules as Chameleon. The Giant's branch from Undead Settlement also stops his spears near the birch trees.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Young+White+Branch"
+  },
+  "101354000": {
+    "summary": "Silences your footsteps and stops fall damage.",
+    "location": "Orbeck of Vinheim (2,000 souls); the Assassin starts with it",
+    "details": "Footsteps stay loud above 70% equip load. Very high falls and pits still kill. Same effect as the Silvercat Ring and Slumbering Dragoncrest Ring.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Spook"
+  },
+  "101356000": {
+    "summary": "Makes a noise where it lands to distract enemies.",
+    "location": "Orbeck of Vinheim (2,000 souls)",
+    "details": "Enemies turn toward the sound instead of following it. It does nothing if they can already see you.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Aural+Decoy"
+  },
+  "101350000": {
+    "summary": "Light around you for a minute, hands free.",
+    "location": "Orbeck of Vinheim (1,000 souls) after the Golden Scroll",
+    "details": "Unlike a torch it doesn't burn off leeches.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Cast+Light"
+  },
+  "102436000": {
+    "summary": "Turns an enemy into a temporary ally.",
+    "location": "Karla (7,000 souls) after the Quelana Pyromancy Tome",
+    "details": "Charmed enemies don't target you, can't be locked on, and fight invaders. They still hurt you if you're in the way. Bosses, invaders and many named enemies are immune.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Rapport"
+  },
+  "103780000": {
+    "summary": "Draws enemy attention to you.",
+    "location": "Farron Keep: corpse below the broken wall near the Farron Keep Perimeter bonfire",
+    "details": "Enemies notice you from farther away and target you first, like the Skull Ring. Useful to pull aggro off a co-op partner.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Atonement"
+  },
+  "103581000": {
+    "summary": "Blocks spellcasting in an area, yours included.",
+    "location": "Irina of Carim or Karla (15,000 souls) after the Londor Braille Divine Tome",
+    "details": "Also stops magic projectiles such as Aldrich's arrows, and reveals mimics and the Londor assassin in the Church of Yorshka.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Vow+of+Silence"
+  },
+  "103540000": {
+    "summary": "Shows more summon signs and messages.",
+    "location": "Cathedral of the Deep: corpse in a dark room above the mace-wielding Cathedral Knight",
+    "details": "You see signs without being embered, but can only summon when embered. Also shows developer messages offline.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Seek+Guidance"
+  },
+  "3700": {
+    "summary": "Makes enemies attack invaders in your world.",
+    "location": "Firelink Shrine and Untended Graves: the dead tree before the Tower Door (one seed at a time)",
+    "details": "Use it after an invader arrives. The invader sees an icon when you use one.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Seed+of+a+Giant+Tree"
+  }
 }

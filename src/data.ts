@@ -9,6 +9,7 @@ import type {
   ChainName,
   Enemy,
   WeaponBuff,
+  OtherBuff,
 } from './calc/types';
 
 // JSON imports — these are bundled by Vite at build time.
@@ -25,6 +26,7 @@ import weaponNotesData from '../data/weaponNotes.json';
 import classesData from '../data/classes.json';
 import weaponBuffsData from '../data/weaponBuffs.json';
 import buffNotesData from '../data/buffNotes.json';
+import otherBuffsData from '../data/otherBuffs.json';
 import type { StartingClass } from './calc/bestStats';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
@@ -54,7 +56,10 @@ export const classes = classesData as StartingClass[];
 /** Resins, bundles and buff spells that add attack rating. */
 export const weaponBuffs = weaponBuffsData as WeaponBuff[];
 
-export interface BuffNote { summary: string; location: string; wiki?: string }
+export interface BuffNote { summary: string; location: string; details?: string; wiki?: string }
 
 /** Hand-written notes per buff, keyed by SpEffect id. */
 export const buffNotes = buffNotesData as unknown as Record<string, BuffNote>;
+
+/** Body, defense, regen and utility buffs, for the Buffs page only. */
+export const otherBuffs = otherBuffsData as unknown as OtherBuff[];

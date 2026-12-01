@@ -211,7 +211,7 @@
   },
   {
     "name": "Sharpen (Butcher Knife)",
-    "slug": "sharpen-(butcher-knife)",
+    "slug": "sharpen-butcher-knife",
     "spEffectId": 130070720,
     "kind": "weapon art",
     "category": "damage",
@@ -238,7 +238,7 @@
   },
   {
     "name": "Sharpen (Great Machete)",
-    "slug": "sharpen-(great-machete)",
+    "slug": "sharpen-great-machete",
     "spEffectId": 130160501,
     "kind": "weapon art",
     "category": "damage",
@@ -292,7 +292,7 @@
   },
   {
     "name": "Steady Chant (Sage's Crystal Staff)",
-    "slug": "steady-chant-(sages-crystal-staff)",
+    "slug": "steady-chant-sages-crystal-staff",
     "spEffectId": 130131601,
     "kind": "weapon art",
     "category": "damage",
@@ -546,7 +546,7 @@
   },
   {
     "name": "Ember (Firelink Greatsword)",
-    "slug": "ember-(firelink-greatsword)",
+    "slug": "ember-firelink-greatsword",
     "spEffectId": 130063401,
     "kind": "weapon art",
     "category": "weapon",
@@ -568,7 +568,7 @@
   },
   {
     "name": "Ember (Ringed Knight Spear)",
-    "slug": "ember-(ringed-knight-spear)",
+    "slug": "ember-ringed-knight-spear",
     "spEffectId": 1092401,
     "kind": "weapon art",
     "category": "weapon",

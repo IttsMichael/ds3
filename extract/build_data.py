@@ -604,7 +604,8 @@ def build_other_buffs(raw_sp_effects: dict, raw_magic: dict) -> list[dict]:
         sp = raw_sp_effects[str(sp_id)]
         buff = {
             "name": name,
-            "slug": slugify(name),
+            # no brackets in URLs: "Ember (Firelink Greatsword)" -> ember-firelink-greatsword
+            "slug": slugify(name.replace("(", "").replace(")", "")),
             "spEffectId": sp_id,
             "kind": kind,
             "category": category,
