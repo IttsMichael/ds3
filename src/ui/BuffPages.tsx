@@ -141,7 +141,7 @@ function exampleRows(b: WeaponBuff): { label: string; values: (string | null)[] 
     : b.status
       ? [`${b.status.type[0].toUpperCase()}${b.status.type.slice(1)} per hit`, String(b.status.buildup)]
       : b.physRate !== 1
-        ? ['Physical AR', `×${b.physRate}`]
+        ? ['Physical AR', `+${Math.round((b.physRate - 1) * 1000) / 10}%`]
         : ['Invisible weapon', 'Yes'];
   const met = (v: number) => v >= b.requirements.int && v >= b.requirements.fth;
   return [{ label, values: EXAMPLE_STATS.map((v) => (met(v) ? value : null)) }];

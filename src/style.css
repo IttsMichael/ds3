@@ -1186,9 +1186,12 @@ td.name .type {
   font-size: var(--size-heading);
   font-weight: var(--weight-bold);
 }
-col.buff-col,
-col.buff-example {
+col.buff-col {
   width: var(--col-w-wide);
+}
+/* example values: room for "+7.5%" and "+250" */
+col.buff-example {
+  width: 66px;
 }
 col.buff-wide {
   width: 100px;
