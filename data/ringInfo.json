@@ -1,0 +1,2511 @@
+[
+  {
+    "name": "Life Ring",
+    "slug": "life-ring",
+    "sortId": 20100,
+    "versions": [
+      {
+        "id": 20000,
+        "name": "Life Ring",
+        "level": 0,
+        "weight": 0.3,
+        "spEffectId": 112000000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 1.07
+          }
+        ]
+      },
+      {
+        "id": 20001,
+        "name": "Life Ring+1",
+        "level": 1,
+        "weight": 0.3,
+        "spEffectId": 112000100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 1.08
+          }
+        ]
+      },
+      {
+        "id": 20002,
+        "name": "Life Ring+2",
+        "level": 2,
+        "weight": 0.3,
+        "spEffectId": 112000200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 1.09
+          }
+        ]
+      },
+      {
+        "id": 20003,
+        "name": "Life Ring+3",
+        "level": 3,
+        "weight": 0.3,
+        "spEffectId": 112000300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 1.1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sun Princess Ring",
+    "slug": "sun-princess-ring",
+    "sortId": 20200,
+    "versions": [
+      {
+        "id": 20410,
+        "name": "Sun Princess Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112041000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "hpRegen",
+            "amount": 2,
+            "interval": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Estus Ring",
+    "slug": "estus-ring",
+    "sortId": 20300,
+    "versions": [
+      {
+        "id": 20700,
+        "name": "Estus Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112070000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "estusHp",
+            "rate": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ashen Estus Ring",
+    "slug": "ashen-estus-ring",
+    "sortId": 20400,
+    "versions": [
+      {
+        "id": 20710,
+        "name": "Ashen Estus Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112071000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "estusFp",
+            "rate": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chloranthy Ring",
+    "slug": "chloranthy-ring",
+    "sortId": 20500,
+    "versions": [
+      {
+        "id": 20010,
+        "name": "Chloranthy Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112001000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "staminaRegen",
+            "value": 7
+          }
+        ]
+      },
+      {
+        "id": 20011,
+        "name": "Chloranthy Ring+1",
+        "level": 1,
+        "weight": 0.7,
+        "spEffectId": 112001100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "staminaRegen",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "id": 20012,
+        "name": "Chloranthy Ring+2",
+        "level": 2,
+        "weight": 0.7,
+        "spEffectId": 112001200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "staminaRegen",
+            "value": 9
+          }
+        ]
+      },
+      {
+        "id": 20013,
+        "name": "Chloranthy Ring+3",
+        "level": 3,
+        "weight": 0.7,
+        "spEffectId": 112001300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "staminaRegen",
+            "value": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Havel's Ring",
+    "slug": "havels-ring",
+    "sortId": 20600,
+    "versions": [
+      {
+        "id": 20020,
+        "name": "Havel's Ring",
+        "level": 0,
+        "weight": 1.5,
+        "spEffectId": 112002000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "equipLoad",
+            "rate": 1.15
+          }
+        ]
+      },
+      {
+        "id": 20021,
+        "name": "Havel's Ring+1",
+        "level": 1,
+        "weight": 1.5,
+        "spEffectId": 112002100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "equipLoad",
+            "rate": 1.17
+          }
+        ]
+      },
+      {
+        "id": 20022,
+        "name": "Havel's Ring+2",
+        "level": 2,
+        "weight": 1.5,
+        "spEffectId": 112002200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "equipLoad",
+            "rate": 1.18
+          }
+        ]
+      },
+      {
+        "id": 20023,
+        "name": "Havel's Ring+3",
+        "level": 3,
+        "weight": 1.5,
+        "spEffectId": 112002300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "equipLoad",
+            "rate": 1.19
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ring of Favor",
+    "slug": "ring-of-favor",
+    "sortId": 20700,
+    "versions": [
+      {
+        "id": 20030,
+        "name": "Ring of Favor",
+        "level": 0,
+        "weight": 1.5,
+        "spEffectId": 112003000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 1.03
+          },
+          {
+            "kind": "maxStamina",
+            "rate": 1.09
+          },
+          {
+            "kind": "equipLoad",
+            "rate": 1.05
+          }
+        ]
+      },
+      {
+        "id": 20031,
+        "name": "Ring of Favor+1",
+        "level": 1,
+        "weight": 1.5,
+        "spEffectId": 112003100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 1.045
+          },
+          {
+            "kind": "maxStamina",
+            "rate": 1.1
+          },
+          {
+            "kind": "equipLoad",
+            "rate": 1.06
+          }
+        ]
+      },
+      {
+        "id": 20032,
+        "name": "Ring of Favor+2",
+        "level": 2,
+        "weight": 1.5,
+        "spEffectId": 112003200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 1.05
+          },
+          {
+            "kind": "maxStamina",
+            "rate": 1.11
+          },
+          {
+            "kind": "equipLoad",
+            "rate": 1.07
+          }
+        ]
+      },
+      {
+        "id": 20033,
+        "name": "Ring of Favor+3",
+        "level": 3,
+        "weight": 1.5,
+        "spEffectId": 112003300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 1.06
+          },
+          {
+            "kind": "maxStamina",
+            "rate": 1.12
+          },
+          {
+            "kind": "equipLoad",
+            "rate": 1.08
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Prisoner's Chain",
+    "slug": "prisoners-chain",
+    "sortId": 20800,
+    "versions": [
+      {
+        "id": 20550,
+        "name": "Prisoner's Chain",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112055000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "Vigor",
+            "value": 5
+          },
+          {
+            "kind": "stat",
+            "stat": "Endurance",
+            "value": 5
+          },
+          {
+            "kind": "stat",
+            "stat": "Vitality",
+            "value": 5
+          },
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.04,
+              "magic": 1.04,
+              "fire": 1.04,
+              "lightning": 1.04,
+              "dark": 1.04
+            },
+            "multiplayer": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ring of Steel Protection",
+    "slug": "ring-of-steel-protection",
+    "sortId": 20900,
+    "versions": [
+      {
+        "id": 20040,
+        "name": "Ring of Steel Protection",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112004000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 0.9,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 0.98,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20041,
+        "name": "Ring of Steel Protection+1",
+        "level": 1,
+        "weight": 0.8,
+        "spEffectId": 112004100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 0.87,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 0.97,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20042,
+        "name": "Ring of Steel Protection+2",
+        "level": 2,
+        "weight": 0.8,
+        "spEffectId": 112004200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 0.85,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 0.96,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20043,
+        "name": "Ring of Steel Protection+3",
+        "level": 3,
+        "weight": 0.8,
+        "spEffectId": 112004300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 0.83,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 0.95,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Magic Stoneplate Ring",
+    "slug": "magic-stoneplate-ring",
+    "sortId": 21000,
+    "versions": [
+      {
+        "id": 20070,
+        "name": "Magic Stoneplate Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112007000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 0.87,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 0.96,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20071,
+        "name": "Magic Stoneplate Ring+1",
+        "level": 1,
+        "weight": 0.6,
+        "spEffectId": 112007100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 0.83,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 0.95,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20072,
+        "name": "Magic Stoneplate Ring+2",
+        "level": 2,
+        "weight": 0.6,
+        "spEffectId": 112007200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 0.8,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 0.94,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Flame Stoneplate Ring",
+    "slug": "flame-stoneplate-ring",
+    "sortId": 21100,
+    "versions": [
+      {
+        "id": 20050,
+        "name": "Flame Stoneplate Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112005000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 0.87,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 0.96,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20051,
+        "name": "Flame Stoneplate Ring+1",
+        "level": 1,
+        "weight": 0.6,
+        "spEffectId": 112005100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 0.83,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 0.95,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20052,
+        "name": "Flame Stoneplate Ring+2",
+        "level": 2,
+        "weight": 0.6,
+        "spEffectId": 112005200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 0.8,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 0.94,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Thunder Stoneplate Ring",
+    "slug": "thunder-stoneplate-ring",
+    "sortId": 21200,
+    "versions": [
+      {
+        "id": 20060,
+        "name": "Thunder Stoneplate Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112006000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 0.87,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 0.96,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20061,
+        "name": "Thunder Stoneplate Ring+1",
+        "level": 1,
+        "weight": 0.6,
+        "spEffectId": 112006100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 0.83,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 0.95,
+              "dark": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": 20062,
+        "name": "Thunder Stoneplate Ring+2",
+        "level": 2,
+        "weight": 0.6,
+        "spEffectId": 112006200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 0.8,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 0.94,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dark Stoneplate Ring",
+    "slug": "dark-stoneplate-ring",
+    "sortId": 21300,
+    "versions": [
+      {
+        "id": 20080,
+        "name": "Dark Stoneplate Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112008000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 0.87
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 0.96
+            }
+          }
+        ]
+      },
+      {
+        "id": 20081,
+        "name": "Dark Stoneplate Ring+1",
+        "level": 1,
+        "weight": 0.6,
+        "spEffectId": 112008100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 0.83
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 0.95
+            }
+          }
+        ]
+      },
+      {
+        "id": 20082,
+        "name": "Dark Stoneplate Ring+2",
+        "level": 2,
+        "weight": 0.6,
+        "spEffectId": 112008200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 0.8
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 0.94
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Speckled Stoneplate Ring",
+    "slug": "speckled-stoneplate-ring",
+    "sortId": 21400,
+    "versions": [
+      {
+        "id": 20090,
+        "name": "Speckled Stoneplate Ring",
+        "level": 0,
+        "weight": 0.9,
+        "spEffectId": 112009000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 0.95,
+              "fire": 0.95,
+              "lightning": 0.95,
+              "dark": 0.95
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 0.98,
+              "fire": 0.98,
+              "lightning": 0.98,
+              "dark": 0.98
+            }
+          }
+        ]
+      },
+      {
+        "id": 20091,
+        "name": "Speckled Stoneplate Ring+1",
+        "level": 1,
+        "weight": 0.9,
+        "spEffectId": 112009100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.0,
+              "magic": 0.93,
+              "fire": 0.93,
+              "lightning": 0.93,
+              "dark": 0.93
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 0.97,
+              "fire": 0.97,
+              "lightning": 0.97,
+              "dark": 0.97
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bloodbite Ring",
+    "slug": "bloodbite-ring",
+    "sortId": 21500,
+    "versions": [
+      {
+        "id": 20100,
+        "name": "Bloodbite Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112010000,
+        "condition": null,
+        "effects": []
+      },
+      {
+        "id": 20101,
+        "name": "Bloodbite Ring+1",
+        "level": 1,
+        "weight": 0.6,
+        "spEffectId": 112010100,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Poisonbite Ring",
+    "slug": "poisonbite-ring",
+    "sortId": 21600,
+    "versions": [
+      {
+        "id": 20110,
+        "name": "Poisonbite Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112011000,
+        "condition": null,
+        "effects": []
+      },
+      {
+        "id": 20111,
+        "name": "Poisonbite Ring+1",
+        "level": 1,
+        "weight": 0.6,
+        "spEffectId": 112011100,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Chillbite Ring",
+    "slug": "chillbite-ring",
+    "sortId": 21650,
+    "versions": [
+      {
+        "id": 21000,
+        "name": "Chillbite Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112100000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Cursebite Ring",
+    "slug": "cursebite-ring",
+    "sortId": 21700,
+    "versions": [
+      {
+        "id": 20120,
+        "name": "Cursebite Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112012000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Fleshbite Ring",
+    "slug": "fleshbite-ring",
+    "sortId": 21800,
+    "versions": [
+      {
+        "id": 20130,
+        "name": "Fleshbite Ring",
+        "level": 0,
+        "weight": 0.9,
+        "spEffectId": 112013000,
+        "condition": null,
+        "effects": []
+      },
+      {
+        "id": 20131,
+        "name": "Fleshbite Ring+1",
+        "level": 1,
+        "weight": 0.9,
+        "spEffectId": 112013100,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Knight's Ring",
+    "slug": "knights-ring",
+    "sortId": 21900,
+    "versions": [
+      {
+        "id": 20460,
+        "name": "Knight's Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112046000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "Strength",
+            "value": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hunter's Ring",
+    "slug": "hunters-ring",
+    "sortId": 22000,
+    "versions": [
+      {
+        "id": 20470,
+        "name": "Hunter's Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112047000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "Dexterity",
+            "value": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Scholar Ring",
+    "slug": "scholar-ring",
+    "sortId": 22100,
+    "versions": [
+      {
+        "id": 20150,
+        "name": "Scholar Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112015000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "Intelligence",
+            "value": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Priestess Ring",
+    "slug": "priestess-ring",
+    "sortId": 22200,
+    "versions": [
+      {
+        "id": 20160,
+        "name": "Priestess Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112016000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "Faith",
+            "value": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Covetous Gold Serpent Ring",
+    "slug": "covetous-gold-serpent-ring",
+    "sortId": 22300,
+    "versions": [
+      {
+        "id": 20390,
+        "name": "Covetous Gold Serpent Ring",
+        "level": 0,
+        "weight": 1.2,
+        "spEffectId": 112039000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "itemDiscovery",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "id": 20391,
+        "name": "Covetous Gold Serpent Ring+1",
+        "level": 1,
+        "weight": 1.2,
+        "spEffectId": 112039100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "itemDiscovery",
+            "value": 75
+          }
+        ]
+      },
+      {
+        "id": 20392,
+        "name": "Covetous Gold Serpent Ring+2",
+        "level": 2,
+        "weight": 1.2,
+        "spEffectId": 112039200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "itemDiscovery",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "id": 20393,
+        "name": "Covetous Gold Serpent Ring+3",
+        "level": 3,
+        "weight": 1.2,
+        "spEffectId": 112039300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "itemDiscovery",
+            "value": 115
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Covetous Silver Serpent Ring",
+    "slug": "covetous-silver-serpent-ring",
+    "sortId": 22400,
+    "versions": [
+      {
+        "id": 20400,
+        "name": "Covetous Silver Serpent Ring",
+        "level": 0,
+        "weight": 1.2,
+        "spEffectId": 112040000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "souls",
+            "rate": 1.1
+          }
+        ]
+      },
+      {
+        "id": 20401,
+        "name": "Covetous Silver Serpent Ring+1",
+        "level": 1,
+        "weight": 1.2,
+        "spEffectId": 112040100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "souls",
+            "rate": 1.2
+          }
+        ]
+      },
+      {
+        "id": 20402,
+        "name": "Covetous Silver Serpent Ring+2",
+        "level": 2,
+        "weight": 1.2,
+        "spEffectId": 112040200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "souls",
+            "rate": 1.3
+          }
+        ]
+      },
+      {
+        "id": 20403,
+        "name": "Covetous Silver Serpent Ring+3",
+        "level": 3,
+        "weight": 1.2,
+        "spEffectId": 112040300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "souls",
+            "rate": 1.35
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Saint's Ring",
+    "slug": "saints-ring",
+    "sortId": 22500,
+    "versions": [
+      {
+        "id": 20310,
+        "name": "Saint's Ring",
+        "level": 0,
+        "weight": 0.5,
+        "spEffectId": 112031000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "slots",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Deep Ring",
+    "slug": "deep-ring",
+    "sortId": 22600,
+    "versions": [
+      {
+        "id": 20320,
+        "name": "Deep Ring",
+        "level": 0,
+        "weight": 0.5,
+        "spEffectId": 112032000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "slots",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Darkmoon Ring",
+    "slug": "darkmoon-ring",
+    "sortId": 22700,
+    "versions": [
+      {
+        "id": 20330,
+        "name": "Darkmoon Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112033000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "slots",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Young Dragon Ring",
+    "slug": "young-dragon-ring",
+    "sortId": 22800,
+    "versions": [
+      {
+        "id": 20230,
+        "name": "Young Dragon Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112023000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "spellDamage",
+            "rate": 1.12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bellowing Dragoncrest Ring",
+    "slug": "bellowing-dragoncrest-ring",
+    "sortId": 22900,
+    "versions": [
+      {
+        "id": 20231,
+        "name": "Bellowing Dragoncrest Ring",
+        "level": 0,
+        "weight": 1.0,
+        "spEffectId": 112023100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "spellDamage",
+            "rate": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Great Swamp Ring",
+    "slug": "great-swamp-ring",
+    "sortId": 23000,
+    "versions": [
+      {
+        "id": 20240,
+        "name": "Great Swamp Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112024000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "spellDamage",
+            "rate": 1.12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Witch's Ring",
+    "slug": "witchs-ring",
+    "sortId": 23100,
+    "versions": [
+      {
+        "id": 20241,
+        "name": "Witch's Ring",
+        "level": 0,
+        "weight": 1.0,
+        "spEffectId": 112024100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "spellDamage",
+            "rate": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Morne's Ring",
+    "slug": "mornes-ring",
+    "sortId": 23200,
+    "versions": [
+      {
+        "id": 20250,
+        "name": "Morne's Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112025000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "spellDamage",
+            "rate": 1.12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ring of the Sun's First Born",
+    "slug": "ring-of-the-suns-first-born",
+    "sortId": 23300,
+    "versions": [
+      {
+        "id": 20251,
+        "name": "Ring of the Sun's First Born",
+        "level": 0,
+        "weight": 1.0,
+        "spEffectId": 112025100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "spellDamage",
+            "rate": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lingering Dragoncrest Ring",
+    "slug": "lingering-dragoncrest-ring",
+    "sortId": 23400,
+    "versions": [
+      {
+        "id": 20270,
+        "name": "Lingering Dragoncrest Ring",
+        "level": 0,
+        "weight": 0.5,
+        "spEffectId": 112027000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "buffDuration",
+            "rate": 1.3
+          }
+        ]
+      },
+      {
+        "id": 20271,
+        "name": "Lingering Dragoncrest Ring+1",
+        "level": 1,
+        "weight": 0.5,
+        "spEffectId": 112027100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "buffDuration",
+            "rate": 1.35
+          }
+        ]
+      },
+      {
+        "id": 20272,
+        "name": "Lingering Dragoncrest Ring+2",
+        "level": 2,
+        "weight": 0.5,
+        "spEffectId": 112027200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "buffDuration",
+            "rate": 1.4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sage Ring",
+    "slug": "sage-ring",
+    "sortId": 23500,
+    "versions": [
+      {
+        "id": 20280,
+        "name": "Sage Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112028000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "castSpeed",
+            "value": 30
+          }
+        ]
+      },
+      {
+        "id": 20281,
+        "name": "Sage Ring+1",
+        "level": 1,
+        "weight": 0.7,
+        "spEffectId": 112028100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "castSpeed",
+            "value": 35
+          }
+        ]
+      },
+      {
+        "id": 20282,
+        "name": "Sage Ring+2",
+        "level": 2,
+        "weight": 0.7,
+        "spEffectId": 112028200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "castSpeed",
+            "value": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dusk Crown Ring",
+    "slug": "dusk-crown-ring",
+    "sortId": 23600,
+    "versions": [
+      {
+        "id": 20300,
+        "name": "Dusk Crown Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112030000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "maxHp",
+            "rate": 0.85
+          },
+          {
+            "kind": "spellCost",
+            "rate": 0.75
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Leo Ring",
+    "slug": "leo-ring",
+    "sortId": 23700,
+    "versions": [
+      {
+        "id": 20200,
+        "name": "Leo Ring",
+        "level": 0,
+        "weight": 0.5,
+        "spEffectId": 112020000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Wolf Ring",
+    "slug": "wolf-ring",
+    "sortId": 23800,
+    "versions": [
+      {
+        "id": 20190,
+        "name": "Wolf Ring",
+        "level": 0,
+        "weight": 0.5,
+        "spEffectId": 112019000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "poise",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "id": 20191,
+        "name": "Wolf Ring+1",
+        "level": 1,
+        "weight": 0.5,
+        "spEffectId": 112019100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "poise",
+            "value": 6
+          }
+        ]
+      },
+      {
+        "id": 20192,
+        "name": "Wolf Ring+2",
+        "level": 2,
+        "weight": 0.5,
+        "spEffectId": 112019200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "poise",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "id": 20193,
+        "name": "Wolf Ring+3",
+        "level": 3,
+        "weight": 0.5,
+        "spEffectId": 112019300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "poise",
+            "value": 9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hawk Ring",
+    "slug": "hawk-ring",
+    "sortId": 23900,
+    "versions": [
+      {
+        "id": 20370,
+        "name": "Hawk Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112037000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "bowRange",
+            "value": 65
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hornet Ring",
+    "slug": "hornet-ring",
+    "sortId": 24000,
+    "versions": [
+      {
+        "id": 20380,
+        "name": "Hornet Ring",
+        "level": 0,
+        "weight": 1.1,
+        "spEffectId": 112038000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Knight Slayer's Ring",
+    "slug": "knight-slayers-ring",
+    "sortId": 24100,
+    "versions": [
+      {
+        "id": 20480,
+        "name": "Knight Slayer's Ring",
+        "level": 0,
+        "weight": 0.9,
+        "spEffectId": 112048000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "guardStaminaDamage",
+            "rate": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ring of the Evil Eye",
+    "slug": "ring-of-the-evil-eye",
+    "sortId": 24200,
+    "versions": [
+      {
+        "id": 20590,
+        "name": "Ring of the Evil Eye",
+        "level": 0,
+        "weight": 1.0,
+        "spEffectId": 112059000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "killHeal",
+            "amount": 30
+          }
+        ]
+      },
+      {
+        "id": 20591,
+        "name": "Ring of the Evil Eye+1",
+        "level": 1,
+        "weight": 1.0,
+        "spEffectId": 112059100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "killHeal",
+            "amount": 33
+          }
+        ]
+      },
+      {
+        "id": 20592,
+        "name": "Ring of the Evil Eye+2",
+        "level": 2,
+        "weight": 1.0,
+        "spEffectId": 112059200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "killHeal",
+            "amount": 35
+          }
+        ]
+      },
+      {
+        "id": 20593,
+        "name": "Ring of the Evil Eye+3",
+        "level": 3,
+        "weight": 1.0,
+        "spEffectId": 112059300,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "killHeal",
+            "amount": 37
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Farron Ring",
+    "slug": "farron-ring",
+    "sortId": 24300,
+    "versions": [
+      {
+        "id": 20610,
+        "name": "Farron Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112061000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "artCost",
+            "rate": 0.75
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dragonscale Ring",
+    "slug": "dragonscale-ring",
+    "sortId": 24400,
+    "versions": [
+      {
+        "id": 20830,
+        "name": "Dragonscale Ring",
+        "level": 0,
+        "weight": 1.1,
+        "spEffectId": 112083000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 0.7,
+              "magic": 0.7,
+              "fire": 0.7,
+              "lightning": 0.7,
+              "dark": 0.7
+            },
+            "multiplayer": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Horsehoof Ring",
+    "slug": "horsehoof-ring",
+    "sortId": 24500,
+    "versions": [
+      {
+        "id": 20720,
+        "name": "Horsehoof Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112072000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "guardStaminaDamage",
+            "rate": 1.4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wood Grain Ring",
+    "slug": "wood-grain-ring",
+    "sortId": 24600,
+    "versions": [
+      {
+        "id": 20140,
+        "name": "Wood Grain Ring",
+        "level": 0,
+        "weight": 0.5,
+        "spEffectId": 112014000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "durability",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": 20141,
+        "name": "Wood Grain Ring+1",
+        "level": 1,
+        "weight": 0.5,
+        "spEffectId": 112014100,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "durability",
+            "value": 6
+          }
+        ]
+      },
+      {
+        "id": 20142,
+        "name": "Wood Grain Ring+2",
+        "level": 2,
+        "weight": 0.5,
+        "spEffectId": 112014200,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "durability",
+            "value": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Flynn's Ring",
+    "slug": "flynns-ring",
+    "sortId": 24700,
+    "versions": [
+      {
+        "id": 20540,
+        "name": "Flynn's Ring",
+        "level": 0,
+        "weight": 0.9,
+        "spEffectId": 112054000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "attackRate",
+            "rates": {
+              "physical": 1.15,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Magic Clutch Ring",
+    "slug": "magic-clutch-ring",
+    "sortId": 24800,
+    "versions": [
+      {
+        "id": 20490,
+        "name": "Magic Clutch Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112049000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageDealt",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.15,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.08,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          },
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.1,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.15,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lightning Clutch Ring",
+    "slug": "lightning-clutch-ring",
+    "sortId": 24900,
+    "versions": [
+      {
+        "id": 20500,
+        "name": "Lightning Clutch Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112050000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageDealt",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.15,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.08,
+              "dark": 1.0
+            }
+          },
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.1,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.15,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fire Clutch Ring",
+    "slug": "fire-clutch-ring",
+    "sortId": 25000,
+    "versions": [
+      {
+        "id": 20510,
+        "name": "Fire Clutch Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112051000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageDealt",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.15,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.08,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          },
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.1,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.15,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dark Clutch Ring",
+    "slug": "dark-clutch-ring",
+    "sortId": 25100,
+    "versions": [
+      {
+        "id": 20520,
+        "name": "Dark Clutch Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112052000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageDealt",
+            "rates": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.15
+            },
+            "multiplayer": {
+              "physical": 1.0,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.08
+            }
+          },
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.1,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            },
+            "multiplayer": {
+              "physical": 1.15,
+              "magic": 1.0,
+              "fire": 1.0,
+              "lightning": 1.0,
+              "dark": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Red Tearstone Ring",
+    "slug": "red-tearstone-ring",
+    "sortId": 25200,
+    "versions": [
+      {
+        "id": 20170,
+        "name": "Red Tearstone Ring",
+        "level": 0,
+        "weight": 1.4,
+        "spEffectId": 112017000,
+        "condition": "HP below 20%",
+        "effects": [
+          {
+            "kind": "damageDealt",
+            "rates": {
+              "physical": 1.2,
+              "magic": 1.2,
+              "fire": 1.2,
+              "lightning": 1.2,
+              "dark": 1.2
+            },
+            "multiplayer": {
+              "physical": 1.2,
+              "magic": 1.2,
+              "fire": 1.2,
+              "lightning": 1.2,
+              "dark": 1.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Blue Tearstone Ring",
+    "slug": "blue-tearstone-ring",
+    "sortId": 25300,
+    "versions": [
+      {
+        "id": 20180,
+        "name": "Blue Tearstone Ring",
+        "level": 0,
+        "weight": 1.1,
+        "spEffectId": 112018000,
+        "condition": "HP below 20%",
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 0.8,
+              "magic": 0.8,
+              "fire": 0.8,
+              "lightning": 0.8,
+              "dark": 0.8
+            },
+            "multiplayer": {
+              "physical": 0.85,
+              "magic": 0.85,
+              "fire": 0.85,
+              "lightning": 0.85,
+              "dark": 0.85
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lloyd's Sword Ring",
+    "slug": "lloyds-sword-ring",
+    "sortId": 25400,
+    "versions": [
+      {
+        "id": 20660,
+        "name": "Lloyd's Sword Ring",
+        "level": 0,
+        "weight": 0.9,
+        "spEffectId": 112066000,
+        "condition": "HP above 99%",
+        "effects": [
+          {
+            "kind": "attackRate",
+            "rates": {
+              "physical": 1.1,
+              "magic": 1.1,
+              "fire": 1.1,
+              "lightning": 1.1,
+              "dark": 1.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lloyd's Shield Ring",
+    "slug": "lloyds-shield-ring",
+    "sortId": 25500,
+    "versions": [
+      {
+        "id": 20670,
+        "name": "Lloyd's Shield Ring",
+        "level": 0,
+        "weight": 0.9,
+        "spEffectId": 112067000,
+        "condition": "HP above 99%",
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 0.8,
+              "magic": 0.8,
+              "fire": 0.8,
+              "lightning": 0.8,
+              "dark": 0.8
+            },
+            "multiplayer": {
+              "physical": 0.8,
+              "magic": 0.8,
+              "fire": 0.8,
+              "lightning": 0.8,
+              "dark": 0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Carthus Milkring",
+    "slug": "carthus-milkring",
+    "sortId": 25600,
+    "versions": [
+      {
+        "id": 20450,
+        "name": "Carthus Milkring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112045000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "Dexterity",
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Carthus Bloodring",
+    "slug": "carthus-bloodring",
+    "sortId": 25700,
+    "versions": [
+      {
+        "id": 20730,
+        "name": "Carthus Bloodring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112073000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 1.3,
+              "magic": 1.3,
+              "fire": 1.3,
+              "lightning": 1.3,
+              "dark": 1.3
+            },
+            "multiplayer": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pontiff's Right Eye",
+    "slug": "pontiffs-right-eye",
+    "sortId": 25800,
+    "versions": [
+      {
+        "id": 20750,
+        "name": "Pontiff's Right Eye",
+        "level": 0,
+        "weight": 1.4,
+        "spEffectId": 112075000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Pontiff's Left Eye",
+    "slug": "pontiffs-left-eye",
+    "sortId": 25900,
+    "versions": [
+      {
+        "id": 20790,
+        "name": "Pontiff's Left Eye",
+        "level": 0,
+        "weight": 0.9,
+        "spEffectId": 112079000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Aldrich's Ruby",
+    "slug": "aldrichs-ruby",
+    "sortId": 26000,
+    "versions": [
+      {
+        "id": 20620,
+        "name": "Aldrich's Ruby",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112062000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Aldrich's Sapphire",
+    "slug": "aldrichs-sapphire",
+    "sortId": 26100,
+    "versions": [
+      {
+        "id": 20630,
+        "name": "Aldrich's Sapphire",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112063000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Silvercat Ring",
+    "slug": "silvercat-ring",
+    "sortId": 26200,
+    "versions": [
+      {
+        "id": 20420,
+        "name": "Silvercat Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112042000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Slumbering Dragoncrest Ring",
+    "slug": "slumbering-dragoncrest-ring",
+    "sortId": 26300,
+    "versions": [
+      {
+        "id": 20290,
+        "name": "Slumbering Dragoncrest Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112029000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "silent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Obscuring Ring",
+    "slug": "obscuring-ring",
+    "sortId": 26400,
+    "versions": [
+      {
+        "id": 20580,
+        "name": "Obscuring Ring",
+        "level": 0,
+        "weight": 0.9,
+        "spEffectId": 112058000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Untrue Dark Ring",
+    "slug": "untrue-dark-ring",
+    "sortId": 26500,
+    "versions": [
+      {
+        "id": 20560,
+        "name": "Untrue Dark Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112056000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Untrue White Ring",
+    "slug": "untrue-white-ring",
+    "sortId": 26600,
+    "versions": [
+      {
+        "id": 20440,
+        "name": "Untrue White Ring",
+        "level": 0,
+        "weight": 0.7,
+        "spEffectId": 112044000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Reversal Ring",
+    "slug": "reversal-ring",
+    "sortId": 26700,
+    "versions": [
+      {
+        "id": 20740,
+        "name": "Reversal Ring",
+        "level": 0,
+        "weight": 0.5,
+        "spEffectId": 112074000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "name": "Skull Ring",
+    "slug": "skull-ring",
+    "sortId": 26800,
+    "versions": [
+      {
+        "id": 20430,
+        "name": "Skull Ring",
+        "level": 0,
+        "weight": 0.6,
+        "spEffectId": 112043000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "aggro"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Calamity Ring",
+    "slug": "calamity-ring",
+    "sortId": 26900,
+    "versions": [
+      {
+        "id": 20600,
+        "name": "Calamity Ring",
+        "level": 0,
+        "weight": 0.8,
+        "spEffectId": 112060000,
+        "condition": null,
+        "effects": [
+          {
+            "kind": "damageTaken",
+            "rates": {
+              "physical": 2.0,
+              "magic": 2.0,
+              "fire": 2.0,
+              "lightning": 2.0,
+              "dark": 2.0
+            },
+            "multiplayer": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ring of Sacrifice",
+    "slug": "ring-of-sacrifice",
+    "sortId": 27000,
+    "versions": [
+      {
+        "id": 20210,
+        "name": "Ring of Sacrifice",
+        "level": 0,
+        "weight": 1.0,
+        "spEffectId": 112021000,
+        "condition": null,
+        "effects": []
+      }
+    ]
+  }
+]

@@ -661,6 +661,82 @@ def build_rings(
     return rings
 
 
+# Ring fields beyond the buff ones (_buff_effects), as typed effects.
+RING_STATS = ["Vigor", "Attunement", "Endurance", "Vitality", "Strength", "Dexterity", "Intelligence", "Faith", "Luck"]
+RING_RATES = [  # (kind, field): multiplier fields, 1 = no effect
+    ("maxHp", "maxHpRate"), ("maxStamina", "maxStaminaCutRate"), ("equipLoad", "equipWeightChangeRate"),
+    ("buffDuration", "effectEnduranceRate"), ("souls", "soulRate"), ("estusHp", "subHpRestoreRate"),
+    ("estusFp", "subMpRestoreRate"), ("guardStaminaDamage", "staminaAttackRate"), ("artCost", "swordArtMpChangeRate"),
+]
+
+
+def _ring_effects(sp: dict, raw_sp_effects: dict) -> list[dict]:
+    out = []
+    for stat in RING_STATS:
+        if sp[stat]:
+            out.append({"kind": "stat", "stat": stat, "value": sp[stat]})
+    for kind, field in RING_RATES:
+        if round(sp[field], 4) != 1:
+            out.append({"kind": kind, "rate": round(sp[field], 4)})
+    spell_cost = {round(sp[f], 4) for f in ("magicMpChangeRate", "PyroMpChangeRate", "MiracleMpChangeRate")}
+    if spell_cost != {1}:
+        out.append({"kind": "spellCost", "rate": min(spell_cost)})
+    # poiseRate 0.96 = +4 poise (Wolf Ring: wiki +4 / +6 / +8 / +9)
+    if round(sp["poiseRate"], 4) != 1:
+        out.append({"kind": "poise", "value": round((1 - sp["poiseRate"]) * 100)})
+    for kind, field in [("castSpeed", "fakeDexterity_castSpeed"), ("slots", "changeMagicSlot"), ("bowRange", "bowDistRate"), ("durability", "maxDurability")]:
+        if sp[field]:
+            out.append({"kind": kind, "value": sp[field]})
+    if sp["targetPriority"] not in (0, 1) and sp["targetPriority"] > 0:
+        out.append({"kind": "aggro"})
+    if sp["DeathOccurenceSpEffectId"] > 0:
+        on_kill = raw_sp_effects[str(sp["DeathOccurenceSpEffectId"])]
+        out.append({"kind": "killHeal", "amount": -on_kill["changeHpPoint"]})
+    buff = _buff_effects(sp)
+    # wepParamChange 3: spell rings, the attack rates apply to spells of their school
+    if sp["wepParamChange"] == 3:
+        buff = [{"kind": "spellDamage", "rate": e["rates"]["physical"]} if e["kind"] == "attackRate" else e for e in buff]
+    return out + buff
+
+
+def _ring_condition(sp: dict) -> str | None:
+    """When a conditional ring works (conditionHp / conditionMaxHp: % of max HP)."""
+    if sp["conditionHp"] > 0:
+        return f"HP below {round(sp['conditionHp'])}%"
+    if sp["conditionMaxHp"] > 0:
+        return f"HP above {round(sp['conditionMaxHp'])}%"
+    return None
+
+
+def build_ring_info(raw_accessories: dict, raw_sp_effects: dict, ring_names: dict[int, str]) -> list[dict]:
+    """ringInfo.json for the Rings page: each ring (ids 20000-29999, covenants and
+    test rows left out) with its NG+ versions (same name + "+1".."+3")."""
+    rings: dict[str, dict] = {}
+    for row_id in sorted(int(k) for k in raw_accessories):
+        if not 20000 <= row_id < 30000 or row_id not in ring_names:
+            continue
+        row = raw_accessories[str(row_id)]
+        name = ring_names[row_id]
+        base, _, plus = name.partition("+")
+        base = base.strip()
+        sp = raw_sp_effects[str(row["refId0"])]
+        version = {
+            "id": row_id,
+            "name": name,
+            "level": int(plus) if plus else 0,
+            "weight": round(row["weight"], 1),
+            "spEffectId": row["refId0"],
+            "condition": _ring_condition(sp),
+            "effects": _ring_effects(sp, raw_sp_effects),
+        }
+        ring = rings.setdefault(base, {"name": base, "slug": slugify(base), "sortId": row["sortId"], "versions": []})
+        ring["versions"].append(version)
+    out = sorted(rings.values(), key=lambda r: r["sortId"])
+    for r in out:
+        r["versions"].sort(key=lambda v: v["level"])
+    return out
+
+
 def _parse_ring_effects(sp: dict) -> dict:
     """Parse SpEffectParam fields into human-readable ring effects."""
     effects = {}
@@ -1007,6 +1083,11 @@ def main():
     with open(OUT_DIR / "rings.json", "w") as f:
         json.dump(rings, f, indent=2, ensure_ascii=False)
     print(f"  rings.json: {len(rings)} rings")
+
+    ring_info = build_ring_info(raw_accessories, raw_sp_effects, ring_names)
+    with open(OUT_DIR / "ringInfo.json", "w") as f:
+        json.dump(ring_info, f, indent=2, ensure_ascii=False)
+    print(f"  ringInfo.json: {len(ring_info)} rings, {sum(len(r['versions']) for r in ring_info)} versions")
 
     print("Building enemies.json...")
     enemies = build_enemies(load_raw("NpcParam"), raw_sp_effects, load_names(paramdex_dir, "NpcParam"))
