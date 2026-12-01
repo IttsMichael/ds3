@@ -1186,8 +1186,15 @@ td.name .type {
   font-size: var(--size-heading);
   font-weight: var(--weight-bold);
 }
-.ring-table.buff-table {
-  width: auto;
+col.buff-col,
+col.buff-example {
+  width: var(--col-w-wide);
+}
+col.buff-wide {
+  width: 100px;
+}
+col.buff-effect {
+  width: 160px;
 }
 .buff-page .note {
   max-width: 72ch;

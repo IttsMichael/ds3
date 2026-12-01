@@ -2,6 +2,7 @@ import type { Enemy, Stats } from '../calc/types';
 import { TYPICAL_ENEMY } from '../calc/defense';
 import type { Sort } from './tableModel';
 import { INFUSION_ORDER } from './tableModel';
+import { BUFF_KINDS, BUFF_SCALES, type BuffSort } from './buffModel';
 
 export interface Settings {
   stats: Stats;
@@ -28,6 +29,11 @@ export interface Settings {
   buffs: boolean;
   /** …and buff spells cast from a catalyst, whose stats then count too. */
   spellBuffs: boolean;
+  /** Buffs page: ticked types and scaling, search and sort. */
+  buffKinds: string[];
+  buffScales: string[];
+  buffSearch: string;
+  buffSort: BuffSort | null;
 }
 
 export interface BuildSettings {
@@ -54,6 +60,10 @@ export const DEFAULT_SETTINGS: Settings = {
   bestStatsOpen: [],
   buffs: true,
   spellBuffs: false,
+  buffKinds: [...BUFF_KINDS],
+  buffScales: [...BUFF_SCALES],
+  buffSearch: '',
+  buffSort: null,
 };
 
 const KEY = 'ds3-toolkit.calculator.v1';

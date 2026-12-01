@@ -50,7 +50,7 @@ function App() {
         </a>
       </header>
 
-      <main class={route.page === 'home' ? 'layout' : undefined}>
+      <main class={route.page === 'home' || route.page === 'buffs' ? 'layout' : undefined}>
         {route.page === 'home' && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} />}
         {calcPage && (
           <div class="content">
@@ -76,7 +76,7 @@ function App() {
               ))}
           </div>
         )}
-        {route.page === 'buffs' && <BuffListPage />}
+        {route.page === 'buffs' && <BuffListPage settings={settings} onChange={update} />}
         {route.page === 'buff' && <BuffPage slug={route.slug} />}
         {route.page === 'credits' && <CreditsPage />}
         {route.page === 'dps-info' && <DpsInfoPage />}
