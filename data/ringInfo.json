@@ -1786,15 +1786,8 @@
         "condition": null,
         "effects": [
           {
-            "kind": "damageTaken",
-            "rates": {
-              "physical": 0.7,
-              "magic": 0.7,
-              "fire": 0.7,
-              "lightning": 0.7,
-              "dark": 0.7
-            },
-            "multiplayer": null
+            "kind": "backstabTaken",
+            "rate": 0.7
           }
         ]
       }

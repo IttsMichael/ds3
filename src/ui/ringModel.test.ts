@@ -53,9 +53,16 @@ describe('ring texts and examples', () => {
     expect(ringEffectShort(ring('Knight\'s Ring').versions[0].effects[0])).toBe('+5 Strength');
     expect(ringEffectShort(ring('Dusk Crown Ring').versions[0].effects[1])).toBe('−25% spell FP');
   });
+  it('Dragonscale Ring: −30% on backstabs only', async () => {
+    const { ringEffectDetail } = await import('./ringModel');
+    const e = ring('Dragonscale Ring').versions[0].effects;
+    expect(e).toEqual([{ kind: 'backstabTaken', rate: 0.7 }]);
+    expect(ringEffectShort(e[0])).toBe('−30% on backstabs');
+    expect(ringEffectDetail(e[0])).toBe("Backstab damage you take ×0.7 (−30%). Other hits aren't affected (wiki).");
+  });
   it('one example row per NG+ version', () => {
     const [hits] = ringExamples(ring('Life Ring'));
-    expect(hits.rows.map((r) => r.label)).toEqual(['Life Ring: Max HP', 'Life Ring+1: Max HP', 'Life Ring+2: Max HP', 'Life Ring+3: Max HP']);
+    expect(hits.rows.map((r) => r.label)).toEqual(['Base: Max HP', '+1: Max HP', '+2: Max HP', '+3: Max HP']);
     expect(hits.rows[3].values[9]).toBe('1100');
   });
   it('stat rings on a 10..99 stat axis, capped at 99', () => {

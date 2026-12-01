@@ -699,6 +699,16 @@ def _ring_effects(sp: dict, raw_sp_effects: dict) -> list[dict]:
     return out + buff
 
 
+# Rings whose SpEffect row doesn't say when it applies. Dragonscale Ring's row
+# holds a general 0.7 damage cut, but it only reduces backstab damage (wiki:
+# backstabs, Sacred Flame and Dark Hand grabs; owner's call 2026-12-01).
+RING_EFFECT_OVERRIDES = {
+    "Dragonscale Ring": lambda effects: [
+        {"kind": "backstabTaken", "rate": e["rates"]["physical"]} if e["kind"] == "damageTaken" else e for e in effects
+    ],
+}
+
+
 def _ring_condition(sp: dict) -> str | None:
     """When a conditional ring works (conditionHp / conditionMaxHp: % of max HP)."""
     if sp["conditionHp"] > 0:
@@ -727,7 +737,7 @@ def build_ring_info(raw_accessories: dict, raw_sp_effects: dict, ring_names: dic
             "weight": round(row["weight"], 1),
             "spEffectId": row["refId0"],
             "condition": _ring_condition(sp),
-            "effects": _ring_effects(sp, raw_sp_effects),
+            "effects": RING_EFFECT_OVERRIDES.get(base, lambda e: e)(_ring_effects(sp, raw_sp_effects)),
         }
         ring = rings.setdefault(base, {"name": base, "slug": slugify(base), "sortId": row["sortId"], "versions": []})
         ring["versions"].append(version)

@@ -1244,6 +1244,16 @@ col.ring-location {
 .ring-versions th.location {
   white-space: normal;
   text-align: left;
-  line-height: 1.25;
-  padding: var(--space-1) var(--space-2);
+  line-height: 1.45;
+}
+/* rows grow with long locations: room above and below the text, cells centred on one line */
+.ring-versions tbody td,
+.ring-versions tbody td.location {
+  height: auto;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+  vertical-align: middle;
+}
+.ring-versions td.location {
+  padding-right: var(--space-4);
 }

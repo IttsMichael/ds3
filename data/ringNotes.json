@@ -451,11 +451,11 @@
   },
   "dragonscale-ring": {
     "category": "Defense",
-    "summary": "Less damage from backstabs.",
+    "summary": "30% less damage from backstabs.",
     "locations": [
       "Consumed King's Garden: jump off the second lift halfway up"
     ],
-    "details": "The data holds 30% less damage taken; the wiki says it only applies to backstabs, Sacred Flame and Dark Hand grabs. The Hornet Ring cancels most of it.",
+    "details": "Only backstabs are reduced; normal hits aren't. The wiki says it also reduces Sacred Flame and Dark Hand grabs. The Hornet Ring cancels most of it.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Dragonscale+Ring"
   },
   "horsehoof-ring": {

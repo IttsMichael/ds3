@@ -137,7 +137,7 @@ export interface OtherBuff {
 export type RingOnlyEffect =
   | { kind: 'stat'; stat: string; value: number }
   /** Multipliers: max HP, stamina, equip load, buff duration, souls, Estus, blocked stamina damage, skill FP cost. */
-  | { kind: 'maxHp' | 'maxStamina' | 'equipLoad' | 'buffDuration' | 'souls' | 'estusHp' | 'estusFp' | 'guardStaminaDamage' | 'artCost' | 'spellCost' | 'spellDamage'; rate: number }
+  | { kind: 'maxHp' | 'maxStamina' | 'equipLoad' | 'buffDuration' | 'souls' | 'estusHp' | 'estusFp' | 'guardStaminaDamage' | 'artCost' | 'spellCost' | 'spellDamage' | 'backstabTaken'; rate: number }
   | { kind: 'poise' | 'castSpeed' | 'slots' | 'bowRange' | 'durability'; value: number }
   | { kind: 'killHeal'; amount: number }
   | { kind: 'aggro' };

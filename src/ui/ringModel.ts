@@ -21,6 +21,7 @@ const RATE_LABELS: Record<string, [string, string]> = {
   artCost: ['skill FP', 'FP cost of weapon skills'],
   spellCost: ['spell FP', 'FP cost of sorceries, pyromancies and miracles'],
   spellDamage: ['spell damage', 'Damage of its spell school (see summary)'],
+  backstabTaken: ['on backstabs', 'Backstab damage taken'],
 };
 
 const isRingOnly = (e: RingEffect): e is Exclude<RingEffect, BuffEffect> =>
@@ -54,6 +55,7 @@ export function ringEffectDetail(e: RingEffect): string {
     case 'durability': return `Weapon durability bonus (game value ${e.value}).`;
     case 'killHeal': return `Heals ${e.amount} HP for every enemy that dies near you.`;
     case 'aggro': return 'Enemies target you before allies and summons.';
+    case 'backstabTaken': return `Backstab damage you take ×${e.rate} (${signed(pct(e.rate))}%). Other hits aren't affected (wiki).`;
     default: return `${RATE_LABELS[e.kind][1]} ×${e.rate} (${signed(pct(e.rate))}%).`;
   }
 }
@@ -153,7 +155,8 @@ export function ringExamples(ring: RingInfo): ExampleTable[] {
   const times = exampleTimes(-1);
   const many = ring.versions.length > 1;
   for (const v of ring.versions) {
-    const tag = (label: string) => (many ? `${v.name}: ${label}` : label);
+    // short version tags keep the label column narrow: "+2: Max HP"
+    const tag = (label: string) => (many ? `${v.level ? `+${v.level}` : 'Base'}: ${label}` : label);
     const scale = (label: string, rate: number) => hits.push({ label: tag(label), values: EXAMPLE_HITS.map((x) => String(Math.floor(x * rate + 1e-6))) });
     for (const e of v.effects) {
       if ('rate' in e && e.kind in RATE_LABELS) scale(RATE_LABELS[e.kind][1], e.rate);
