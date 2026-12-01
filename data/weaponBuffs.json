@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Charcoal Pine Resin",
+    "spEffectId": 2100,
+    "kind": "consumable",
+    "element": "fire",
+    "base": 85,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Charcoal Pine Bundle",
+    "spEffectId": 2110,
+    "kind": "consumable",
+    "element": "fire",
+    "base": 110,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 11.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Gold Pine Resin",
+    "spEffectId": 2120,
+    "kind": "consumable",
+    "element": "lightning",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Gold Pine Bundle",
+    "spEffectId": 2130,
+    "kind": "consumable",
+    "element": "lightning",
+    "base": 120,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 11.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Pale Pine Resin",
+    "spEffectId": 2190,
+    "kind": "consumable",
+    "element": "magic",
+    "base": 90,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Human Pine Resin",
+    "spEffectId": 2170,
+    "kind": "consumable",
+    "element": "dark",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Magic Weapon",
+    "spEffectId": 101310000,
+    "kind": "sorcery",
+    "element": "magic",
+    "base": 75,
+    "physRate": 1.0,
+    "scalesInt": true,
+    "scalesFth": false,
+    "duration": 90.0,
+    "requirements": {
+      "int": 10,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Great Magic Weapon",
+    "spEffectId": 101311000,
+    "kind": "sorcery",
+    "element": "magic",
+    "base": 85,
+    "physRate": 1.0,
+    "scalesInt": true,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 15,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Crystal Magic Weapon",
+    "spEffectId": 101312000,
+    "kind": "sorcery",
+    "element": "magic",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": true,
+    "scalesFth": false,
+    "duration": 60.0,
+    "requirements": {
+      "int": 30,
+      "fth": 0
+    }
+  },
+  {
+    "name": "Carthus Flame Arc",
+    "spEffectId": 102435000,
+    "kind": "pyromancy",
+    "element": "fire",
+    "base": 80,
+    "physRate": 1.0,
+    "scalesInt": true,
+    "scalesFth": true,
+    "duration": 90.0,
+    "requirements": {
+      "int": 10,
+      "fth": 10
+    }
+  },
+  {
+    "name": "Lightning Blade",
+    "spEffectId": 103590000,
+    "kind": "miracle",
+    "element": "lightning",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": true,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 30
+    }
+  },
+  {
+    "name": "Darkmoon Blade",
+    "spEffectId": 103591000,
+    "kind": "miracle",
+    "element": "magic",
+    "base": 95,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": true,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 30
+    }
+  },
+  {
+    "name": "Dark Blade",
+    "spEffectId": 103640000,
+    "kind": "miracle",
+    "element": "dark",
+    "base": 85,
+    "physRate": 1.0,
+    "scalesInt": false,
+    "scalesFth": true,
+    "duration": 60.0,
+    "requirements": {
+      "int": 0,
+      "fth": 25
+    }
+  },
+  {
+    "name": "Blessed Weapon",
+    "spEffectId": 103760000,
+    "kind": "miracle",
+    "element": null,
+    "base": 0,
+    "physRate": 1.075,
+    "scalesInt": false,
+    "scalesFth": false,
+    "duration": 45.0,
+    "requirements": {
+      "int": 0,
+      "fth": 15
+    }
+  }
+]

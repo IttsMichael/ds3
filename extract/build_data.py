@@ -315,6 +315,8 @@ def build_weapons(
             "castsSpells": bool(
                 row.get("enableMagic") or row.get("enableMiracle") or row.get("enablePyromancy")
             ),
+            # spell kinds this catalyst casts (for buff spells cast from the other hand)
+            "casts": [k for k, f in SPELL_KINDS if row.get(f)],
             "requirements": {
                 "str": row.get("properStrength", 0),
                 "dex": row.get("properAgility", 0),
@@ -388,8 +390,69 @@ def _extract_infusion_data(row: dict, raw_reinforce: dict, raw_sp_effects: dict)
             "dark": row.get("Unk26", 0),
         },
         "attackElementCorrectId": row.get("attackElementCorrectId", 0),
+        # isEnhance differs per infusion: elemental infusions can't take buffs
+        "buffable": bool(row.get("isEnhance")),
         "statusByLevel": _status_by_level(row, raw_reinforce, raw_sp_effects),
     }
+
+
+SPELL_KINDS = [("sorcery", "enableMagic"), ("miracle", "enableMiracle"), ("pyromancy", "enablePyromancy")]
+
+# Weapon buffs that add attack rating: (name, SpEffectParam id, Magic param id or
+# None for consumables). Names from Paramdex EquipParamGoods; SpEffect ids from
+# Paramdex SpEffectParam names (spells: 100000000 + goods id). Status-only buffs
+# (Rotten Pine Resin, Carthus Rouge, Frozen Weapon) and Hidden Weapon add no AR.
+WEAPON_BUFFS = [
+    ("Charcoal Pine Resin", 2100, None),
+    ("Charcoal Pine Bundle", 2110, None),
+    ("Gold Pine Resin", 2120, None),
+    ("Gold Pine Bundle", 2130, None),
+    ("Pale Pine Resin", 2190, None),
+    ("Human Pine Resin", 2170, None),
+    ("Magic Weapon", 101310000, 1310000),
+    ("Great Magic Weapon", 101311000, 1311000),
+    ("Crystal Magic Weapon", 101312000, 1312000),
+    ("Carthus Flame Arc", 102435000, 2435000),
+    ("Lightning Blade", 103590000, 3590000),
+    ("Darkmoon Blade", 103591000, 3591000),
+    ("Dark Blade", 103640000, 3640000),
+    ("Blessed Weapon", 103760000, 3760000),
+]
+
+# Magic ezStateBehaviorType: 0 sorcery, 1 miracle, 2 pyromancy (fits every spell above)
+MAGIC_KINDS = {0: "sorcery", 1: "miracle", 2: "pyromancy"}
+
+BUFF_ELEMENTS = [("magic", "magicAtkPower"), ("fire", "fireAtkPower"), ("lightning", "thunderAtkPower"), ("dark", "darkAtkPower")]
+
+
+def build_weapon_buffs(raw_sp_effects: dict, raw_magic: dict) -> list[dict]:
+    """weaponBuffs.json. Added AR = base × (1 + INT part/100 if scalesInt)
+    × (1 + FTH part/100 if scalesFth), parts = the catalyst's spell buff terms
+    (fitted to in-game readings, see src/calc/weaponBuff.ts)."""
+    out = []
+    for name, sp_id, magic_id in WEAPON_BUFFS:
+        sp = raw_sp_effects[str(sp_id)]
+        assert sp["wepParamChange"] == 1, name
+        elements = [(e, sp[f]) for e, f in BUFF_ELEMENTS if sp[f]]
+        assert len(elements) <= 1, name
+        buff = {
+            "name": name,
+            "spEffectId": sp_id,
+            "kind": "consumable",
+            "element": elements[0][0] if elements else None,
+            "base": elements[0][1] if elements else 0,
+            "physRate": round(sp["physAtkPowerRate"], 4),
+            "scalesInt": bool(sp["bAdjustMagicAbility"]) and bool(elements),
+            "scalesFth": bool(sp["bAdjustFaithAbility"]) and bool(elements),
+            "duration": sp["effectEndurance"],
+            "requirements": {"int": 0, "fth": 0},
+        }
+        if magic_id is not None:
+            m = raw_magic[str(magic_id)]
+            buff["kind"] = MAGIC_KINDS[m["ezStateBehaviorType"]]
+            buff["requirements"] = {"int": m["requirementIntellect"], "fth": m["requirementFaith"]}
+        out.append(buff)
+    return out
 
 
 def build_rings(
@@ -754,6 +817,11 @@ def main():
     with open(OUT_DIR / "weapons.json", "w") as f:
         json.dump(weapons, f, indent=2, ensure_ascii=False)
     print(f"  weapons.json: {len(weapons)} weapons")
+
+    buffs = build_weapon_buffs(raw_sp_effects, load_raw("Magic"))
+    with open(OUT_DIR / "weaponBuffs.json", "w") as f:
+        json.dump(buffs, f, indent=2)
+    print(f"  weaponBuffs.json: {len(buffs)} buffs")
 
     print("Building rings.json...")
     rings = build_rings(raw_accessories, raw_sp_effects, ring_names)

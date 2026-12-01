@@ -8,6 +8,7 @@ import type {
   AttackChain,
   ChainName,
   Enemy,
+  WeaponBuff,
 } from './calc/types';
 
 // JSON imports — these are bundled by Vite at build time.
@@ -22,6 +23,7 @@ import attackChainsData from '../data/attackChains.json';
 import enemiesData from '../data/enemies.json';
 import weaponNotesData from '../data/weaponNotes.json';
 import classesData from '../data/classes.json';
+import weaponBuffsData from '../data/weaponBuffs.json';
 import type { StartingClass } from './calc/bestStats';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
@@ -47,3 +49,6 @@ export const weaponNotes = weaponNotesData as unknown as Record<string, WeaponNo
 
 /** Starting classes from CharaInitParam (Knight … Deprived). */
 export const classes = classesData as StartingClass[];
+
+/** Resins, bundles and buff spells that add attack rating. */
+export const weaponBuffs = weaponBuffsData as WeaponBuff[];

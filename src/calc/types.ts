@@ -26,6 +26,8 @@ export interface InfusionData {
   reinforceId: number;
   calcCorrectGraphIds: DamageValues;
   attackElementCorrectId: number;
+  /** Can take resins and buff spells (isEnhance; elemental infusions can't). */
+  buffable: boolean;
   /** Base status buildup per upgrade level (index = level), before luck scaling. */
   statusByLevel: StatusValues[];
 }
@@ -51,12 +53,35 @@ export interface Weapon {
   paired: boolean;
   /** Default physical damage type (0 standard, 1 slash, 2 strike, 3 thrust), from the weapon's type flags. */
   physType: PhysType;
-  /** Can take resins and weapon buff spells. */
+  /** Uninfused version can take resins and weapon buff spells (see InfusionData.buffable). */
   buffable: boolean;
   /** Can cast sorceries, miracles or pyromancies (has a spell buff). */
   castsSpells: boolean;
+  /** Spell kinds it casts. */
+  casts: SpellKind[];
   requirements: { str: number; dex: number; int: number; fth: number };
   infusions: Record<string, InfusionData>;
+}
+
+export type SpellKind = 'sorcery' | 'miracle' | 'pyromancy';
+
+/** A resin, bundle or buff spell that adds attack rating (data/weaponBuffs.json). */
+export interface WeaponBuff {
+  name: string;
+  spEffectId: number;
+  kind: 'consumable' | SpellKind;
+  /** Element of the added AR; null for Blessed Weapon (physical rate only). */
+  element: Exclude<DamageType, 'physical'> | null;
+  base: number;
+  /** Multiplier on physical AR (Blessed Weapon 1.075). */
+  physRate: number;
+  /** Added AR scales with the catalyst's INT / FTH spell buff term. */
+  scalesInt: boolean;
+  scalesFth: boolean;
+  /** Seconds. */
+  duration: number;
+  /** Spell requirements (0 for consumables). */
+  requirements: { int: number; fth: number };
 }
 
 /** A ring. */
