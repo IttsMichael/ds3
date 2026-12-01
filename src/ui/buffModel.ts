@@ -80,9 +80,17 @@ export function effectShort(e: BuffEffect): string {
 
 /** Whether the list's one-line effect leaves something out (then the list links to the full effects). */
 export function isSimplified(b: OtherBuff): boolean {
-  if (b.effects.length !== 1) return true;
-  const e = b.effects[0];
-  if ('multiplayer' in e && e.multiplayer) return true;
+  return b.effects.length !== 1 || effectSimplified(b.effects[0]);
+}
+
+/** A multiplayer value that differs from the normal one (Red Tearstone has the same 1.2 in both). */
+function hasMultiplayer(e: BuffEffect): e is BuffEffect & { rates: ElementRates; multiplayer: ElementRates } {
+  return 'multiplayer' in e && !!e.multiplayer && ratesText(e.multiplayer) !== ratesText(e.rates);
+}
+
+/** Whether one effect's short text leaves something out. */
+export function effectSimplified(e: BuffEffect): boolean {
+  if (hasMultiplayer(e)) return true;
   if ('rates' in e) {
     // one element changed (Warcry: physical) fits the short text; several different values don't
     const values = Object.values(e.rates);
@@ -94,7 +102,7 @@ export function isSimplified(b: OtherBuff): boolean {
 /** Full text for the buff's page, with what it means in practice. */
 export function effectDetail(e: BuffEffect, duration: number): string {
   const total = (perTick: number, interval: number, unit: string) => (duration >= 5 ? ` (${Math.round((perTick * duration) / interval * 10) / 10}${unit} over ${duration} s)` : '');
-  const mp = 'multiplayer' in e && e.multiplayer ? ` In multiplayer the data has ${ratesText(e.multiplayer)} (likely PvP, unverified).` : '';
+  const mp = hasMultiplayer(e) ? ` In multiplayer the data has ${ratesText(e.multiplayer!)} (likely PvP, unverified).` : '';
   switch (e.kind) {
     case 'damageDealt': return `Damage you deal: ${ratesText(e.rates)}. Multiplies the final damage of every hit, weapons and spells.${mp}`;
     case 'attackRate': return `Attack power: ${ratesText(e.rates)}. Raises the weapon's AR while active.`;
@@ -204,7 +212,7 @@ export interface ExampleTable {
 }
 
 /** Rows to show for per-element rates, grouped like ratesText. */
-const distinct = (rates: ElementRates): [string, number][] => {
+export const distinct = (rates: ElementRates): [string, number][] => {
   const values = Object.values(rates);
   if (values.every((v) => v === values[0])) return [['all', values[0]]];
   const base = values.find((v) => values.filter((x) => x === v).length >= 3) ?? 1;

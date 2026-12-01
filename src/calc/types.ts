@@ -133,6 +133,35 @@ export interface OtherBuff {
   slots: number | null;
 }
 
+/** Ring-only effects, read from SpEffectParam (build_data.py _ring_effects). */
+export type RingOnlyEffect =
+  | { kind: 'stat'; stat: string; value: number }
+  /** Multipliers: max HP, stamina, equip load, buff duration, souls, Estus, blocked stamina damage, skill FP cost. */
+  | { kind: 'maxHp' | 'maxStamina' | 'equipLoad' | 'buffDuration' | 'souls' | 'estusHp' | 'estusFp' | 'guardStaminaDamage' | 'artCost' | 'spellCost' | 'spellDamage'; rate: number }
+  | { kind: 'poise' | 'castSpeed' | 'slots' | 'bowRange' | 'durability'; value: number }
+  | { kind: 'killHeal'; amount: number }
+  | { kind: 'aggro' };
+
+export type RingEffect = BuffEffect | RingOnlyEffect;
+
+/** One ring with its NG+ versions (data/ringInfo.json), for the Rings page only. */
+export interface RingInfo {
+  name: string;
+  slug: string;
+  sortId: number;
+  versions: {
+    id: number;
+    name: string;
+    /** 0 base, 1-3 for +1..+3. */
+    level: number;
+    weight: number;
+    spEffectId: number;
+    /** e.g. "HP below 20%". */
+    condition: string | null;
+    effects: RingEffect[];
+  }[];
+}
+
 /** A ring. */
 export interface Ring {
   id: number;

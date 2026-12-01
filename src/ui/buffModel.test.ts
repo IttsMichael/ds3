@@ -94,7 +94,8 @@ describe('isSimplified', () => {
     expect(isSimplified(other('Flash Sweat'))).toBe(false);
     expect(isSimplified(other('Power Within'))).toBe(true); // three effects
     expect(isSimplified(other('Iron Flesh'))).toBe(true); // lightning taken hidden
-    expect(isSimplified(other('Magic Barrier'))).toBe(true); // multiplayer value
+    expect(isSimplified(other('Blue Bug Pellet'))).toBe(true); // multiplayer 0.9 differs from 0.85
+    expect(isSimplified(other('Magic Barrier'))).toBe(false); // multiplayer is the same 0.65
     expect(isSimplified(other('Rapport'))).toBe(true); // no numbers, description only
   });
 });

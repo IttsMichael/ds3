@@ -7,7 +7,7 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import './style.css';
-import { weapons, rings, lookupTables, attackChains, enemies } from './data';
+import { weapons, lookupTables, attackChains, enemies } from './data';
 import { useRoute } from './ui/Router';
 import { Sidebar } from './ui/Sidebar';
 import { ControlBar } from './ui/ControlBar';
@@ -16,6 +16,7 @@ import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
 import { DpsInfoPage } from './ui/DpsInfoPage';
 import { BuffListPage, BuffPage } from './ui/BuffPages';
+import { RingListPage, RingPage } from './ui/RingPages';
 import { ScrollHint } from './ui/ScrollHint';
 import { BestStatsDialog } from './ui/BestStats';
 import { loadSettings, saveSettings, type Settings } from './ui/settings';
@@ -40,6 +41,7 @@ function App() {
         <nav>
           <a href="#/" class={calcPage ? 'current' : undefined}>Weapons</a>
           <a href="#/buffs" class={route.page === 'buffs' || route.page === 'buff' ? 'current' : undefined}>Buffs</a>
+          <a href="#/rings" class={route.page === 'rings' || route.page === 'ring' ? 'current' : undefined}>Rings</a>
           <a href="#/credits" class={route.page === 'credits' ? 'current' : undefined}>Credits</a>
         </nav>
         <a class="github" href="https://github.com/IttsMichael/ds3-toolkit" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" title="Source code on GitHub">
@@ -50,7 +52,7 @@ function App() {
         </a>
       </header>
 
-      <main class={route.page === 'home' || route.page === 'buffs' ? 'layout' : undefined}>
+      <main class={route.page === 'home' || route.page === 'buffs' || route.page === 'rings' ? 'layout' : undefined}>
         {route.page === 'home' && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} />}
         {calcPage && (
           <div class="content">
@@ -80,59 +82,12 @@ function App() {
         {route.page === 'buff' && <BuffPage slug={route.slug} />}
         {route.page === 'credits' && <CreditsPage />}
         {route.page === 'dps-info' && <DpsInfoPage />}
-        {route.page === 'rings' && (
-          <div class="ring-list">
-            <h2>Rings</h2>
-            <table class="ring-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Weight</th>
-                  <th>Effects</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rings.map((r) => (
-                  <tr key={r.id} class="ring-row" onClick={() => { window.location.hash = `#/ring/${r.slug}`; }}>
-                    <td>{r.name}</td>
-                    <td>{r.weight}</td>
-                    <td>{formatEffects(r.effects)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {rings.length === 0 && <p>No rings loaded. Run the extraction scripts to load data.</p>}
-          </div>
-        )}
-        {route.page === 'ring' && (() => {
-          const ring = rings.find((r) => r.slug === route.slug);
-          if (!ring) return <p>Ring not found.</p>;
-          return (
-            <div class="ring-page">
-              <button class="back-btn" onClick={() => { window.location.hash = '#/rings'; }}>← Back</button>
-              <h2>{ring.name}</h2>
-              <dl>
-                <dt>Weight</dt><dd>{ring.weight}</dd>
-                <dt>Effects</dt><dd>{formatEffects(ring.effects)}</dd>
-              </dl>
-            </div>
-          );
-        })()}
+        {route.page === 'rings' && <RingListPage settings={settings} onChange={update} />}
+        {route.page === 'ring' && <RingPage slug={route.slug} />}
       </main>
       <ScrollHint />
     </div>
   );
-}
-
-function formatEffects(effects: Record<string, number>): string {
-  return Object.entries(effects)
-    .map(([k, v]) => {
-      if (k.endsWith('AtkRate')) {
-        return `${k.replace('AtkRate', '')} ×${v}`;
-      }
-      return `${k.toUpperCase()} ${v > 0 ? '+' : ''}${v}`;
-    })
-    .join(', ');
 }
 
 const toggle = (ids: number[], id: number) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);

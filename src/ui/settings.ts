@@ -3,6 +3,7 @@ import { TYPICAL_ENEMY } from '../calc/defense';
 import type { Sort } from './tableModel';
 import { INFUSION_ORDER } from './tableModel';
 import { BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, type BuffSort } from './buffModel';
+import { RING_CATEGORIES, type RingSort } from './ringModel';
 
 export interface Settings {
   stats: Stats;
@@ -35,6 +36,11 @@ export interface Settings {
   buffScales: string[];
   buffSearch: string;
   buffSort: BuffSort | null;
+  /** Rings page: ticked categories, NG+ versions shown, search and sort. */
+  ringCategories: string[];
+  ringNgPlus: boolean;
+  ringSearch: string;
+  ringSort: RingSort | null;
 }
 
 export interface BuildSettings {
@@ -66,6 +72,10 @@ export const DEFAULT_SETTINGS: Settings = {
   buffScales: [...BUFF_SCALES],
   buffSearch: '',
   buffSort: null,
+  ringCategories: [...RING_CATEGORIES],
+  ringNgPlus: false,
+  ringSearch: '',
+  ringSort: null,
 };
 
 const KEY = 'ds3-toolkit.calculator.v1';

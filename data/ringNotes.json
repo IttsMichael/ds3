@@ -1,0 +1,729 @@
+{
+  "_source": "Hand-written notes for every ring, keyed by ring slug. Categories, summaries, descriptions, locations (per NG+ version) and the effects of rings whose numbers aren't in the game data come from the Fextralife wiki (2026-12-01), not yet verified in game. Numbers in effect lists come from the game files unless marked as wiki values.",
+  "life-ring": {
+    "category": "Stats",
+    "summary": "Light max HP boost, good early filler.",
+    "locations": [
+      "Burial Gift, or Shrine Handmaid (1,500 souls) after Dreamchaser's Ashes",
+      "NG+: Undead Settlement, corpse behind Siegward's spot in the white tower",
+      "NG++: Lothric Castle, past the Pus of Man room, drop off the ledge behind it",
+      "NG+++: Untended Graves, behind Prince Lothric's throne"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Life+Ring"
+  },
+  "sun-princess-ring": {
+    "category": "Regen",
+    "summary": "Slow constant HP regen.",
+    "locations": [
+      "Anor Londo: Gwynevere's chamber after Aldrich"
+    ],
+    "details": "Stacks with the Ancient Dragon Greatshield's regen. Useful to swap in between fights.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Sun+Princess+Ring"
+  },
+  "estus-ring": {
+    "category": "Regen",
+    "summary": "Estus Flasks heal more.",
+    "locations": [
+      "Firelink Shrine: bottom of the left tower (Tower Key, 20,000 souls from the Shrine Handmaid)"
+    ],
+    "details": "Only needs to be worn while drinking: swap in, drink, swap out.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Estus+Ring"
+  },
+  "ashen-estus-ring": {
+    "category": "Regen",
+    "summary": "Ashen Estus Flasks restore more FP.",
+    "locations": [
+      "Untended Graves: leftmost path from the first bonfire, guarded by Corvians"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Ashen+Estus+Ring"
+  },
+  "chloranthy-ring": {
+    "category": "Regen",
+    "summary": "Faster stamina regen.",
+    "locations": [
+      "Undead Settlement: ground floor under wooden crates, past the Siegward fire demon fight",
+      "NG+: behind the pedestal of the Ring of the Sun's First Born (Irithyll)",
+      "NG++: Road of Sacrifices, ledge left of the crow mage past the wagon",
+      "NG+++: The Ringed City, near the Gwyn statue below the Ringed Inner Wall bonfire"
+    ],
+    "details": "Stacks with Green Blossom and the Grass Crest Shield.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Chloranthy+Ring"
+  },
+  "havels-ring": {
+    "category": "Stats",
+    "summary": "Raises max equip load.",
+    "locations": [
+      "Soul transposition: Soul of a Stray Demon + 5,000 souls (Ludleth)",
+      "NG+: Archdragon Peak, past the giants below the Great Belfry bonfire",
+      "NG++: Irithyll Dungeon/Anor Londo, wooden beam below the Prison Tower bonfire",
+      "NG+++: The Ringed City, ledges above the swamp below Ledo's invasion spot"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Havel's+Ring"
+  },
+  "ring-of-favor": {
+    "category": "Stats",
+    "summary": "Small boost to HP, stamina and equip load in one ring.",
+    "locations": [
+      "Irithyll: dropped by one of the two Sulyvahn's Beasts near Archdeacon McDonnell",
+      "NG+: Pontiff Sulyvahn's room, second floor behind a pillar",
+      "NG++: Cathedral of the Deep, alcove with an axe hollow on the way to Rosaria",
+      "NG+++: The Dreg Heap, up a large root past the Earthen Peak Ruins bonfire"
+    ],
+    "details": "Percentages round down to whole numbers. They apply after Prisoner's Chain's extra levels.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Ring+of+Favor"
+  },
+  "prisoners-chain": {
+    "category": "Stats",
+    "summary": "Five extra levels each in Vigor, Endurance and Vitality, for a little absorption.",
+    "locations": [
+      "Soul transposition: Soul of Champion Gundyr (Ludleth)"
+    ],
+    "details": "The 15 virtual levels don't raise your soul level. The absorption loss is small (4.0 when naked) and the net gain shrinks once those stats are soft-capped.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Prisoner's+Chain"
+  },
+  "ring-of-steel-protection": {
+    "category": "Defense",
+    "summary": "Extra physical absorption.",
+    "locations": [
+      "Archdragon Peak: Ancient Wyvern arena, down and right from the bell, ledge on the right",
+      "NG+: Untended Graves, right side of the tower opened with the Tower Key",
+      "NG++: Catacombs of Carthus, small pillar on the left of the first bridge",
+      "NG+++: The Dreg Heap, past the horde and through the breaking floor, around the angel building"
+    ],
+    "details": "Absorption stacks multiplicatively with armor: damage left after armor is cut by the ring's share.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Ring+of+Steel+Protection"
+  },
+  "magic-stoneplate-ring": {
+    "category": "Defense",
+    "summary": "Extra magic absorption.",
+    "locations": [
+      "Consumed King's Garden: dropped by the second greatsword knight before Oceiros",
+      "NG+: Farron Keep, right toward the basilisks past the bonfire before the swamp",
+      "NG++: Profaned Capital, down the ladder and through a wall hole"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Magic+Stoneplate+Ring"
+  },
+  "flame-stoneplate-ring": {
+    "category": "Defense",
+    "summary": "Extra fire absorption.",
+    "locations": [
+      "Undead Settlement: corpse hanging from a tree at the cliff near the giant's tower (cut it down)",
+      "NG+: Profaned Capital, ledge in front of the giant-hand room",
+      "NG++: Smouldering Lake, behind a hidden wall near the axe Black Knight"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Flame+Stoneplate+Ring"
+  },
+  "thunder-stoneplate-ring": {
+    "category": "Defense",
+    "summary": "Extra lightning absorption.",
+    "locations": [
+      "Archdragon Peak: ladder behind a pillar on the way from the Dragon-Kin Mausoleum bonfire",
+      "NG+: Catacombs of Carthus, pot room after the first skeleton ball",
+      "NG++: Lothric Castle, roof below the balcony near the Dragonslayer Armour fog"
+    ],
+    "details": "Good against lightning bosses like the Nameless King and Dragonslayer Armour.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Thunder+Stoneplate+Ring"
+  },
+  "dark-stoneplate-ring": {
+    "category": "Defense",
+    "summary": "Extra dark absorption.",
+    "locations": [
+      "Anor Londo: out the door left of the Pontiff Sulyvahn bonfire, under the Deacons",
+      "NG+: Lothric Castle, through the broken railing left of the Dragonslayer Armour entrance",
+      "NG++: Road of Sacrifices, behind the building past the bridge from the Keep Ruins bonfire"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Dark+Stoneplate+Ring"
+  },
+  "speckled-stoneplate-ring": {
+    "category": "Defense",
+    "summary": "Small absorption boost against all four elements.",
+    "locations": [
+      "Smouldering Lake: corpse behind a brick wall the ballista knocks down",
+      "NG+: Cemetery of Ash, arena of the first big Crystal Lizard"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Speckled+Stoneplate+Ring"
+  },
+  "bloodbite-ring": {
+    "category": "Resistance",
+    "summary": "Raises bleed resistance.",
+    "locations": [
+      "Undead Settlement sewers: dropped by the big rat near the Dilapidated Bridge bonfire",
+      "NG+: Smouldering Lake, up a ladder beside the Giant's ballista"
+    ],
+    "details": "The resistance values aren't readable from the game data; they come from the wiki.",
+    "wikiEffects": [
+      "+90 bleed resist",
+      "+140 bleed resist"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Bloodbite+Ring"
+  },
+  "poisonbite-ring": {
+    "category": "Resistance",
+    "summary": "Raises poison and toxic resistance.",
+    "locations": [
+      "Cathedral of the Deep: corpse behind the big Crystal Lizard near the first shortcut",
+      "NG+: Undead Settlement, by the well on the great-arrow path near Mortician's Ashes"
+    ],
+    "details": "The resistance values aren't readable from the game data; they come from the wiki.",
+    "wikiEffects": [
+      "+90 poison resist",
+      "+140 poison resist"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Poisonbite+Ring"
+  },
+  "chillbite-ring": {
+    "category": "Resistance",
+    "summary": "Raises frost resistance.",
+    "locations": [
+      "Painted World of Ariandel: given by Sister Friede after talking to her twice, or on a chair near her arena"
+    ],
+    "details": "The resistance value isn't readable from the game data; it comes from the wiki.",
+    "wikiEffects": [
+      "+140 frost resist"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Chillbite+Ring"
+  },
+  "cursebite-ring": {
+    "category": "Resistance",
+    "summary": "Raises curse resistance.",
+    "locations": [
+      "Profaned Capital: toxic swamp cave under the wooden bridge"
+    ],
+    "details": "The resistance value isn't readable from the game data; it comes from the wiki.",
+    "wikiEffects": [
+      "+150 curse resist"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Cursebite+Ring"
+  },
+  "fleshbite-ring": {
+    "category": "Resistance",
+    "summary": "Raises poison, bleed, frost and curse resistance a little.",
+    "locations": [
+      "Grand Archives: corner near bookcases, up the first unlocked elevator and two flights",
+      "NG+: High Wall of Lothric, roof left of the ladder past the tower room"
+    ],
+    "details": "The resistance values aren't readable from the game data; they come from the wiki.",
+    "wikiEffects": [
+      "+40 all resists",
+      "+60 all resists"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Fleshbite+Ring"
+  },
+  "knights-ring": {
+    "category": "Stats",
+    "summary": "+5 Strength.",
+    "locations": [
+      "Lothric Castle: near the Sunlight Altar"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Knight's+Ring"
+  },
+  "hunters-ring": {
+    "category": "Stats",
+    "summary": "+5 Dexterity.",
+    "locations": [
+      "Grand Archives: tower with the three Winged Knights before Prince Lothric"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Hunter's+Ring"
+  },
+  "scholar-ring": {
+    "category": "Stats",
+    "summary": "+5 Intelligence.",
+    "locations": [
+      "Grand Archives: corpse in a chair behind the lever near the Crystal Sage bridge"
+    ],
+    "details": "Also lets you persuade Orbeck to come to Firelink with less than 10 Intelligence.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Scholar+Ring"
+  },
+  "priestess-ring": {
+    "category": "Stats",
+    "summary": "+5 Faith.",
+    "locations": [
+      "Untended Graves: sold by the Shrine Handmaid there"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Priestess+Ring"
+  },
+  "covetous-gold-serpent-ring": {
+    "category": "Utility",
+    "summary": "More item drops.",
+    "locations": [
+      "Irithyll Dungeon on Siegward's path (4th stage), or a Profaned Capital cell (Old Cell Key)",
+      "NG+: Irithyll, ledge below the ghost room past the Church of Yorshka graveyard",
+      "NG++: Archdragon Peak, below the Nameless King's arena",
+      "NG+++: The Ringed City, room with Lapp past the two Ringed Knights"
+    ],
+    "details": "Stacks with Rusted Coins, the Symbol of Avarice and the Crystal Sage's Rapier.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Covetous+Gold+Serpent+Ring"
+  },
+  "covetous-silver-serpent-ring": {
+    "category": "Utility",
+    "summary": "More souls from kills.",
+    "locations": [
+      "Firelink Shrine: chest behind an illusory wall at the top (Tower Key)",
+      "NG+: Irithyll Dungeon, elevator near the first bonfire",
+      "NG++: Undead Settlement, shack roof past the Siegward fire demon",
+      "NG+++: The Dreg Heap, balcony behind an illusory wall past the first angel"
+    ],
+    "details": "Multiplies with the Shield of Want and the Symbol of Avarice.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Covetous+Silver+Serpent+Ring"
+  },
+  "saints-ring": {
+    "category": "Spells",
+    "summary": "One extra attunement slot.",
+    "locations": [
+      "Irina of Carim (300 souls), or the Shrine Handmaid after Irina's Ashes"
+    ],
+    "details": "Stacks with Deep Ring.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Saint's+Ring"
+  },
+  "deep-ring": {
+    "category": "Spells",
+    "summary": "One extra attunement slot.",
+    "locations": [
+      "Cathedral of the Deep: dropped by the hollow pyromancer up the ladder past the Cleansing Chapel elevator"
+    ],
+    "details": "Stacks with Saint's Ring.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Deep+Ring"
+  },
+  "darkmoon-ring": {
+    "category": "Spells",
+    "summary": "Two extra attunement slots.",
+    "locations": [
+      "Blades of the Darkmoon covenant: rank 1 (10 Proof of a Concord Kept)"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Darkmoon+Ring"
+  },
+  "young-dragon-ring": {
+    "category": "Spells",
+    "summary": "Sorcery damage boost.",
+    "locations": [
+      "Sorcerer starting ring, or from Orbeck after buying 3 sorceries and giving him a scroll"
+    ],
+    "details": "Multiplies with Bellowing Dragoncrest Ring. Doesn't boost weapon buffs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Young+Dragon+Ring"
+  },
+  "bellowing-dragoncrest-ring": {
+    "category": "Spells",
+    "summary": "Bigger sorcery damage boost.",
+    "locations": [
+      "Irithyll Dungeon: on the rocks behind the Jailbreaker's Key gate at the end of the right corridor"
+    ],
+    "details": "Multiplies with Young Dragon Ring.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Bellowing+Dragoncrest+Ring"
+  },
+  "great-swamp-ring": {
+    "category": "Spells",
+    "summary": "Pyromancy damage boost.",
+    "locations": [
+      "Pyromancer starting ring, or from the giant crab near the Crucifixion Woods bonfire"
+    ],
+    "details": "Multiplies with Witch's Ring. Doesn't affect Carthus Flame Arc.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Great+Swamp+Ring"
+  },
+  "witchs-ring": {
+    "category": "Spells",
+    "summary": "Bigger pyromancy damage boost.",
+    "locations": [
+      "Catacombs of Carthus: corpse at the end of the hall past the Flame Demon"
+    ],
+    "details": "Multiplies with Great Swamp Ring (about +34% together). Doesn't affect Carthus Flame Arc.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Witch's+ring"
+  },
+  "mornes-ring": {
+    "category": "Spells",
+    "summary": "Miracle damage boost.",
+    "locations": [
+      "Road of Sacrifices: cave ledge below the bridge before the Halfway Fortress, guarded by dogs"
+    ],
+    "details": "Doesn't boost healing or buff miracles. Multiplies with Ring of the Sun's First Born and the clutch rings.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Morne's+Ring"
+  },
+  "ring-of-the-suns-first-born": {
+    "category": "Spells",
+    "summary": "Bigger miracle damage boost.",
+    "locations": [
+      "Irithyll: drop from Pontiff Sulyvahn's room onto the altar below"
+    ],
+    "details": "Doesn't boost healing or buff miracles. Multiplies with Morne's Ring and the clutch rings.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Ring+of+the+Sun's+First+Born"
+  },
+  "lingering-dragoncrest-ring": {
+    "category": "Spells",
+    "summary": "Buffs on you last longer.",
+    "locations": [
+      "Farron Keep: dropped by the giant crab left of the white tree",
+      "NG+: Road of Sacrifices, next to the giant crab below the Crucifixion Woods bonfire",
+      "NG++: Lothric Castle, alcove partway up the tower of the Winged Knight ambush"
+    ],
+    "details": "Only extends effects placed on you, including allies' buffs, and works even if put on after the cast. Doesn't raise total healing of heal-over-time spells.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Lingering+Dragoncrest+Ring"
+  },
+  "sage-ring": {
+    "category": "Spells",
+    "summary": "Faster spellcasting.",
+    "locations": [
+      "Road of Sacrifices: flooded ruins left of the two Exiles near the Crucifixion Woods bonfire",
+      "NG+: Grand Archives, rafters walkway below the winged knights' roof",
+      "NG++: Consumed King's Garden, broken staircase after jumping off the elevator halfway"
+    ],
+    "details": "Adds virtual Dexterity for casting speed only. Casting speed caps at 50 Dexterity, so the ring reaches the cap at 20 / 15 / 10 real Dexterity.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Sage+Ring"
+  },
+  "dusk-crown-ring": {
+    "category": "Spells",
+    "summary": "Cheaper spells for less max HP.",
+    "locations": [
+      "Irithyll Dungeon: leftmost cell in the room with 8 jailers (taking it alerts them)"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Dusk+Crown+Ring"
+  },
+  "leo-ring": {
+    "category": "Damage",
+    "summary": "Stronger thrust counter-attacks.",
+    "locations": [
+      "Irithyll: chest on the second floor of the Silver Knight room past the Sewer Centipede"
+    ],
+    "details": "Counter-hits (hitting an enemy during its attack) with thrust damage already lower its thrust defense; the ring adds 15% on top (wiki: 49.5% in total). Only thrust attacks benefit, arrows and bolts included.",
+    "wikiEffects": [
+      "+15% thrust counters"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Leo+Ring"
+  },
+  "wolf-ring": {
+    "category": "Defense",
+    "summary": "Extra poise.",
+    "locations": [
+      "Watchdogs of Farron covenant: rank 2 (30 Wolf's Blood Swordgrass)",
+      "NG+: Farron Keep, outside the Keep Ruins bonfire building",
+      "NG++: behind a door after the Iudex Gundyr fight",
+      "NG+++: dropped by Alva, Seeker of the Spurned (The Ringed City)"
+    ],
+    "details": "The bonus shrinks the more poise you already have (wiki: bonus × (1 − poise / 100)).",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Wolf+Ring"
+  },
+  "hawk-ring": {
+    "category": "Utility",
+    "summary": "Longer bow and crossbow range.",
+    "locations": [
+      "Undead Settlement: dropped by the giant with the bow"
+    ],
+    "details": "Also reduces long-range falloff of throwing knives and raises the throw arc of firebombs. Extends bow and binocular zoom.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Hawk+Ring"
+  },
+  "hornet-ring": {
+    "category": "Damage",
+    "summary": "Stronger critical hits.",
+    "locations": [
+      "Untended Graves: path level with the shrine entrance, guarded by a Black Knight (after the Abyss Watchers)"
+    ],
+    "details": "Boosts backstabs, ripostes and guard breaks. The value isn't readable from the game data; it comes from the wiki.",
+    "wikiEffects": [
+      "+30% criticals"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Hornet+Ring"
+  },
+  "knight-slayers-ring": {
+    "category": "Damage",
+    "summary": "Blocked hits drain more enemy stamina.",
+    "locations": [
+      "Catacombs of Carthus: dropped by Knight Slayer Tsorig"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Knight+Slayer's+Ring"
+  },
+  "ring-of-the-evil-eye": {
+    "category": "Regen",
+    "summary": "Heals you for every enemy killed.",
+    "locations": [
+      "Quest reward from Anri of Astora",
+      "NG+: Cathedral of the Deep, behind the altar before the Deacons",
+      "NG++: High Wall of Lothric, behind a shelf in the Estus Shard room",
+      "NG+++: The Ringed City, mimic in the spiral crypt across the bridge"
+    ],
+    "details": "You don't need the killing blow; any enemy that dies near you counts.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Ring+of+the+Evil+Eye"
+  },
+  "farron-ring": {
+    "category": "Spells",
+    "summary": "Cheaper weapon skills.",
+    "locations": [
+      "Hawkwood: talk to him after the Abyss Watchers, or he drops it"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Farron+Ring"
+  },
+  "dragonscale-ring": {
+    "category": "Defense",
+    "summary": "Less damage from backstabs.",
+    "locations": [
+      "Consumed King's Garden: jump off the second lift halfway up"
+    ],
+    "details": "The data holds 30% less damage taken; the wiki says it only applies to backstabs, Sacred Flame and Dark Hand grabs. The Hornet Ring cancels most of it.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Dragonscale+Ring"
+  },
+  "horsehoof-ring": {
+    "category": "Damage",
+    "summary": "Kicks drain more enemy stamina.",
+    "locations": [
+      "Unbreakable Patches (500 souls) once Greirat has been at Firelink with him"
+    ],
+    "details": "Only kicks benefit.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Horsehoof+Ring"
+  },
+  "wood-grain-ring": {
+    "category": "Utility",
+    "summary": "Weapons lose durability slower.",
+    "locations": [
+      "Shrine Handmaid (3,000 souls) after the Easterner's Ashes",
+      "NG+: elevator down from the ladder toward Consumed King's Garden",
+      "NG++: Irithyll, alcove outside the portrait room with three Silver Knights"
+    ],
+    "details": "The data holds a durability value (3 / 6 / 10); the wiki gives +20% / +30% / +40% durability. Rarely needed in DS3.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Wood+Grain+Ring"
+  },
+  "flynns-ring": {
+    "category": "Damage",
+    "summary": "More physical damage the less you carry.",
+    "locations": [
+      "Undead Settlement: rooftop corpse in the Siegward fire demon area"
+    ],
+    "details": "The data holds the full bonus. It falls off with raw carried weight: full below about 2.4 weight, roughly half at 10 and nothing near 30. Physical damage only.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Flynn's+Ring"
+  },
+  "magic-clutch-ring": {
+    "category": "Damage",
+    "summary": "More magic damage, less physical absorption.",
+    "locations": [
+      "Irithyll: illusory wall on the right past the Pontiff Knights outside the Church of Yorshka"
+    ],
+    "details": "Boosts magic weapons, buffs and sorceries, not dark sorceries. The Ring of Steel Protection offsets the penalty.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Magic+Clutch+Ring"
+  },
+  "lightning-clutch-ring": {
+    "category": "Damage",
+    "summary": "More lightning damage, less physical absorption.",
+    "locations": [
+      "Archdragon Peak: corpse left of the gate to the Ancient Wyvern"
+    ],
+    "details": "Boosts lightning weapons, buffs and miracles.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Lightning+Clutch+Ring"
+  },
+  "fire-clutch-ring": {
+    "category": "Damage",
+    "summary": "More fire damage, less physical absorption.",
+    "locations": [
+      "Undead Settlement: behind the torture device at the end of the planked walkway near the Cliff Underside bonfire"
+    ],
+    "details": "Boosts fire weapons, buffs and pyromancies.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Fire+Clutch+Ring"
+  },
+  "dark-clutch-ring": {
+    "category": "Damage",
+    "summary": "More dark damage, less physical absorption.",
+    "locations": [
+      "Irithyll Dungeon: mimic at the end of the rat sewer near the Profaned Capital bonfire"
+    ],
+    "details": "Boosts dark weapons, buffs and spells.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Dark+Clutch+Ring"
+  },
+  "red-tearstone-ring": {
+    "category": "Damage",
+    "summary": "Big damage boost at low HP.",
+    "locations": [
+      "Lothric Castle: corpse up the stairs through the torch-lit door opposite the Dragonslayer Armour entrance"
+    ],
+    "details": "Works for spells and arrows too. More max HP raises the threshold. Multiplies with the Morion Blade.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Red+Tearstone+Ring"
+  },
+  "blue-tearstone-ring": {
+    "category": "Defense",
+    "summary": "Damage reduction at low HP.",
+    "locations": [
+      "Given by Greirat during his questline"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Blue+Tearstone+Ring"
+  },
+  "lloyds-sword-ring": {
+    "category": "Damage",
+    "summary": "More attack power at full HP.",
+    "locations": [
+      "Cathedral of the Deep: corpse near the first giant"
+    ],
+    "details": "Any damage taken turns it off until you heal to full. Doesn't boost thrown items like firebombs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Lloyd's+Sword+Ring"
+  },
+  "lloyds-shield-ring": {
+    "category": "Defense",
+    "summary": "Damage reduction at full HP.",
+    "locations": [
+      "Shrine Handmaid (2,500 souls) after the Paladin's Ashes"
+    ],
+    "details": "Same value as Blue Tearstone, but only at full HP.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Lloyd's+Shield+Ring"
+  },
+  "carthus-milkring": {
+    "category": "Stats",
+    "summary": "+3 Dexterity, and you vanish in smoke while rolling.",
+    "locations": [
+      "Catacombs of Carthus: on the right past the first skeleton ball, near the lidded vases"
+    ],
+    "details": "The smoke is visual only: no extra invincibility, just a PvP distraction.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Carthus+Milkring"
+  },
+  "carthus-bloodring": {
+    "category": "Defense",
+    "summary": "More roll invincibility, much less absorption.",
+    "locations": [
+      "Catacombs of Carthus: down the stairs past the wheel skeletons from the bonfire near the skeleton ball"
+    ],
+    "details": "Wiki: normal rolls go from 13 to 16 invincible frames, fat rolls from 12 to 15. Backsteps and Quickstep don't benefit.",
+    "wikiEffects": [
+      "+3 roll i-frames"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Carthus+Bloodring"
+  },
+  "pontiffs-right-eye": {
+    "category": "Damage",
+    "summary": "Attack boost that builds up during combos.",
+    "locations": [
+      "Irithyll: dropped by the Sulyvahn's Beast on the first bridge"
+    ],
+    "details": "Wiki: after a few hits in a row the boost steps up from 3% to 5% and caps at 10%; it fades when you stop attacking. Bows and spells don't build it.",
+    "wikiEffects": [
+      "Up to +10% AR"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Pontiff's+Right+Eye"
+  },
+  "pontiffs-left-eye": {
+    "category": "Regen",
+    "summary": "Heals you during combos.",
+    "locations": [
+      "Soul transposition: Soul of Vordt of the Boreal Valley (Ludleth)"
+    ],
+    "details": "Wiki: after about 3–12 hits in a row (depends on the weapon) each further hit heals 30 HP. Fast weapons and groups of enemies heal the most.",
+    "wikiEffects": [
+      "30 HP per hit"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Pontiff's+Left+Eye"
+  },
+  "aldrichs-ruby": {
+    "category": "Regen",
+    "summary": "Heals on critical hits.",
+    "locations": [
+      "Anor Londo: dropped by a Deep Accursed behind the main gate"
+    ],
+    "details": "Backstabs, ripostes and guard-break hits count.",
+    "wikiEffects": [
+      "85 HP per critical"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Aldrich's+Ruby"
+  },
+  "aldrichs-sapphire": {
+    "category": "Regen",
+    "summary": "Restores FP on critical hits.",
+    "locations": [
+      "Cathedral of the Deep: dropped by a Deep Accursed"
+    ],
+    "details": "Backstabs, ripostes and guard-break hits count. Good with stealth builds and against the Deacons.",
+    "wikiEffects": [
+      "15 FP per critical"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Aldrich's+Sapphire"
+  },
+  "silvercat-ring": {
+    "category": "Utility",
+    "summary": "No fall damage from normal drops.",
+    "locations": [
+      "Given by Sirris after helping her against Creighton in Irithyll"
+    ],
+    "details": "Very high falls and pits still kill you; test with a Prism Stone. Same effect as Spook.",
+    "wikiEffects": [
+      "No fall damage"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Silvercat+Ring"
+  },
+  "slumbering-dragoncrest-ring": {
+    "category": "Utility",
+    "summary": "Your movement makes no sound.",
+    "locations": [
+      "Given by Orbeck after buying Aural Decoy, Farron Flashsword, Pestilent Mist and Spook"
+    ],
+    "details": "Enemies that can't see you don't notice you. Pairs with Hidden Body for stealth and backstabs.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Slumbering+Dragoncrest+Ring"
+  },
+  "obscuring-ring": {
+    "category": "Utility",
+    "summary": "Hides you from other players at range.",
+    "locations": [
+      "Rosaria's Fingers covenant: rank 1 (10 Pale Tongues)"
+    ],
+    "details": "Beyond about 10 m other players can't see you or your health bar. NPC enemies aren't affected. Tears of Denial, poison or a stuck knife can give you away.",
+    "wikiEffects": [
+      "Hidden from players"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Obscuring+Ring"
+  },
+  "untrue-dark-ring": {
+    "category": "Utility",
+    "summary": "Look human while hollow, and hide your phantom glow.",
+    "locations": [
+      "Yuria of Londor (5,000 souls)"
+    ],
+    "details": "Also hides weapon buff glows and makes you look like a host to other players. Can't be worn with the Untrue White Ring.",
+    "wikiEffects": [
+      "Human look"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Untrue+Dark+Ring"
+  },
+  "untrue-white-ring": {
+    "category": "Utility",
+    "summary": "Look like a white phantom.",
+    "locations": [
+      "Yuria of Londor (5,000 souls)"
+    ],
+    "details": "Always shows a white phantom look. With Hidden Body you look like the gray phantoms of other worlds. Can't be worn with the Untrue Dark Ring.",
+    "wikiEffects": [
+      "White phantom look"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Untrue+White+Ring"
+  },
+  "reversal-ring": {
+    "category": "Utility",
+    "summary": "Swaps male and female movement animations.",
+    "locations": [
+      "Anor Londo: hidden chest right of the coffin altar in the Darkmoon Tomb"
+    ],
+    "details": "Animations only: voice and gestures stay the same.",
+    "wikiEffects": [
+      "Swapped animations"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Reversal+Ring"
+  },
+  "skull-ring": {
+    "category": "Utility",
+    "summary": "Enemies target you first.",
+    "locations": [
+      "Kiln of the First Flame: kill Ludleth at his throne"
+    ],
+    "details": "Pulls enemies off allies and summons; same effect as the Atonement miracle and Moaning Shield.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Skull+Ring"
+  },
+  "calamity-ring": {
+    "category": "Utility",
+    "summary": "Doubles all damage you take.",
+    "locations": [
+      "Archdragon Peak: Path of the Dragon gesture in front of the dragon statue past the Dragon-Kin Mausoleum bonfire"
+    ],
+    "details": "A challenge ring. Fall damage isn't affected.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Calamity+Ring"
+  },
+  "ring-of-sacrifice": {
+    "category": "Utility",
+    "summary": "Keep your souls and humanity on one death; the ring breaks.",
+    "locations": [
+      "Yuria of Londor (5,000 souls), the Shrine Handmaid after Hollow's or Yuria's Ashes, and several pickups"
+    ],
+    "details": "Breaks when you die wearing it, also as a phantom. Doesn't stop hollowing buildup or ember loss.",
+    "wikiEffects": [
+      "Saves souls once"
+    ],
+    "wiki": "https://darksouls3.wiki.fextralife.com/Ring+of+Sacrifice"
+  }
+}

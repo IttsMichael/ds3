@@ -10,6 +10,7 @@ import type {
   Enemy,
   WeaponBuff,
   OtherBuff,
+  RingInfo,
 } from './calc/types';
 
 // JSON imports — these are bundled by Vite at build time.
@@ -27,6 +28,8 @@ import classesData from '../data/classes.json';
 import weaponBuffsData from '../data/weaponBuffs.json';
 import buffNotesData from '../data/buffNotes.json';
 import otherBuffsData from '../data/otherBuffs.json';
+import ringInfoData from '../data/ringInfo.json';
+import ringNotesData from '../data/ringNotes.json';
 import type { StartingClass } from './calc/bestStats';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
@@ -64,3 +67,12 @@ export const buffNotes = buffNotesData as unknown as Record<string, BuffNote>;
 
 /** Body, defense, regen and utility buffs, for the Buffs page only. */
 export const otherBuffs = otherBuffsData as unknown as OtherBuff[];
+
+/** Rings with their NG+ versions, for the Rings page. */
+export const ringInfo = ringInfoData as unknown as RingInfo[];
+
+/** locations: one per version (base first). wikiEffects: short effect per version for rings whose numbers aren't in the data. */
+export interface RingNote { category: string; summary: string; details?: string; locations: string[]; wikiEffects?: string[]; wiki?: string }
+
+/** Hand-written notes per ring slug. */
+export const ringNotes = ringNotesData as unknown as Record<string, RingNote>;

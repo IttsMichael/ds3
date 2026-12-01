@@ -1236,3 +1236,14 @@ a.info {
   cursor: pointer;
   text-decoration: none;
 }
+/* ring versions: location column takes the rest, text wraps */
+col.ring-location {
+  width: 420px;
+}
+.ring-versions td.location,
+.ring-versions th.location {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+  padding: var(--space-1) var(--space-2);
+}

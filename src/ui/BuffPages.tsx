@@ -7,6 +7,7 @@ import {
   type BuffRow, type BuffSort, type BuffSortKey, type ExampleTable,
 } from './buffModel';
 import { DEFAULT_SETTINGS, type Settings } from './settings';
+import { FilterList, SortHeader } from './listParts';
 
 
 const COLUMNS: { key: BuffSortKey; label: string; title?: string; cls: string }[] = [
@@ -27,18 +28,9 @@ const time = (d: number) => (d === -1 ? '∞' : d === 0 ? DASH : d);
 
 const ROWS: BuffRow[] = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map((b) => otherBuffRow(b, buffNotes[b.spEffectId]?.effect))];
 
-function Header({ k, label, title, cls, sort, onSort }: { k: BuffSortKey; label: string; title?: string; cls: string; sort: BuffSort | null; onSort?: (s: BuffSort) => void }) {
-  if (!onSort) return <th class={cls} title={title}>{label}</th>;
-  const active = sort?.key === k;
-  return (
-    <th class={`${cls} sortable${active ? ' active' : ''}`} title={title} aria-sort={active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
-      <button type="button" onClick={() => onSort(nextBuffSort(sort, k))}>
-        {label}
-        <span class="arrow">{active ? (sort!.dir === 'asc' ? '▲' : '▼') : ''}</span>
-      </button>
-    </th>
-  );
-}
+const Header = (p: { k: BuffSortKey; label: string; title?: string; cls: string; sort: BuffSort | null; onSort?: (s: BuffSort) => void }) => (
+  <SortHeader {...p} next={nextBuffSort} />
+);
 
 /** Stats table in the weapon table's style: every buff on the list page, one row on a buff's page. */
 function BuffTable({ rows, links, sort = null, onSort }: { rows: BuffRow[]; links: boolean; sort?: BuffSort | null; onSort?: (s: BuffSort) => void }) {
@@ -78,27 +70,6 @@ function BuffTable({ rows, links, sort = null, onSort }: { rows: BuffRow[]; link
         </tbody>
       </table>
     </div>
-  );
-}
-
-/** Checkbox list with All / None, like the weapon page's sidebar. */
-function FilterList({ title, options, label = (o) => o, checked, onChange }: { title: string; options: string[]; label?: (o: string) => string; checked: string[]; onChange: (next: string[]) => void }) {
-  return (
-    <details open>
-      <summary>
-        {title} <span class="count">{checked.length}/{options.length}</span>
-      </summary>
-      <div class="bulk">
-        <button type="button" onClick={() => onChange([...options])}>All</button>
-        <button type="button" onClick={() => onChange([])}>None</button>
-      </div>
-      {options.map((o) => (
-        <label key={o}>
-          <input type="checkbox" checked={checked.includes(o)} onChange={() => onChange(checked.includes(o) ? checked.filter((x) => x !== o) : [...checked, o])} />
-          {label(o)}
-        </label>
-      ))}
-    </details>
   );
 }
 
