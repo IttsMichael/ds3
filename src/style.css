@@ -292,11 +292,12 @@ input[type='search']:focus-visible {
   height: min(820px, calc(100vh - 2 * var(--space-5)));
   margin: auto;
   padding: var(--space-5);
-  border: 1px solid var(--accent-line);
+  border: 1px solid var(--line);
   border-radius: calc(var(--radius) * 2);
-  background: var(--bg-solid);
+  /* same "dying ember" gradient as the page, so the window looks like part of it */
+  background: var(--page-gradient);
   color: var(--text);
-  box-shadow: 0 12px 48px rgb(0 0 0 / 0.6);
+  box-shadow: 0 12px 48px rgb(0 0 0 / 0.7);
 }
 /* header, controls, then the list fills the rest */
 .enemy-picker[open] {
@@ -312,7 +313,7 @@ input[type='search']:focus-visible {
   margin-bottom: var(--space-4);
 }
 .enemy-picker::backdrop {
-  background: rgb(0 0 0 / 0.6);
+  background: rgb(0 0 0 / 0.7);
 }
 .picker-head {
   display: flex;
@@ -349,6 +350,9 @@ input[type='search']:focus-visible {
   /* keep the scrollbar off the text on the right */
   padding-right: var(--space-2);
   scrollbar-gutter: stable;
+  /* thin, warm scrollbar instead of the grey system one */
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-line) transparent;
 }
 .picker-list button {
   all: unset;
