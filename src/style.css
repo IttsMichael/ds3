@@ -1412,7 +1412,7 @@ col.ring-location {
 }
 @media (min-width: 1280px) {
   .build-grid {
-    grid-template-columns: 240px 440px minmax(0, 1fr);
+    grid-template-columns: 240px 420px minmax(0, 1fr);
     gap: var(--space-5);
   }
   .build-results {
@@ -1495,113 +1495,20 @@ col.ring-location {
   }
 }
 
-/* attack rating table: one block per weapon, a 1H and a 2H row */
-.ar-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+/* attack rating: the weapon list's table, with a narrower name column */
+.build-table {
+  overflow-x: auto; /* narrow screens: the table scrolls, not the page */
 }
-.ar-table {
-  width: 100%;
-  min-width: 560px;
-  table-layout: fixed;
-  border-collapse: collapse;
+/* three-column layout only: the name column gives up width */
+@media (min-width: 1280px) {
+  .build-table .name,
+  .build-table col.name {
+    width: 200px;
+    min-width: 200px;
+  }
 }
-.ar-table col:first-child {
-  width: auto; /* the site-wide col rule is for the weapon list */
-}
-.ar-table .c-req {
-  width: 40px;
-}
-.ar-table .c-grip {
-  width: 48px;
-}
-.ar-table .c-total {
-  width: 56px;
-}
-.ar-table .c-split {
-  width: 200px;
-}
-.ar-table th,
-.ar-table td {
-  padding: 0 var(--space-2);
-  white-space: nowrap;
-  vertical-align: middle;
-}
-.ar-table th:first-child,
-.ar-table td.t-left:first-child {
-  padding-left: var(--space-3);
-}
-.ar-table th {
-  height: 32px;
-  font-size: var(--size-small);
-  font-weight: var(--weight-bold);
-  color: var(--text-dim);
-}
-.ar-table thead th[rowspan] {
-  vertical-align: bottom;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--line);
-}
-.ar-table thead tr:last-child th {
-  border-bottom: 1px solid var(--line);
-}
-.ar-table .t-group {
-  text-align: left;
-  color: var(--text);
-}
-.ar-table .t-group,
-.ar-table .g-start {
-  border-left: 1px solid var(--line);
-}
-.ar-table td {
-  height: var(--control-h);
-}
-.ar-table tbody + tbody tr:first-child td {
-  border-top: 1px solid var(--line);
-}
-.ar-table tbody:nth-of-type(even) td {
-  background: var(--row-alt);
-}
-.ar-table tbody:hover td {
-  background: var(--row-hover);
-}
-.ar-table .t-left {
-  text-align: left;
-}
-.ar-table .t-num {
-  text-align: right;
-}
-.ar-table .grip {
-  font-size: var(--size-small);
-  color: var(--text-dim);
-}
-.ar-name,
-.ar-sub {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ar-name {
-  font-weight: var(--weight-bold);
-  line-height: 1.3;
-}
-.ar-sub {
-  font-size: var(--size-small);
-  color: var(--text-dim);
-}
-.ar-split {
-  display: flex;
-  gap: var(--space-2);
-}
-.ar-split > span {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-.ar-split .icon {
-  width: 20px;
-  height: 20px;
+.build-table td.name a {
+  font-size: var(--size-name);
 }
 .ar-note {
   margin-top: var(--space-2);
