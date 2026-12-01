@@ -684,7 +684,9 @@ def _ring_effects(sp: dict, raw_sp_effects: dict) -> list[dict]:
     # poiseRate 0.96 = +4 poise (Wolf Ring: wiki +4 / +6 / +8 / +9)
     if round(sp["poiseRate"], 4) != 1:
         out.append({"kind": "poise", "value": round((1 - sp["poiseRate"]) * 100)})
-    for kind, field in [("castSpeed", "fakeDexterity_castSpeed"), ("slots", "changeMagicSlot"), ("bowRange", "bowDistRate"), ("durability", "maxDurability")]:
+    # maxDurability (Wood Grain Ring 3 / 6 / 10) is left out: its unit is unclear,
+    # the page uses the known +20% / +30% / +40% from ringNotes.json instead
+    for kind, field in [("castSpeed", "fakeDexterity_castSpeed"), ("slots", "changeMagicSlot"), ("bowRange", "bowDistRate")]:
         if sp[field]:
             out.append({"kind": kind, "value": sp[field]})
     if sp["targetPriority"] not in (0, 1) and sp["targetPriority"] > 0:

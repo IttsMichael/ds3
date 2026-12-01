@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectDetail, effectExamples, effectShort, isSimplified, exampleTimes, filterBuffs, nextBuffSort, otherBuffRow, ratesText, sortBuffs, weaponBuffRow } from './buffModel';
-import { otherBuffs, weaponBuffs } from '../data';
+import { buffNotes, otherBuffs, weaponBuffs } from '../data';
 
 const rows = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map((b) => otherBuffRow(b))];
 const all = { categories: BUFF_CATEGORIES, types: BUFF_TYPES, scales: BUFF_SCALES, search: '' };
@@ -82,7 +82,7 @@ describe('short and detailed effect texts', () => {
   it('detail: full rates and totals over the duration', () => {
     expect(effectDetail(first('Iron Flesh'), 17)).toBe('Damage you take: physical ×0.6, lightning ×1.6 (below 1 means less damage, above 1 more).');
     expect(effectDetail(first('Replenishment'), 60)).toBe('Heals 5 HP every 1 s (300 HP over 60 s).');
-    expect(effectDetail(first('Sacred Oath'), 60)).toContain('multiplayer the data has all ×1.05');
+    expect(effectDetail(first('Sacred Oath'), 60)).toContain('In PvP: all ×1.05');
   });
 });
 
@@ -97,5 +97,16 @@ describe('isSimplified', () => {
     expect(isSimplified(other('Blue Bug Pellet'))).toBe(true); // multiplayer 0.9 differs from 0.85
     expect(isSimplified(other('Magic Barrier'))).toBe(false); // multiplayer is the same 0.65
     expect(isSimplified(other('Rapport'))).toBe(true); // no numbers, description only
+  });
+});
+
+describe('site text names no sources', () => {
+  it('buff notes and effect texts', () => {
+    const SOURCE = /wiki|game data|the data|unverified|not readable/i;
+    for (const [id, n] of Object.entries(buffNotes)) {
+      if (id === '_source') continue;
+      for (const t of [n.summary, n.details ?? '', n.location, n.effect ?? '']) expect(t).not.toMatch(SOURCE);
+    }
+    for (const b of otherBuffs) for (const e of b.effects) expect(effectDetail(e, b.duration)).not.toMatch(SOURCE);
   });
 });

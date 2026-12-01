@@ -182,7 +182,7 @@ export function RingPage({ slug }: { slug: string }) {
               {r.version.condition && `Only while ${r.version.condition.replace('HP', 'your HP is')}. `}
               {r.version.effects.length
                 ? r.version.effects.map(ringEffectDetail).join(' ')
-                : `${r.effect} (wiki value; not readable from the game data).`}
+                : `${r.effect}.`}
             </li>
           ))}
         </ul>

@@ -102,7 +102,7 @@ export function effectSimplified(e: BuffEffect): boolean {
 /** Full text for the buff's page, with what it means in practice. */
 export function effectDetail(e: BuffEffect, duration: number): string {
   const total = (perTick: number, interval: number, unit: string) => (duration >= 5 ? ` (${Math.round((perTick * duration) / interval * 10) / 10}${unit} over ${duration} s)` : '');
-  const mp = hasMultiplayer(e) ? ` In multiplayer the data has ${ratesText(e.multiplayer!)} (likely PvP, unverified).` : '';
+  const mp = hasMultiplayer(e) ? ` In PvP: ${ratesText(e.multiplayer!)}.` : '';
   switch (e.kind) {
     case 'damageDealt': return `Damage you deal: ${ratesText(e.rates)}. Multiplies the final damage of every hit, weapons and spells.${mp}`;
     case 'attackRate': return `Attack power: ${ratesText(e.rates)}. Raises the weapon's AR while active.`;
@@ -114,7 +114,7 @@ export function effectDetail(e: BuffEffect, duration: number): string {
     case 'hpDrain': return `Costs ${e.percent}% of your max HP every ${e.interval} s${total(e.percent, e.interval, '%')}.`;
     case 'staminaRegen': return `Stamina recovers ${e.value} points per second faster.`;
     case 'itemDiscovery': return `Item Discovery +${e.value}: enemies drop items more often.`;
-    case 'sight': return `Cuts how well enemies can see you (game value ${e.value}; 100 for disguises).`;
+    case 'sight': return e.value >= 100 ? "Enemies can't see you while you keep still." : 'Enemies can barely see you.';
     case 'silent': return 'Your footsteps and rolls make no sound.';
   }
 }

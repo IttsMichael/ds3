@@ -105,13 +105,13 @@
   "102650000": {
     "summary": "Damage buff that grows while you keep attacking.",
     "location": "Cornyx of the Great Swamp (8,000 souls) after the Carthus Pyromancy Tome",
-    "details": "The data holds the starting boost; the wiki says it ramps up with continuous hits (7.5% to 15% PvE) and falls back when you stop. Bows and crossbows only get the starting boost.",
+    "details": "Starts at the value above and builds up to about +15% while you keep hitting; it falls back when you stop. Bows and crossbows only get the starting boost.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Carthus+Beacon"
   },
   "103770000": {
     "summary": "Small all-round body buff: damage, absorption and stamina regen.",
     "location": "Irina of Carim or Karla (4,000 souls) after the Deep Braille Divine Tome",
-    "details": "Also raises status resistances (wiki: +20). Stacks with Sacred Oath; replaced by other body buffs.",
+    "details": "Also raises status resistances by 20. Stacks with Sacred Oath; replaced by other body buffs.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Deep+Protection"
   },
   "1062301": {
@@ -123,7 +123,7 @@
   "130070720": {
     "summary": "Small physical boost that also heals you on every hit.",
     "location": "",
-    "details": "The wiki says each hit restores HP based on your max HP; the data here only shows the attack boost.",
+    "details": "Each hit also restores HP based on your max HP.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Sharpen"
   },
   "130160501": {
@@ -163,7 +163,7 @@
   "130092510": {
     "summary": "Damage aura that lasts while you hold the banner.",
     "location": "",
-    "details": "The game refreshes it every 2 seconds for you and allies in range; the wiki gives about 2 minutes in total. Another weapon buff removes it.",
+    "details": "Refreshed every 2 seconds for you and allies in range, for about 2 minutes in total. Another weapon buff removes it.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Lothric+War+Banner"
   },
   "130061702": {
@@ -228,7 +228,7 @@
   "102562000": {
     "summary": "Raises status resistances for a minute.",
     "location": "Cornyx of the Great Swamp (2,000 souls) after the Great Swamp Pyromancy Tome",
-    "details": "The resistance values aren't readable from the data; the wiki gives +80 poison, bleed, frost and curse resistance. It doesn't cure an active status. Replaced by other body buffs.",
+    "details": "Raises poison, bleed, frost and curse resistance by 80 each. It doesn't cure an active status. Replaced by other body buffs.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Profuse+Sweat",
     "effect": "Status resistance"
   },
@@ -278,7 +278,7 @@
   "120700": {
     "summary": "Brief burst of absorption and poise to tank one hit.",
     "location": "",
-    "details": "The data holds the first 1.75 s at 45% absorption; great hammers get a 3.5 s version. The wiki adds infinite poise during it.",
+    "details": "45% absorption and infinite poise for 1.75 seconds (3.5 seconds on great hammers).",
     "wiki": "https://darksouls3.wiki.fextralife.com/Perseverance"
   },
   "130092600": {
@@ -308,7 +308,7 @@
   "102470000": {
     "summary": "Healing circle on the ground.",
     "location": "Mound-Maker covenant: rank 2 (30 Vertebra Shackles)",
-    "details": "The circle heals everyone standing in it, enemies and bosses included, in pulses of 35 HP; the wiki gives about 60 seconds per cast. Use it where enemies can't reach you.",
+    "details": "The circle heals everyone standing in it, enemies and bosses included, in pulses of 35 HP for about 60 seconds per cast. Use it where enemies can't reach you.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Warmth"
   },
   "3040": {
@@ -338,7 +338,7 @@
   "150004001": {
     "summary": "Heal over time from the Sacred Chime of Filianore.",
     "location": "",
-    "details": "The data holds 6 HP per second for the right-hand cast and 4 for the left; the wiki gives 4.",
+    "details": "Heals 6 HP per second for a minute when cast from the right hand, 4 from the left.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Sacred+Chime+of+Filianore"
   },
   "3880": {

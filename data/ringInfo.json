@@ -1826,12 +1826,7 @@
         "weight": 0.5,
         "spEffectId": 112014000,
         "condition": null,
-        "effects": [
-          {
-            "kind": "durability",
-            "value": 3
-          }
-        ]
+        "effects": []
       },
       {
         "id": 20141,
@@ -1840,12 +1835,7 @@
         "weight": 0.5,
         "spEffectId": 112014100,
         "condition": null,
-        "effects": [
-          {
-            "kind": "durability",
-            "value": 6
-          }
-        ]
+        "effects": []
       },
       {
         "id": 20142,
@@ -1854,12 +1844,7 @@
         "weight": 0.5,
         "spEffectId": 112014200,
         "condition": null,
-        "effects": [
-          {
-            "kind": "durability",
-            "value": 10
-          }
-        ]
+        "effects": []
       }
     ]
   },

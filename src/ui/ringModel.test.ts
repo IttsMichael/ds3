@@ -45,8 +45,8 @@ describe('filterRings / sortRings', () => {
 describe('ring texts and examples', () => {
   it('no multiplayer note when it equals the normal value (Red Tearstone 1.2 / 1.2)', async () => {
     const { ringEffectDetail } = await import('./ringModel');
-    expect(ringEffectDetail(ring('Red Tearstone Ring').versions[0].effects[0])).not.toContain('multiplayer');
-    expect(ringEffectDetail(ring('Magic Clutch Ring').versions[0].effects[0])).toContain('multiplayer the data has magic ×1.08');
+    expect(ringEffectDetail(ring('Red Tearstone Ring').versions[0].effects[0])).not.toContain('PvP');
+    expect(ringEffectDetail(ring('Magic Clutch Ring').versions[0].effects[0])).toContain('In PvP: magic ×1.08');
   });
   it('short texts', () => {
     expect(ringEffectShort(ring('Havel\'s Ring').versions[0].effects[0])).toBe('+15% equip load');
@@ -58,7 +58,7 @@ describe('ring texts and examples', () => {
     const e = ring('Dragonscale Ring').versions[0].effects;
     expect(e).toEqual([{ kind: 'backstabTaken', rate: 0.7 }]);
     expect(ringEffectShort(e[0])).toBe('−30% on backstabs');
-    expect(ringEffectDetail(e[0])).toBe("Backstab damage you take ×0.7 (−30%). Other hits aren't affected (wiki).");
+    expect(ringEffectDetail(e[0])).toBe("Backstab damage you take ×0.7 (−30%). Other hits aren't affected.");
   });
   it('one example row per NG+ version', () => {
     const [hits] = ringExamples(ring('Life Ring'));
@@ -68,5 +68,17 @@ describe('ring texts and examples', () => {
   it('stat rings on a 10..99 stat axis, capped at 99', () => {
     const [stats] = ringExamples(ring('Knight\'s Ring'));
     expect(stats.rows[0].values).toEqual(['15', '25', '35', '45', '55', '65', '75', '85', '95', '99']);
+  });
+});
+
+describe('site text names no sources', () => {
+  const SOURCE = /wiki|game data|the data|unverified|not readable/i;
+  it('ring notes, wiki effects and effect texts', async () => {
+    const { ringEffectDetail } = await import('./ringModel');
+    for (const [slug, n] of Object.entries(ringNotes)) {
+      if (slug === '_source') continue;
+      for (const t of [n.summary, n.details ?? '', ...n.locations, ...(n.wikiEffects ?? [])]) expect(t).not.toMatch(SOURCE);
+    }
+    for (const r of ringInfo) for (const v of r.versions) for (const e of v.effects) expect(ringEffectDetail(e)).not.toMatch(SOURCE);
   });
 });

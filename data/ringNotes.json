@@ -150,7 +150,6 @@
       "Undead Settlement sewers: dropped by the big rat near the Dilapidated Bridge bonfire",
       "NG+: Smouldering Lake, up a ladder beside the Giant's ballista"
     ],
-    "details": "The resistance values aren't readable from the game data; they come from the wiki.",
     "wikiEffects": [
       "+90 bleed resist",
       "+140 bleed resist"
@@ -164,7 +163,6 @@
       "Cathedral of the Deep: corpse behind the big Crystal Lizard near the first shortcut",
       "NG+: Undead Settlement, by the well on the great-arrow path near Mortician's Ashes"
     ],
-    "details": "The resistance values aren't readable from the game data; they come from the wiki.",
     "wikiEffects": [
       "+90 poison resist",
       "+140 poison resist"
@@ -177,7 +175,6 @@
     "locations": [
       "Painted World of Ariandel: given by Sister Friede after talking to her twice, or on a chair near her arena"
     ],
-    "details": "The resistance value isn't readable from the game data; it comes from the wiki.",
     "wikiEffects": [
       "+140 frost resist"
     ],
@@ -189,7 +186,6 @@
     "locations": [
       "Profaned Capital: toxic swamp cave under the wooden bridge"
     ],
-    "details": "The resistance value isn't readable from the game data; it comes from the wiki.",
     "wikiEffects": [
       "+150 curse resist"
     ],
@@ -202,7 +198,6 @@
       "Grand Archives: corner near bookcases, up the first unlocked elevator and two flights",
       "NG+: High Wall of Lothric, roof left of the ladder past the tower room"
     ],
-    "details": "The resistance values aren't readable from the game data; they come from the wiki.",
     "wikiEffects": [
       "+40 all resists",
       "+60 all resists"
@@ -382,7 +377,7 @@
     "locations": [
       "Irithyll: chest on the second floor of the Silver Knight room past the Sewer Centipede"
     ],
-    "details": "Counter-hits (hitting an enemy during its attack) with thrust damage already lower its thrust defense; the ring adds 15% on top (wiki: 49.5% in total). Only thrust attacks benefit, arrows and bolts included.",
+    "details": "Counter-hits (hitting an enemy during its attack) with thrust damage already lower its thrust defense; the ring adds 15% on top, 49.5% in total. Only thrust attacks benefit, arrows and bolts included.",
     "wikiEffects": [
       "+15% thrust counters"
     ],
@@ -397,7 +392,7 @@
       "NG++: behind a door after the Iudex Gundyr fight",
       "NG+++: dropped by Alva, Seeker of the Spurned (The Ringed City)"
     ],
-    "details": "The bonus shrinks the more poise you already have (wiki: bonus × (1 − poise / 100)).",
+    "details": "The bonus shrinks the more poise you already have: bonus × (1 − poise / 100).",
     "wiki": "https://darksouls3.wiki.fextralife.com/Wolf+Ring"
   },
   "hawk-ring": {
@@ -415,7 +410,7 @@
     "locations": [
       "Untended Graves: path level with the shrine entrance, guarded by a Black Knight (after the Abyss Watchers)"
     ],
-    "details": "Boosts backstabs, ripostes and guard breaks. The value isn't readable from the game data; it comes from the wiki.",
+    "details": "Boosts backstabs, ripostes and guard breaks.",
     "wikiEffects": [
       "+30% criticals"
     ],
@@ -455,7 +450,7 @@
     "locations": [
       "Consumed King's Garden: jump off the second lift halfway up"
     ],
-    "details": "Only backstabs are reduced; normal hits aren't. The wiki says it also reduces Sacred Flame and Dark Hand grabs. The Hornet Ring cancels most of it.",
+    "details": "Only backstabs are reduced; normal hits aren't. It also reduces Sacred Flame and Dark Hand grabs. The Hornet Ring cancels most of it.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Dragonscale+Ring"
   },
   "horsehoof-ring": {
@@ -475,8 +470,13 @@
       "NG+: elevator down from the ladder toward Consumed King's Garden",
       "NG++: Irithyll, alcove outside the portrait room with three Silver Knights"
     ],
-    "details": "The data holds a durability value (3 / 6 / 10); the wiki gives +20% / +30% / +40% durability. Rarely needed in DS3.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Wood+Grain+Ring"
+    "details": "Rarely needed: weapon durability is already high in DS3.",
+    "wiki": "https://darksouls3.wiki.fextralife.com/Wood+Grain+Ring",
+    "wikiEffects": [
+      "+20% durability",
+      "+30% durability",
+      "+40% durability"
+    ]
   },
   "flynns-ring": {
     "category": "Damage",
@@ -484,7 +484,7 @@
     "locations": [
       "Undead Settlement: rooftop corpse in the Siegward fire demon area"
     ],
-    "details": "The data holds the full bonus. It falls off with raw carried weight: full below about 2.4 weight, roughly half at 10 and nothing near 30. Physical damage only.",
+    "details": "The value above is the full bonus. It falls off with carried weight: full below about 2.4, roughly half at 10 and nothing near 30. Physical damage only.",
     "wiki": "https://darksouls3.wiki.fextralife.com/Flynn's+Ring"
   },
   "magic-clutch-ring": {
@@ -573,7 +573,7 @@
     "locations": [
       "Catacombs of Carthus: down the stairs past the wheel skeletons from the bonfire near the skeleton ball"
     ],
-    "details": "Wiki: normal rolls go from 13 to 16 invincible frames, fat rolls from 12 to 15. Backsteps and Quickstep don't benefit.",
+    "details": "Normal rolls go from 13 to 16 invincible frames, fat rolls from 12 to 15. Backsteps and Quickstep don't benefit.",
     "wikiEffects": [
       "+3 roll i-frames"
     ],
@@ -585,7 +585,7 @@
     "locations": [
       "Irithyll: dropped by the Sulyvahn's Beast on the first bridge"
     ],
-    "details": "Wiki: after a few hits in a row the boost steps up from 3% to 5% and caps at 10%; it fades when you stop attacking. Bows and spells don't build it.",
+    "details": "After a few hits in a row the boost steps up from 3% to 5% and caps at 10%; it fades when you stop attacking. Bows and spells don't build it.",
     "wikiEffects": [
       "Up to +10% AR"
     ],
@@ -597,7 +597,7 @@
     "locations": [
       "Soul transposition: Soul of Vordt of the Boreal Valley (Ludleth)"
     ],
-    "details": "Wiki: after about 3–12 hits in a row (depends on the weapon) each further hit heals 30 HP. Fast weapons and groups of enemies heal the most.",
+    "details": "After about 3–12 hits in a row (depends on the weapon) each further hit heals 30 HP. Fast weapons and groups of enemies heal the most.",
     "wikiEffects": [
       "30 HP per hit"
     ],

@@ -25,7 +25,7 @@ const RATE_LABELS: Record<string, [string, string]> = {
 };
 
 const isRingOnly = (e: RingEffect): e is Exclude<RingEffect, BuffEffect> =>
-  ['stat', 'poise', 'castSpeed', 'slots', 'bowRange', 'durability', 'killHeal', 'aggro'].includes(e.kind) || e.kind in RATE_LABELS;
+  ['stat', 'poise', 'castSpeed', 'slots', 'bowRange', 'killHeal', 'aggro'].includes(e.kind) || e.kind in RATE_LABELS;
 
 /** Short text for the list table. */
 export function ringEffectShort(e: RingEffect): string {
@@ -36,7 +36,6 @@ export function ringEffectShort(e: RingEffect): string {
     case 'castSpeed': return `+${e.value} cast Dex`;
     case 'slots': return `+${e.value} slot${e.value > 1 ? 's' : ''}`;
     case 'bowRange': return `+${e.value}% bow range`;
-    case 'durability': return `+${e.value} durability`;
     case 'killHeal': return `${e.amount} HP per kill`;
     case 'aggro': return 'Draws aggro';
     default: return `${signed(pct(e.rate))}% ${RATE_LABELS[e.kind][0]}`;
@@ -48,14 +47,13 @@ export function ringEffectDetail(e: RingEffect): string {
   if (!isRingOnly(e)) return effectDetail(e, -1);
   switch (e.kind) {
     case 'stat': return `${e.stat} +${e.value} (virtual levels: they don't raise your soul level).`;
-    case 'poise': return `Poise +${e.value}; less the more poise you already have (wiki).`;
-    case 'castSpeed': return `Casting speed as if you had ${e.value} more Dexterity (casting speed caps at 50 Dexterity, wiki).`;
+    case 'poise': return `Poise +${e.value}; the bonus shrinks the more poise you already have.`;
+    case 'castSpeed': return `Casting speed as if you had ${e.value} more Dexterity (casting speed caps at 50 Dexterity).`;
     case 'slots': return `${e.value} extra attunement slot${e.value > 1 ? 's' : ''}.`;
     case 'bowRange': return `Bow and crossbow range +${e.value}%.`;
-    case 'durability': return `Weapon durability bonus (game value ${e.value}).`;
     case 'killHeal': return `Heals ${e.amount} HP for every enemy that dies near you.`;
     case 'aggro': return 'Enemies target you before allies and summons.';
-    case 'backstabTaken': return `Backstab damage you take ×${e.rate} (${signed(pct(e.rate))}%). Other hits aren't affected (wiki).`;
+    case 'backstabTaken': return `Backstab damage you take ×${e.rate} (${signed(pct(e.rate))}%). Other hits aren't affected.`;
     default: return `${RATE_LABELS[e.kind][1]} ×${e.rate} (${signed(pct(e.rate))}%).`;
   }
 }
@@ -89,8 +87,8 @@ export function ringRows(rings: RingInfo[], notes: Record<string, RingNote>): Ri
   return rings.flatMap((ring) => ring.versions.map((version, i) => {
     const note = notes[ring.slug];
     const first = version.effects[0];
-    const wiki = note?.wikiEffects?.[i] ?? note?.wikiEffects?.[0];
-    const effect = first ? ringEffectShort(first) : wiki ?? 'See description';
+    const noted = note?.wikiEffects?.[i] ?? note?.wikiEffects?.[0];
+    const effect = first ? ringEffectShort(first) : noted ?? 'See description';
     const simplified = version.effects.length !== 1 || version.condition !== null || (!isRingOnly(first) && effectSimplified(first));
     return {
       slug: ring.slug, name: version.name, category: note?.category ?? 'Utility', effect, effectValue: size(first),
