@@ -1027,6 +1027,9 @@ def build_classes(raw_chara_init: dict, names: dict) -> list[dict]:
             "name": names[row_id].removeprefix("Class - "),
             "soulLevel": r["soulLvl"],
             "stats": {"str": r["baseStr"], "dex": r["baseDex"], "int": r["baseMag"], "fth": r["baseFai"], "lck": r["baseLuc"]},
+            # Field names from Paramdex; which is which is inferred from known class stats
+            # (Knight 12/10/11/15) and needs an in-game check: baseDurability = Vitality.
+            "otherStats": {"vig": r["baseVit"], "att": r["baseWil"], "end": r["baseEnd"], "vit": r["baseDurability"]},
         })
     return out
 

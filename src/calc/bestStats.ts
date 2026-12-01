@@ -13,6 +13,15 @@ export interface StartingClass {
   soulLevel: number;
   /** Starting damage stats (CharaInitParam rows 3000-3009). */
   stats: Stats;
+  /** Starting Vigor, Attunement, Endurance, Vitality (same rows). */
+  otherStats: OtherStats;
+}
+
+export interface OtherStats {
+  vig: number;
+  att: number;
+  end: number;
+  vit: number;
 }
 
 /**

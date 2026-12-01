@@ -8,6 +8,12 @@
       "int": 9,
       "fth": 9,
       "lck": 7
+    },
+    "otherStats": {
+      "vig": 12,
+      "att": 10,
+      "end": 11,
+      "vit": 15
     }
   },
   {
@@ -19,6 +25,12 @@
       "int": 10,
       "fth": 8,
       "lck": 9
+    },
+    "otherStats": {
+      "vig": 11,
+      "att": 12,
+      "end": 11,
+      "vit": 10
     }
   },
   {
@@ -30,6 +42,12 @@
       "int": 8,
       "fth": 9,
       "lck": 11
+    },
+    "otherStats": {
+      "vig": 14,
+      "att": 6,
+      "end": 12,
+      "vit": 11
     }
   },
   {
@@ -41,6 +59,12 @@
       "int": 8,
       "fth": 13,
       "lck": 11
+    },
+    "otherStats": {
+      "vig": 12,
+      "att": 10,
+      "end": 9,
+      "vit": 12
     }
   },
   {
@@ -52,6 +76,12 @@
       "int": 10,
       "fth": 8,
       "lck": 14
+    },
+    "otherStats": {
+      "vig": 10,
+      "att": 11,
+      "end": 10,
+      "vit": 9
     }
   },
   {
@@ -63,6 +93,12 @@
       "int": 11,
       "fth": 9,
       "lck": 10
+    },
+    "otherStats": {
+      "vig": 10,
+      "att": 14,
+      "end": 11,
+      "vit": 10
     }
   },
   {
@@ -74,6 +110,12 @@
       "int": 16,
       "fth": 7,
       "lck": 12
+    },
+    "otherStats": {
+      "vig": 9,
+      "att": 16,
+      "end": 9,
+      "vit": 7
     }
   },
   {
@@ -85,6 +127,12 @@
       "int": 14,
       "fth": 14,
       "lck": 7
+    },
+    "otherStats": {
+      "vig": 11,
+      "att": 12,
+      "end": 10,
+      "vit": 8
     }
   },
   {
@@ -96,6 +144,12 @@
       "int": 7,
       "fth": 16,
       "lck": 13
+    },
+    "otherStats": {
+      "vig": 10,
+      "att": 14,
+      "end": 9,
+      "vit": 7
     }
   },
   {
@@ -107,6 +161,12 @@
       "int": 10,
       "fth": 10,
       "lck": 10
+    },
+    "otherStats": {
+      "vig": 10,
+      "att": 10,
+      "end": 10,
+      "vit": 10
     }
   }
 ]

@@ -26,8 +26,9 @@ function bruteForce2(w: Weapon, inf: string, a: keyof Stats, b: keyof Stats, bas
 
 describe('classes (CharaInitParam)', () => {
   it('Knight starts at SL 9 with 13/12/9/9/7; Deprived at SL 1 with all 10', () => {
-    expect(cls('Knight')).toEqual({ name: 'Knight', soulLevel: 9, stats: { str: 13, dex: 12, int: 9, fth: 9, lck: 7 } });
+    expect(cls('Knight')).toMatchObject({ name: 'Knight', soulLevel: 9, stats: { str: 13, dex: 12, int: 9, fth: 9, lck: 7 } });
     expect(deprived.soulLevel).toBe(1);
+    expect(cls('Knight').otherStats).toEqual({ vig: 12, att: 10, end: 11, vit: 15 });
     expect(classes).toHaveLength(10);
   });
 });
