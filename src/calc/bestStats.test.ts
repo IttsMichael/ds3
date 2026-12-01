@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { bestStats, damageStatPoints } from './bestStats';
+import { bestStats, bestStatsWithBuffs, damageStatPoints, type BuffChoice } from './bestStats';
+import { applyBuff } from './weaponBuff';
+import { spellBuffParts } from './spellBuff';
 import { calculateAR } from './ar';
 import { calculateSpellBuff } from './spellBuff';
-import { weapons, lookupTables, classes } from '../data';
+import { weapons, weaponBuffs, lookupTables, classes } from '../data';
 import type { Stats, Weapon } from './types';
 import { NO_DEFENSE, TYPICAL_ENEMY, damageAgainst } from './defense';
 
@@ -131,5 +133,63 @@ describe('bestStats against an enemy', () => {
       expect(r.value).toBe(damage(w, inf, r.stats, TYPICAL_ENEMY));
       expect(r.value).toBeGreaterThanOrEqual(brute);
     }
+  });
+});
+
+describe('bestStats with weapon buffs', () => {
+  const catalysts = weapons.filter((w) => w.casts.length > 0);
+  const opts = (spells: boolean) => ({ consumables: true, spells, buffs: weaponBuffs, catalysts });
+  const choice = (buffName: string, catalyst: string, level = 10): BuffChoice => ({ buff: weaponBuffs.find((b) => b.name === buffName)!, catalyst: weapon(catalyst), catalystLevel: level });
+  const buffedTotal = (w: Weapon, inf: string, s: Stats, c: BuffChoice) =>
+    applyBuff(calculateAR(w, inf, s, 10, false, lookupTables), c.buff, spellBuffParts(c.catalyst!, 'Normal', s, c.catalystLevel, lookupTables)).total;
+
+  it('consumables only, no enemy: same split as without buffs, picks the biggest flat buff', () => {
+    const w = weapon('Long Sword');
+    const plain = bestStats(w, 'Normal', 10, false, deprived, 61, 0, lookupTables);
+    const r = bestStatsWithBuffs(w, 'Normal', 10, false, deprived, 61, 0, lookupTables, undefined, opts(false));
+    if (!r.ok || !plain.ok) throw new Error('infeasible');
+    expect(r.stats).toEqual(plain.stats);
+    expect(r.buff?.buff.name).toBe('Gold Pine Bundle');
+    expect(r.buff?.catalyst).toBeUndefined();
+  });
+
+  it('infusions that cannot take buffs get none (Long Sword Fire)', () => {
+    const r = bestStatsWithBuffs(weapon('Long Sword'), 'Fire', 10, false, deprived, 61, 0, lookupTables, undefined, opts(true));
+    expect(r.ok && r.buff).toBeUndefined();
+  });
+
+  it('CMW from Sorcerer\'s Staff: matches a brute-force DEX/INT search (Long Sword Normal, 70 points)', () => {
+    const w = weapon('Long Sword');
+    const c = choice('Crystal Magic Weapon', "Sorcerer's Staff");
+    const r = bestStats(w, 'Normal', 10, false, deprived, 71, 0, lookupTables, undefined, c);
+    if (!r.ok) throw new Error('infeasible');
+    let brute = 0;
+    for (let x = 0; x <= 70; x++) {
+      const s = { ...deprived.stats, dex: 10 + x, int: 10 + 70 - x };
+      if (s.int >= 30 && s.dex <= 99 && s.int <= 99) brute = Math.max(brute, buffedTotal(w, 'Normal', s, c));
+    }
+    expect(r.stats.int).toBeGreaterThanOrEqual(30); // spell requirement
+    expect(r.value).toBe(buffedTotal(w, 'Normal', r.stats, c));
+    expect(r.value).toBeGreaterThanOrEqual(brute);
+  });
+
+  it('Carthus Flame Arc (INT × FTH): at least as good as every INT/FTH split', () => {
+    const w = weapon('Long Sword');
+    const c = choice('Carthus Flame Arc', 'Pyromancy Flame');
+    const r = bestStats(w, 'Normal', 10, false, deprived, 61, 0, lookupTables, undefined, c);
+    if (!r.ok) throw new Error('infeasible');
+    let brute = 0;
+    for (let x = 0; x <= 60; x++) brute = Math.max(brute, buffedTotal(w, 'Normal', { ...deprived.stats, int: 10 + x, fth: 70 - x }, c));
+    expect(r.value).toBeGreaterThanOrEqual(brute);
+  });
+
+  it('spells on: with enough points a spell beats the best resin; off: never a spell', () => {
+    const w = weapon('Long Sword');
+    const on = bestStatsWithBuffs(w, 'Normal', 10, false, deprived, 121, 0, lookupTables, undefined, opts(true));
+    const off = bestStatsWithBuffs(w, 'Normal', 10, false, deprived, 121, 0, lookupTables, undefined, opts(false));
+    if (!on.ok || !off.ok) throw new Error('infeasible');
+    expect(on.buff?.catalyst).toBeDefined();
+    expect(on.value).toBeGreaterThan(off.value);
+    expect(off.buff?.buff.kind).toBe('consumable');
   });
 });
