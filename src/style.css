@@ -1336,6 +1336,70 @@ col.ring-location {
   color: var(--accent);
   font-weight: var(--weight-bold);
 }
+/* Open list in the page's style where the browser allows it (Chromium 135+:
+   customizable select keeps native keyboard and screen reader behaviour).
+   Other browsers show their own list with the colours set above. */
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+  .select > button {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .select::picker-icon {
+    display: none; /* the chevron is the background image */
+  }
+  .select::picker(select) {
+    max-height: min(420px, 60vh);
+    margin-top: var(--space-1);
+    padding: var(--space-1);
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius);
+    background: var(--bg-solid);
+    color: var(--text);
+    box-shadow: 0 var(--space-2) var(--space-5) rgb(0 0 0 / 0.5);
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-line) transparent;
+  }
+  .select option {
+    min-height: var(--row-h);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius);
+    background: transparent;
+    white-space: nowrap;
+  }
+  .select option::checkmark {
+    display: none;
+  }
+  .select option:hover,
+  .select option:focus-visible {
+    outline: none;
+    background: var(--row-hover);
+  }
+  .select option:checked {
+    background: var(--button-hover-bg);
+    color: var(--accent);
+    font-weight: var(--weight-bold);
+  }
+  .select optgroup {
+    background: transparent;
+  }
+  .select optgroup legend {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    font-size: var(--size-small);
+    color: var(--accent);
+  }
+  .select optgroup option {
+    font-weight: var(--weight);
+  }
+}
+
 /* only one choice: plain text, aligned like the text inside a select */
 .select-static {
   display: flex;

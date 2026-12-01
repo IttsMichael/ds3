@@ -1,3 +1,5 @@
+import { h } from 'preact';
+
 export interface SelectOption {
   value: string;
   label: string;
@@ -42,6 +44,8 @@ export function Select({ label, value, options, onChange, placeholder }: SelectP
       value={value}
       onChange={(e) => onChange((e.target as HTMLSelectElement).value)}
     >
+      {/* customizable select (Chromium 135+): the closed box's own element, so its text can end with an ellipsis; ignored elsewhere */}
+      <button type="button">{h('selectedcontent', null)}</button>
       {placeholder != null && <option value="">{placeholder}</option>}
       {isGroups(options) ? options.map((g) => <optgroup key={g.group} label={g.group}>{g.options.map(opt)}</optgroup>) : options.map(opt)}
     </select>
