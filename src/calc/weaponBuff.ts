@@ -1,4 +1,5 @@
-import type { DamageValues, WeaponBuff } from './types';
+import type { DamageValues, LookupTables, Weapon, WeaponBuff } from './types';
+import { spellBuffParts } from './spellBuff';
 import { DAMAGE_TYPES, floorDisplay, type ARResult } from './ar';
 
 /** Catalyst spell buff terms (spellBuffParts); null for consumables. */
@@ -41,4 +42,32 @@ export function applyBuff(ar: ARResult, buff: WeaponBuff, parts: CatalystParts):
   const perType = { ...exact };
   for (const t of DAMAGE_TYPES) perType[t] = floorDisplay(exact[t]);
   return { total: floorDisplay(DAMAGE_TYPES.reduce((sum, t) => sum + exact[t], 0)), perType, exact };
+}
+
+/**
+ * Example added AR of a scaling buff for each catalyst that casts it, at fully
+ * upgraded catalysts and the given stat values (INT and FTH both set to the
+ * value). null where the stat is below the spell's or catalyst's requirement.
+ * Sorted by the value at the highest stat.
+ */
+export function catalystExamples(
+  buff: WeaponBuff,
+  catalysts: Weapon[],
+  statValues: number[],
+  tables: LookupTables,
+): { catalyst: Weapon; values: (number | null)[] }[] {
+  const rows = catalysts
+    .filter((c) => buff.kind !== 'consumable' && c.casts.includes(buff.kind))
+    .map((catalyst) => ({
+      catalyst,
+      values: statValues.map((v) => {
+        const r = catalyst.requirements;
+        const met = (s: 'int' | 'fth') => (s === 'int' ? buff.scalesInt : buff.scalesFth) ? v >= Math.max(r[s], buff.requirements[s]) : true;
+        if (!met('int') || !met('fth')) return null;
+        const stats = { str: 99, dex: 99, int: v, fth: v, lck: 10 };
+        return buffAmount(buff, spellBuffParts(catalyst, 'Normal', stats, catalyst.maxUpgrade, tables));
+      }),
+    }));
+  const last = (r: (typeof rows)[number]) => r.values[r.values.length - 1] ?? -1;
+  return rows.sort((a, b) => last(b) - last(a));
 }

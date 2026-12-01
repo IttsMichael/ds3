@@ -1,45 +1,107 @@
 import type { WeaponBuff } from '../calc/types';
-import { buffNotes, weaponBuffs } from '../data';
+import { catalystExamples } from '../calc/weaponBuff';
+import { floorDisplay } from '../calc/ar';
+import { buffNotes, lookupTables, weaponBuffs, weapons } from '../data';
 import { buffEffect, buffKind, buffScaling } from './labels';
 
 const requirements = (b: WeaponBuff) => (b.kind === 'consumable' ? '–' : `${b.requirements.int} / ${b.requirements.fth}`);
 const seconds = (b: WeaponBuff) => `${b.duration} s`;
+
+/** Stats table: every buff on the list page, one row on a buff's page. */
+function BuffTable({ buffs, links }: { buffs: WeaponBuff[]; links: boolean }) {
+  return (
+    <table class="ring-table buff-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Effect</th>
+          <th title="Spell buff term of the catalyst the added AR scales with">Scales with</th>
+          <th>Duration</th>
+          <th title="Intelligence / Faith">Int / Fth</th>
+          <th>FP</th>
+          <th title="Attunement slots">Slots</th>
+        </tr>
+      </thead>
+      <tbody>
+        {buffs.map((b) => (
+          <tr key={b.slug}>
+            <td class="name">{links ? <a href={`#/buff/${b.slug}`}>{b.name}</a> : b.name}</td>
+            <td>{buffKind(b)}</td>
+            <td>{buffEffect(b)}</td>
+            <td>{buffScaling(b)}</td>
+            <td>{seconds(b)}</td>
+            <td>{requirements(b)}</td>
+            <td>{b.fpCost ?? '–'}</td>
+            <td>{b.slots ?? '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 /** Every resin, bundle and buff spell with its numbers. */
 export function BuffListPage() {
   return (
     <div class="buff-list">
       <h2>Weapon buffs</h2>
-      <table class="ring-table buff-table">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Type</th>
-            <th>Effect</th>
-            <th title="Spell buff term of the catalyst the added AR scales with">Scales with</th>
-            <th>Duration</th>
-            <th title="Intelligence / Faith">Int / Fth</th>
-            <th>FP</th>
-            <th title="Attunement slots">Slots</th>
-          </tr>
-        </thead>
-        <tbody>
-          {weaponBuffs.map((b) => (
-            <tr key={b.slug}>
-              <td class="name"><a href={`#/buff/${b.slug}`}>{b.name}</a></td>
-              <td>{buffKind(b)}</td>
-              <td>{buffEffect(b)}</td>
-              <td>{buffScaling(b)}</td>
-              <td>{seconds(b)}</td>
-              <td>{requirements(b)}</td>
-              <td>{b.fpCost ?? '–'}</td>
-              <td>{b.slots ?? '–'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <BuffTable buffs={weaponBuffs} links />
     </div>
   );
+}
+
+const catalysts = weapons.filter((w) => w.casts.length > 0);
+const EXAMPLE_STATS = [20, 30, 40, 50, 60, 99];
+const EXAMPLE_PHYSICAL = [200, 300, 400, 500];
+
+/** Example numbers: added AR per catalyst, or what a flat, rate or status buff does. */
+function Examples({ b }: { b: WeaponBuff }) {
+  if (b.element && (b.scalesInt || b.scalesFth)) {
+    const stat = b.scalesInt && b.scalesFth ? 'INT = FTH' : b.scalesInt ? 'INT' : 'FTH';
+    // only stat values at which some catalyst can cast it
+    const statValues = EXAMPLE_STATS.filter((v) => v >= Math.max(b.scalesInt ? b.requirements.int : 0, b.scalesFth ? b.requirements.fth : 0));
+    const rows = catalystExamples(b, catalysts, statValues, lookupTables);
+    return (
+      <>
+        <p class="note">Added {b.element} AR by catalyst, fully upgraded, at each {stat} value. – means the spell or catalyst requirement isn't met.</p>
+        <table class="ring-table buff-table">
+          <thead>
+            <tr>
+              <th>Catalyst</th>
+              {statValues.map((v) => <th key={v}>{stat} {v}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ catalyst, values }) => (
+              <tr key={catalyst.id}>
+                <td class="name">{catalyst.name} +{catalyst.maxUpgrade}</td>
+                {values.map((v, i) => <td key={i}>{v === null ? '–' : `+${floorDisplay(v)}`}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    );
+  }
+  if (b.element) return <p class="note">Adds {b.base} {b.element} AR to any weapon that can take buffs, whatever your stats. Example: a weapon with 300 physical AR shows {300 + b.base} with it.</p>;
+  if (b.physRate !== 1) {
+    return (
+      <>
+        <p class="note">Multiplies physical AR by {b.physRate}; elemental AR is unchanged and your stats don't matter.</p>
+        <table class="ring-table buff-table">
+          <thead>
+            <tr><th>Physical AR</th>{EXAMPLE_PHYSICAL.map((v) => <th key={v}>{v}</th>)}</tr>
+          </thead>
+          <tbody>
+            <tr><td class="name">With {b.name}</td>{EXAMPLE_PHYSICAL.map((v) => <td key={v}>{floorDisplay(v * b.physRate)}</td>)}</tr>
+          </tbody>
+        </table>
+      </>
+    );
+  }
+  if (b.status) return <p class="note">Every hit adds {b.status.buildup} {b.status.type} buildup on top of the weapon's own; it adds no damage.</p>;
+  return <p class="note">Adds no damage or buildup.</p>;
 }
 
 /** How the added AR is worked out, for buffs that scale. */
@@ -69,16 +131,15 @@ export function BuffPage({ slug }: { slug: string }) {
           )}
         </div>
       )}
-      <dl class="facts">
-        <div><dt>Type</dt><dd>{buffKind(b)}</dd></div>
-        <div><dt>Effect</dt><dd>{buffEffect(b)}</dd></div>
-        <div><dt>Scales with</dt><dd>{buffScaling(b)}</dd></div>
-        <div><dt>Duration</dt><dd>{seconds(b)}</dd></div>
-        {b.kind !== 'consumable' && <div><dt>Requirements</dt><dd>{b.requirements.int} INT / {b.requirements.fth} FTH</dd></div>}
-        {b.fpCost !== null && <div><dt>FP cost</dt><dd>{b.fpCost}</dd></div>}
-        {b.slots !== null && <div><dt>Attunement slots</dt><dd>{b.slots}</dd></div>}
-      </dl>
-      {scaling && <p class="note">{scaling}</p>}
+      <section class="page-section">
+        <h3>Stats</h3>
+        <BuffTable buffs={[b]} links={false} />
+        {scaling && <p class="note">{scaling}</p>}
+      </section>
+      <section class="page-section">
+        <h3>Examples</h3>
+        <Examples b={b} />
+      </section>
     </div>
   );
 }

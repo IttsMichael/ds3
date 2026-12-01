@@ -1191,5 +1191,6 @@ td.name .type {
 }
 .buff-page .note {
   max-width: 72ch;
+  margin: var(--space-2) 0;
   color: var(--text-dim);
 }

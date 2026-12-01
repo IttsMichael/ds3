@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { applyBuff, type CatalystParts } from './weaponBuff';
+import { applyBuff, catalystExamples, type CatalystParts } from './weaponBuff';
 import { calculateAR } from './ar';
 import { spellBuffParts } from './spellBuff';
 import { weapons, weaponBuffs, lookupTables } from '../data';
@@ -60,5 +60,17 @@ describe('weapon buffs: in-game readings, Long Sword +0', () => {
   it('total floors the unrounded sum (10/12: physical 122.12)', () => {
     expect(shown('Crystal Magic Weapon', { dex: 12 }, ["Sorcerer's Staff", 0])).toBe(244);
     expect(shown('Lightning Blade', { dex: 12 }, ["Saint's Talisman", 0])).toBe(239);
+  });
+});
+
+describe('catalystExamples', () => {
+  const catalysts = weapons.filter((w) => w.casts.length > 0);
+  it('only catalysts of the spell kind, null below requirements, matches buffAmount', () => {
+    const rows = catalystExamples(buff('Crystal Magic Weapon'), catalysts, [20, 40], lookupTables);
+    expect(rows.every((r) => r.catalyst.casts.includes('sorcery'))).toBe(true);
+    const staff = rows.find((r) => r.catalyst.name === "Sorcerer's Staff")!;
+    expect(staff.values[0]).toBeNull(); // CMW needs 30 INT
+    const parts = spellBuffParts(weapon("Sorcerer's Staff"), 'Normal', { str: 99, dex: 99, int: 40, fth: 40, lck: 10 }, 10, lookupTables);
+    expect(staff.values[1]).toBeCloseTo(95 * (1 + parts.int / 100));
   });
 });
