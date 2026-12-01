@@ -29,21 +29,31 @@ export function calculateSpellBuff(
   tables: LookupTables,
 ): number | null {
   if (!weapon.castsSpells) return null;
-  const reinforce = getReinforce(weapon, infusionName, upgradeLevel, tables);
-  const infusion = weapon.infusions[infusionName];
-
   const unmet = (['int', 'fth'] as const).filter((s) => stats[s] < weapon.requirements[s]);
   if (unmet.length > 0) return 100 - SPELL_BUFF_PENALTY_PER_STAT * unmet.length;
+  const parts = spellBuffParts(weapon, infusionName, stats, upgradeLevel, tables);
+  return floorDisplay(100 + parts.int + parts.fth);
+}
 
+/**
+ * The INT and FTH terms of the spell buff, unrounded (SB = 100 + int + fth when
+ * requirements are met). Buff spells scale with one or both of them (weaponBuff.ts).
+ */
+export function spellBuffParts(
+  weapon: Weapon,
+  infusionName: string,
+  stats: Stats,
+  upgradeLevel: number,
+  tables: LookupTables,
+): { int: number; fth: number } {
+  const reinforce = getReinforce(weapon, infusionName, upgradeLevel, tables);
+  const infusion = weapon.infusions[infusionName];
   const part = (stat: 'int' | 'fth', graphId: number) => {
     const coeff = infusion.scaling[stat];
     if (coeff <= 0) return 0;
     const graph = tables.calcCorrectGraph[String(graphId)];
     if (!graph) throw new Error(`Missing CalcCorrectGraph ${graphId}`);
-    return coeff * reinforce.scalingRates[stat] * calcCorrect(stats[stat], graph);
+    return (coeff * reinforce.scalingRates[stat] * calcCorrect(stats[stat], graph)) / 100;
   };
-
-  const sum =
-    part('int', infusion.calcCorrectGraphIds.magic) + part('fth', infusion.calcCorrectGraphIds.lightning);
-  return floorDisplay(100 * (1 + sum / 10000));
+  return { int: part('int', infusion.calcCorrectGraphIds.magic), fth: part('fth', infusion.calcCorrectGraphIds.lightning) };
 }
