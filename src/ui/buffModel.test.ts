@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectDetail, effectExamples, effectShort, exampleTimes, filterBuffs, nextBuffSort, otherBuffRow, ratesText, sortBuffs, weaponBuffRow } from './buffModel';
+import { BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectDetail, effectExamples, effectShort, isSimplified, exampleTimes, filterBuffs, nextBuffSort, otherBuffRow, ratesText, sortBuffs, weaponBuffRow } from './buffModel';
 import { otherBuffs, weaponBuffs } from '../data';
 
 const rows = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map((b) => otherBuffRow(b))];
@@ -83,5 +83,18 @@ describe('short and detailed effect texts', () => {
     expect(effectDetail(first('Iron Flesh'), 17)).toBe('Damage you take: physical ×0.6, lightning ×1.6 (below 1 means less damage, above 1 more).');
     expect(effectDetail(first('Replenishment'), 60)).toBe('Heals 5 HP every 1 s (300 HP over 60 s).');
     expect(effectDetail(first('Sacred Oath'), 60)).toContain('multiplayer the data has all ×1.05');
+  });
+});
+
+describe('isSimplified', () => {
+  it('flags rows whose one-line effect leaves something out', () => {
+    expect(isSimplified(other("Elfriede's Blackflame"))).toBe(false); // +145 fire says it all
+    expect(isSimplified(other('Green Blossom'))).toBe(false);
+    expect(isSimplified(other('Warcry'))).toBe(false); // +7.5% physical AR, nothing else
+    expect(isSimplified(other('Flash Sweat'))).toBe(false);
+    expect(isSimplified(other('Power Within'))).toBe(true); // three effects
+    expect(isSimplified(other('Iron Flesh'))).toBe(true); // lightning taken hidden
+    expect(isSimplified(other('Magic Barrier'))).toBe(true); // multiplayer value
+    expect(isSimplified(other('Rapport'))).toBe(true); // no numbers, description only
   });
 });

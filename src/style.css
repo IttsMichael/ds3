@@ -1231,3 +1231,8 @@ col.buff-effect {
 .buff-page ul.effects li + li {
   margin-top: var(--space-1);
 }
+/* the "i" after a simplified effect is a link to the buff's page */
+a.info {
+  cursor: pointer;
+  text-decoration: none;
+}

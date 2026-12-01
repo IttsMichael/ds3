@@ -3,7 +3,7 @@ import { catalystExamples } from '../calc/weaponBuff';
 import { floorDisplay } from '../calc/ar';
 import { buffNotes, lookupTables, otherBuffs, weaponBuffs, weaponNotes, weapons } from '../data';
 import {
-  BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectDetail, effectExamples, filterBuffs, nextBuffSort, otherBuffRow, sortBuffs, weaponBuffRow,
+  BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectDetail, effectExamples, filterBuffs, isSimplified, nextBuffSort, otherBuffRow, sortBuffs, weaponBuffRow,
   type BuffRow, type BuffSort, type BuffSortKey, type ExampleTable,
 } from './buffModel';
 import { DEFAULT_SETTINGS, type Settings } from './settings';
@@ -22,6 +22,7 @@ const COLUMNS: { key: BuffSortKey; label: string; title?: string; cls: string }[
 ];
 
 const DASH = <span class="none" aria-label="none">–</span>;
+const SIMPLIFIED_TIP = 'Simplified here: click for the full effects on the buff\'s page.';
 const time = (d: number) => (d === -1 ? '∞' : d === 0 ? DASH : d);
 
 const ROWS: BuffRow[] = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map((b) => otherBuffRow(b, buffNotes[b.spEffectId]?.effect))];
@@ -60,7 +61,12 @@ function BuffTable({ rows, links, sort = null, onSort }: { rows: BuffRow[]; link
               <td class="name">{links ? <a href={`#/buff/${r.slug}`}>{r.name}</a> : r.name}</td>
               <td>{r.category}</td>
               <td>{r.type}</td>
-              <td class="effect">{r.effect}</td>
+              <td class="effect">
+                {r.effect}
+                {links && r.other && isSimplified(r.other) && (
+                  <a class="info" href={`#/buff/${r.slug}`} data-tip={SIMPLIFIED_TIP} aria-label={`${SIMPLIFIED_TIP} (${r.name})`}>i</a>
+                )}
+              </td>
               <td>{r.scales}</td>
               <td>{time(r.duration)}</td>
               <td>{r.int ?? DASH}</td>

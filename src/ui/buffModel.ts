@@ -78,6 +78,19 @@ export function effectShort(e: BuffEffect): string {
   }
 }
 
+/** Whether the list's one-line effect leaves something out (then the list links to the full effects). */
+export function isSimplified(b: OtherBuff): boolean {
+  if (b.effects.length !== 1) return true;
+  const e = b.effects[0];
+  if ('multiplayer' in e && e.multiplayer) return true;
+  if ('rates' in e) {
+    // one element changed (Warcry: physical) fits the short text; several different values don't
+    const values = Object.values(e.rates);
+    return e.kind === 'guardTaken' || (new Set(values).size > 1 && values.filter((v) => v !== 1).length > 1);
+  }
+  return e.kind === 'sight' || (e.kind === 'hpRegen' && e.interval !== 1);
+}
+
 /** Full text for the buff's page, with what it means in practice. */
 export function effectDetail(e: BuffEffect, duration: number): string {
   const total = (perTick: number, interval: number, unit: string) => (duration >= 5 ? ` (${Math.round((perTick * duration) / interval * 10) / 10}${unit} over ${duration} s)` : '');
