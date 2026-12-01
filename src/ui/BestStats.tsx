@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { LookupTables, Stats, Weapon } from '../calc/types';
 import { levelForWeapon } from '../calc/ar';
-import { bestStats, bestStatsGoal, type BestStats } from '../calc/bestStats';
-import { classes } from '../data';
+import { bestStats, bestStatsGoal, bestStatsWithBuffs, type BestStats } from '../calc/bestStats';
+import { classes, weaponBuffs, weapons as allWeapons } from '../data';
 import { INFUSION_ORDER } from './tableModel';
 import { navigate } from './Router';
 import type { BuildSettings, Settings } from './settings';
@@ -12,21 +12,27 @@ const STAT_KEYS: (keyof Stats)[] = ['str', 'dex', 'int', 'fth', 'lck'];
 const POINTS_TIP =
   'Levels you can still put into Strength, Dexterity, Intelligence, Faith and Luck, on top of your class start. Vigor, Attunement, Endurance and Vitality are not counted.';
 
+const catalysts = allWeapons.filter((w) => w.casts.length > 0);
+
 const startingClass = (b: BuildSettings) => classes.find((c) => c.name === b.className) ?? classes[classes.length - 1];
 
 /** Short message when the weapon's requirements cannot be met; hover shows the points needed. */
-function TooLow({ build, needed, cell }: { build: BuildSettings; needed: number; cell?: boolean }) {
+function TooLow({ build, needed, cell }: { build: BuildSettings; needed: number; cell?: number }) {
   const tip = `Needs ${needed - startingClass(build).soulLevel} points`;
-  return cell ? <td colSpan={8} class="too-low" title={tip}>Not enough points</td> : <span class="too-low" title={tip}>Not enough points</span>;
+  return cell ? <td colSpan={cell} class="too-low" title={tip}>Not enough points</td> : <span class="too-low" title={tip}>Not enough points</span>;
 }
 
 /** Best split for every infusion, highest value first (unreachable ones last). */
 function bestPerInfusion(weapon: Weapon, s: Settings, tables: LookupTables): { infusion: string; result: BestStats }[] {
   const cls = startingClass(s.build);
   const level = levelForWeapon(weapon, s.level);
+  const enemy = s.enemyOnAR ? s.enemy : undefined;
+  const sl = cls.soulLevel + s.build.points;
   const rows = INFUSION_ORDER.filter((inf) => weapon.infusions[inf]).map((infusion) => ({
     infusion,
-    result: bestStats(weapon, infusion, level, s.twoHanding, cls, cls.soulLevel + s.build.points, 0, tables, s.enemyOnAR ? s.enemy : undefined),
+    result: s.buffs
+      ? bestStatsWithBuffs(weapon, infusion, s.level, s.twoHanding, cls, sl, 0, tables, enemy, { consumables: true, spells: s.spellBuffs, buffs: weaponBuffs, catalysts })
+      : bestStats(weapon, infusion, level, s.twoHanding, cls, sl, 0, tables, enemy),
   }));
   const value = (r: BestStats) => (r.ok ? r.value : -1);
   return rows.sort((x, y) => value(y.result) - value(x.result));
@@ -62,6 +68,28 @@ function NumberField({ label, value, min, max, onChange, info }: { label: string
   );
 }
 
+/** Weapon buff toggles: resins and bundles, optionally buff spells. */
+function BuffToggles({ settings: s, onChange }: { settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
+  return (
+    <div class="toggles buff-toggles">
+      <label title="Add the best resin or bundle, on infusions that can take buffs">
+        <input type="checkbox" checked={s.buffs} onChange={(e) => onChange({ buffs: (e.target as HTMLInputElement).checked })} />
+        Weapon buffs
+      </label>
+      <label title="Also try buff spells (Crystal Magic Weapon, Lightning Blade …) cast from each catalyst; INT and FTH then count for the buff">
+        <input type="checkbox" checked={s.spellBuffs} disabled={!s.buffs} onChange={(e) => onChange({ spellBuffs: (e.target as HTMLInputElement).checked })} />
+        Include buff spells
+      </label>
+    </div>
+  );
+}
+
+/** Chosen buff, e.g. "Gold Pine Bundle" or "Crystal Magic Weapon · Sorcerer's Staff". */
+function buffLabel(r: BestStats): string {
+  if (!r.ok || !r.buff) return '–';
+  return r.buff.catalyst ? `${r.buff.buff.name} · ${r.buff.catalyst.name}` : r.buff.buff.name;
+}
+
 /** Starting class and free points for the five damage stats. */
 function BuildForm({ build, onChange, children }: { build: BuildSettings; onChange: (b: BuildSettings) => void; children?: preact.ComponentChildren }) {
   const set = (patch: Partial<BuildSettings>) => onChange({ ...build, ...patch });
@@ -85,8 +113,9 @@ function BuildForm({ build, onChange, children }: { build: BuildSettings; onChan
 
 /** Weapon page: best stats for every infusion, each one applicable. */
 export function BestStatsSection({ weapon, tables, settings: s, onChange }: { weapon: Weapon; tables: LookupTables; settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
-  const rows = useMemo(() => bestPerInfusion(weapon, s, tables), [weapon, tables, s.build, s.level, s.twoHanding, s.enemyOnAR, s.enemy]);
+  const rows = useMemo(() => bestPerInfusion(weapon, s, tables), [weapon, tables, s.build, s.level, s.twoHanding, s.enemyOnAR, s.enemy, s.buffs, s.spellBuffs]);
   const spell = bestStatsGoal(weapon) === 'spellBuff';
+  const buffs = !spell && s.buffs;
   const ref = useRef<HTMLElement>(null);
   // opened from the stat row at the top: bring the section into view if it is below the fold
   useEffect(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), []);
@@ -94,14 +123,19 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
     <section id="best-stats" class="page-section best-stats fold-out" ref={ref}>
       <div class="fold-inner">
       <h3>Optimize stats</h3>
-      <p class="note">Highest {spell ? 'spell buff' : s.enemyOnAR ? `damage against ${s.enemy.name}` : 'AR'} per infusion, with the upgrade{spell ? '' : ' and grip'} set above.</p>
+      <p class="note">
+        Highest {spell ? 'spell buff' : s.enemyOnAR ? `damage against ${s.enemy.name}` : 'AR'} per infusion, with the upgrade{spell ? '' : ' and grip'} set above.
+        {buffs && ' Includes the best weapon buff where the infusion can take one; Use applies the stats only.'}
+      </p>
       <BuildForm build={s.build} onChange={(build) => onChange({ build })} />
+      {!spell && <BuffToggles settings={s} onChange={onChange} />}
       <table class="ring-table best-table">
         <thead>
           <tr>
             <th class="name">Infusion</th>
             <th>Str</th><th>Dex</th><th>Int</th><th>Fth</th><th>Lck</th>
             <th>{spell ? 'Spell buff' : s.enemyOnAR ? 'Damage' : 'AR'}</th>
+            {buffs && <th class="name">Buff</th>}
             <th title="Points left once every useful stat is at 99">Unused</th>
             <th />
           </tr>
@@ -116,6 +150,7 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
                   <>
                     {STAT_KEYS.map((k) => <td key={k}>{r.stats[k]}</td>)}
                     <td>{r.value}</td>
+                    {buffs && <td class="name">{buffLabel(r)}</td>}
                     <td>{r.unused || '–'}</td>
                     <td>
                       {current ? <span class="dim">In use</span> : (
@@ -124,7 +159,7 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
                     </td>
                   </>
                 ) : (
-                  <TooLow build={s.build} needed={r.soulLevelNeeded} cell />
+                  <TooLow build={s.build} needed={r.soulLevelNeeded} cell={buffs ? 9 : 8} />
                 )}
               </tr>
             );
@@ -146,7 +181,7 @@ export function BestStatsDialog({ weapons, tables, settings: s, onChange, onClos
   const [weapon, setWeapon] = useState<Weapon | null>(null);
   useEffect(() => dialog.current?.showModal(), []);
 
-  const rows = useMemo(() => (weapon ? bestPerInfusion(weapon, s, tables) : []), [weapon, tables, s.build, s.level, s.twoHanding, s.enemyOnAR, s.enemy]);
+  const rows = useMemo(() => (weapon ? bestPerInfusion(weapon, s, tables) : []), [weapon, tables, s.build, s.level, s.twoHanding, s.enemyOnAR, s.enemy, s.buffs, s.spellBuffs]);
   const stats = overallBest(rows);
   const needed = Math.min(...rows.map(({ result: r }) => (r.ok ? Infinity : r.soulLevelNeeded)));
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
@@ -173,6 +208,7 @@ export function BestStatsDialog({ weapons, tables, settings: s, onChange, onClos
           </select>
         </fieldset>
       </BuildForm>
+      <BuffToggles settings={s} onChange={onChange} />
       <input
         type="search"
         placeholder="Search weapon, e.g. claymore"

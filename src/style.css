@@ -1174,3 +1174,9 @@ td.name .type {
     gap: var(--space-3);
   }
 }
+/* best-stats buff toggles: one row under the build form */
+.buff-toggles {
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  margin-bottom: var(--space-3);
+}

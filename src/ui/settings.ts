@@ -24,6 +24,10 @@ export interface Settings {
   build: BuildSettings;
   /** Weapon ids whose page has the best-stats section open. */
   bestStatsOpen: number[];
+  /** Best-stats search counts the best resin or bundle (buffable infusions). */
+  buffs: boolean;
+  /** …and buff spells cast from a catalyst, whose stats then count too. */
+  spellBuffs: boolean;
 }
 
 export interface BuildSettings {
@@ -48,6 +52,8 @@ export const DEFAULT_SETTINGS: Settings = {
   enemyOnAR: false,
   build: { className: 'Deprived', points: 60 },
   bestStatsOpen: [],
+  buffs: true,
+  spellBuffs: false,
 };
 
 const KEY = 'ds3-toolkit.calculator.v1';
