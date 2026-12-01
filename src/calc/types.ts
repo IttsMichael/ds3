@@ -65,9 +65,10 @@ export interface Weapon {
 
 export type SpellKind = 'sorcery' | 'miracle' | 'pyromancy';
 
-/** A resin, bundle or buff spell that adds attack rating (data/weaponBuffs.json). */
+/** A resin, bundle or buff spell (data/weaponBuffs.json). */
 export interface WeaponBuff {
   name: string;
+  slug: string;
   spEffectId: number;
   kind: 'consumable' | SpellKind;
   /** Element of the added AR; null for Blessed Weapon (physical rate only). */
@@ -82,6 +83,11 @@ export interface WeaponBuff {
   duration: number;
   /** Spell requirements (0 for consumables). */
   requirements: { int: number; fth: number };
+  /** Status buildup per hit (Rotten Pine Resin, Carthus Rouge, Frozen Weapon). */
+  status: { type: StatusType; buildup: number } | null;
+  /** Spells only: FP cost and attunement slots. */
+  fpCost: number | null;
+  slots: number | null;
 }
 
 /** A ring. */

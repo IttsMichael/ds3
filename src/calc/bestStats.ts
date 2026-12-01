@@ -177,6 +177,7 @@ export function bestStatsWithBuffs(
 
   const choices: BuffChoice[] = [];
   for (const buff of options.buffs) {
+    if (!buff.element && buff.physRate === 1) continue; // status-only or Hidden Weapon: no AR
     if (buff.kind === 'consumable') {
       if (options.consumables) choices.push({ buff, catalystLevel: 0 });
     } else if (options.spells) {

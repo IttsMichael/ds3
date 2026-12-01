@@ -398,10 +398,10 @@ def _extract_infusion_data(row: dict, raw_reinforce: dict, raw_sp_effects: dict)
 
 SPELL_KINDS = [("sorcery", "enableMagic"), ("miracle", "enableMiracle"), ("pyromancy", "enablePyromancy")]
 
-# Weapon buffs that add attack rating: (name, SpEffectParam id, Magic param id or
-# None for consumables). Names from Paramdex EquipParamGoods; SpEffect ids from
-# Paramdex SpEffectParam names (spells: 100000000 + goods id). Status-only buffs
-# (Rotten Pine Resin, Carthus Rouge, Frozen Weapon) and Hidden Weapon add no AR.
+# Weapon buffs: (name, SpEffectParam id, Magic param id or None for consumables).
+# Names from Paramdex EquipParamGoods; SpEffect ids from Paramdex SpEffectParam
+# names (spells: 100000000 + goods id). Status buffs build up per hit through
+# atkOccurenceSpEffectId; Hidden Weapon only makes the weapon invisible.
 WEAPON_BUFFS = [
     ("Charcoal Pine Resin", 2100, None),
     ("Charcoal Pine Bundle", 2110, None),
@@ -409,9 +409,13 @@ WEAPON_BUFFS = [
     ("Gold Pine Bundle", 2130, None),
     ("Pale Pine Resin", 2190, None),
     ("Human Pine Resin", 2170, None),
+    ("Rotten Pine Resin", 2150, None),
+    ("Carthus Rouge", 2180, None),
     ("Magic Weapon", 101310000, 1310000),
     ("Great Magic Weapon", 101311000, 1311000),
     ("Crystal Magic Weapon", 101312000, 1312000),
+    ("Frozen Weapon", 101313000, 1313000),
+    ("Hidden Weapon", 101340000, 1340000),
     ("Carthus Flame Arc", 102435000, 2435000),
     ("Lightning Blade", 103590000, 3590000),
     ("Darkmoon Blade", 103591000, 3591000),
@@ -421,6 +425,8 @@ WEAPON_BUFFS = [
 
 # Magic ezStateBehaviorType: 0 sorcery, 1 miracle, 2 pyromancy (fits every spell above)
 MAGIC_KINDS = {0: "sorcery", 1: "miracle", 2: "pyromancy"}
+
+BUFF_STATUS = [("poison", "registPoison"), ("bleed", "registBlood"), ("frost", "registFrost")]
 
 BUFF_ELEMENTS = [("magic", "magicAtkPower"), ("fire", "fireAtkPower"), ("lightning", "thunderAtkPower"), ("dark", "darkAtkPower")]
 
@@ -435,8 +441,15 @@ def build_weapon_buffs(raw_sp_effects: dict, raw_magic: dict) -> list[dict]:
         assert sp["wepParamChange"] == 1, name
         elements = [(e, sp[f]) for e, f in BUFF_ELEMENTS if sp[f]]
         assert len(elements) <= 1, name
+        status = None
+        if sp["atkOccurenceSpEffectId"] > 0:
+            hit = raw_sp_effects[str(sp["atkOccurenceSpEffectId"])]
+            found = [(t, hit[f]) for t, f in BUFF_STATUS if hit[f]]
+            assert len(found) == 1, name
+            status = {"type": found[0][0], "buildup": found[0][1]}
         buff = {
             "name": name,
+            "slug": slugify(name),
             "spEffectId": sp_id,
             "kind": "consumable",
             "element": elements[0][0] if elements else None,
@@ -446,11 +459,18 @@ def build_weapon_buffs(raw_sp_effects: dict, raw_magic: dict) -> list[dict]:
             "scalesFth": bool(sp["bAdjustFaithAbility"]) and bool(elements),
             "duration": sp["effectEndurance"],
             "requirements": {"int": 0, "fth": 0},
+            # buildup per hit for status buffs
+            "status": status,
+            # spells: FP cost and attunement slots
+            "fpCost": None,
+            "slots": None,
         }
         if magic_id is not None:
             m = raw_magic[str(magic_id)]
             buff["kind"] = MAGIC_KINDS[m["ezStateBehaviorType"]]
             buff["requirements"] = {"int": m["requirementIntellect"], "fth": m["requirementFaith"]}
+            buff["fpCost"] = m["refIdFpCost1"]
+            buff["slots"] = m["slotLength"]
         out.append(buff)
     return out
 
