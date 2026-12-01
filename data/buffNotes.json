@@ -229,7 +229,8 @@
     "summary": "Raises status resistances for a minute.",
     "location": "Cornyx of the Great Swamp (2,000 souls) after the Great Swamp Pyromancy Tome",
     "details": "The resistance values aren't readable from the data; the wiki gives +80 poison, bleed, frost and curse resistance. It doesn't cure an active status. Replaced by other body buffs.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Profuse+Sweat"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Profuse+Sweat",
+    "effect": "Status resistance"
   },
   "103560000": {
     "summary": "Magic absorption for 90 seconds.",
@@ -247,7 +248,8 @@
     "summary": "Survive one lethal hit with 1 HP.",
     "location": "Irina of Carim (10,000 souls) after the Carim Braille Divine Tome",
     "details": "Lasts until it saves you; the icon under the stamina bar shows it's active. Lost when you change areas or quit. Also saves you from most lethal falls, but not pits.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Tears+of+Denial"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Tears+of+Denial",
+    "effect": "Survive a lethal hit"
   },
   "3910": {
     "summary": "Magic absorption for two minutes.",
@@ -379,42 +381,49 @@
     "summary": "Makes a noise where it lands to distract enemies.",
     "location": "Orbeck of Vinheim (2,000 souls)",
     "details": "Enemies turn toward the sound instead of following it. It does nothing if they can already see you.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Aural+Decoy"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Aural+Decoy",
+    "effect": "Distracting noise"
   },
   "101350000": {
     "summary": "Light around you for a minute, hands free.",
     "location": "Orbeck of Vinheim (1,000 souls) after the Golden Scroll",
     "details": "Unlike a torch it doesn't burn off leeches.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Cast+Light"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Cast+Light",
+    "effect": "Light"
   },
   "102436000": {
     "summary": "Turns an enemy into a temporary ally.",
     "location": "Karla (7,000 souls) after the Quelana Pyromancy Tome",
     "details": "Charmed enemies don't target you, can't be locked on, and fight invaders. They still hurt you if you're in the way. Bosses, invaders and many named enemies are immune.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Rapport"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Rapport",
+    "effect": "Charms an enemy"
   },
   "103780000": {
     "summary": "Draws enemy attention to you.",
     "location": "Farron Keep: corpse below the broken wall near the Farron Keep Perimeter bonfire",
     "details": "Enemies notice you from farther away and target you first, like the Skull Ring. Useful to pull aggro off a co-op partner.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Atonement"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Atonement",
+    "effect": "Draws aggro"
   },
   "103581000": {
     "summary": "Blocks spellcasting in an area, yours included.",
     "location": "Irina of Carim or Karla (15,000 souls) after the Londor Braille Divine Tome",
     "details": "Also stops magic projectiles such as Aldrich's arrows, and reveals mimics and the Londor assassin in the Church of Yorshka.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Vow+of+Silence"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Vow+of+Silence",
+    "effect": "Blocks spells nearby"
   },
   "103540000": {
     "summary": "Shows more summon signs and messages.",
     "location": "Cathedral of the Deep: corpse in a dark room above the mace-wielding Cathedral Knight",
     "details": "You see signs without being embered, but can only summon when embered. Also shows developer messages offline.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Seek+Guidance"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Seek+Guidance",
+    "effect": "More summon signs"
   },
   "3700": {
     "summary": "Makes enemies attack invaders in your world.",
     "location": "Firelink Shrine and Untended Graves: the dead tree before the Tower Door (one seed at a time)",
     "details": "Use it after an invader arrives. The invader sees an icon when you use one.",
-    "wiki": "https://darksouls3.wiki.fextralife.com/Seed+of+a+Giant+Tree"
+    "wiki": "https://darksouls3.wiki.fextralife.com/Seed+of+a+Giant+Tree",
+    "effect": "Enemies hunt invaders"
   }
 }

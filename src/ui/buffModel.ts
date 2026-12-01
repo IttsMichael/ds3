@@ -50,21 +50,51 @@ export function ratesText(rates: ElementRates): string {
   return base === 1 ? listed : `${listed}, others ×${base}`;
 }
 
-/** Short text for one effect, for lists. */
-export function effectText(e: BuffEffect): string {
+const pct = (rate: number) => Math.round((rate - 1) * 1000) / 10;
+const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
+
+/** The element with the biggest gain (lowest rate for damage taken), and its rate. */
+function biggest(rates: ElementRates, lowest = false): [string, number] {
+  const values = Object.values(rates);
+  if (values.every((v) => v === values[0])) return ['all', values[0]];
+  return Object.entries(rates).reduce((a, b) => ((lowest ? b[1] < a[1] : b[1] > a[1]) ? b : a));
+}
+
+/** Short text for the list table: one number, e.g. "+20% damage", "−40% physical taken". */
+export function effectShort(e: BuffEffect): string {
   switch (e.kind) {
-    case 'damageDealt': return `Damage dealt ${ratesText(e.rates)}`;
-    case 'attackRate': return `Attack ${ratesText(e.rates)}`;
+    case 'damageDealt': { const [el, r] = biggest(e.rates); return `${signed(pct(r))}% ${el === 'all' ? '' : el + ' '}damage`; }
+    case 'attackRate': { const [el, r] = biggest(e.rates); return `${signed(pct(r))}% ${el === 'all' ? '' : el + ' '}AR`; }
     case 'flatAttack': return `+${e.value} ${e.element}`;
-    case 'damageTaken': return `Damage taken ${ratesText(e.rates)}`;
-    case 'guardTaken': return `Blocked damage ${ratesText(e.rates)}`;
-    case 'guardStability': return `Shield stability ×${e.rate}`;
-    case 'hpRegen': return `${e.amount} HP every ${e.interval} s`;
-    case 'hpDrain': return `−${e.percent}% max HP every ${e.interval} s`;
+    case 'damageTaken': { const [el, r] = biggest(e.rates, true); return `${signed(pct(r))}% ${el === 'all' ? '' : el + ' '}taken`; }
+    case 'guardTaken': { const [el, r] = biggest(e.rates, true); return `Block ${Math.round((1 - r) * 100)}%${el === 'all' ? '' : ' ' + el}`; }
+    case 'guardStability': return `${signed(pct(e.rate))}% stability`;
+    case 'hpRegen': return e.interval === 1 ? `${e.amount} HP/s` : `${e.amount} HP pulses`;
+    case 'hpDrain': return `−${e.percent}% HP/s`;
     case 'staminaRegen': return `+${e.value} stamina/s`;
-    case 'itemDiscovery': return `+${e.value} Item Discovery`;
-    case 'sight': return `Hidden from sight (${e.value})`;
-    case 'silent': return 'Silent footsteps';
+    case 'itemDiscovery': return `+${e.value} discovery`;
+    case 'sight': return e.value >= 100 ? 'Disguise' : 'Near invisible';
+    case 'silent': return 'Silent steps';
+  }
+}
+
+/** Full text for the buff's page, with what it means in practice. */
+export function effectDetail(e: BuffEffect, duration: number): string {
+  const total = (perTick: number, interval: number, unit: string) => (duration >= 5 ? ` (${Math.round((perTick * duration) / interval * 10) / 10}${unit} over ${duration} s)` : '');
+  const mp = 'multiplayer' in e && e.multiplayer ? ` In multiplayer the data has ${ratesText(e.multiplayer)} (likely PvP, unverified).` : '';
+  switch (e.kind) {
+    case 'damageDealt': return `Damage you deal: ${ratesText(e.rates)}. Multiplies the final damage of every hit, weapons and spells.${mp}`;
+    case 'attackRate': return `Attack power: ${ratesText(e.rates)}. Raises the weapon's AR while active.`;
+    case 'flatAttack': return `Adds ${e.value} ${e.element} AR to the weapon, whatever your stats.`;
+    case 'damageTaken': return `Damage you take: ${ratesText(e.rates)} (below 1 means less damage, above 1 more).${mp}`;
+    case 'guardTaken': return `Damage that gets through your block: ${ratesText(e.rates)}. Only while blocking with the buffed shield.`;
+    case 'guardStability': return `Shield stability ×${e.rate} (${signed(pct(e.rate))}%): blocking costs less stamina.`;
+    case 'hpRegen': return `Heals ${e.amount} HP every ${e.interval} s${total(e.amount, e.interval, ' HP')}.`;
+    case 'hpDrain': return `Costs ${e.percent}% of your max HP every ${e.interval} s${total(e.percent, e.interval, '%')}.`;
+    case 'staminaRegen': return `Stamina recovers ${e.value} points per second faster.`;
+    case 'itemDiscovery': return `Item Discovery +${e.value}: enemies drop items more often.`;
+    case 'sight': return `Cuts how well enemies can see you (game value ${e.value}; 100 for disguises).`;
+    case 'silent': return 'Your footsteps and rolls make no sound.';
   }
 }
 
@@ -82,10 +112,11 @@ function effectSize(e: BuffEffect | undefined): number | null {
   }
 }
 
-export function otherBuffRow(b: OtherBuff): BuffRow {
+/** short: list text for buffs without numbers in the data (BuffNote.effect). */
+export function otherBuffRow(b: OtherBuff, short?: string): BuffRow {
   return {
     slug: b.slug, name: b.name, type: TYPE_LABELS[b.kind], category: cap(b.category),
-    effect: b.effects.length ? effectText(b.effects[0]) : 'See description', effectValue: effectSize(b.effects[0]),
+    effect: b.effects.length ? effectShort(b.effects[0]) : short ?? 'See description', effectValue: effectSize(b.effects[0]),
     scales: '–', duration: b.duration, int: spellReq(b.kind, b.requirements, 'int'), fth: spellReq(b.kind, b.requirements, 'fth'),
     fp: b.fpCost, slots: b.slots, other: b,
   };

@@ -1215,6 +1215,19 @@ col.buff-effect {
 .buff-example-table + .buff-example-table {
   margin-top: var(--space-4);
 }
-.buff-page .facts.effects {
-  margin-top: var(--space-3);
+/* buff tables have one header row: it sticks at the very top (the weapon table's second row sits one row lower) */
+.weapon-table.buff-table thead tr.col-names th {
+  top: 0;
+}
+.buff-page h4 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--size-name);
+}
+.buff-page ul.effects {
+  max-width: 72ch;
+  margin: 0;
+  padding-left: var(--space-5);
+}
+.buff-page ul.effects li + li {
+  margin-top: var(--space-1);
 }

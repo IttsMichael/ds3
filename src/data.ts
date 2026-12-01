@@ -56,7 +56,8 @@ export const classes = classesData as StartingClass[];
 /** Resins, bundles and buff spells that add attack rating. */
 export const weaponBuffs = weaponBuffsData as WeaponBuff[];
 
-export interface BuffNote { summary: string; location: string; details?: string; wiki?: string }
+/** effect: short list text for buffs whose effect isn't readable from the data. */
+export interface BuffNote { summary: string; location: string; details?: string; effect?: string; wiki?: string }
 
 /** Hand-written notes per buff, keyed by SpEffect id. */
 export const buffNotes = buffNotesData as unknown as Record<string, BuffNote>;

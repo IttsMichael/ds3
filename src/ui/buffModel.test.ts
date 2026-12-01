@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectExamples, exampleTimes, filterBuffs, nextBuffSort, otherBuffRow, ratesText, sortBuffs, weaponBuffRow } from './buffModel';
+import { BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectDetail, effectExamples, effectShort, exampleTimes, filterBuffs, nextBuffSort, otherBuffRow, ratesText, sortBuffs, weaponBuffRow } from './buffModel';
 import { otherBuffs, weaponBuffs } from '../data';
 
-const rows = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map(otherBuffRow)];
+const rows = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map((b) => otherBuffRow(b))];
 const all = { categories: BUFF_CATEGORIES, types: BUFF_TYPES, scales: BUFF_SCALES, search: '' };
 const names = (bs: { name: string }[]) => bs.map((b) => b.name);
 const other = (name: string) => otherBuffs.find((b) => b.name === name)!;
@@ -65,5 +65,23 @@ describe('effect labels and examples', () => {
   });
   it('utility buffs without numbers have no example table', () => {
     expect(effectExamples(other('Rapport'))).toEqual([]);
+  });
+});
+
+describe('short and detailed effect texts', () => {
+  const first = (name: string) => other(name).effects[0];
+  it('short: one number that fits the table', () => {
+    expect(effectShort(first('Power Within'))).toBe('+20% damage');
+    expect(effectShort(first('Iron Flesh'))).toBe('−40% physical taken');
+    expect(effectShort(first('Magic Shield'))).toBe('Block 70% magic');
+    expect(effectShort(first('Great Magic Shield'))).toBe('Block 100%');
+    expect(effectShort(first('Warcry'))).toBe('+7.5% physical AR');
+    expect(effectShort(first('Replenishment'))).toBe('5 HP/s');
+    for (const b of otherBuffs) for (const e of b.effects) expect(effectShort(e).length).toBeLessThanOrEqual(24);
+  });
+  it('detail: full rates and totals over the duration', () => {
+    expect(effectDetail(first('Iron Flesh'), 17)).toBe('Damage you take: physical ×0.6, lightning ×1.6 (below 1 means less damage, above 1 more).');
+    expect(effectDetail(first('Replenishment'), 60)).toBe('Heals 5 HP every 1 s (300 HP over 60 s).');
+    expect(effectDetail(first('Sacred Oath'), 60)).toContain('multiplayer the data has all ×1.05');
   });
 });

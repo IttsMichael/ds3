@@ -1,9 +1,9 @@
-import type { BuffEffect, WeaponBuff } from '../calc/types';
+import type { WeaponBuff } from '../calc/types';
 import { catalystExamples } from '../calc/weaponBuff';
 import { floorDisplay } from '../calc/ar';
 import { buffNotes, lookupTables, otherBuffs, weaponBuffs, weaponNotes, weapons } from '../data';
 import {
-  BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectExamples, effectText, filterBuffs, nextBuffSort, otherBuffRow, ratesText, sortBuffs, weaponBuffRow,
+  BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, effectDetail, effectExamples, filterBuffs, nextBuffSort, otherBuffRow, sortBuffs, weaponBuffRow,
   type BuffRow, type BuffSort, type BuffSortKey, type ExampleTable,
 } from './buffModel';
 import { DEFAULT_SETTINGS, type Settings } from './settings';
@@ -24,7 +24,7 @@ const COLUMNS: { key: BuffSortKey; label: string; title?: string; cls: string }[
 const DASH = <span class="none" aria-label="none">–</span>;
 const time = (d: number) => (d === -1 ? '∞' : d === 0 ? DASH : d);
 
-const ROWS: BuffRow[] = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map(otherBuffRow)];
+const ROWS: BuffRow[] = [...weaponBuffs.map(weaponBuffRow), ...otherBuffs.map((b) => otherBuffRow(b, buffNotes[b.spEffectId]?.effect))];
 
 function Header({ k, label, title, cls, sort, onSort }: { k: BuffSortKey; label: string; title?: string; cls: string; sort: BuffSort | null; onSort?: (s: BuffSort) => void }) {
   if (!onSort) return <th class={cls} title={title}>{label}</th>;
@@ -236,12 +236,6 @@ function OtherExamples({ tables }: { tables: ExampleTable[] }) {
   );
 }
 
-/** Effect fields, with the multiplayer value where the data has one. */
-function effectLine(e: BuffEffect): string {
-  const mp = 'multiplayer' in e && e.multiplayer ? ` (multiplayer ${ratesText(e.multiplayer)}, unverified)` : '';
-  return effectText(e) + mp;
-}
-
 /** Weapons with a weapon art: the weapon of that name, else weapons whose noted skill matches. */
 function artWeapons(skill: string): string[] {
   if (weapons.some((w) => w.name === skill)) return [skill];
@@ -275,9 +269,12 @@ export function BuffPage({ slug }: { slug: string }) {
         <BuffTable rows={[row]} links={false} />
         {scaling && <p class="note">{scaling}</p>}
         {row.other && row.other.effects.length > 0 && (
-          <dl class="facts effects">
-            {row.other.effects.map((e, i) => <div key={i}><dt>Effect</dt><dd>{effectLine(e)}</dd></div>)}
-          </dl>
+          <>
+            <h4>Effects</h4>
+            <ul class="effects">
+              {row.other.effects.map((e, i) => <li key={i}>{effectDetail(e, row.other!.duration)}</li>)}
+            </ul>
+          </>
         )}
       </section>
       <section class="page-section">
