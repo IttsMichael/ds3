@@ -475,6 +475,157 @@ def build_weapon_buffs(raw_sp_effects: dict, raw_magic: dict) -> list[dict]:
     return out
 
 
+# Other buffs for the Buffs info page only (never the calculator):
+# (name, SpEffectParam id, kind, Magic or EquipParamGoods id, category, skill).
+# Spells: SpEffect 100000000 + Magic id. Items: EquipParamGoods refId1.
+# Weapon arts: SpEffect named after the art in Paramdex; skill = the skill name
+# in weaponNotes.json (the page lists those weapons), or the weapon's own name.
+OTHER_BUFFS = [
+    # damage
+    ("Power Within", 102440000, "pyromancy", 2440000, "damage", None),
+    ("Sacred Oath", 103563000, "miracle", 3563000, "damage", None),
+    ("Carthus Beacon", 102650000, "pyromancy", 2650000, "damage", None),
+    ("Deep Protection", 103770000, "miracle", 3770000, "damage", None),
+    ("Warcry", 1062301, "weapon art", None, "damage", "Warcry"),
+    ("Sharpen (Butcher Knife)", 130070720, "weapon art", None, "damage", "Butcher Knife"),
+    ("Sharpen (Great Machete)", 130160501, "weapon art", None, "damage", "Great Machete"),
+    ("Steady Chant", 120500, "weapon art", None, "damage", "Steady Chant"),
+    ("Steady Chant (Sage's Crystal Staff)", 130131601, "weapon art", None, "damage", "Sage's Crystal Staff"),
+    ("Chant from the Depths", 130134201, "weapon art", None, "damage", "Chant from the Depths"),
+    ("Awakening", 130120701, "weapon art", None, "damage", "Awakening"),
+    ("Oath of Sunlight", 130021100, "weapon art", None, "damage", "Oath of Sunlight"),
+    ("Lothric War Banner", 130092510, "weapon art", None, "damage", "Lothric War Banner"),
+    # weapon buffs from weapon arts
+    ("Stance of Judgment", 130061702, "weapon art", None, "weapon", "Stance of Judgment"),
+    ("Profaned Flame", 130061801, "weapon art", None, "weapon", "Profaned Flame"),
+    ("Elfriede's Blackflame", 130022401, "weapon art", None, "weapon", "Elfriede's Blackflame"),
+    ("Falling Bolt", 130091601, "weapon art", None, "weapon", "Dragonslayer Swordspear"),
+    ("Ember (Firelink Greatsword)", 130063401, "weapon art", None, "weapon", "Firelink Greatsword"),
+    ("Ember (Ringed Knight Spear)", 1092401, "weapon art", None, "weapon", "Ringed Knight Spear"),
+    ("Flame of Lorian", 130069501, "weapon art", None, "weapon", "Flame of Lorian"),
+    # defense
+    ("Magic Shield", 101330000, "sorcery", 1330000, "defense", None),
+    ("Great Magic Shield", 101331000, "sorcery", 1331000, "defense", None),
+    ("Iron Flesh", 102430000, "pyromancy", 2430000, "defense", None),
+    ("Flash Sweat", 102431000, "pyromancy", 2431000, "defense", None),
+    ("Profuse Sweat", 102562000, "pyromancy", 2562000, "defense", None),
+    ("Magic Barrier", 103560000, "miracle", 3560000, "defense", None),
+    ("Great Magic Barrier", 103561000, "miracle", 3561000, "defense", None),
+    ("Tears of Denial", 103520000, "miracle", 3520000, "defense", None),
+    ("Blue Bug Pellet", 3910, "item", 458, "defense", None),
+    ("Red Bug Pellet", 3920, "item", 459, "defense", None),
+    ("Yellow Bug Pellet", 3930, "item", 460, "defense", None),
+    ("Black Bug Pellet", 3940, "item", 461, "defense", None),
+    ("Perseverance", 120700, "weapon art", None, "defense", "Perseverance"),
+    ("Mad King's Folly", 130092600, "weapon art", None, "defense", "Mad King's Folly"),
+    # regen
+    ("Replenishment", 103504000, "miracle", 3504000, "regen", None),
+    ("Bountiful Light", 103507000, "miracle", 3507000, "regen", None),
+    ("Bountiful Sunlight", 103505000, "miracle", 3505000, "regen", None),
+    ("Warmth", 102470000, "pyromancy", 2470000, "regen", None),
+    ("Green Blossom", 3040, "item", 260, "regen", None),
+    ("Budding Green Blossom", 3042, "item", 261, "regen", None),
+    ("Galvanize", 130082401, "weapon art", None, "regen", "Galvanize"),
+    ("Gentle Prayer", 150001001, "weapon art", None, "regen", "Gentle Prayer"),
+    ("Pray for Favor", 150004001, "weapon art", None, "regen", "Pray for Favor"),
+    # utility
+    ("Rusted Coin", 3880, "item", 455, "utility", None),
+    ("Rusted Gold Coin", 3890, "item", 457, "utility", None),
+    ("Hidden Body", 101341000, "sorcery", 1341000, "utility", None),
+    ("Chameleon", 101355000, "sorcery", 1355000, "utility", None),
+    ("Young White Branch", 3870, "item", 454, "utility", None),
+    ("Spook", 101354000, "sorcery", 1354000, "utility", None),
+    ("Aural Decoy", 101356000, "sorcery", 1356000, "utility", None),
+    ("Cast Light", 101350000, "sorcery", 1350000, "utility", None),
+    ("Rapport", 102436000, "pyromancy", 2436000, "utility", None),
+    ("Atonement", 103780000, "miracle", 3780000, "utility", None),
+    ("Vow of Silence", 103581000, "miracle", 3581000, "utility", None),
+    ("Seek Guidance", 103540000, "miracle", 3540000, "utility", None),
+    ("Seed of a Giant Tree", 3700, "item", 440, "utility", None),
+]
+
+ELEMENTS = ["physical", "magic", "fire", "lightning", "dark"]
+
+
+def _rates(sp: dict, fields: list[str]) -> dict | None:
+    """Per-element rates; None if all are 1 (no effect)."""
+    values = dict(zip(ELEMENTS, (round(sp[f], 4) for f in fields)))
+    return None if all(v == 1 for v in values.values()) else values
+
+
+def _buff_effects(sp: dict) -> list[dict]:
+    """Effects readable from a SpEffectParam row, as typed fields.
+
+    *DamageRate2 / *DefCutRate2 are the normal values and *UnkRate /
+    *DefCutRateMP the multiplayer ones: Sacred Oath (1.1 / 1.05) and Deep
+    Protection match the wiki's "halved in PvP" (not verified in game).
+    """
+    out = []
+    dealt = _rates(sp, [f"{e}DamageRate2" for e in ["phys", "magic", "fire", "thunder", "dark"]])
+    if dealt:
+        out.append({"kind": "damageDealt", "rates": dealt,
+                    "multiplayer": _rates(sp, [f"{e}UnkRate" for e in ["phys", "magic", "fire", "thunder", "dark"]])})
+    atk = _rates(sp, ["physAtkPowerRate", "magicAtkPowerRate", "fireAtkPowerRate", "thunderAtkPowerRate", "darkAttackPowerRate"])
+    if atk:
+        out.append({"kind": "attackRate", "rates": atk})
+    for e, f in [("magic", "magicAtkPower"), ("fire", "fireAtkPower"), ("lightning", "thunderAtkPower"), ("dark", "darkAtkPower")]:
+        if sp[f]:
+            out.append({"kind": "flatAttack", "element": e, "value": sp[f]})
+    taken = _rates(sp, [f"{e}DefCutRate2" for e in ["Phys", "Magic", "Fire", "Thunder", "Dark"]])
+    if taken:
+        out.append({"kind": "damageTaken", "rates": taken,
+                    "multiplayer": _rates(sp, [f"{e}DefCutRateMP" for e in ["Phys", "Magic", "Fire", "Thunder", "Dark"]])})
+    # slash/strike/thrust/standard share one physical value in every buff here
+    cut = _rates(sp, ["slashDamageCutRate", "magicDamageCutRate", "fireDamageCutRate", "thunderDamageCutRate", "darkDamageCutRate"])
+    if cut:
+        # wepParamChange 2: shield buff, the cut applies to blocked hits
+        out.append({"kind": "guardTaken" if sp["wepParamChange"] == 2 else "damageTaken", "rates": cut, "multiplayer": None})
+    if sp["wepParamChange"] == 2 and sp["guardStaminaCutRate"] != 1:
+        out.append({"kind": "guardStability", "rate": round(sp["guardStaminaCutRate"], 4)})
+    if sp["changeHpPoint"] < 0 and sp["motionInterval"] > 0:
+        out.append({"kind": "hpRegen", "amount": -sp["changeHpPoint"], "interval": round(sp["motionInterval"], 3)})
+    if sp["changeHpRate"] > 0 and sp["motionInterval"] > 0 and sp["changeHpPoint"] >= 0:
+        out.append({"kind": "hpDrain", "percent": round(sp["changeHpRate"], 3), "interval": round(sp["motionInterval"], 3)})
+    if sp["staminaRecoverChangeSpeed"]:
+        out.append({"kind": "staminaRegen", "value": sp["staminaRecoverChangeSpeed"]})
+    if sp["dropRate"]:
+        out.append({"kind": "itemDiscovery", "value": round(sp["dropRate"] * 100)})
+    if sp["sightSearchEnemyCut"]:
+        out.append({"kind": "sight", "value": sp["sightSearchEnemyCut"]})
+    if sp["hearingSearchEnemyCut"] == 0:
+        out.append({"kind": "silent"})
+    return out
+
+
+def build_other_buffs(raw_sp_effects: dict, raw_magic: dict) -> list[dict]:
+    """otherBuffs.json: body, defense, regen and utility buffs for the info page."""
+    out = []
+    for name, sp_id, kind, ref, category, skill in OTHER_BUFFS:
+        sp = raw_sp_effects[str(sp_id)]
+        buff = {
+            "name": name,
+            "slug": slugify(name),
+            "spEffectId": sp_id,
+            "kind": kind,
+            "category": category,
+            "skill": skill,
+            # -1: until cancelled; 0: one-off (Tears of Denial triggers on death)
+            "duration": sp["effectEndurance"],
+            "effects": _buff_effects(sp),
+            "requirements": {"int": 0, "fth": 0},
+            "fpCost": None,
+            "slots": None,
+        }
+        if kind in ("sorcery", "miracle", "pyromancy"):
+            m = raw_magic[str(ref)]
+            assert MAGIC_KINDS[m["ezStateBehaviorType"]] == kind, name
+            buff["requirements"] = {"int": m["requirementIntellect"], "fth": m["requirementFaith"]}
+            buff["fpCost"] = m["refIdFpCost1"]
+            buff["slots"] = m["slotLength"]
+        out.append(buff)
+    return out
+
+
 def build_rings(
     raw_accessories: dict,
     raw_sp_effects: dict,
@@ -842,6 +993,11 @@ def main():
     with open(OUT_DIR / "weaponBuffs.json", "w") as f:
         json.dump(buffs, f, indent=2)
     print(f"  weaponBuffs.json: {len(buffs)} buffs")
+
+    other = build_other_buffs(raw_sp_effects, load_raw("Magic"))
+    with open(OUT_DIR / "otherBuffs.json", "w") as f:
+        json.dump(other, f, indent=2)
+    print(f"  otherBuffs.json: {len(other)} buffs")
 
     print("Building rings.json...")
     rings = build_rings(raw_accessories, raw_sp_effects, ring_names)

@@ -1,0 +1,1469 @@
+[
+  {
+    "name": "Power Within",
+    "slug": "power-within",
+    "spEffectId": 102440000,
+    "kind": "pyromancy",
+    "category": "damage",
+    "skill": null,
+    "duration": 30.0,
+    "effects": [
+      {
+        "kind": "damageDealt",
+        "rates": {
+          "physical": 1.2,
+          "magic": 1.2,
+          "fire": 1.2,
+          "lightning": 1.2,
+          "dark": 1.2
+        },
+        "multiplayer": {
+          "physical": 1.15,
+          "magic": 1.15,
+          "fire": 1.15,
+          "lightning": 1.15,
+          "dark": 1.15
+        }
+      },
+      {
+        "kind": "hpDrain",
+        "percent": 1.0,
+        "interval": 1.0
+      },
+      {
+        "kind": "staminaRegen",
+        "value": 30
+      }
+    ],
+    "requirements": {
+      "int": 10,
+      "fth": 10
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "name": "Sacred Oath",
+    "slug": "sacred-oath",
+    "spEffectId": 103563000,
+    "kind": "miracle",
+    "category": "damage",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "damageDealt",
+        "rates": {
+          "physical": 1.1,
+          "magic": 1.1,
+          "fire": 1.1,
+          "lightning": 1.1,
+          "dark": 1.1
+        },
+        "multiplayer": {
+          "physical": 1.05,
+          "magic": 1.05,
+          "fire": 1.05,
+          "lightning": 1.05,
+          "dark": 1.05
+        }
+      },
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 0.9,
+          "magic": 0.9,
+          "fire": 0.9,
+          "lightning": 0.9,
+          "dark": 0.9
+        },
+        "multiplayer": {
+          "physical": 0.95,
+          "magic": 0.95,
+          "fire": 0.95,
+          "lightning": 0.95,
+          "dark": 0.95
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 28
+    },
+    "fpCost": 65,
+    "slots": 2
+  },
+  {
+    "name": "Carthus Beacon",
+    "slug": "carthus-beacon",
+    "spEffectId": 102650000,
+    "kind": "pyromancy",
+    "category": "damage",
+    "skill": null,
+    "duration": 30.0,
+    "effects": [
+      {
+        "kind": "damageDealt",
+        "rates": {
+          "physical": 1.07,
+          "magic": 1.07,
+          "fire": 1.07,
+          "lightning": 1.07,
+          "dark": 1.07
+        },
+        "multiplayer": {
+          "physical": 1.05,
+          "magic": 1.05,
+          "fire": 1.05,
+          "lightning": 1.05,
+          "dark": 1.05
+        }
+      }
+    ],
+    "requirements": {
+      "int": 12,
+      "fth": 12
+    },
+    "fpCost": 35,
+    "slots": 2
+  },
+  {
+    "name": "Deep Protection",
+    "slug": "deep-protection",
+    "spEffectId": 103770000,
+    "kind": "miracle",
+    "category": "damage",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "damageDealt",
+        "rates": {
+          "physical": 1.05,
+          "magic": 1.05,
+          "fire": 1.05,
+          "lightning": 1.05,
+          "dark": 1.05
+        },
+        "multiplayer": {
+          "physical": 1.02,
+          "magic": 1.02,
+          "fire": 1.02,
+          "lightning": 1.02,
+          "dark": 1.02
+        }
+      },
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 0.95,
+          "magic": 0.95,
+          "fire": 0.95,
+          "lightning": 0.95,
+          "dark": 0.95
+        },
+        "multiplayer": {
+          "physical": 0.98,
+          "magic": 0.98,
+          "fire": 0.98,
+          "lightning": 0.98,
+          "dark": 0.98
+        }
+      },
+      {
+        "kind": "staminaRegen",
+        "value": 3
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 20
+    },
+    "fpCost": 25,
+    "slots": 1
+  },
+  {
+    "name": "Warcry",
+    "slug": "warcry",
+    "spEffectId": 1062301,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Warcry",
+    "duration": 30.0,
+    "effects": [
+      {
+        "kind": "attackRate",
+        "rates": {
+          "physical": 1.075,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Sharpen (Butcher Knife)",
+    "slug": "sharpen-(butcher-knife)",
+    "spEffectId": 130070720,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Butcher Knife",
+    "duration": 25.0,
+    "effects": [
+      {
+        "kind": "attackRate",
+        "rates": {
+          "physical": 1.05,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Sharpen (Great Machete)",
+    "slug": "sharpen-(great-machete)",
+    "spEffectId": 130160501,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Great Machete",
+    "duration": 35.0,
+    "effects": [
+      {
+        "kind": "attackRate",
+        "rates": {
+          "physical": 1.1,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Steady Chant",
+    "slug": "steady-chant",
+    "spEffectId": 120500,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Steady Chant",
+    "duration": 10.0,
+    "effects": [
+      {
+        "kind": "attackRate",
+        "rates": {
+          "physical": 1.1,
+          "magic": 1.1,
+          "fire": 1.1,
+          "lightning": 1.1,
+          "dark": 1.1
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Steady Chant (Sage's Crystal Staff)",
+    "slug": "steady-chant-(sages-crystal-staff)",
+    "spEffectId": 130131601,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Sage's Crystal Staff",
+    "duration": 15.0,
+    "effects": [
+      {
+        "kind": "attackRate",
+        "rates": {
+          "physical": 1.3,
+          "magic": 1.3,
+          "fire": 1.3,
+          "lightning": 1.3,
+          "dark": 1.3
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Chant from the Depths",
+    "slug": "chant-from-the-depths",
+    "spEffectId": 130134201,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Chant from the Depths",
+    "duration": 15.0,
+    "effects": [
+      {
+        "kind": "attackRate",
+        "rates": {
+          "physical": 1.0,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.2
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Awakening",
+    "slug": "awakening",
+    "spEffectId": 130120701,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Awakening",
+    "duration": 120.0,
+    "effects": [
+      {
+        "kind": "attackRate",
+        "rates": {
+          "physical": 1.2,
+          "magic": 1.2,
+          "fire": 1.2,
+          "lightning": 1.2,
+          "dark": 1.2
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Oath of Sunlight",
+    "slug": "oath-of-sunlight",
+    "spEffectId": 130021100,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Oath of Sunlight",
+    "duration": 45.0,
+    "effects": [
+      {
+        "kind": "damageDealt",
+        "rates": {
+          "physical": 1.115,
+          "magic": 1.115,
+          "fire": 1.115,
+          "lightning": 1.115,
+          "dark": 1.115
+        },
+        "multiplayer": {
+          "physical": 1.025,
+          "magic": 1.025,
+          "fire": 1.025,
+          "lightning": 1.025,
+          "dark": 1.025
+        }
+      },
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 0.925,
+          "magic": 0.925,
+          "fire": 0.925,
+          "lightning": 0.925,
+          "dark": 0.925
+        },
+        "multiplayer": {
+          "physical": 0.985,
+          "magic": 0.985,
+          "fire": 0.985,
+          "lightning": 0.985,
+          "dark": 0.985
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Lothric War Banner",
+    "slug": "lothric-war-banner",
+    "spEffectId": 130092510,
+    "kind": "weapon art",
+    "category": "damage",
+    "skill": "Lothric War Banner",
+    "duration": 2.0,
+    "effects": [
+      {
+        "kind": "damageDealt",
+        "rates": {
+          "physical": 1.15,
+          "magic": 1.15,
+          "fire": 1.15,
+          "lightning": 1.15,
+          "dark": 1.15
+        },
+        "multiplayer": {
+          "physical": 1.15,
+          "magic": 1.15,
+          "fire": 1.15,
+          "lightning": 1.15,
+          "dark": 1.15
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Stance of Judgment",
+    "slug": "stance-of-judgment",
+    "spEffectId": 130061702,
+    "kind": "weapon art",
+    "category": "weapon",
+    "skill": "Stance of Judgment",
+    "duration": 35.0,
+    "effects": [
+      {
+        "kind": "flatAttack",
+        "element": "magic",
+        "value": 80
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Profaned Flame",
+    "slug": "profaned-flame",
+    "spEffectId": 130061801,
+    "kind": "weapon art",
+    "category": "weapon",
+    "skill": "Profaned Flame",
+    "duration": 45.0,
+    "effects": [
+      {
+        "kind": "flatAttack",
+        "element": "fire",
+        "value": 80
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Elfriede's Blackflame",
+    "slug": "elfriedes-blackflame",
+    "spEffectId": 130022401,
+    "kind": "weapon art",
+    "category": "weapon",
+    "skill": "Elfriede's Blackflame",
+    "duration": 45.0,
+    "effects": [
+      {
+        "kind": "flatAttack",
+        "element": "fire",
+        "value": 145
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Falling Bolt",
+    "slug": "falling-bolt",
+    "spEffectId": 130091601,
+    "kind": "weapon art",
+    "category": "weapon",
+    "skill": "Dragonslayer Swordspear",
+    "duration": 35.0,
+    "effects": [
+      {
+        "kind": "flatAttack",
+        "element": "lightning",
+        "value": 80
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Ember (Firelink Greatsword)",
+    "slug": "ember-(firelink-greatsword)",
+    "spEffectId": 130063401,
+    "kind": "weapon art",
+    "category": "weapon",
+    "skill": "Firelink Greatsword",
+    "duration": 45.0,
+    "effects": [
+      {
+        "kind": "flatAttack",
+        "element": "fire",
+        "value": 80
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Ember (Ringed Knight Spear)",
+    "slug": "ember-(ringed-knight-spear)",
+    "spEffectId": 1092401,
+    "kind": "weapon art",
+    "category": "weapon",
+    "skill": "Ringed Knight Spear",
+    "duration": 30.0,
+    "effects": [
+      {
+        "kind": "flatAttack",
+        "element": "fire",
+        "value": 90
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Flame of Lorian",
+    "slug": "flame-of-lorian",
+    "spEffectId": 130069501,
+    "kind": "weapon art",
+    "category": "weapon",
+    "skill": "Flame of Lorian",
+    "duration": 45.0,
+    "effects": [
+      {
+        "kind": "flatAttack",
+        "element": "fire",
+        "value": 80
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Magic Shield",
+    "slug": "magic-shield",
+    "spEffectId": 101330000,
+    "kind": "sorcery",
+    "category": "defense",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "guardTaken",
+        "rates": {
+          "physical": 0.7,
+          "magic": 0.3,
+          "fire": 0.7,
+          "lightning": 0.7,
+          "dark": 0.7
+        },
+        "multiplayer": null
+      },
+      {
+        "kind": "guardStability",
+        "rate": 1.2
+      }
+    ],
+    "requirements": {
+      "int": 10,
+      "fth": 0
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "name": "Great Magic Shield",
+    "slug": "great-magic-shield",
+    "spEffectId": 101331000,
+    "kind": "sorcery",
+    "category": "defense",
+    "skill": null,
+    "duration": 30.0,
+    "effects": [
+      {
+        "kind": "guardTaken",
+        "rates": {
+          "physical": 0.0,
+          "magic": 0.0,
+          "fire": 0.0,
+          "lightning": 0.0,
+          "dark": 0.0
+        },
+        "multiplayer": null
+      },
+      {
+        "kind": "guardStability",
+        "rate": 1.5
+      }
+    ],
+    "requirements": {
+      "int": 18,
+      "fth": 0
+    },
+    "fpCost": 60,
+    "slots": 1
+  },
+  {
+    "name": "Iron Flesh",
+    "slug": "iron-flesh",
+    "spEffectId": 102430000,
+    "kind": "pyromancy",
+    "category": "defense",
+    "skill": null,
+    "duration": 17.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 0.6,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 1.6,
+          "dark": 1.0
+        },
+        "multiplayer": null
+      }
+    ],
+    "requirements": {
+      "int": 8,
+      "fth": 0
+    },
+    "fpCost": 40,
+    "slots": 1
+  },
+  {
+    "name": "Flash Sweat",
+    "slug": "flash-sweat",
+    "spEffectId": 102431000,
+    "kind": "pyromancy",
+    "category": "defense",
+    "skill": null,
+    "duration": 30.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 1.0,
+          "magic": 1.0,
+          "fire": 0.7,
+          "lightning": 1.0,
+          "dark": 1.0
+        },
+        "multiplayer": null
+      }
+    ],
+    "requirements": {
+      "int": 6,
+      "fth": 6
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "name": "Profuse Sweat",
+    "slug": "profuse-sweat",
+    "spEffectId": 102562000,
+    "kind": "pyromancy",
+    "category": "defense",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [],
+    "requirements": {
+      "int": 6,
+      "fth": 6
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "name": "Magic Barrier",
+    "slug": "magic-barrier",
+    "spEffectId": 103560000,
+    "kind": "miracle",
+    "category": "defense",
+    "skill": null,
+    "duration": 90.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 1.0,
+          "magic": 0.65,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        },
+        "multiplayer": {
+          "physical": 1.0,
+          "magic": 0.65,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 15
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "name": "Great Magic Barrier",
+    "slug": "great-magic-barrier",
+    "spEffectId": 103561000,
+    "kind": "miracle",
+    "category": "defense",
+    "skill": null,
+    "duration": 70.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 1.0,
+          "magic": 0.4,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        },
+        "multiplayer": {
+          "physical": 1.0,
+          "magic": 0.4,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 25
+    },
+    "fpCost": 40,
+    "slots": 2
+  },
+  {
+    "name": "Tears of Denial",
+    "slug": "tears-of-denial",
+    "spEffectId": 103520000,
+    "kind": "miracle",
+    "category": "defense",
+    "skill": null,
+    "duration": 0.0,
+    "effects": [],
+    "requirements": {
+      "int": 0,
+      "fth": 15
+    },
+    "fpCost": 100,
+    "slots": 2
+  },
+  {
+    "name": "Blue Bug Pellet",
+    "slug": "blue-bug-pellet",
+    "spEffectId": 3910,
+    "kind": "item",
+    "category": "defense",
+    "skill": null,
+    "duration": 120.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 1.0,
+          "magic": 0.85,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        },
+        "multiplayer": {
+          "physical": 1.0,
+          "magic": 0.9,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 1.0
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Red Bug Pellet",
+    "slug": "red-bug-pellet",
+    "spEffectId": 3920,
+    "kind": "item",
+    "category": "defense",
+    "skill": null,
+    "duration": 120.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 1.0,
+          "magic": 1.0,
+          "fire": 0.85,
+          "lightning": 1.0,
+          "dark": 1.0
+        },
+        "multiplayer": {
+          "physical": 1.0,
+          "magic": 1.0,
+          "fire": 0.9,
+          "lightning": 1.0,
+          "dark": 1.0
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Yellow Bug Pellet",
+    "slug": "yellow-bug-pellet",
+    "spEffectId": 3930,
+    "kind": "item",
+    "category": "defense",
+    "skill": null,
+    "duration": 120.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 1.0,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 0.85,
+          "dark": 1.0
+        },
+        "multiplayer": {
+          "physical": 1.0,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 0.9,
+          "dark": 1.0
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Black Bug Pellet",
+    "slug": "black-bug-pellet",
+    "spEffectId": 3940,
+    "kind": "item",
+    "category": "defense",
+    "skill": null,
+    "duration": 120.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 1.0,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 0.85
+        },
+        "multiplayer": {
+          "physical": 1.0,
+          "magic": 1.0,
+          "fire": 1.0,
+          "lightning": 1.0,
+          "dark": 0.9
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Perseverance",
+    "slug": "perseverance",
+    "spEffectId": 120700,
+    "kind": "weapon art",
+    "category": "defense",
+    "skill": "Perseverance",
+    "duration": 1.75,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 0.55,
+          "magic": 0.55,
+          "fire": 0.55,
+          "lightning": 0.55,
+          "dark": 0.55
+        },
+        "multiplayer": {
+          "physical": 0.6,
+          "magic": 0.6,
+          "fire": 0.6,
+          "lightning": 0.6,
+          "dark": 0.6
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Mad King's Folly",
+    "slug": "mad-kings-folly",
+    "spEffectId": 130092600,
+    "kind": "weapon art",
+    "category": "defense",
+    "skill": "Mad King's Folly",
+    "duration": 7.0,
+    "effects": [
+      {
+        "kind": "damageTaken",
+        "rates": {
+          "physical": 0.65,
+          "magic": 0.65,
+          "fire": 0.65,
+          "lightning": 0.65,
+          "dark": 0.65
+        },
+        "multiplayer": {
+          "physical": 0.8,
+          "magic": 0.8,
+          "fire": 0.8,
+          "lightning": 0.8,
+          "dark": 0.8
+        }
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Replenishment",
+    "slug": "replenishment",
+    "spEffectId": 103504000,
+    "kind": "miracle",
+    "category": "regen",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "hpRegen",
+        "amount": 5,
+        "interval": 1.0
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 15
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "name": "Bountiful Light",
+    "slug": "bountiful-light",
+    "spEffectId": 103507000,
+    "kind": "miracle",
+    "category": "regen",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "hpRegen",
+        "amount": 7,
+        "interval": 1.0
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 25
+    },
+    "fpCost": 45,
+    "slots": 1
+  },
+  {
+    "name": "Bountiful Sunlight",
+    "slug": "bountiful-sunlight",
+    "spEffectId": 103505000,
+    "kind": "miracle",
+    "category": "regen",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "hpRegen",
+        "amount": 10,
+        "interval": 1.0
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 35
+    },
+    "fpCost": 70,
+    "slots": 2
+  },
+  {
+    "name": "Warmth",
+    "slug": "warmth",
+    "spEffectId": 102470000,
+    "kind": "pyromancy",
+    "category": "regen",
+    "skill": null,
+    "duration": 0.9,
+    "effects": [
+      {
+        "kind": "hpRegen",
+        "amount": 35,
+        "interval": 0.8
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 25
+    },
+    "fpCost": 50,
+    "slots": 2
+  },
+  {
+    "name": "Green Blossom",
+    "slug": "green-blossom",
+    "spEffectId": 3040,
+    "kind": "item",
+    "category": "regen",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "staminaRegen",
+        "value": 6
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Budding Green Blossom",
+    "slug": "budding-green-blossom",
+    "spEffectId": 3042,
+    "kind": "item",
+    "category": "regen",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "staminaRegen",
+        "value": 9
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Galvanize",
+    "slug": "galvanize",
+    "spEffectId": 130082401,
+    "kind": "weapon art",
+    "category": "regen",
+    "skill": "Galvanize",
+    "duration": 35.0,
+    "effects": [
+      {
+        "kind": "staminaRegen",
+        "value": 10
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Gentle Prayer",
+    "slug": "gentle-prayer",
+    "spEffectId": 150001001,
+    "kind": "weapon art",
+    "category": "regen",
+    "skill": "Gentle Prayer",
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "hpRegen",
+        "amount": 6,
+        "interval": 1.0
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Pray for Favor",
+    "slug": "pray-for-favor",
+    "spEffectId": 150004001,
+    "kind": "weapon art",
+    "category": "regen",
+    "skill": "Pray for Favor",
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "hpRegen",
+        "amount": 6,
+        "interval": 1.0
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Rusted Coin",
+    "slug": "rusted-coin",
+    "spEffectId": 3880,
+    "kind": "item",
+    "category": "utility",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "itemDiscovery",
+        "value": 50
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Rusted Gold Coin",
+    "slug": "rusted-gold-coin",
+    "spEffectId": 3890,
+    "kind": "item",
+    "category": "utility",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [
+      {
+        "kind": "itemDiscovery",
+        "value": 100
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Hidden Body",
+    "slug": "hidden-body",
+    "spEffectId": 101341000,
+    "kind": "sorcery",
+    "category": "utility",
+    "skill": null,
+    "duration": 15.0,
+    "effects": [
+      {
+        "kind": "sight",
+        "value": 90
+      }
+    ],
+    "requirements": {
+      "int": 15,
+      "fth": 0
+    },
+    "fpCost": 25,
+    "slots": 1
+  },
+  {
+    "name": "Chameleon",
+    "slug": "chameleon",
+    "spEffectId": 101355000,
+    "kind": "sorcery",
+    "category": "utility",
+    "skill": null,
+    "duration": -1.0,
+    "effects": [
+      {
+        "kind": "sight",
+        "value": 100
+      }
+    ],
+    "requirements": {
+      "int": 12,
+      "fth": 0
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "name": "Young White Branch",
+    "slug": "young-white-branch",
+    "spEffectId": 3870,
+    "kind": "item",
+    "category": "utility",
+    "skill": null,
+    "duration": -1.0,
+    "effects": [
+      {
+        "kind": "sight",
+        "value": 100
+      }
+    ],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  },
+  {
+    "name": "Spook",
+    "slug": "spook",
+    "spEffectId": 101354000,
+    "kind": "sorcery",
+    "category": "utility",
+    "skill": null,
+    "duration": 20.0,
+    "effects": [
+      {
+        "kind": "silent"
+      }
+    ],
+    "requirements": {
+      "int": 10,
+      "fth": 0
+    },
+    "fpCost": 15,
+    "slots": 1
+  },
+  {
+    "name": "Aural Decoy",
+    "slug": "aural-decoy",
+    "spEffectId": 101356000,
+    "kind": "sorcery",
+    "category": "utility",
+    "skill": null,
+    "duration": 5.0,
+    "effects": [],
+    "requirements": {
+      "int": 18,
+      "fth": 0
+    },
+    "fpCost": 15,
+    "slots": 1
+  },
+  {
+    "name": "Cast Light",
+    "slug": "cast-light",
+    "spEffectId": 101350000,
+    "kind": "sorcery",
+    "category": "utility",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [],
+    "requirements": {
+      "int": 15,
+      "fth": 0
+    },
+    "fpCost": 20,
+    "slots": 1
+  },
+  {
+    "name": "Rapport",
+    "slug": "rapport",
+    "spEffectId": 102436000,
+    "kind": "pyromancy",
+    "category": "utility",
+    "skill": null,
+    "duration": 30.0,
+    "effects": [],
+    "requirements": {
+      "int": 15,
+      "fth": 0
+    },
+    "fpCost": 30,
+    "slots": 1
+  },
+  {
+    "name": "Atonement",
+    "slug": "atonement",
+    "spEffectId": 103780000,
+    "kind": "miracle",
+    "category": "utility",
+    "skill": null,
+    "duration": 30.0,
+    "effects": [],
+    "requirements": {
+      "int": 0,
+      "fth": 18
+    },
+    "fpCost": 15,
+    "slots": 1
+  },
+  {
+    "name": "Vow of Silence",
+    "slug": "vow-of-silence",
+    "spEffectId": 103581000,
+    "kind": "miracle",
+    "category": "utility",
+    "skill": null,
+    "duration": 15.0,
+    "effects": [],
+    "requirements": {
+      "int": 0,
+      "fth": 30
+    },
+    "fpCost": 35,
+    "slots": 2
+  },
+  {
+    "name": "Seek Guidance",
+    "slug": "seek-guidance",
+    "spEffectId": 103540000,
+    "kind": "miracle",
+    "category": "utility",
+    "skill": null,
+    "duration": 60.0,
+    "effects": [],
+    "requirements": {
+      "int": 0,
+      "fth": 12
+    },
+    "fpCost": 15,
+    "slots": 1
+  },
+  {
+    "name": "Seed of a Giant Tree",
+    "slug": "seed-of-a-giant-tree",
+    "spEffectId": 3700,
+    "kind": "item",
+    "category": "utility",
+    "skill": null,
+    "duration": 45.0,
+    "effects": [],
+    "requirements": {
+      "int": 0,
+      "fth": 0
+    },
+    "fpCost": null,
+    "slots": null
+  }
+]
