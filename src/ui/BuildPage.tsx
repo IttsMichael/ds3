@@ -185,11 +185,12 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                   </colgroup>
                   <thead>
                     <tr>
-                      <th rowSpan={2} class="t-left">Weapon</th>
+                      <th class="t-name" aria-hidden="true" />
                       <th colSpan={4} class="t-group">Required</th>
                       <th colSpan={3} class="t-group">Attack rating</th>
                     </tr>
                     <tr>
+                      <th class="t-left t-name">Weapon</th>
                       {REQ_STATS.map((st, i) => <th key={st} class={i === 0 ? 't-num g-start' : 't-num'} title={`${STAT_LABELS[st]} needed`}>{st[0].toUpperCase() + st.slice(1)}</th>)}
                       <th class="t-left g-start">Grip</th>
                       <th class="t-num">Total</th>
@@ -202,7 +203,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                     return (
                       <tbody key={label}>
                         <tr>
-                          <td rowSpan={2} class="t-left">
+                          <td rowSpan={2} class="t-left t-name">
                             <a class="ar-name" href={`#/weapon/${w.slug}`} title={w.name}>{w.name}</a>
                             <span class="ar-sub">{label} · {slot!.infusion} +{slot!.level}</span>
                           </td>

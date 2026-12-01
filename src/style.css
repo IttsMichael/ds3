@@ -1396,24 +1396,23 @@ col.ring-location {
 .build-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
+  gap: var(--space-4);
 }
 @media (min-width: 760px) {
   .build-grid {
-    grid-template-columns: 240px minmax(0, 520px);
+    grid-template-columns: 264px minmax(0, 560px);
   }
   .build-results {
     grid-column: 1 / -1;
   }
   /* header and grid share one right edge (2 columns + gap) */
   .build-page {
-    max-width: calc(240px + 520px + var(--space-6));
+    max-width: calc(264px + 560px + var(--space-4));
   }
 }
 @media (min-width: 1280px) {
   .build-grid {
-    grid-template-columns: 240px 440px minmax(0, 1fr);
-    gap: var(--space-5);
+    grid-template-columns: 264px 464px minmax(0, 1fr);
   }
   .build-results {
     grid-column: auto;
@@ -1428,13 +1427,17 @@ col.ring-location {
   align-content: start;
   gap: var(--space-2);
   min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--row-alt);
 }
 .build-col h3 {
   height: var(--control-h);
   display: flex;
   align-items: center;
   margin-bottom: var(--space-1);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--accent-line);
   font-size: var(--size-ui);
   font-weight: var(--weight-bold);
   color: var(--accent);
@@ -1511,7 +1514,7 @@ col.ring-location {
   width: auto; /* the site-wide col rule is for the weapon list */
 }
 .ar-table .c-req {
-  width: 40px;
+  width: 36px;
 }
 .ar-table .c-grip {
   width: 48px;
@@ -1520,7 +1523,7 @@ col.ring-location {
   width: 56px;
 }
 .ar-table .c-split {
-  width: 200px;
+  width: 196px;
 }
 .ar-table th,
 .ar-table td {
@@ -1528,8 +1531,7 @@ col.ring-location {
   white-space: nowrap;
   vertical-align: middle;
 }
-.ar-table th:first-child,
-.ar-table td.t-left:first-child {
+.ar-table .t-name {
   padding-left: var(--space-3);
 }
 .ar-table th {
@@ -1539,13 +1541,8 @@ col.ring-location {
   font-weight: var(--weight);
   color: var(--text);
 }
-.ar-table thead th[rowspan] {
-  vertical-align: bottom;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--line);
-}
 .ar-table thead tr:last-child th {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--accent-line);
 }
 .ar-table .t-group {
   text-align: center;
