@@ -17,6 +17,7 @@ import { WeaponPage } from './ui/WeaponPage';
 import { DpsInfoPage } from './ui/DpsInfoPage';
 import { BuffListPage, BuffPage } from './ui/BuffPages';
 import { RingListPage, RingPage } from './ui/RingPages';
+import { BuildPage } from './ui/BuildPage';
 import { ScrollHint } from './ui/ScrollHint';
 import { BestStatsDialog } from './ui/BestStats';
 import { loadSettings, saveSettings, type Settings } from './ui/settings';
@@ -42,6 +43,7 @@ function App() {
           <a href="#/" class={calcPage ? 'current' : undefined}>Weapons</a>
           <a href="#/buffs" class={route.page === 'buffs' || route.page === 'buff' ? 'current' : undefined}>Buffs</a>
           <a href="#/rings" class={route.page === 'rings' || route.page === 'ring' ? 'current' : undefined}>Rings</a>
+          <a href="#/build" class={route.page === 'build' ? 'current' : undefined}>Build planner</a>
           <a href="#/credits" class={route.page === 'credits' ? 'current' : undefined}>Credits</a>
         </nav>
         <a class="github" href="https://github.com/IttsMichael/ds3-toolkit" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" title="Source code on GitHub">
@@ -84,6 +86,7 @@ function App() {
         {route.page === 'dps-info' && <DpsInfoPage />}
         {route.page === 'rings' && <RingListPage settings={settings} onChange={update} />}
         {route.page === 'ring' && <RingPage slug={route.slug} />}
+        {route.page === 'build' && <BuildPage route={route} />}
       </main>
       <ScrollHint />
     </div>

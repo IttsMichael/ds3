@@ -8,7 +8,8 @@ export type Route =
   | { page: 'rings' }
   | { page: 'ring'; slug: string }
   | { page: 'credits' }
-  | { page: 'dps-info' };
+  | { page: 'dps-info' }
+  | { page: 'build'; code?: string };
 
 function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '');
@@ -22,6 +23,7 @@ function parseHash(hash: string): Route {
   if (parts[0] === 'ring' && parts[1]) return { page: 'ring', slug: parts[1] };
   if (parts[0] === 'credits') return { page: 'credits' };
   if (parts[0] === 'dps-info') return { page: 'dps-info' };
+  if (parts[0] === 'build') return { page: 'build', code: parts[1] || undefined };
 
   return { page: 'home' };
 }
