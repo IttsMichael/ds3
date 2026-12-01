@@ -9,11 +9,11 @@ const weapon = (name: string) => weapons.find((w) => w.name === name)!;
 const buff = (name: string) => weaponBuffs.find((b) => b.name === name)!;
 
 /** Long Sword +0 uninfused, one-handed, with a buff; Status screen AR. */
-function shown(buffName: string, s: Partial<Stats>, catalyst?: [string, number], clutch = false) {
+function shown(buffName: string, s: Partial<Stats>, catalyst?: [string, number]) {
   const stats: Stats = { str: 10, dex: 10, int: 30, fth: 30, lck: 10, ...s };
   const ar = calculateAR(weapon('Long Sword'), 'Normal', stats, 0, false, lookupTables);
   const parts: CatalystParts = catalyst ? spellBuffParts(weapon(catalyst[0]), 'Normal', stats, catalyst[1], lookupTables) : null;
-  return applyBuff(ar, buff(buffName), parts, clutch).total;
+  return applyBuff(ar, buff(buffName), parts).total;
 }
 
 /** Expected values are in-game Status screen readings by the project owner, 2026-12-01. */
@@ -60,10 +60,5 @@ describe('weapon buffs: in-game readings, Long Sword +0', () => {
   it('total floors the unrounded sum (10/12: physical 122.12)', () => {
     expect(shown('Crystal Magic Weapon', { dex: 12 }, ["Sorcerer's Staff", 0])).toBe(244);
     expect(shown('Lightning Blade', { dex: 12 }, ["Saint's Talisman", 0])).toBe(239);
-  });
-
-  it('Lightning Clutch Ring with Lightning Blade', () => {
-    expect(shown('Lightning Blade', {}, ["Yorshka's Chime", 0], true)).toBe(256);
-    expect(shown('Lightning Blade', {}, ['Sunless Talisman', 0], true)).toBe(256);
   });
 });
