@@ -46,5 +46,19 @@ export function baseDefense(graphs: Graphs, s: BuildStats) {
   };
 }
 
+/**
+ * Armor pieces combined: absorption and poise multiply ((1 - product of rates) x 100),
+ * resistances add. Matches the status screen with full Herald set (2026-12-02):
+ * 24.454 physical, 7.694 lightning, poise 18.36, armor resist 118 / 76 / 85 / 48.
+ */
+export function combineArmor(pieces: { cutRates: Record<string, number>; poiseRate: number; resist: Record<string, number> }[]) {
+  const absorption: Record<string, number> = {};
+  for (const t of ['physical', 'strike', 'slash', 'thrust', 'magic', 'fire', 'lightning', 'dark'])
+    absorption[t] = (1 - pieces.reduce((p, a) => p * a.cutRates[t], 1)) * 100;
+  const resist: Record<string, number> = { bleed: 0, poison: 0, frost: 0, curse: 0 };
+  for (const a of pieces) for (const k in resist) resist[k] += a.resist[k];
+  return { absorption, poise: (1 - pieces.reduce((p, a) => p * a.poiseRate, 1)) * 100, resist };
+}
+
 /** Menu value of an armor cut rate or poise rate: 0.907 -> 9.3. */
 export const absorptionShown = (rate: number) => Math.round((1 - rate) * 1000) / 10;

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import graphs from '../../data/calcCorrectGraph.json';
 import armor from '../../data/armor.json';
-import { absorptionShown, baseDefense, baseResist, maxFp, maxHp, statTotal } from './player';
+import { absorptionShown, baseDefense, combineArmor, baseResist, maxFp, maxHp, statTotal } from './player';
 
 const g = graphs as any;
 // In-game values from the owner's screenshots (2026-12-02), unembered, nothing equipped.
@@ -55,5 +55,17 @@ describe('player values', () => {
   ] as const)('defense %s +%s', (who, stat, expected) => {
     const s = who === 'A' ? A : B;
     expect(def(baseDefense(g, stat ? up(s, stat) : s))).toEqual(expected);
+  });
+
+  it('full Herald set as the status screen shows it', () => {
+    const set = armor.filter((a) => a.name.startsWith('Herald'));
+    expect(set).toHaveLength(4);
+    const c = combineArmor(set);
+    expect(Object.values(c.absorption).map((v) => v.toFixed(3))).toEqual(['24.454', '17.892', '24.800', '23.215', '17.830', '17.186', '7.694', '16.242']);
+    expect(c.poise.toFixed(2)).toBe('18.36');
+    const r = baseResist(g, A);
+    expect([r.bleed + c.resist.bleed, r.poison + c.resist.poison, r.frost + c.resist.frost, r.curse + c.resist.curse]).toEqual([248, 206, 245, 178]);
+    // with every slot filled the status screen shows the level-up defense
+    expect(def(baseDefense(g, A))).toEqual([111, 125, 111, 111, 125]);
   });
 });
