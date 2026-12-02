@@ -4,6 +4,7 @@ data/raw/
 *.log
 .DS_Store
 .playwright-mcp/
+screenshots/
 __pycache__/
 
 # Not part of the site: local notes, Claude Code files, loose reference files
