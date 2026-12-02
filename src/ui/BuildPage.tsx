@@ -2,26 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { ammo, armor, classes, covenants, lookupTables, otherBuffs, ringInfo, ringNotes, weaponBuffs, weapons } from '../data';
 import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '../calc/ar';
 import { BUILD_STATS, MAX_ITEMS, attunementSlots, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
-import { calculateSpellBuff } from '../calc/spellBuff';
 import { softCaps } from '../calc/softCaps';
 import { baseDefense, baseResist, combineArmor, maxFp, maxHp } from '../calc/player';
 import { ringRows } from './ringModel';
-import type { SpellKind } from '../calc/types';
 import { Icon } from '../icons';
 import { Select } from './Select';
+import { ITEMS, ITEM_OPTIONS, LINK_DATA, SPELLS, SPELL_OPTIONS } from './planLists';
 import { decodeBuild, decodeSlot, defaultBuild, encodeBuild } from './buildCode';
 import { INFUSION_ORDER, REQ_STATS, weaponTypes } from './tableModel';
 import type { Route } from './Router';
 
-/** Buff spells and items we have data for (Buffs page): the only choices in the spell and item slots. */
-export const SPELLS = [
-  ...weaponBuffs.filter((b) => b.kind !== 'consumable').map((b) => ({ id: b.spEffectId, name: b.name, kind: b.kind, fp: b.fpCost, duration: b.duration, slots: b.slots ?? 1 })),
-  ...otherBuffs.filter((b) => b.kind !== 'item' && b.kind !== 'weapon art').map((b) => ({ id: b.spEffectId, name: b.name, kind: b.kind, fp: b.fpCost, duration: b.duration, slots: b.slots ?? 1 })),
-].sort((a, b) => a.name.localeCompare(b.name));
-export const ITEMS = [
-  ...weaponBuffs.filter((b) => b.kind === 'consumable').map((b) => ({ id: b.spEffectId, name: b.name, duration: b.duration })),
-  ...otherBuffs.filter((b) => b.kind === 'item').map((b) => ({ id: b.spEffectId, name: b.name, duration: b.duration })),
-].sort((a, b) => a.name.localeCompare(b.name));
 const ARMOR_SLOTS = [['head', 'Head'], ['chest', 'Chest'], ['hands', 'Hands'], ['legs', 'Legs']] as const;
 const ARMOR_OPTIONS = ARMOR_SLOTS.map(([slot]) =>
   armor.filter((a) => a.slot === slot).sort((a, b) => a.sortId - b.sortId).map((a) => ({ value: String(a.id), label: a.name })));
@@ -32,13 +22,7 @@ const ammoById = new Map(ammo.map((a) => [a.id, a]));
 const toOptions = (list: { id: number; name: string; sortId: number }[]) => [...list].sort((a, b) => a.sortId - b.sortId).map((x) => ({ value: String(x.id), label: x.name }));
 const AMMO_SLOTS = [['Arrow 1', toOptions(ARROWS)], ['Arrow 2', toOptions(ARROWS)], ['Bolt 1', toOptions(BOLTS)], ['Bolt 2', toOptions(BOLTS)]] as const;
 const COVENANT_OPTIONS = toOptions(covenants);
-const DATA = {
-  classes, weapons, rings: ringInfo, spellIds: new Set(SPELLS.map((s) => s.id)), itemIds: new Set(ITEMS.map((i) => i.id)),
-  armorIds: ARMOR_OPTIONS.map((o) => new Set(o.map((x) => Number(x.value)))),
-  arrowIds: new Set(ARROWS.map((a) => a.id)),
-  boltIds: new Set(BOLTS.map((a) => a.id)),
-  covenantIds: new Set(covenants.map((c) => c.id)),
-};
+const DATA = { classes, weapons, rings: ringInfo, ...LINK_DATA };
 const KEY = 'ds3-toolkit.build.v1';
 
 const STAT_LABELS: Record<keyof BuildStats, string> = {
@@ -62,8 +46,6 @@ const ringById = new Map<number, RingVersion>(ringInfo.flatMap((r) => r.versions
 const ringEffect = new Map(ringRows(ringInfo, ringNotes).map((r) => [r.version.id, r.effect]));
 const spellById = new Map(SPELLS.map((x) => [x.id, x]));
 const itemById = new Map(ITEMS.map((x) => [x.id, x]));
-const SPELL_OPTIONS = SPELLS.map((x) => ({ value: String(x.id), label: x.name }));
-const ITEM_OPTIONS = ITEMS.map((x) => ({ value: String(x.id), label: x.name }));
 const GENDER_OPTIONS = [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }];
 
 /** Empty values: a dim en dash, as in the weapon table. */
@@ -396,7 +378,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           {spellRows.length === 0 ? (
             <p class="plan-empty">No spell slots: Attunement 10 gives the first.</p>
           ) : (
-            <div class="plan-row list-row list-head" aria-hidden="true"><span /><span /><span>FP</span><span>Length</span><span>Buff</span></div>
+            <div class="plan-row list-row list-head" aria-hidden="true"><span /><span /><span>FP</span><span>Slots</span><span>Requirements</span></div>
           )}
           {spellRows.map((row, n) => {
             // past the slots, or a spell whose slots run past them: it cannot be carried
@@ -418,16 +400,23 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             }
             const id = row.kind === 'spell' ? row.id : null;
             const spell = id == null ? null : spellById.get(id)!;
-            const catalysts = spell ? filled.filter((f) => f.weapon.casts.includes(spell.kind as SpellKind)) : [];
-            const buff = Math.max(-1, ...catalysts.map((c) => calculateSpellBuff(c.weapon, c.slot.infusion, stats, c.slot.level, lookupTables) ?? -1));
+            const lowInt = !!spell && stats.int < spell.int;
+            const lowFth = !!spell && stats.fth < spell.fth;
             return (
-              <div key={row.kind === 'spell' ? `${row.id}-${row.i}` : `empty-${n}`} class="plan-row list-row">
+              <div key={row.kind === 'spell' ? `${row.id}-${row.i}` : `empty-${n}`} class={lowInt || lowFth ? 'plan-row list-row cannot-cast' : 'plan-row list-row'}>
                 {/* × only for a spell that no longer fits the slots (e.g. after lowering Attunement) */}
                 {row.kind === 'spell' && over ? num(() => setList('spells', build.spells, row.i, row.id, ''), spell!.name) : num()}
                 <Select label={`Spell slot ${n + 1}`} value={id == null ? '' : String(id)} options={SPELL_OPTIONS} onChange={(v) => setList('spells', build.spells, row.kind === 'spell' ? row.i : -1, id, v)} />
                 <span>{spell?.fp ?? DASH}</span>
-                <span>{spell ? seconds(spell.duration) : DASH}</span>
-                <span title={spell ? 'Spell buff of the best equipped catalyst for this spell' : undefined}>{buff >= 0 ? buff : DASH}</span>
+                <span>{spell?.slots ?? DASH}</span>
+                {spell && (spell.int || spell.fth) ? (
+                  <span class="reqs" title={lowInt || lowFth ? 'Requirements; red: not met, the spell cannot be cast' : 'Requirements'}>
+                    {spell.int > 0 && <span><span class="dim">Int</span> <span class={lowInt ? 'unmet' : undefined}>{spell.int}</span></span>}
+                    {spell.fth > 0 && <span><span class="dim">Fth</span> <span class={lowFth ? 'unmet' : undefined}>{spell.fth}</span></span>}
+                  </span>
+                ) : (
+                  <span>{DASH}</span>
+                )}
               </div>
             );
           })}

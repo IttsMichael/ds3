@@ -7,19 +7,23 @@ import { BUILD_STATS, MAX_ITEMS, MAX_SPELLS, classStats, type Build, type Weapon
  *   version _ class name _ 9 stats (menu order, ".") _ R1 _ R2 _ R3 _ L1 _ L2 _ L3 _ ring1..4
  *   version 2 adds: _ gender (m/f) _ hollowing _ two-handed (0/1) _ spells (".") _ items (".")
  *   version 3 adds: _ head _ chest _ hands _ legs _ arrow1 _ arrow2 _ bolt1 _ bolt2 _ covenant (ids)
+ *   version 4: same parts; spells and items are item ids (EquipParamGoods) instead of SpEffect ids
  * A weapon is "id.Infusion.level", a ring its version id, a spell or item its
- * SpEffect id; empty = nothing equipped. Old links must keep decoding: change
+ * item id; empty = nothing equipped. Old links must keep decoding: change
  * the format only with a new version number.
  */
-const VERSION = '3';
+const VERSION = '4';
 
 export interface BuildData {
   classes: StartingClass[];
   weapons: Weapon[];
   rings: RingInfo[];
-  /** SpEffect ids that can go in the spell and item slots. */
+  /** Item ids that can go in the spell and item slots. */
   spellIds: Set<number>;
   itemIds: Set<number>;
+  /** Links before version 4 stored buff SpEffect ids: SpEffect id → item id. */
+  legacySpells: Map<number, number>;
+  legacyItems: Map<number, number>;
   /** Armor ids per slot (head, chest, hands, legs), arrow ids (incl. greatarrows), bolt ids, covenant ids. */
   armorIds: Set<number>[];
   arrowIds: Set<number>;
@@ -76,11 +80,11 @@ export function decodeBuild(code: string, data: BuildData): { build: Build; inva
     return null; // broken %-escape
   }
   const version = parts[0];
-  if (version !== '1' && version !== '2' && version !== '3') return null;
+  if (!['1', '2', '3', '4'].includes(version)) return null;
   const cls = data.classes.find((c) => c.name === parts[1]);
   if (!cls) return null;
 
-  let invalid = parts.length !== { '1': 13, '2': 18, '3': 27 }[version];
+  let invalid = parts.length !== ({ '1': 13, '2': 18, '3': 27, '4': 27 } as Record<string, number>)[version];
   const build = defaultBuild(cls);
   const base = classStats(cls);
 
@@ -118,18 +122,19 @@ export function decodeBuild(code: string, data: BuildData): { build: Build; inva
   if (parts[15] === '1') build.twoHanded = true;
   else if (parts[15] !== '0') invalid = true;
 
-  const list = (text: string | undefined, ids: Set<number>, max: number): number[] => {
+  const list = (text: string | undefined, ids: Set<number>, max: number, legacy: Map<number, number>): number[] => {
     if (!text) return [];
     const out: number[] = [];
     for (const t of text.split('.')) {
-      const id = int(t, 0, Number.MAX_SAFE_INTEGER);
+      const raw = int(t, 0, Number.MAX_SAFE_INTEGER);
+      const id = raw != null && version !== '4' ? legacy.get(raw) ?? null : raw;
       if (id == null || !ids.has(id) || out.length >= max) invalid = true;
       else out.push(id);
     }
     return out;
   };
-  build.spells = list(parts[16], data.spellIds, MAX_SPELLS);
-  build.items = list(parts[17], data.itemIds, MAX_ITEMS);
+  build.spells = list(parts[16], data.spellIds, MAX_SPELLS, data.legacySpells);
+  build.items = list(parts[17], data.itemIds, MAX_ITEMS, data.legacyItems);
 
   if (version === '2') return { build, invalid };
 

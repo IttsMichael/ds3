@@ -281,3 +281,26 @@ export interface Covenant {
   spEffectId: number;
   effects: unknown[];
 }
+
+/** spells.json: every spell, with its FP cost, attunement slots and requirements. */
+export interface Spell {
+  id: number;
+  name: string;
+  slug: string;
+  school: 'sorcery' | 'miracle' | 'pyromancy';
+  sortId: number;
+  fp: number;
+  slots: number;
+  int: number;
+  fth: number;
+}
+
+/** items.json: quick items. */
+export interface QuickItem {
+  id: number;
+  name: string;
+  slug: string;
+  sortId: number;
+  weight: number;
+  maxCount: number;
+}

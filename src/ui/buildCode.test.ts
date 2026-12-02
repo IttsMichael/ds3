@@ -1,20 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { decodeBuild, decodeSlot, defaultBuild, encodeBuild } from './buildCode';
-import { ammo, armor, classes, covenants, ringInfo, weapons, weaponBuffs, otherBuffs } from '../data';
+import { ammo, armor, classes, covenants, ringInfo, weapons } from '../data';
 import type { Build } from '../calc/build';
+import { LINK_DATA } from './planLists';
 
-const spellIds = new Set([...weaponBuffs.filter((b) => b.kind !== 'consumable'), ...otherBuffs.filter((b) => b.kind !== 'item' && b.kind !== 'weapon art')].map((b) => b.spEffectId));
-const itemIds = new Set([...weaponBuffs.filter((b) => b.kind === 'consumable'), ...otherBuffs.filter((b) => b.kind === 'item')].map((b) => b.spEffectId));
-const data = {
-  classes, weapons, rings: ringInfo, spellIds, itemIds,
-  armorIds: (['head', 'chest', 'hands', 'legs'] as const).map((slot) => new Set(armor.filter((a) => a.slot === slot).map((a) => a.id))),
-  arrowIds: new Set(ammo.filter((a) => a.kind !== 'bolt').map((a) => a.id)),
-  boltIds: new Set(ammo.filter((a) => a.kind === 'bolt').map((a) => a.id)),
-  covenantIds: new Set(covenants.map((c) => c.id)),
-};
+const data = { classes, weapons, rings: ringInfo, ...LINK_DATA };
 const id = (name: string) => [...armor, ...ammo, ...covenants].find((x) => x.name === name)!.id;
-const spellId = [...spellIds][0];
-const itemId = [...itemIds][0];
+// Before version 4, spells and items were stored as buff SpEffect ids.
+const [[oldSpell, spellId]] = [...LINK_DATA.legacySpells];
+const [[oldItem, itemId], [oldItem2, itemId2]] = [...LINK_DATA.legacyItems];
 const knight = classes.find((c) => c.name === 'Knight')!;
 
 const sample: Build = {
@@ -27,19 +21,20 @@ const sample: Build = {
   hollowing: 15,
   twoHanded: true,
   spells: [spellId],
-  items: [itemId, 2110],
+  items: [itemId, itemId2],
   armor: [null, id('Drang Armor'), null, id('Herald Trousers')],
   ammo: [id('Fire Arrow'), null, id('Heavy Bolt'), null],
   covenant: id('Way of Blue'),
 };
-const V2 = `2_Knight_27.10.20.15.40.12.9.9.7_6020000.Heavy.10____6020000.Normal.3__20460____f_15_1_${spellId}_${itemId}.2110`;
+const V2 = `2_Knight_27.10.20.15.40.12.9.9.7_6020000.Heavy.10____6020000.Normal.3__20460____f_15_1_${oldSpell}_${oldItem}.${oldItem2}`;
+const EQUIP = `__${id('Drang Armor')}__${id('Herald Trousers')}_${id('Fire Arrow')}__${id('Heavy Bolt')}__${id('Way of Blue')}`;
 
 const V1 = '1_Knight_27.10.20.15.40.12.9.9.7_6020000.Heavy.10____6020000.Normal.3__20460___';
 
 describe('build share code', () => {
   it('round-trips', () => {
     const code = encodeBuild(sample);
-    expect(code).toBe(`3${V2.slice(1)}__${id('Drang Armor')}__${id('Herald Trousers')}_${id('Fire Arrow')}__${id('Heavy Bolt')}__${id('Way of Blue')}`);
+    expect(code).toBe(`4_Knight_27.10.20.15.40.12.9.9.7_6020000.Heavy.10____6020000.Normal.3__20460____f_15_1_${spellId}_${itemId}.${itemId2}${EQUIP}`);
     expect(decodeBuild(code, data)).toEqual({ build: sample, invalid: false });
   });
 
@@ -49,6 +44,10 @@ describe('build share code', () => {
       build: { ...sample, gender: fresh.gender, hollowing: fresh.hollowing, twoHanded: fresh.twoHanded, spells: [], items: [], armor: fresh.armor, ammo: fresh.ammo, covenant: null },
       invalid: false,
     });
+  });
+
+  it('version 3 links still open; their buff SpEffect ids become item ids', () => {
+    expect(decodeBuild(`3${V2.slice(1)}${EQUIP}`, data)).toEqual({ build: sample, invalid: false });
   });
 
   it('version 2 links still open, armor, ammo and covenant empty', () => {

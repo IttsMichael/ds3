@@ -1649,6 +1649,11 @@ col.ring-location {
   font-size: var(--size-small);
   color: var(--text-dim);
 }
+/* spell the stats cannot cast: its name in the unmet colour */
+.cannot-cast .select {
+  color: var(--unmet);
+  font-weight: var(--weight-bold);
+}
 .list-row > :nth-child(n + 3),
 .list-head > :nth-child(n + 3) {
   text-align: right;

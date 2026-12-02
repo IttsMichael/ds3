@@ -14,6 +14,8 @@ import type {
   Armor,
   Ammo,
   Covenant,
+  Spell,
+  QuickItem,
 } from './calc/types';
 
 // JSON imports — these are bundled by Vite at build time.
@@ -36,6 +38,8 @@ import ringNotesData from '../data/ringNotes.json';
 import armorData from '../data/armor.json';
 import ammoData from '../data/ammo.json';
 import covenantsData from '../data/covenants.json';
+import spellsData from '../data/spells.json';
+import itemsData from '../data/items.json';
 import type { StartingClass } from './calc/bestStats';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
@@ -91,3 +95,9 @@ export const ammo = ammoData as unknown as Ammo[];
 
 /** Covenant items (Build planner). */
 export const covenants = covenantsData as unknown as Covenant[];
+
+/** All spells (Build planner). */
+export const spells = spellsData as unknown as Spell[];
+
+/** Quick items (Build planner). */
+export const items = itemsData as unknown as QuickItem[];
