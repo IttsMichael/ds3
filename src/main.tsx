@@ -12,7 +12,7 @@ import { useRoute } from './ui/Router';
 import { Sidebar } from './ui/Sidebar';
 import { ControlBar } from './ui/ControlBar';
 import { CreditsPage } from './ui/CreditsPage';
-import { SpellListPage } from './ui/SpellPages';
+import { SpellListPage, SpellPage } from './ui/SpellPages';
 import { DefenseInfoPage } from './ui/DefenseInfoPage';
 import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
@@ -44,7 +44,7 @@ function App() {
         <nav>
           <a href="#/" class={calcPage ? 'current' : undefined}>Weapons</a>
           <a href="#/buffs" class={route.page === 'buffs' || route.page === 'buff' ? 'current' : undefined}>Buffs</a>
-          <a href="#/spells" class={route.page === 'spells' ? 'current' : undefined}>Spells</a>
+          <a href="#/spells" class={route.page === 'spells' || route.page === 'spell' ? 'current' : undefined}>Spells</a>
           <a href="#/rings" class={route.page === 'rings' || route.page === 'ring' ? 'current' : undefined}>Rings</a>
           <a href="#/build" class={route.page === 'build' ? 'current' : undefined}>Build planner</a>
           <a href="#/credits" class={route.page === 'credits' ? 'current' : undefined}>Credits</a>
@@ -86,6 +86,7 @@ function App() {
         {route.page === 'buffs' && <BuffListPage settings={settings} onChange={update} />}
         {route.page === 'buff' && <BuffPage slug={route.slug} />}
         {route.page === 'spells' && <SpellListPage settings={settings} onChange={update} />}
+        {route.page === 'spell' && <SpellPage slug={route.slug} />}
         {route.page === 'credits' && <CreditsPage />}
         {route.page === 'dps-info' && <DpsInfoPage />}
         {route.page === 'defense-info' && <DefenseInfoPage />}
