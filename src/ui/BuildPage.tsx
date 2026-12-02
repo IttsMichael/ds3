@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { classes, lookupTables, otherBuffs, ringInfo, weaponBuffs, weapons } from '../data';
+import { classes, lookupTables, otherBuffs, ringInfo, ringNotes, weaponBuffs, weapons } from '../data';
 import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '../calc/ar';
-import { BUILD_STATS, classStats, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
-import type { Weapon } from '../calc/types';
+import { BUILD_STATS, MAX_ITEMS, MAX_SPELLS, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
+import { calculateSpellBuff } from '../calc/spellBuff';
+import { ringRows } from './ringModel';
+import type { SpellKind, Weapon } from '../calc/types';
 import { Icon } from '../icons';
 import { Select } from './Select';
 import { decodeBuild, defaultBuild, encodeBuild } from './buildCode';
@@ -38,6 +40,18 @@ const RING_OPTIONS = [...ringInfo].sort((a, b) => a.sortId - b.sortId).flatMap((
 const CLASS_OPTIONS = classes.map((c) => ({ value: c.name, label: c.name }));
 const TYPE_LABELS = { physical: 'Physical', magic: 'Magic', fire: 'Fire', lightning: 'Lightning', dark: 'Dark' };
 const ringById = new Map<number, RingVersion>(ringInfo.flatMap((r) => r.versions.map((v) => [v.id, v] as [number, RingVersion])));
+/** Short effect text per ring version, as on the Rings page. */
+const ringEffect = new Map(ringRows(ringInfo, ringNotes).map((r) => [r.version.id, r.effect]));
+const spellById = new Map(SPELLS.map((x) => [x.id, x]));
+const itemById = new Map(ITEMS.map((x) => [x.id, x]));
+const SPELL_OPTIONS = SPELLS.map((x) => ({ value: String(x.id), label: x.name }));
+const ITEM_OPTIONS = ITEMS.map((x) => ({ value: String(x.id), label: x.name }));
+const GENDER_OPTIONS = [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }];
+const seconds = (d: number) => (d > 0 ? `${d} s` : '–');
+/** Values the planner can't show yet: their formulas or data are not extracted. */
+const NO_DATA_STATS = ['HP', 'FP', 'Stamina', 'Equip load', 'Poise', 'Item discovery', 'Attunement slots', 'Stamina regen'];
+const DEFENSE_ROWS = ['Physical', 'VS Strike', 'VS Slash', 'VS Thrust', 'Magic', 'Fire', 'Lightning', 'Dark'];
+const RESIST_ROWS = ['Bleed', 'Poison', 'Frost', 'Curse'];
 
 /** From the link, else the last build in this browser, else a fresh Knight. */
 function load(code: string | undefined): { build: Build; invalid: boolean } {
@@ -114,7 +128,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           <h3>Character</h3>
           <div class="build-row">
             <span class="build-label">Class</span>
-            <div class="build-wide">
+            <div class="build-wide build-pair">
               <Select
                 label="Class"
                 value={cls.name}
@@ -128,22 +142,107 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                   set({ className: next.name, stats: s });
                 }}
               />
+              <button
+                type="button"
+                class="build-btn"
+                title="Starting class with the lowest soul level for these stats"
+                onClick={() => {
+                  const best = optimalClass(classes, build.stats);
+                  set({ className: best.cls.name, stats: best.stats });
+                }}
+              >
+                Optimal class
+              </button>
+            </div>
+          </div>
+          <div class="build-row">
+            <span class="build-label">Gender</span>
+            <div class="build-wide">
+              <Select label="Gender" value={build.gender} options={GENDER_OPTIONS} onChange={(g) => set({ gender: g as Build['gender'] })} />
             </div>
           </div>
           <div class="build-row">
             <span class="build-label">Soul level</span>
             <strong class="stat-value">{soulLevel(cls, build.stats)}</strong>
           </div>
+
+          <div class="attr-row attr-head" aria-hidden="true">
+            <span>Attribute</span><span>Start</span><span>Current</span><span>Rings</span><span>Total</span>
+          </div>
           {BUILD_STATS.map((k) => (
-            <label key={k} class="build-row">
+            <div key={k} class="attr-row">
               <span class="build-label">{STAT_LABELS[k]}</span>
-              <StatInput value={build.stats[k]} min={base[k]} onChange={(v) => set({ stats: { ...build.stats, [k]: v } })} />
-              {bonus[k] ? <span class="bonus">+{bonus[k]} → {stats[k]}</span> : null}
-            </label>
+              <span class="num secondary">{base[k]}</span>
+              <span class="stepper">
+                <button type="button" aria-label={`Lower ${STAT_LABELS[k]}`} disabled={build.stats[k] <= base[k]} onClick={() => set({ stats: { ...build.stats, [k]: build.stats[k] - 1 } })}>−</button>
+                <StatInput label={STAT_LABELS[k]} value={build.stats[k]} min={base[k]} onChange={(v) => set({ stats: { ...build.stats, [k]: v } })} />
+                <button type="button" aria-label={`Raise ${STAT_LABELS[k]}`} disabled={build.stats[k] >= 99} onClick={() => set({ stats: { ...build.stats, [k]: build.stats[k] + 1 } })}>+</button>
+              </span>
+              <span class="num bonus">{bonus[k] ? `+${bonus[k]}` : <span class="secondary">0</span>}</span>
+              <strong class="num">{stats[k]}</strong>
+            </div>
+          ))}
+
+          <label class="build-row">
+            <span class="build-label">Hollowing</span>
+            <StatInput label="Hollowing" value={build.hollowing} min={0} onChange={(v) => set({ hollowing: v })} />
+            <span class="secondary">no effect yet</span>
+          </label>
+          <div class="build-row">
+            <span class="build-label">Next level</span>
+            <span class="stat-value secondary">–</span>
+            <span class="secondary">souls</span>
+          </div>
+          <div class="build-row">
+            <span class="build-label">Souls spent</span>
+            <span class="stat-value secondary">–</span>
+            <span class="secondary">at least</span>
+          </div>
+          <div class="build-row">
+            <span class="build-label">Covenant</span>
+            <div class="build-wide"><Select label="Covenant" value="" options={[]} placeholder="No covenant" onChange={() => {}} /></div>
+          </div>
+
+          <h3>Spells</h3>
+          <div class="list-head" aria-hidden="true"><span /><span>FP</span><span>Length</span><span>Buff</span></div>
+          {[...build.spells, ...(build.spells.length < MAX_SPELLS ? [null] : [])].map((id, i) => {
+            const spell = id == null ? null : spellById.get(id)!;
+            const catalysts = spell ? slots.flatMap(({ slot }) => (slot && weaponById.get(slot.weaponId)!.casts.includes(spell.kind as SpellKind) ? [slot] : [])) : [];
+            const buff = Math.max(-1, ...catalysts.map((c) => calculateSpellBuff(weaponById.get(c.weaponId)!, c.infusion, stats, c.level, lookupTables) ?? -1));
+            return (
+              <div key={id == null ? 'new' : `${id}-${i}`} class="list-row">
+                <Select
+                  label={`Spell ${i + 1}`}
+                  value={id == null ? '' : String(id)}
+                  options={SPELL_OPTIONS}
+                  placeholder="No spell"
+                  onChange={(v) => set({ spells: v ? (id == null ? [...build.spells, Number(v)] : build.spells.map((x, j) => (j === i ? Number(v) : x))) : build.spells.filter((_, j) => j !== i) })}
+                />
+                <span class="num">{spell?.fp ?? '–'}</span>
+                <span class="num">{spell ? seconds(spell.duration) : '–'}</span>
+                <span class="num" title={spell ? 'Spell buff of the best equipped catalyst for this spell' : undefined}>{buff >= 0 ? buff : '–'}</span>
+              </div>
+            );
+          })}
+
+          <h3>Ammunition</h3>
+          {['Arrow 1', 'Arrow 2', 'Bolt 1', 'Bolt 2'].map((name) => (
+            <div key={name} class="build-row">
+              <span class="build-label">{name}</span>
+              <div class="build-wide"><Select label={name} value="" options={[]} placeholder={name.startsWith('Arrow') ? 'No arrow' : 'No bolt'} onChange={() => {}} /></div>
+            </div>
           ))}
         </section>
 
         <section class="build-col build-equipment">
+          <h3>Armor</h3>
+          {['Head', 'Chest', 'Hands', 'Legs'].map((part) => (
+            <div key={part} class="build-row">
+              <span class="build-label">{part}</span>
+              <div class="build-wide"><Select label={part} value="" options={[]} placeholder="Naked" onChange={() => {}} /></div>
+            </div>
+          ))}
+
           <h3>Weapons</h3>
           {(['right', 'left'] as const).map((hand) =>
             build[hand].map((slot, i) => (
@@ -156,6 +255,20 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               />
             )),
           )}
+          <div class="build-row">
+            <span class="build-label">Skill</span>
+            <div class="build-wide build-checks" title="Weapon skills are not in the calculator yet">
+              <label><input type="checkbox" disabled /> R1 skill</label>
+              <label><input type="checkbox" disabled /> L1 skill</label>
+            </div>
+          </div>
+          <div class="build-row">
+            <span class="build-label">Grip</span>
+            <div class="build-wide build-checks">
+              <label><input type="checkbox" checked={build.twoHanded} onChange={(e) => set({ twoHanded: (e.target as HTMLInputElement).checked })} /> Two-handed</label>
+            </div>
+          </div>
+
           <h3>Rings</h3>
           {build.rings.map((id, i) => (
             <div key={i} class="build-row">
@@ -171,12 +284,60 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               </div>
             </div>
           ))}
-          <div class="build-row">
+
+          <h3>Effects</h3>
+          {equippedRings.length === 0 ? (
+            <p class="secondary">No ring effects.</p>
+          ) : (
+            <ul class="build-effects">
+              {equippedRings.map((r) => (
+                <li key={r.id}><span class="effect-name">{r.name}</span> {ringEffect.get(r.id)}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section class="build-col build-stats">
+          <h3>Stats</h3>
+          {NO_DATA_STATS.slice(0, 4).map((n) => (
+            <div key={n} class="kv-row"><span class="build-label">{n}</span><span class="num secondary">–</span></div>
+          ))}
+          <div class="kv-row">
             <span class="build-label">Weight</span>
-            <span class="build-wide select-static">
-              <strong>{weight.toFixed(1)}</strong>&nbsp;<span class="secondary">weapons and rings</span>
-            </span>
+            <span class="num"><strong>{weight.toFixed(1)}</strong> <span class="secondary">weapons and rings</span></span>
           </div>
+          {NO_DATA_STATS.slice(4).map((n) => (
+            <div key={n} class="kv-row"><span class="build-label">{n}</span><span class="num secondary">–</span></div>
+          ))}
+          <div class="build-checks" title="Conditions are not in the calculator yet">
+            <label><input type="checkbox" disabled /> PvP</label>
+            <label><input type="checkbox" disabled /> Low HP</label>
+            <label><input type="checkbox" disabled /> Full HP</label>
+          </div>
+
+          <h3>Defense</h3>
+          <MiniTable cols={['Defense', 'Absorption']} rows={DEFENSE_ROWS} />
+          <MiniTable cols={['Resistance', 'Armor']} rows={RESIST_ROWS} />
+          <button type="button" class="build-btn" disabled title="No armor data yet">Optimal armor</button>
+
+          <h3>Items</h3>
+          <div class="list-head items" aria-hidden="true"><span /><span>Length</span></div>
+          {[...build.items, ...(build.items.length < MAX_ITEMS ? [null] : [])].map((id, i) => {
+            const item = id == null ? null : itemById.get(id)!;
+            return (
+              <div key={id == null ? 'new' : `${id}-${i}`} class="list-row items">
+                <Select
+                  label={`Item ${i + 1}`}
+                  value={id == null ? '' : String(id)}
+                  options={ITEM_OPTIONS}
+                  placeholder="No item"
+                  onChange={(v) => set({ items: v ? (id == null ? [...build.items, Number(v)] : build.items.map((x, j) => (j === i ? Number(v) : x))) : build.items.filter((_, j) => j !== i) })}
+                />
+                <span class="num">{item ? seconds(item.duration) : '–'}</span>
+              </div>
+            );
+          })}
+          <p class="secondary">– not in the extracted game data yet.</p>
         </section>
 
         <section class="build-col build-results">
@@ -208,7 +369,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                   </thead>
                   {filled.map(({ label, slot }) => {
                     const w = weaponById.get(slot!.weaponId)!;
-                    const unmet1 = unmetRequirements(w, effectiveStats(w, stats, false));
+                    const unmet1 = unmetRequirements(w, effectiveStats(w, stats, build.twoHanded));
                     return (
                       <tbody key={label}>
                         <tr>
@@ -232,7 +393,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                 </table>
               </div>
               <p class="secondary ar-note">
-                Required: the weapon's stat requirements, red when your stats (with rings, one-handed) are below them.
+                Required: the weapon's stat requirements, red when your stats (with rings, {build.twoHanded ? 'two-handed' : 'one-handed'}) are below them.
                 1H one-handed, 2H two-handed (STR × 1.5). A red total means a requirement is not met with that grip.
               </p>
             </>
@@ -296,10 +457,29 @@ function WeaponPicker({ label, name, slot, onChange }: { label: string; name: st
   );
 }
 
+/** Rows of values the planner has no data for yet. */
+function MiniTable({ cols, rows }: { cols: string[]; rows: string[] }) {
+  return (
+    <div class="ar-wrap">
+      <table class="ar-table mini-table">
+        <thead>
+          <tr><th class="t-left t-name" />{cols.map((c) => <th key={c} class="t-num">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r}><td class="t-left t-name">{r}</td>{cols.map((c) => <td key={c} class="t-num secondary">–</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** Number input that only commits whole values in [min, 99]. */
-function StatInput({ value, min, onChange }: { value: number; min: number; onChange: (v: number) => void }) {
+function StatInput({ label, value, min, onChange }: { label: string; value: number; min: number; onChange: (v: number) => void }) {
   return (
     <input
+      aria-label={label}
       type="number"
       min={min}
       max={99}

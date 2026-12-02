@@ -139,6 +139,8 @@ select {
 /* ---------- The one button style (outlined) ---------- */
 .bulk button,
 .build-share button,
+.build-btn,
+.stepper button,
 .reset,
 .back,
 .back-btn {
@@ -157,6 +159,8 @@ select {
 }
 .bulk button:hover,
 .build-share button:hover,
+.build-btn:hover:not(:disabled),
+.stepper button:hover:not(:disabled),
 .reset:hover,
 .back:hover,
 .back-btn:hover {
@@ -1458,32 +1462,12 @@ col.ring-location {
 
 .build-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  /* as many 400px+ columns as fit: 3 on wide screens, 1 on phones */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
   gap: var(--space-4);
 }
-@media (min-width: 760px) {
-  .build-grid {
-    grid-template-columns: 264px minmax(0, 560px);
-  }
-  .build-results {
-    grid-column: 1 / -1;
-  }
-  /* header and grid share one right edge (2 columns + gap) */
-  .build-page {
-    max-width: calc(264px + 560px + var(--space-4));
-    margin: 0 auto;
-  }
-}
-@media (min-width: 1480px) {
-  .build-grid {
-    grid-template-columns: 264px 464px minmax(0, 1fr);
-  }
-  .build-results {
-    grid-column: auto;
-  }
-  .build-page {
-    max-width: none;
-  }
+.build-results {
+  grid-column: 1 / -1;
 }
 
 .build-col {
@@ -1560,6 +1544,114 @@ col.ring-location {
   .build-equipment .build-row > :nth-child(3) {
     grid-column: 2;
   }
+}
+
+/* planner rows beyond label + control */
+.build-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+.build-btn,
+.stepper button {
+  height: var(--control-h);
+  justify-content: center;
+}
+.build-btn:disabled,
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.build-page .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.attr-row {
+  display: grid;
+  grid-template-columns: minmax(72px, 96px) minmax(24px, 40px) minmax(112px, 152px) minmax(24px, 40px) minmax(28px, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+}
+.attr-head {
+  min-height: 0;
+  font-size: var(--size-small);
+  color: var(--text-dim);
+}
+.attr-head > :not(:first-child) {
+  text-align: right;
+}
+.attr-head > :nth-child(3) {
+  text-align: center;
+}
+.stepper {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  gap: var(--space-1);
+}
+.stepper button {
+  padding: 0;
+}
+.stepper input[type='number'] {
+  height: var(--control-h);
+  padding: 0 var(--space-2);
+  background: var(--control-bg);
+  text-align: center;
+}
+.attr-row .bonus {
+  color: var(--accent);
+}
+.kv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--space-1);
+  border-bottom: 1px solid var(--line);
+}
+.list-row,
+.list-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px 56px 48px;
+  align-items: center;
+  gap: var(--space-2);
+}
+.list-row.items,
+.list-head.items {
+  grid-template-columns: minmax(0, 1fr) 56px;
+}
+.list-head {
+  font-size: var(--size-small);
+  color: var(--text-dim);
+  text-align: right;
+}
+.build-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  min-height: var(--control-h);
+}
+.build-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.build-checks label:has(:disabled) {
+  color: var(--text-dim);
+}
+.build-effects {
+  display: grid;
+  gap: var(--space-1);
+  list-style: none;
+}
+.effect-name {
+  margin-right: var(--space-2);
+  font-weight: var(--weight-bold);
+  color: var(--accent);
+}
+.ar-table.mini-table {
+  min-width: 0;
 }
 
 /* attack rating table: one block per weapon, a 1H and a 2H row */
