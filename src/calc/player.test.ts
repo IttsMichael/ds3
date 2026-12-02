@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import graphs from '../../data/calcCorrectGraph.json';
 import armor from '../../data/armor.json';
-import { absorptionShown, baseResist, maxFp, maxHp, statTotal } from './player';
+import { absorptionShown, baseDefense, baseResist, maxFp, maxHp, statTotal } from './player';
 
 const g = graphs as any;
 // In-game values from the owner's screenshots (2026-12-02), unembered, nothing equipped.
@@ -34,5 +34,26 @@ describe('player values', () => {
     // resistance with armor = base + armor (A: bleed 172, poison 192, frost 226, curse 175)
     const r = baseResist(g, A);
     expect([r.bleed + d.resist.bleed, r.poison + d.resist.poison, r.frost + d.resist.frost, r.curse + d.resist.curse]).toEqual([172, 192, 226, 175]);
+  });
+
+  // Level-up screen previews (2026-12-02): [stat raised, physical, magic, fire, lightning, dark]
+  const def = (d: ReturnType<typeof baseDefense>) => [d.physical, d.magic, d.fire, d.lightning, d.dark];
+  const up = (s: typeof A, k: keyof typeof A) => ({ ...s, [k]: s[k] + 1 });
+  it.each([
+    ['A', null, [111, 125, 111, 111, 125]],
+    ['A', 'vig', [112, 125, 112, 112, 125]], ['A', 'att', [112, 125, 112, 112, 125]],
+    ['A', 'end', [112, 125, 112, 112, 125]], ['A', 'vit', [112, 125, 112, 112, 125]],
+    ['A', 'str', [112, 125, 112, 112, 125]], ['A', 'dex', [112, 125, 112, 112, 125]],
+    ['A', 'int', [112, 127, 112, 112, 125]], ['A', 'fth', [112, 125, 112, 112, 127]],
+    ['A', 'lck', [112, 125, 112, 112, 125]],
+    ['B', null, [122, 134, 120, 126, 134]],
+    ['B', 'vig', [122, 135, 120, 126, 135]], ['B', 'att', [122, 135, 120, 126, 135]],
+    ['B', 'end', [122, 135, 120, 127, 135]], ['B', 'vit', [124, 135, 120, 126, 135]],
+    ['B', 'str', [122, 135, 121, 126, 135]], ['B', 'dex', [122, 135, 120, 126, 135]],
+    ['B', 'int', [122, 137, 120, 126, 135]], ['B', 'fth', [122, 135, 120, 126, 137]],
+    ['B', 'lck', [122, 135, 120, 126, 135]],
+  ] as const)('defense %s +%s', (who, stat, expected) => {
+    const s = who === 'A' ? A : B;
+    expect(def(baseDefense(g, stat ? up(s, stat) : s))).toEqual(expected);
   });
 });
