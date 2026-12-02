@@ -90,6 +90,10 @@ function App() {
         {route.page === 'ring' && <RingPage slug={route.slug} />}
         {route.page === 'build' && <BuildPage route={route} />}
       </main>
+      <footer>
+        Unofficial fan project, not affiliated with or endorsed by FromSoftware or Bandai Namco. Dark Souls is a trademark of its owners.{' '}
+        <a href="#/credits">Credits</a>
+      </footer>
       {route.page !== 'build' && <ScrollHint />}
     </div>
   );
