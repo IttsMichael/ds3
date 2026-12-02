@@ -1664,7 +1664,7 @@ input.select-search {
   color: var(--text-dim);
 }
 /* spell the stats cannot cast: its name in the unmet colour */
-.cannot-cast .select {
+.cannot-cast button.select {
   color: var(--unmet);
   font-weight: var(--weight-bold);
 }
