@@ -1531,7 +1531,7 @@ col.ring-location {
 }
 .plan-col {
   min-width: 0;
-  padding: 0 var(--space-3) var(--space-4);
+  padding: 0 var(--space-3) var(--space-2);
 }
 .plan-col + .plan-col {
   border-left: 1px solid var(--line);
@@ -1539,10 +1539,10 @@ col.ring-location {
 
 /* section title = weapon table category row ("Daggers 13") */
 .plan-title {
-  display: flex;
-  align-items: center;
   height: var(--row-h);
-  margin: var(--space-4) calc(-1 * var(--space-3)) 0;
+  line-height: var(--row-h);
+  /* 8px + the 4px a 36px row leaves around its 28px control = 12px above and below each section's content */
+  margin: var(--space-2) calc(-1 * var(--space-3)) var(--space-2);
   padding: 0 var(--space-3);
   border-top: 1px solid var(--line);
   background: var(--group-bg);
@@ -1552,6 +1552,10 @@ col.ring-location {
 .plan-col > .plan-title:first-child {
   margin-top: 0;
   border-top: none;
+}
+/* count on the title's text line, raised so its middle meets the middle of the capitals */
+.plan-title .count {
+  vertical-align: 0.18em;
 }
 
 /* one 36px row: label column, then controls */
@@ -1616,6 +1620,9 @@ col.ring-location {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
+  /* control height, like the selects, so checkboxes get the same space around them */
+  min-height: calc(var(--control-h) - var(--space-2));
+  margin: var(--space-1) 0;
 }
 .plan-row.checks .plan-label {
   width: 64px;
@@ -1630,7 +1637,7 @@ col.ring-location {
   color: var(--text-dim);
 }
 .plan-results > .build-btn {
-  margin: var(--space-4) var(--space-1) 0;
+  margin: var(--space-2) var(--space-1) var(--space-1);
 }
 .plan-line {
   display: flex;
@@ -1638,7 +1645,7 @@ col.ring-location {
   align-items: center;
   gap: var(--space-4);
   min-height: var(--row-h);
-  margin-top: var(--space-4);
+  margin-top: var(--space-2);
   padding: 0 var(--space-1);
   border-top: 1px solid var(--line);
   font-size: var(--size-small);
