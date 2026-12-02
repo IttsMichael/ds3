@@ -786,6 +786,99 @@ def _parse_ring_effects(sp: dict) -> dict:
     return effects
 
 
+ARMOR_SLOTS = {0: "head", 1: "chest", 2: "hands", 3: "legs"}  # protectorCategory
+CUT_RATE_FIELDS = {  # damage multiplier per type: 0.84 = 16% absorbed (display conversion unverified)
+    "physical": "PhysDamageCutRate", "strike": "StrikeDamageCutRate", "slash": "SlashDamageCutRate",
+    "thrust": "ThrustDamageCutRate", "magic": "MagicDamageCutRate", "fire": "FireDamageCutRate",
+    "lightning": "ThunderDamageCutRate", "dark": "DarkDamageCutRate",
+}
+# resistToxic is equal to resistPoison on every real piece, so only poison is kept
+RESIST_FIELDS = {"bleed": "resistBlood", "poison": "resistPoison", "frost": "resistFrost", "curse": "resistCurse"}
+
+
+def build_armor(raw_protectors: dict, raw_sp_effects: dict, names: dict[int, str]) -> list[dict]:
+    """armor.json: obtainable armor pieces. Real pieces have isDeposit 1 and an
+    icon; the rows left out are unnamed, prototypes, load checks and stat-less
+    copies of real pieces under the same name (e.g. Iron Leggings 163000)."""
+    out = []
+    for row_id in sorted(int(k) for k in raw_protectors):
+        row = raw_protectors[str(row_id)]
+        if row_id not in names or row["isDeposit"] != 1 or row["iconIdM"] <= 0:
+            continue
+        effects = []
+        for i in (1, 2, 3):
+            sp_id = row[f"residentSpEffectId{i}"]
+            if sp_id > 0 and str(sp_id) in raw_sp_effects:
+                effects += _ring_effects(raw_sp_effects[str(sp_id)], raw_sp_effects)
+        out.append({
+            "id": row_id,
+            "name": names[row_id],
+            "slot": ARMOR_SLOTS[row["protectorCategory"]],
+            "sortId": row["sortId"],
+            "weight": round(row["weight"], 1),
+            # Poise field as stored (0.792); the menu value is likely (1 - x) * 100, unverified
+            "poiseRate": round(row["Poise"], 4),
+            "cutRates": {k: round(row[f], 4) for k, f in CUT_RATE_FIELDS.items()},
+            "resist": {k: row[f] for k, f in RESIST_FIELDS.items()},
+            "durability": row["durabilityMax"],
+            "spEffectIds": [row[f"residentSpEffectId{i}"] for i in (1, 2, 3) if row[f"residentSpEffectId{i}"] > 0],
+            "effects": effects,
+        })
+    return out
+
+
+# displayTypeId of arrows (weaponCategory 13): 81 arrow, 83 greatarrow; bolts are category 14
+def build_ammo(raw_weapons: dict, raw_sp_effects: dict, names: dict[int, str]) -> list[dict]:
+    """ammo.json: arrows, greatarrows and bolts (test, debug and load-check rows left out)."""
+    out = []
+    for row_id in sorted(int(k) for k in raw_weapons):
+        row = raw_weapons[str(row_id)]
+        name = names.get(row_id, "")
+        if row["weaponCategory"] not in (13, 14) or not name or name.startswith("(") or name.startswith("TestData") or row["iconId"] <= 0:
+            continue
+        kind = "bolt" if row["weaponCategory"] == 14 else "greatarrow" if row["displayTypeId"] == 83 else "arrow"
+        status = {}
+        for slot in range(3):
+            sp = raw_sp_effects.get(str(row[f"spEffectBehaviorId{slot}"]), {})
+            for key, field in STATUS_FIELDS.items():
+                if key not in status and sp.get(field, 0) > 0:
+                    status[key] = sp[field]
+        out.append({
+            "id": row_id,
+            "name": name,
+            "kind": kind,
+            "sortId": row["sortId"],
+            "weight": round(row["weight"], 1),
+            "damage": {
+                "physical": row["atkBasePhysics"], "magic": row["atkBaseMagic"], "fire": row["atkBaseFire"],
+                "lightning": row["atkBaseThunder"], "dark": row["atkBaseDark"],
+            },
+            "physType": next((t for t, f in [("standard", "isNormalAttackType"), ("strike", "isBlowAttackType"), ("slash", "isSlashAttackType"), ("thrust", "isThrustAttackType")] if row[f]), None),
+            "status": status,
+            "dragonslayer": bool(row["isDragonSlayer"]),
+            "maxCount": row["MaxNum"],
+        })
+    return out
+
+
+def build_covenants(raw_accessories: dict, raw_sp_effects: dict, names: dict[int, str]) -> list[dict]:
+    """covenants.json: the covenant items (EquipParamAccessory 10000-10999)."""
+    out = []
+    for row_id in sorted(int(k) for k in raw_accessories):
+        if not 10000 <= row_id < 11000 or row_id not in names:
+            continue
+        row = raw_accessories[str(row_id)]
+        sp = raw_sp_effects.get(str(row["refId0"]))
+        out.append({
+            "id": row_id,
+            "name": names[row_id],
+            "sortId": row["sortId"],
+            "spEffectId": row["refId0"],
+            "effects": _ring_effects(sp, raw_sp_effects) if sp else [],
+        })
+    return out
+
+
 def slugify(name: str) -> str:
     """Convert weapon/ring name to URL slug."""
     return name.lower().replace("'", "").replace(" ", "-").replace("---", "-")
@@ -1103,6 +1196,29 @@ def main():
     with open(OUT_DIR / "ringInfo.json", "w") as f:
         json.dump(ring_info, f, indent=2, ensure_ascii=False)
     print(f"  ringInfo.json: {len(ring_info)} rings, {sum(len(r['versions']) for r in ring_info)} versions")
+
+    print("Building armor.json, ammo.json, covenants.json...")
+    armor = build_armor(load_raw("EquipParamProtector"), raw_sp_effects, load_names(paramdex_dir, "EquipParamProtector"))
+    seen: dict[str, int] = {}
+    for a in armor:  # Loincloth exists twice (two leg pieces): the second gets its id in the slug
+        slug = slugify(a["name"])
+        a["slug"] = slug if slug not in seen else f"{slug}-{a['id']}"
+        seen[slug] = a["id"]
+    with open(OUT_DIR / "armor.json", "w") as f:
+        json.dump(armor, f, indent=2, ensure_ascii=False)
+    print(f"  armor.json: {len(armor)} pieces")
+    ammo = build_ammo(raw_weapons, raw_sp_effects, weapon_names)
+    for a in ammo:
+        a["slug"] = slugify(a["name"])
+    with open(OUT_DIR / "ammo.json", "w") as f:
+        json.dump(ammo, f, indent=2, ensure_ascii=False)
+    print(f"  ammo.json: {len(ammo)} arrows and bolts")
+    covenants = build_covenants(raw_accessories, raw_sp_effects, ring_names)
+    for c in covenants:
+        c["slug"] = slugify(c["name"])
+    with open(OUT_DIR / "covenants.json", "w") as f:
+        json.dump(covenants, f, indent=2, ensure_ascii=False)
+    print(f"  covenants.json: {len(covenants)} covenants")
 
     print("Building enemies.json...")
     enemies = build_enemies(load_raw("NpcParam"), raw_sp_effects, load_names(paramdex_dir, "NpcParam"))

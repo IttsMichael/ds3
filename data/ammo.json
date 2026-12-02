@@ -1,0 +1,367 @@
+[
+  {
+    "id": 400000,
+    "name": "Standard Arrow",
+    "kind": "arrow",
+    "sortId": 10200,
+    "weight": 0.0,
+    "damage": {
+      "physical": 45,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "standard-arrow"
+  },
+  {
+    "id": 400100,
+    "name": "Fire Arrow",
+    "kind": "arrow",
+    "sortId": 10500,
+    "weight": 0.0,
+    "damage": {
+      "physical": 25,
+      "magic": 0,
+      "fire": 40,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "fire-arrow"
+  },
+  {
+    "id": 400200,
+    "name": "Poison Arrow",
+    "kind": "arrow",
+    "sortId": 10600,
+    "weight": 0.0,
+    "damage": {
+      "physical": 10,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {
+      "poison": 30
+    },
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "poison-arrow"
+  },
+  {
+    "id": 400300,
+    "name": "Large Arrow",
+    "kind": "arrow",
+    "sortId": 10300,
+    "weight": 0.0,
+    "damage": {
+      "physical": 55,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "large-arrow"
+  },
+  {
+    "id": 400400,
+    "name": "Feather Arrow",
+    "kind": "arrow",
+    "sortId": 10400,
+    "weight": 0.0,
+    "damage": {
+      "physical": 40,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "feather-arrow"
+  },
+  {
+    "id": 400500,
+    "name": "Moonlight Arrow",
+    "kind": "arrow",
+    "sortId": 10800,
+    "weight": 0.0,
+    "damage": {
+      "physical": 0,
+      "magic": 75,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "moonlight-arrow"
+  },
+  {
+    "id": 400600,
+    "name": "Wood Arrow",
+    "kind": "arrow",
+    "sortId": 10100,
+    "weight": 0.0,
+    "damage": {
+      "physical": 30,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "wood-arrow"
+  },
+  {
+    "id": 400700,
+    "name": "Dark Arrow",
+    "kind": "arrow",
+    "sortId": 10700,
+    "weight": 0.0,
+    "damage": {
+      "physical": 0,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 65
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "dark-arrow"
+  },
+  {
+    "id": 402000,
+    "name": "Dragonslayer Greatarrow",
+    "kind": "greatarrow",
+    "sortId": 20900,
+    "weight": 0.0,
+    "damage": {
+      "physical": 90,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": true,
+    "maxCount": 50,
+    "slug": "dragonslayer-greatarrow"
+  },
+  {
+    "id": 402200,
+    "name": "Dragonslayer Lightning Arrow",
+    "kind": "greatarrow",
+    "sortId": 21000,
+    "weight": 0.0,
+    "damage": {
+      "physical": 0,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 90,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": true,
+    "maxCount": 50,
+    "slug": "dragonslayer-lightning-arrow"
+  },
+  {
+    "id": 402300,
+    "name": "Onislayer Greatarrow",
+    "kind": "greatarrow",
+    "sortId": 21100,
+    "weight": 0.0,
+    "damage": {
+      "physical": 60,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": true,
+    "maxCount": 30,
+    "slug": "onislayer-greatarrow"
+  },
+  {
+    "id": 402400,
+    "name": "Millwood Greatarrow",
+    "kind": "greatarrow",
+    "sortId": 21200,
+    "weight": 0.0,
+    "damage": {
+      "physical": 97,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": true,
+    "maxCount": 30,
+    "slug": "millwood-greatarrow"
+  },
+  {
+    "id": 404000,
+    "name": "Standard Bolt",
+    "kind": "bolt",
+    "sortId": 31300,
+    "weight": 0.0,
+    "damage": {
+      "physical": 48,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "standard-bolt"
+  },
+  {
+    "id": 404100,
+    "name": "Heavy Bolt",
+    "kind": "bolt",
+    "sortId": 31400,
+    "weight": 0.0,
+    "damage": {
+      "physical": 64,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "heavy-bolt"
+  },
+  {
+    "id": 404200,
+    "name": "Sniper Bolt",
+    "kind": "bolt",
+    "sortId": 31500,
+    "weight": 0.0,
+    "damage": {
+      "physical": 53,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "sniper-bolt"
+  },
+  {
+    "id": 404300,
+    "name": "Wood Bolt",
+    "kind": "bolt",
+    "sortId": 31200,
+    "weight": 0.0,
+    "damage": {
+      "physical": 38,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "wood-bolt"
+  },
+  {
+    "id": 404400,
+    "name": "Lightning Bolt",
+    "kind": "bolt",
+    "sortId": 31600,
+    "weight": 0.0,
+    "damage": {
+      "physical": 0,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 110,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 99,
+    "slug": "lightning-bolt"
+  },
+  {
+    "id": 404500,
+    "name": "Splintering Bolt",
+    "kind": "bolt",
+    "sortId": 31700,
+    "weight": 0.0,
+    "damage": {
+      "physical": 20,
+      "magic": 0,
+      "fire": 0,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {
+      "bleed": 3
+    },
+    "dragonslayer": false,
+    "maxCount": 60,
+    "slug": "splintering-bolt"
+  },
+  {
+    "id": 404600,
+    "name": "Exploding Bolt",
+    "kind": "bolt",
+    "sortId": 31800,
+    "weight": 0.0,
+    "damage": {
+      "physical": 0,
+      "magic": 0,
+      "fire": 140,
+      "lightning": 0,
+      "dark": 0
+    },
+    "physType": "thrust",
+    "status": {},
+    "dragonslayer": false,
+    "maxCount": 30,
+    "slug": "exploding-bolt"
+  }
+]

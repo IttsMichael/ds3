@@ -1,0 +1,74 @@
+[
+  {
+    "id": 10000,
+    "name": "Blade of the Darkmoon",
+    "sortId": 10400,
+    "spEffectId": 111000000,
+    "effects": [],
+    "slug": "blade-of-the-darkmoon"
+  },
+  {
+    "id": 10020,
+    "name": "Watchdogs of Farron",
+    "sortId": 10700,
+    "spEffectId": 111002000,
+    "effects": [],
+    "slug": "watchdogs-of-farron"
+  },
+  {
+    "id": 10030,
+    "name": "Aldrich Faithful",
+    "sortId": 10800,
+    "spEffectId": 111003000,
+    "effects": [],
+    "slug": "aldrich-faithful"
+  },
+  {
+    "id": 10040,
+    "name": "Warrior of Sunlight",
+    "sortId": 10100,
+    "spEffectId": -1,
+    "effects": [],
+    "slug": "warrior-of-sunlight"
+  },
+  {
+    "id": 10050,
+    "name": "Mound-makers",
+    "sortId": 10600,
+    "spEffectId": -1,
+    "effects": [],
+    "slug": "mound-makers"
+  },
+  {
+    "id": 10060,
+    "name": "Way of Blue",
+    "sortId": 10200,
+    "spEffectId": -1,
+    "effects": [],
+    "slug": "way-of-blue"
+  },
+  {
+    "id": 10070,
+    "name": "Blue Sentinels",
+    "sortId": 10300,
+    "spEffectId": 111004000,
+    "effects": [],
+    "slug": "blue-sentinels"
+  },
+  {
+    "id": 10080,
+    "name": "Rosaria's Fingers",
+    "sortId": 10500,
+    "spEffectId": -1,
+    "effects": [],
+    "slug": "rosarias-fingers"
+  },
+  {
+    "id": 10090,
+    "name": "Spears of the Church",
+    "sortId": 10900,
+    "spEffectId": 111001000,
+    "effects": [],
+    "slug": "spears-of-the-church"
+  }
+]
