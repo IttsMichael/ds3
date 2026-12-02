@@ -56,7 +56,7 @@ Shapes: `--radius` 4px on every control, nothing rounder. `--row-h` 36px table r
 - **Unmet** — `td .unmet`: `--unmet`, 600.
 - **Damage/status icons** — `Icon` from `src/icons` (8 approved game icons, 22–24px).
 - **Outlined button** — `.bulk button, .build-btn, …`: 28px, accent text, `--accent-line`.
-- **Info link** — `a.info-i`: 16px outlined square "i" (4px radius, `--accent-line`), links to an explanation page (`.info-page`). Text links to the same kind of page use `.info-link`.
+- **Info marker** — `.info`: 13px filled accent "i" with a `data-tip` tooltip; as a link it opens the explanation page (`.info-page`).
 - **Note under a section title** — `p.plan-note`: 12px dim, one line, optional info link.
 
 ## Rules for new UI

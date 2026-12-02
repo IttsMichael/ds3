@@ -77,6 +77,7 @@ const ITEM_ROWS = 5;
 const DEFENSE_ROWS = [['physical', 'Physical'], ['strike', 'VS Strike'], ['slash', 'VS Slash'], ['thrust', 'VS Thrust'], ['magic', 'Magic'], ['fire', 'Fire'], ['lightning', 'Lightning'], ['dark', 'Dark']] as const;
 const RESIST_ROWS = [['bleed', 'Bleed'], ['poison', 'Poison'], ['frost', 'Frost'], ['curse', 'Curse']] as const;
 const graphs = lookupTables.calcCorrectGraph;
+const DEFENSE_TIP = 'The status screen shows less defense while an armor slot is empty. Click for the measured values.';
 
 /** From the link, else the last build in this browser, else a fresh Knight; `equip` puts a weapon in R1. */
 function load(route: Extract<Route, { page: 'build' }>): { build: Build; invalid: boolean } {
@@ -539,7 +540,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           <Title>Defense</Title>
           <p class="plan-note">
             Assumes all four armor pieces are worn.
-            <a class="info-i" href="#/defense-info" aria-label="Why: defense with empty armor slots" title="Why: defense with empty armor slots">i</a>
+            <a class="info tip-left" href="#/defense-info" data-tip={DEFENSE_TIP} aria-label={DEFENSE_TIP}>i</a>
           </p>
           <table class="plan-table kv-table">
             <thead><tr><th class="t-left" /><th>Defense</th><th title={ringNote(['damageTaken'])}>Absorption</th></tr></thead>
