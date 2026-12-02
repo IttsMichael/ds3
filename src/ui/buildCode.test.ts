@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { decodeBuild, defaultBuild, encodeBuild } from './buildCode';
+import { decodeBuild, decodeSlot, defaultBuild, encodeBuild } from './buildCode';
 import { classes, ringInfo, weapons, weaponBuffs, otherBuffs } from '../data';
 import type { Build } from '../calc/build';
 
@@ -70,5 +70,14 @@ describe('build share code', () => {
     const r = decodeBuild('2_Knight_27.10.20.15.40.12.9.9.7', data)!;
     expect(r.invalid).toBe(true);
     expect(r.build.stats.str).toBe(40);
+  });
+});
+
+describe('decodeSlot', () => {
+  it('reads a valid slot and rejects bad parts', () => {
+    expect(decodeSlot('6020000.Heavy.10', weapons)).toEqual({ weaponId: 6020000, infusion: 'Heavy', level: 10 });
+    expect(decodeSlot('6020000.Heavy.11', weapons)).toBeNull();
+    expect(decodeSlot('6020000.Nope.1', weapons)).toBeNull();
+    expect(decodeSlot('1.Heavy.1', weapons)).toBeNull();
   });
 });

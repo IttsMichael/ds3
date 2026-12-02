@@ -10,7 +10,7 @@ import type {
 import { calcCorrect } from './scaling';
 
 export const DAMAGE_TYPES: DamageType[] = ['physical', 'magic', 'fire', 'lightning', 'dark'];
-const SCALING_STATS: ScalingStat[] = ['str', 'dex', 'int', 'fth', 'lck'];
+export const SCALING_STATS: ScalingStat[] = ['str', 'dex', 'int', 'fth', 'lck'];
 const REQUIREMENT_STATS = ['str', 'dex', 'int', 'fth'] as const;
 
 /**

@@ -28,7 +28,7 @@ export function defaultBuild(cls: StartingClass): Build {
   };
 }
 
-const slotCode = (s: WeaponSlot | null) => (s ? `${s.weaponId}.${s.infusion}.${s.level}` : '');
+export const slotCode = (s: WeaponSlot | null) => (s ? `${s.weaponId}.${s.infusion}.${s.level}` : '');
 
 export function encodeBuild(b: Build): string {
   return [
@@ -43,6 +43,14 @@ function int(text: string | undefined, min: number, max: number): number | null 
   if (!text || !/^\d+$/.test(text)) return null;
   const n = Number(text);
   return n >= min && n <= max ? n : null;
+}
+
+/** "id.Infusion.level" → weapon slot, or null if any part is invalid. */
+export function decodeSlot(text: string, weapons: Weapon[]): WeaponSlot | null {
+  const [id, infusion, level] = text.split('.');
+  const weapon = weapons.find((w) => String(w.id) === id);
+  const lvl = weapon && weapon.infusions[infusion] ? int(level, 0, weapon.maxUpgrade) : null;
+  return weapon && lvl != null ? { weaponId: weapon.id, infusion, level: lvl } : null;
 }
 
 /**
@@ -75,14 +83,9 @@ export function decodeBuild(code: string, data: BuildData): { build: Build; inva
 
   const slot = (text: string | undefined): WeaponSlot | null => {
     if (!text) return null;
-    const [id, infusion, level] = text.split('.');
-    const weapon = data.weapons.find((w) => String(w.id) === id);
-    const lvl = weapon && weapon.infusions[infusion] ? int(level, 0, weapon.maxUpgrade) : null;
-    if (!weapon || lvl == null) {
-      invalid = true;
-      return null;
-    }
-    return { weaponId: weapon.id, infusion, level: lvl };
+    const s = decodeSlot(text, data.weapons);
+    if (!s) invalid = true;
+    return s;
   };
   build.right = [3, 4, 5].map((i) => slot(parts[i]));
   build.left = [6, 7, 8].map((i) => slot(parts[i]));
