@@ -70,5 +70,5 @@ Shapes: `--radius` 4px on every control, nothing rounder. `--row-h` 36px table r
 - `.plan-title` = the category row ("Weapons 2/6"); `.plan-row` = one 36px row with a dim label column.
 - `.plan-table` = weapon table cells (36px, zebra, hover); selects inside are 28px like `.field` controls.
 - Values without data yet show the dim dash; empty slots are empty selects (layout kept for later data).
-- `.delta` up/down markers fade after 2 s; `/60` after a total = next soft cap of an equipped weapon.
+- `.delta` up/down markers fade after 2 s; a total exactly on a soft cap of an equipped weapon gets a dotted accent underline.
 - Below 1280px results drop under the other two columns; below 760px everything stacks.

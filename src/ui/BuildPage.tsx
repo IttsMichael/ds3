@@ -258,7 +258,6 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               {BUILD_STATS.map((k) => {
                 const c = caps[k] ? [...caps[k]!].sort((a, b) => a - b) : [];
                 const atCap = c.includes(stats[k]);
-                const next = c.find((v) => v > stats[k]);
                 return (
                   <tr key={k}>
                     <td class="t-left plan-label">{STAT_LABELS[k]}</td>
@@ -275,7 +274,6 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                     <td class={bonus[k] ? 'bonus' : 'dim'}>{bonus[k] ? `+${bonus[k]}` : 0}</td>
                     <td>
                       <span class={atCap ? 'at-cap' : undefined} title={atCap ? `On a soft cap (${stats[k]})` : undefined}>{stats[k]}</span>
-                      <span class="next-cap" title={next != null ? `Next soft cap of an equipped weapon: ${next}` : undefined}>{next != null ? `/${next}` : ''}</span>
                     </td>
                   </tr>
                 );
@@ -285,7 +283,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                 <td class="dim">0</td>
                 <td><StatInput label="Hollowing" value={build.hollowing} min={0} onChange={(v) => set({ hollowing: v })} /></td>
                 <td />
-                <td>{DASH}<span class="next-cap" /></td>
+                <td>{DASH}</td>
               </tr>
             </tbody>
           </table>

@@ -1701,16 +1701,6 @@ col.ring-location {
 .attr-table th:nth-child(3) {
   width: 64px;
 }
-.attr-table th:last-child {
-  width: 76px;
-}
-.next-cap {
-  display: inline-block;
-  width: 28px;
-  font-size: var(--size-small);
-  color: var(--text-dim);
-  text-align: left;
-}
 .attr-table .bonus {
   color: var(--accent);
 }
