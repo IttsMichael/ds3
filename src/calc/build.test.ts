@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classStats, optimalClass, ringStatBonus, soulLevel, withBonus } from './build';
+import { attunementSlots, classStats, optimalClass, ringStatBonus, soulLevel, withBonus } from './build';
 import { classes, ringInfo } from '../data';
 
 const cls = (name: string) => classes.find((c) => c.name === name)!;
@@ -44,5 +44,22 @@ describe('optimalClass', () => {
     const levels = classes.map((c) => optimalClass([c], stats).soulLevel);
     expect(best.soulLevel).toBe(Math.min(...levels));
     expect(best.cls.name).toBe('Sorcerer');
+  });
+});
+
+describe('attunementSlots', () => {
+  const ring = (name: string) => ringInfo.flatMap((r) => r.versions).find((v) => v.name === name)!;
+  // table values (community source), not yet read in game
+  it('opens slots at the attunement thresholds', () => {
+    expect(attunementSlots(9, [])).toBe(0);
+    expect(attunementSlots(10, [])).toBe(1);
+    expect(attunementSlots(13, [])).toBe(1);
+    expect(attunementSlots(14, [])).toBe(2);
+    expect(attunementSlots(99, [])).toBe(10);
+  });
+  it('adds slot rings and caps at 10', () => {
+    expect(attunementSlots(10, [ring('Darkmoon Ring')])).toBe(3);
+    expect(attunementSlots(10, [ring("Saint's Ring"), ring('Deep Ring')])).toBe(3);
+    expect(attunementSlots(80, [ring('Darkmoon Ring')])).toBe(10);
   });
 });

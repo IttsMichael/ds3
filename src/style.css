@@ -1323,8 +1323,15 @@ col.ring-location {
   white-space: nowrap;
 }
 
-/* ---------- Shared select (Select.tsx) ---------- */
+/* ---------- Shared select (Select.tsx): button + listbox ---------- */
+.select-wrap {
+  position: relative;
+  min-width: 0;
+}
 .select {
+  display: block;
+  overflow: hidden;
+  text-align: left;
   appearance: none;
   min-width: 0;
   width: 100%;
@@ -1354,32 +1361,13 @@ col.ring-location {
   background-color: transparent;
   color: var(--text-dim);
 }
-.select option,
-.select optgroup {
-  background: var(--bg-solid);
-  color: var(--text);
-}
-.select optgroup {
-  color: var(--accent);
-  font-weight: var(--weight-bold);
-}
-/* Open list in the page's style where the browser allows it (Chromium 135+:
-   customizable select keeps native keyboard and screen reader behaviour).
-   Other browsers show their own list with the colours set above. */
+/* Native selects in the Weapons page fields: open list in the page's style where
+   the browser allows it (Chromium 135+); other browsers show their own list. */
 @supports (appearance: base-select) {
-  :is(.select, .field select),
-  :is(.select, .field select)::picker(select) {
+  .field select,
+  .field select::picker(select) {
     appearance: base-select;
   }
-  .select > button {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .select::picker-icon,
   .field select::picker-icon {
     display: none; /* the chevron is the background image */
   }
@@ -1389,7 +1377,7 @@ col.ring-location {
     padding-right: var(--space-5);
     background: transparent var(--chevron-icon) right var(--space-1) center / 12px 12px no-repeat;
   }
-  :is(.select, .field select)::picker(select) {
+  .field select::picker(select) {
     max-height: min(420px, 60vh);
     margin-top: var(--space-1);
     padding: var(--space-1);
@@ -1401,40 +1389,89 @@ col.ring-location {
     scrollbar-width: thin;
     scrollbar-color: var(--accent-line) transparent;
   }
-  :is(.select, .field select) option {
+  .field select option {
     min-height: var(--row-h);
     padding: 0 var(--space-3);
     border-radius: var(--radius);
     background: transparent;
     white-space: nowrap;
   }
-  :is(.select, .field select) option::checkmark {
+  .field select option::checkmark {
     display: none;
   }
-  :is(.select, .field select) option:hover,
-  :is(.select, .field select) option:focus-visible {
+  .field select option:hover,
+  .field select option:focus-visible {
     outline: none;
     background: var(--row-hover);
   }
-  :is(.select, .field select) option:checked {
+  .field select option:checked {
     background: var(--button-hover-bg);
     color: var(--accent);
     font-weight: var(--weight-bold);
   }
-  :is(.select, .field select) optgroup {
+  .field select optgroup {
     background: transparent;
   }
-  :is(.select, .field select) optgroup legend {
+  .field select optgroup legend {
     padding: var(--space-2) var(--space-3) var(--space-1);
     font-size: var(--size-small);
     color: var(--accent);
   }
-  :is(.select, .field select) optgroup option {
+  .field select optgroup option {
     font-weight: var(--weight);
   }
 }
 
 /* only one choice: plain text, aligned like the text inside a select */
+/* open list: below the box (above when there is no room), never taller than the space to the window edge */
+.select-list {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  z-index: 30;
+  min-width: 100%;
+  max-width: 360px; /* LIST_W in Select.tsx */
+  overflow-y: auto;
+  padding: var(--space-1);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--bg-solid);
+  list-style: none;
+  box-shadow: 0 var(--space-2) var(--space-5) rgb(0 0 0 / 0.5);
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-line) transparent;
+}
+.select-list.up {
+  top: auto;
+  bottom: calc(100% + var(--space-1));
+}
+.select-list.right {
+  left: auto;
+  right: 0;
+}
+.select-list [role='option'] {
+  display: flex;
+  align-items: center;
+  min-height: var(--row-h);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.select-list .active {
+  background: var(--row-hover);
+}
+.select-list .current {
+  background: var(--button-hover-bg);
+  color: var(--accent);
+  font-weight: var(--weight-bold);
+}
+.select-group {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  font-size: var(--size-small);
+  color: var(--accent);
+}
+
 .select-static {
   display: flex;
   align-items: center;
@@ -1570,7 +1607,7 @@ col.ring-location {
 .plan-char .plan-row {
   grid-template-columns: 80px minmax(0, 1fr) auto;
 }
-.plan-char .plan-row > .select:last-child {
+.plan-char .plan-row > .select-wrap:last-child {
   grid-column: 2 / -1;
 }
 .plan-label {
@@ -1660,6 +1697,17 @@ col.ring-location {
 }
 .plan-line .none {
   color: var(--text-dim);
+}
+/* "+ Add slot": text-style action, like the Plan link on weapon rows */
+.add-slot {
+  justify-self: start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: var(--size-small);
+  text-decoration: underline;
+  cursor: pointer;
 }
 .plan-empty {
   display: flex;

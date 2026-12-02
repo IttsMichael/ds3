@@ -38,9 +38,11 @@ Shapes: `--radius` 4px on every control, nothing rounder. `--row-h` 36px table r
 - **Floating-label field** — `fieldset.field > legend + input|select` (`ControlBar.tsx`).
   Outline `--control-line`, legend 12px dim in the border; hover border `--text`;
   focus: border and legend turn accent, no ring. Width `--field-w` 88px.
-- **Select** — `Select.tsx`, class `.select`: 36px, chevron in accent, `--control-bg`
-  fill; empty (`is-empty`) has no fill and dim text. One choice only: plain text.
-  The Weapons page filters still use raw `<select>` in a `.field`.
+- **Select** — `Select.tsx`: a button styled `.select` (28–36px, accent chevron, outline) and a
+  `.select-list` listbox, not a native select, so the open list looks the same in every browser:
+  at most 420px tall, 16px clear of the window edges, opens upward when there is no room below.
+  Empty (`is-empty`): dim text. One choice only: plain text. The Weapons page filters use native
+  `<select>` in a `.field`, themed via `appearance: base-select` where supported.
 - **Checkbox** — native `input[type=checkbox]`, 18px square, 2px `--checkbox-line`,
   checked = accent fill with dark check.
 - **Section header with muted count** — `.group-row th` in the table: 18px/700,

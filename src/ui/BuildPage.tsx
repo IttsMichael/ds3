@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { classes, lookupTables, otherBuffs, ringInfo, ringNotes, weaponBuffs, weapons } from '../data';
 import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '../calc/ar';
-import { BUILD_STATS, MAX_ITEMS, MAX_SPELLS, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
+import { BUILD_STATS, MAX_ITEMS, attunementSlots, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
 import { calculateSpellBuff } from '../calc/spellBuff';
 import { softCaps } from '../calc/softCaps';
 import { ringRows } from './ringModel';
@@ -14,8 +14,8 @@ import type { Route } from './Router';
 
 /** Buff spells and items we have data for (Buffs page): the only choices in the spell and item slots. */
 export const SPELLS = [
-  ...weaponBuffs.filter((b) => b.kind !== 'consumable').map((b) => ({ id: b.spEffectId, name: b.name, kind: b.kind, fp: b.fpCost, duration: b.duration })),
-  ...otherBuffs.filter((b) => b.kind !== 'item' && b.kind !== 'weapon art').map((b) => ({ id: b.spEffectId, name: b.name, kind: b.kind, fp: b.fpCost, duration: b.duration })),
+  ...weaponBuffs.filter((b) => b.kind !== 'consumable').map((b) => ({ id: b.spEffectId, name: b.name, kind: b.kind, fp: b.fpCost, duration: b.duration, slots: b.slots ?? 1 })),
+  ...otherBuffs.filter((b) => b.kind !== 'item' && b.kind !== 'weapon art').map((b) => ({ id: b.spEffectId, name: b.name, kind: b.kind, fp: b.fpCost, duration: b.duration, slots: b.slots ?? 1 })),
 ].sort((a, b) => a.name.localeCompare(b.name));
 export const ITEMS = [
   ...weaponBuffs.filter((b) => b.kind === 'consumable').map((b) => ({ id: b.spEffectId, name: b.name, duration: b.duration })),
@@ -54,7 +54,9 @@ const DASH = <span class="none" aria-label="none">–</span>;
 const seconds = (d: number) => (d > 0 ? `${d} s` : DASH);
 
 // Layout slots for values the planner has no data for yet (formulas or game data not extracted): they show a dash.
-const OTHER_STATS = ['Poise', 'Item discovery', 'Attunement slots', 'Stamina regen'];
+const OTHER_STATS = ['Poise', 'Item discovery', 'Stamina regen'];
+/** Quick item rows shown before "+ Add slot". */
+const ITEM_ROWS = 5;
 const DEFENSE_ROWS = ['Physical', 'VS Strike', 'VS Slash', 'VS Thrust', 'Magic', 'Fire', 'Lightning', 'Dark'];
 const RESIST_ROWS = ['Bleed', 'Poison', 'Frost', 'Curse'];
 const ARMOR_SLOTS = ['Head', 'Chest', 'Hands', 'Legs'];
@@ -171,6 +173,21 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
       () => setCopied(false),
     );
   useEffect(() => setCopied(false), [code]);
+
+  // Spell slots: every slot attunement gives; a spell using more than one greys out the next rows.
+  const slotCount = attunementSlots(stats.att, equippedRings);
+  type SpellRow = { kind: 'spell'; id: number; i: number } | { kind: 'taken'; by: string } | { kind: 'empty' };
+  const spellRows: SpellRow[] = [];
+  build.spells.forEach((id, i) => {
+    const sp = spellById.get(id)!;
+    spellRows.push({ kind: 'spell', id, i });
+    for (let k = 1; k < sp.slots; k++) spellRows.push({ kind: 'taken', by: sp.name });
+  });
+  const usedSlots = spellRows.length;
+  while (spellRows.length < slotCount) spellRows.push({ kind: 'empty' });
+
+  const [itemRows, setItemRows] = useState(ITEM_ROWS);
+  const itemCount = Math.max(itemRows, build.items.length);
 
   const setList = (key: 'spells' | 'items', list: number[], i: number, id: number | null, v: string) =>
     set({ [key]: v ? (id == null ? [...list, Number(v)] : list.map((x, j) => (j === i ? Number(v) : x))) : list.filter((_, j) => j !== i) });
@@ -334,16 +351,32 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             </div>
           ))}
 
-          <Title count={`${build.spells.length}/${MAX_SPELLS}`}>Spells</Title>
-          <div class="plan-row list-row list-head" aria-hidden="true"><span /><span /><span>FP</span><span>Length</span><span>Buff</span></div>
-          {[...build.spells, ...(build.spells.length < MAX_SPELLS ? [null] : [])].map((id, i) => {
+          <Title count={`${usedSlots}/${slotCount}`}>Spells</Title>
+          {spellRows.length === 0 ? (
+            <p class="plan-empty">No spell slots: Attunement 10 gives the first.</p>
+          ) : (
+            <div class="plan-row list-row list-head" aria-hidden="true"><span /><span /><span>FP</span><span>Length</span><span>Buff</span></div>
+          )}
+          {spellRows.map((row, n) => {
+            const over = n >= slotCount;
+            const num = <span class={over ? 'plan-label unmet' : 'plan-label'} title={over ? 'Not enough attunement slots' : undefined}>{n + 1}</span>;
+            if (row.kind === 'taken') {
+              return (
+                <div key={`taken-${n}`} class="plan-row list-row taken">
+                  {num}
+                  <Select label={`Spell slot ${n + 1}`} value="" options={[]} placeholder="" disabled title={`Used by ${row.by}`} onChange={() => {}} />
+                  <span /><span /><span />
+                </div>
+              );
+            }
+            const id = row.kind === 'spell' ? row.id : null;
             const spell = id == null ? null : spellById.get(id)!;
             const catalysts = spell ? filled.filter((f) => f.weapon.casts.includes(spell.kind as SpellKind)) : [];
             const buff = Math.max(-1, ...catalysts.map((c) => calculateSpellBuff(c.weapon, c.slot.infusion, stats, c.slot.level, lookupTables) ?? -1));
             return (
-              <div key={id == null ? 'new' : `${id}-${i}`} class="plan-row list-row">
-                <span class="plan-label">{i + 1}</span>
-                <Select label={`Spell ${i + 1}`} value={id == null ? '' : String(id)} options={SPELL_OPTIONS} placeholder="" onChange={(v) => setList('spells', build.spells, i, id, v)} />
+              <div key={row.kind === 'spell' ? `${row.id}-${row.i}` : `empty-${n}`} class="plan-row list-row">
+                {num}
+                <Select label={`Spell slot ${n + 1}`} value={id == null ? '' : String(id)} options={SPELL_OPTIONS} placeholder="" onChange={(v) => setList('spells', build.spells, row.kind === 'spell' ? row.i : -1, id, v)} />
                 <span>{spell?.fp ?? DASH}</span>
                 <span>{spell ? seconds(spell.duration) : DASH}</span>
                 <span title={spell ? 'Spell buff of the best equipped catalyst for this spell' : undefined}>{buff >= 0 ? buff : DASH}</span>
@@ -352,10 +385,11 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           })}
 
           <Title count={`${build.items.length}/${MAX_ITEMS}`}>Items</Title>
-          {[...build.items, ...(build.items.length < MAX_ITEMS ? [null] : [])].map((id, i) => {
+          {Array.from({ length: itemCount }, (_, i) => {
+            const id = build.items[i] ?? null;
             const item = id == null ? null : itemById.get(id)!;
             return (
-              <div key={id == null ? 'new' : `${id}-${i}`} class="plan-row list-row">
+              <div key={id == null ? `empty-${i}` : `${id}-${i}`} class="plan-row list-row">
                 <span class="plan-label">{i + 1}</span>
                 <Select label={`Item ${i + 1}`} value={id == null ? '' : String(id)} options={ITEM_OPTIONS} placeholder="" onChange={(v) => setList('items', build.items, i, id, v)} />
                 <span />
@@ -364,6 +398,12 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               </div>
             );
           })}
+          {itemCount < MAX_ITEMS && (
+            <div class="plan-row">
+              <span />
+              <button type="button" class="add-slot" onClick={() => setItemRows(itemCount + 1)}>+ Add slot</button>
+            </div>
+          )}
 
           <Title>Ammunition</Title>
           {AMMO_SLOTS.map((name) => (
@@ -418,6 +458,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             <tbody>
               <tr><td class="t-left plan-label">Equip load</td><td>{DASH}</td></tr>
               <tr><td class="t-left plan-label">Weight</td><td>{weight.toFixed(1)} <span class="dim">weapons, rings</span></td></tr>
+              <tr><td class="t-left plan-label">Attunement slots</td><td title="Slot table not yet checked in game">{slotCount}</td></tr>
               {OTHER_STATS.map((n) => (
                 <tr key={n}><td class="t-left plan-label">{n}</td><td>{DASH}</td></tr>
               ))}

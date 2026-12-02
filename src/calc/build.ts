@@ -31,7 +31,7 @@ export interface Build {
   items: number[];
 }
 
-/** shortcut: fixed cap, the real spell slot count depends on attunement (not in our data). */
+/** Most attunement slots a character can have (also the most spells a build stores). */
 export const MAX_SPELLS = 10;
 export const MAX_ITEMS = 10;
 
@@ -89,4 +89,20 @@ export function optimalClass(classes: StartingClass[], stats: BuildStats): { cls
     if (!best || sl < best.soulLevel) best = { cls, stats: s, soulLevel: sl };
   }
   return best!;
+}
+
+/**
+ * Attunement values at which a new spell slot opens. Source: the community-documented
+ * DS3 table (wikis); the thresholds are not in the extracted params. UNVERIFIED in game.
+ */
+const SLOT_THRESHOLDS = [10, 14, 18, 24, 30, 40, 50, 60, 80, 99];
+
+/**
+ * Spell slots for an Attunement value (ring stat bonus included) plus the rings'
+ * extra slots (extracted SpEffectParam, ringInfo "slots" effects), at most MAX_SPELLS.
+ */
+export function attunementSlots(att: number, rings: RingVersion[]): number {
+  const base = SLOT_THRESHOLDS.filter((t) => att >= t).length;
+  const extra = rings.reduce((sum, r) => sum + r.effects.reduce((n, e) => n + (e.kind === 'slots' ? e.value : 0), 0), 0);
+  return Math.min(MAX_SPELLS, base + extra);
 }
