@@ -33,6 +33,7 @@
   --button-hover-bg: rgb(217 199 167 / 0.12);
   --accent-line: rgb(217 199 167 / 0.6); /* outlined buttons: >= 3:1 */
   --control-bg: rgb(255 255 255 / 0.04); /* filled controls (build planner) */
+  --gain: #8fd18b; /* value went up (build planner change markers); >= 4.5:1 */
 
   /* type */
   --font-ui: 'Inter', 'Arial Narrow', sans-serif;
@@ -140,7 +141,6 @@ select {
 .bulk button,
 .build-share button,
 .build-btn,
-.stepper button,
 .reset,
 .back,
 .back-btn {
@@ -160,7 +160,6 @@ select {
 .bulk button:hover,
 .build-share button:hover,
 .build-btn:hover:not(:disabled),
-.stepper button:hover:not(:disabled),
 .reset:hover,
 .back:hover,
 .back-btn:hover {
@@ -717,6 +716,30 @@ td.name .type {
   margin-left: var(--space-2);
   font-size: var(--size-small);
   color: var(--text-dim);
+}
+
+/* "Plan" link: opens the build planner with this weapon; shown on row hover or focus, always on touch screens */
+.weapon-table td.name:has(.plan-link) {
+  padding-right: calc(var(--space-3) + var(--space-6) + var(--space-2));
+}
+td.name a.plan-link {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  transform: translateY(-50%);
+  font-size: var(--size-small);
+  font-weight: var(--weight);
+  text-decoration: underline;
+  opacity: 0;
+}
+.weapon-table tr:hover .plan-link,
+.plan-link:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  td.name a.plan-link {
+    opacity: 1;
+  }
 }
 
 /* weapon category rows: bigger, heavier, with space and a line above */
@@ -1418,14 +1441,18 @@ col.ring-location {
 }
 
 /* ---------- Build planner ----------
-   Type: title --size-heading, section --size-ui, body --size-name, secondary --size-small.
-   Every row is --control-h tall with --space-2 between; sections are --space-6 apart. */
+   One surface like the weapon table (DESIGN.md): hairline-bordered box, columns
+   split by --line, 36px rows, section titles in the category-row style. */
 .build-page {
   font-size: var(--size-name);
 }
-.build-page .secondary {
-  font-size: var(--size-small);
+.build-page .none,
+.build-page .dim {
   color: var(--text-dim);
+}
+.build-page .unmet {
+  color: var(--unmet);
+  font-weight: var(--weight-bold);
 }
 .build-head {
   display: flex;
@@ -1433,7 +1460,7 @@ col.ring-location {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-5);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 .build-head h2 {
   font-size: var(--size-heading);
@@ -1442,277 +1469,270 @@ col.ring-location {
 .build-share {
   display: flex;
   flex: 0 1 640px;
+  min-width: 0;
   gap: var(--space-2);
 }
 .build-share input {
   flex: 1;
   min-width: 0;
-  height: var(--control-h);
-  background: var(--control-bg);
+  height: calc(var(--control-h) - var(--space-2));
   font-size: var(--size-small);
   color: var(--text-dim);
-}
-.build-share button {
-  height: var(--control-h);
 }
 .build-notice {
   flex-basis: 100%;
   color: var(--unmet);
 }
-
-.build-grid {
-  display: grid;
-  /* as many 400px+ columns as fit: 3 on wide screens, 1 on phones */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-  gap: var(--space-4);
-}
-.build-results {
-  grid-column: 1 / -1;
-}
-
-.build-col {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  min-width: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--row-alt);
-}
-.build-col h3 {
-  height: var(--control-h);
-  display: flex;
-  align-items: center;
-  margin-bottom: var(--space-1);
-  border-bottom: 2px solid var(--accent-line);
-  font-size: var(--size-ui);
-  font-weight: var(--weight-bold);
-  color: var(--accent);
-}
-.build-col h3:not(:first-child) {
-  margin-top: var(--space-4);
-}
-
-.build-row {
-  display: grid;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-h);
-}
-.build-character .build-row {
-  grid-template-columns: 96px 72px minmax(0, 1fr);
-}
-.build-equipment .build-row {
-  grid-template-columns: 52px minmax(0, 1fr) 100px 76px;
-}
-.build-wide {
-  grid-column: 2 / -1;
-  min-width: 0;
-}
-.build-weapon {
-  min-width: 0;
-}
-.build-label {
-  color: var(--text-dim);
-}
-.build-row input[type='number'] {
-  height: var(--control-h);
-  padding: 0 var(--space-3);
-  background: var(--control-bg);
-  text-align: right;
-}
-.stat-value {
-  padding: 0 var(--space-3);
-  border: 1px solid transparent;
-  text-align: right;
-  font-weight: var(--weight-bold);
-}
-.build-row .bonus {
-  white-space: nowrap;
-  font-size: var(--size-small);
-  color: var(--accent);
-}
-@media (max-width: 759px) {
-  .build-equipment .build-row {
-    grid-template-columns: 52px minmax(0, 1fr) 76px;
-  }
-  /* weapon on its own line; infusion and upgrade below it */
-  .build-equipment .build-row > :nth-child(2) {
-    grid-column: 2 / -1;
-  }
-  .build-equipment .build-row > :nth-child(3) {
-    grid-column: 2;
-  }
-}
-
-/* planner rows beyond label + control */
-.build-pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-2);
-}
-.build-btn,
-.stepper button {
-  height: var(--control-h);
-  justify-content: center;
-}
-.build-btn:disabled,
-.stepper button:disabled {
+.build-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
-.build-page .num {
-  text-align: right;
+
+/* summary strip: pinned at the top while the page scrolls; the results column sticks right below it */
+.build-page {
+  --plan-summary-h: calc(var(--row-h) + var(--space-5));
+}
+.plan-summary {
+  min-height: var(--plan-summary-h);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--header-bg);
+}
+.plan-summary dt {
+  font-size: var(--size-small);
+  line-height: 1.2;
+  color: var(--text-dim);
+}
+.plan-summary dd {
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+.plan-summary .unit {
+  margin-left: var(--space-1);
+}
+
+.plan-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr) 400px;
+  border: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.plan-col {
+  min-width: 0;
+  padding: 0 var(--space-3) var(--space-4);
+}
+.plan-col + .plan-col {
+  border-left: 1px solid var(--line);
+}
+/* results stay in view; they scroll on their own when taller than the window */
+.plan-results {
+  position: sticky;
+  top: var(--plan-summary-h);
+  align-self: start;
+  max-height: calc(100vh - var(--plan-summary-h));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* section title = weapon table category row ("Daggers 13") */
+.plan-title {
+  display: flex;
+  align-items: center;
+  height: var(--row-h);
+  margin: var(--space-4) calc(-1 * var(--space-3)) 0;
+  padding: 0 var(--space-3);
+  border-top: 1px solid var(--line);
+  background: var(--group-bg);
+  font-size: var(--size-group);
+  font-weight: var(--weight-heavy);
+}
+.plan-col > .plan-title:first-child {
+  margin-top: 0;
+  border-top: none;
+}
+
+/* one 36px row: label column, then controls */
+.plan-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--row-h);
+}
+.plan-char .plan-row {
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+}
+.plan-char .plan-row > .select:last-child {
+  grid-column: 2 / -1;
+}
+.plan-label {
+  color: var(--text-dim);
+}
+.plan-col .select,
+.plan-col .build-btn {
+  height: calc(var(--control-h) - var(--space-2));
+}
+.plan-col .select-static {
+  height: calc(var(--control-h) - var(--space-2));
+}
+.plan-equip .plan-row {
+  /* label | item | infusion / FP | upgrade / length | requirements / buff */
+  grid-template-columns: 64px minmax(0, 1fr) 120px 76px 132px;
+}
+.weapon-row .span3 {
+  grid-column: span 3;
+}
+.reqs {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
   white-space: nowrap;
 }
-.attr-row {
-  display: grid;
-  grid-template-columns: minmax(72px, 96px) minmax(24px, 40px) minmax(112px, 152px) minmax(24px, 40px) minmax(28px, 1fr);
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-h);
-}
-.attr-head {
-  min-height: 0;
+.ring-row .effect {
+  grid-column: span 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--size-small);
   color: var(--text-dim);
 }
-.attr-head > :not(:first-child) {
+.list-row > :nth-child(n + 3),
+.list-head > :nth-child(n + 3) {
   text-align: right;
 }
-.attr-head > :nth-child(3) {
-  text-align: center;
-}
-.stepper {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) 36px;
-  gap: var(--space-1);
-}
-.stepper button {
-  padding: 0;
-}
-.stepper input[type='number'] {
-  height: var(--control-h);
-  padding: 0 var(--space-2);
-  background: var(--control-bg);
-  text-align: center;
-}
-.attr-row .bonus {
-  color: var(--accent);
-}
-.kv-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  min-height: 28px;
-  padding: 0 var(--space-1);
-  border-bottom: 1px solid var(--line);
-}
-.list-row,
-.list-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 40px 56px 48px;
-  align-items: center;
-  gap: var(--space-2);
-}
-.list-row.items,
-.list-head.items {
-  grid-template-columns: minmax(0, 1fr) 56px;
-}
-.list-head {
+.plan-row.list-head {
+  min-height: var(--space-5);
   font-size: var(--size-small);
   color: var(--text-dim);
-  text-align: right;
 }
-.build-checks {
+.plan-row.checks {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
-  align-items: center;
-  min-height: var(--control-h);
 }
-.build-checks label {
+.plan-row.checks .plan-label {
+  width: 64px;
+}
+.plan-results .plan-row.checks {
+  padding: 0 var(--space-1);
+}
+.checks label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
 }
-.build-checks label:has(:disabled) {
+.checks label.off {
   color: var(--text-dim);
 }
-.build-effects {
-  display: grid;
-  gap: var(--space-1);
-  list-style: none;
+.plan-results > .build-btn {
+  margin-top: var(--space-2);
 }
-.effect-name {
-  margin-right: var(--space-2);
-  font-weight: var(--weight-bold);
-  color: var(--accent);
+.plan-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--row-h);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  font-size: var(--size-small);
+  color: var(--text-dim);
 }
-.ar-table.mini-table {
-  min-width: 0;
-}
-
-/* attack rating table: one block per weapon, a 1H and a 2H row */
-.ar-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.ar-table {
-  width: 100%;
-  min-width: 560px;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
-.ar-table col:first-child {
-  width: auto; /* the site-wide col rule is for the weapon list */
-}
-.ar-table .c-req {
-  width: 36px;
-}
-.ar-table .c-grip {
-  width: 48px;
-}
-.ar-table .c-total {
-  width: 56px;
-}
-.ar-table .c-split {
-  width: 196px;
-}
-.ar-table th,
-.ar-table td {
-  padding: 0 var(--space-2);
-  white-space: nowrap;
-  vertical-align: middle;
-}
-.ar-table .t-name {
-  padding-left: var(--space-3);
-}
-.ar-table th {
-  height: var(--row-h);
-  background: var(--header-bg);
+.plan-line strong,
+.plan-line .none {
+  margin-left: var(--space-1);
   font-size: var(--size-name);
-  font-weight: var(--weight);
+  font-weight: var(--weight-bold);
   color: var(--text);
 }
-.ar-table thead tr:last-child th {
-  border-bottom: 2px solid var(--accent-line);
+.plan-line .none {
+  color: var(--text-dim);
 }
-.ar-table .t-group {
-  text-align: center;
+.plan-empty {
+  display: flex;
+  align-items: center;
+  min-height: var(--row-h);
+  padding: 0 var(--space-1);
+  color: var(--text-dim);
+}
+
+/* tables: weapon table cells (36px rows, zebra, hover) */
+.plan-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.plan-table th,
+.plan-table td {
+  height: var(--row-h);
+  padding: 0 var(--space-1);
+  text-align: right;
+  white-space: nowrap;
+}
+.plan-table th {
+  font-weight: var(--weight);
   border-bottom: 1px solid var(--line);
 }
-.ar-table .t-group,
-.ar-table .g-start {
-  border-left: 1px solid var(--line);
+.plan-table .t-left {
+  text-align: left;
 }
-.ar-table td {
-  height: var(--control-h);
+.plan-table tbody tr:nth-child(even) td {
+  background: var(--row-alt);
 }
-.ar-table tbody + tbody tr:first-child td {
-  border-top: 1px solid var(--line);
+.plan-table tbody tr:hover td {
+  background: var(--row-hover);
+}
+.attr-table th:not(:first-child) {
+  width: 52px;
+}
+.attr-table th:nth-child(3) {
+  width: 64px;
+}
+.attr-table th:last-child {
+  width: 76px;
+}
+.next-cap {
+  display: inline-block;
+  width: 28px;
+  font-size: var(--size-small);
+  color: var(--text-dim);
+  text-align: left;
+}
+.attr-table .bonus {
+  color: var(--accent);
+}
+.stat-input {
+  width: 56px;
+  height: calc(var(--control-h) - var(--space-2));
+  padding: 0 var(--space-2);
+  text-align: right;
+}
+/* soft cap: the total sits exactly on a scaling breakpoint of an equipped weapon */
+.at-cap {
+  color: var(--accent);
+  text-decoration: underline dotted var(--accent-line);
+  text-underline-offset: 3px;
+}
+
+/* attack rating: one block per weapon (name row, 1H, 2H) */
+.ar-table .c-grip {
+  width: 32px;
+}
+.ar-table .c-total {
+  width: 88px;
+}
+.ar-table tbody tr td {
+  background: none;
 }
 .ar-table tbody:nth-of-type(even) td {
   background: var(--row-alt);
@@ -1720,36 +1740,20 @@ col.ring-location {
 .ar-table tbody:hover td {
   background: var(--row-hover);
 }
-.ar-table .t-left {
-  text-align: left;
+.ar-table tbody + tbody tr:first-child td {
+  border-top: 1px solid var(--line);
 }
-.ar-table .t-num {
-  text-align: right;
-}
-.ar-table td strong {
-  font-weight: var(--weight);
-}
-.ar-table .grip {
-  font-size: var(--size-small);
-  color: var(--text-dim);
-}
-.ar-name,
-.ar-sub {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ar-name {
+.ar-head a {
   font-weight: var(--weight-bold);
-  line-height: 1.3;
 }
-.ar-sub {
+.ar-head .sub {
+  margin-left: var(--space-2);
   font-size: var(--size-small);
   color: var(--text-dim);
 }
 .ar-split {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 .ar-split > span {
   display: inline-flex;
@@ -1757,9 +1761,101 @@ col.ring-location {
   gap: var(--space-1);
 }
 .ar-split .icon {
-  width: 20px;
-  height: 20px;
+  width: var(--icon-size);
+  height: var(--icon-size);
 }
-.ar-note {
-  margin-top: var(--space-2);
+.delta {
+  margin-right: var(--space-2);
+  font-size: var(--size-small);
+  font-weight: var(--weight-bold);
+  animation: delta-fade 2s ease-in forwards;
+}
+.delta.up {
+  color: var(--gain);
+}
+.delta.down {
+  color: var(--unmet);
+}
+.plan-summary .delta {
+  margin: 0 0 0 var(--space-2);
+}
+@keyframes delta-fade {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delta {
+    animation: none;
+  }
+}
+
+/* narrower: character and equipment side by side, results below */
+@media (max-width: 1279px) {
+  .plan-layout {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+  .plan-results {
+    position: static;
+    grid-column: 1 / -1;
+    max-height: none;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+/* phones: one column, summary strip still pinned */
+@media (max-width: 759px) {
+  .plan-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-col + .plan-col {
+    border-left: none;
+  }
+  .plan-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-3);
+  }
+  .plan-summary dd {
+    font-size: var(--size-ui);
+  }
+  .plan-equip .plan-row.weapon-row {
+    grid-template-columns: 64px minmax(0, 1fr) 76px;
+  }
+  .weapon-row > :nth-child(2) {
+    grid-column: 2 / -1;
+  }
+  .weapon-row > :nth-child(3) {
+    grid-column: 2;
+  }
+  .weapon-row .reqs {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+    min-height: var(--space-5);
+  }
+  .weapon-row .span3 {
+    display: none;
+  }
+  .plan-equip .plan-row.ring-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .ring-row .effect {
+    grid-column: 2;
+  }
+  .ring-row .effect:empty {
+    display: none;
+  }
+  .plan-equip .plan-row.list-row {
+    grid-template-columns: 64px minmax(0, 1fr) 32px 48px 40px;
+  }
+  .plan-equip .plan-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  /* wrapped checkboxes line up under the first one, not under the label */
+  .plan-equip .plan-row.checks {
+    padding-left: calc(64px + var(--space-2));
+  }
+  .plan-equip .plan-row.checks .plan-label {
+    margin-left: calc(-64px - var(--space-2));
+    margin-right: calc(-1 * var(--space-4) + var(--space-2));
+  }
 }

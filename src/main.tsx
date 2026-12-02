@@ -88,7 +88,7 @@ function App() {
         {route.page === 'ring' && <RingPage slug={route.slug} />}
         {route.page === 'build' && <BuildPage route={route} />}
       </main>
-      <ScrollHint />
+      {route.page !== 'build' && <ScrollHint />}
     </div>
   );
 }
