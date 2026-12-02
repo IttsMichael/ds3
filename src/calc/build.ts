@@ -29,6 +29,11 @@ export interface Build {
   /** Buff spells and items by SpEffect id, in slot order (no gaps). */
   spells: number[];
   items: number[];
+  /** Armor ids: head, chest, hands, legs. */
+  armor: (number | null)[];
+  /** Ammo ids: arrow 1, arrow 2, bolt 1, bolt 2. */
+  ammo: (number | null)[];
+  covenant: number | null;
 }
 
 /** Most attunement slots a character can have (also the most spells a build stores). */

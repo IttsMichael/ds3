@@ -11,6 +11,9 @@ import type {
   WeaponBuff,
   OtherBuff,
   RingInfo,
+  Armor,
+  Ammo,
+  Covenant,
 } from './calc/types';
 
 // JSON imports — these are bundled by Vite at build time.
@@ -30,6 +33,9 @@ import buffNotesData from '../data/buffNotes.json';
 import otherBuffsData from '../data/otherBuffs.json';
 import ringInfoData from '../data/ringInfo.json';
 import ringNotesData from '../data/ringNotes.json';
+import armorData from '../data/armor.json';
+import ammoData from '../data/ammo.json';
+import covenantsData from '../data/covenants.json';
 import type { StartingClass } from './calc/bestStats';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
@@ -76,3 +82,12 @@ export interface RingNote { category: string; summary: string; details?: string;
 
 /** Hand-written notes per ring slug. */
 export const ringNotes = ringNotesData as unknown as Record<string, RingNote>;
+
+/** Armor pieces (Build planner). */
+export const armor = armorData as unknown as Armor[];
+
+/** Arrows, greatarrows and bolts (Build planner). */
+export const ammo = ammoData as unknown as Ammo[];
+
+/** Covenant items (Build planner). */
+export const covenants = covenantsData as unknown as Covenant[];

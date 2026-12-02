@@ -12,6 +12,7 @@ import { useRoute } from './ui/Router';
 import { Sidebar } from './ui/Sidebar';
 import { ControlBar } from './ui/ControlBar';
 import { CreditsPage } from './ui/CreditsPage';
+import { DefenseInfoPage } from './ui/DefenseInfoPage';
 import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
 import { DpsInfoPage } from './ui/DpsInfoPage';
@@ -84,6 +85,7 @@ function App() {
         {route.page === 'buff' && <BuffPage slug={route.slug} />}
         {route.page === 'credits' && <CreditsPage />}
         {route.page === 'dps-info' && <DpsInfoPage />}
+        {route.page === 'defense-info' && <DefenseInfoPage />}
         {route.page === 'rings' && <RingListPage settings={settings} onChange={update} />}
         {route.page === 'ring' && <RingPage slug={route.slug} />}
         {route.page === 'build' && <BuildPage route={route} />}

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { classes, lookupTables, otherBuffs, ringInfo, ringNotes, weaponBuffs, weapons } from '../data';
+import { ammo, armor, classes, covenants, lookupTables, otherBuffs, ringInfo, ringNotes, weaponBuffs, weapons } from '../data';
 import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '../calc/ar';
 import { BUILD_STATS, MAX_ITEMS, attunementSlots, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
 import { calculateSpellBuff } from '../calc/spellBuff';
 import { softCaps } from '../calc/softCaps';
+import { baseDefense, baseResist, combineArmor, maxFp, maxHp } from '../calc/player';
 import { ringRows } from './ringModel';
 import type { SpellKind } from '../calc/types';
 import { Icon } from '../icons';
@@ -21,7 +22,23 @@ export const ITEMS = [
   ...weaponBuffs.filter((b) => b.kind === 'consumable').map((b) => ({ id: b.spEffectId, name: b.name, duration: b.duration })),
   ...otherBuffs.filter((b) => b.kind === 'item').map((b) => ({ id: b.spEffectId, name: b.name, duration: b.duration })),
 ].sort((a, b) => a.name.localeCompare(b.name));
-const DATA = { classes, weapons, rings: ringInfo, spellIds: new Set(SPELLS.map((s) => s.id)), itemIds: new Set(ITEMS.map((i) => i.id)) };
+const ARMOR_SLOTS = [['head', 'Head'], ['chest', 'Chest'], ['hands', 'Hands'], ['legs', 'Legs']] as const;
+const ARMOR_OPTIONS = ARMOR_SLOTS.map(([slot]) =>
+  armor.filter((a) => a.slot === slot).sort((a, b) => a.sortId - b.sortId).map((a) => ({ value: String(a.id), label: a.name })));
+const armorById = new Map(armor.map((a) => [a.id, a]));
+const ARROWS = ammo.filter((a) => a.kind !== 'bolt');
+const BOLTS = ammo.filter((a) => a.kind === 'bolt');
+const ammoById = new Map(ammo.map((a) => [a.id, a]));
+const toOptions = (list: { id: number; name: string; sortId: number }[]) => [...list].sort((a, b) => a.sortId - b.sortId).map((x) => ({ value: String(x.id), label: x.name }));
+const AMMO_SLOTS = [['Arrow 1', toOptions(ARROWS)], ['Arrow 2', toOptions(ARROWS)], ['Bolt 1', toOptions(BOLTS)], ['Bolt 2', toOptions(BOLTS)]] as const;
+const COVENANT_OPTIONS = toOptions(covenants);
+const DATA = {
+  classes, weapons, rings: ringInfo, spellIds: new Set(SPELLS.map((s) => s.id)), itemIds: new Set(ITEMS.map((i) => i.id)),
+  armorIds: ARMOR_OPTIONS.map((o) => new Set(o.map((x) => Number(x.value)))),
+  arrowIds: new Set(ARROWS.map((a) => a.id)),
+  boltIds: new Set(BOLTS.map((a) => a.id)),
+  covenantIds: new Set(covenants.map((c) => c.id)),
+};
 const KEY = 'ds3-toolkit.build.v1';
 
 const STAT_LABELS: Record<keyof BuildStats, string> = {
@@ -54,13 +71,12 @@ const DASH = <span class="none" aria-label="none">–</span>;
 const seconds = (d: number) => (d > 0 ? `${d} s` : DASH);
 
 // Layout slots for values the planner has no data for yet (formulas or game data not extracted): they show a dash.
-const OTHER_STATS = ['Poise', 'Item discovery', 'Stamina regen'];
+const OTHER_STATS = ['Item discovery', 'Stamina regen'];
 /** Quick item rows shown before "+ Add slot". */
 const ITEM_ROWS = 5;
-const DEFENSE_ROWS = ['Physical', 'VS Strike', 'VS Slash', 'VS Thrust', 'Magic', 'Fire', 'Lightning', 'Dark'];
-const RESIST_ROWS = ['Bleed', 'Poison', 'Frost', 'Curse'];
-const ARMOR_SLOTS = ['Head', 'Chest', 'Hands', 'Legs'];
-const AMMO_SLOTS = ['Arrow 1', 'Arrow 2', 'Bolt 1', 'Bolt 2'];
+const DEFENSE_ROWS = [['physical', 'Physical'], ['strike', 'VS Strike'], ['slash', 'VS Slash'], ['thrust', 'VS Thrust'], ['magic', 'Magic'], ['fire', 'Fire'], ['lightning', 'Lightning'], ['dark', 'Dark']] as const;
+const RESIST_ROWS = [['bleed', 'Bleed'], ['poison', 'Poison'], ['frost', 'Frost'], ['curse', 'Curse']] as const;
+const graphs = lookupTables.calcCorrectGraph;
 
 /** From the link, else the last build in this browser, else a fresh Knight; `equip` puts a weapon in R1. */
 function load(route: Extract<Route, { page: 'build' }>): { build: Build; invalid: boolean } {
@@ -146,7 +162,14 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
     ...build.left.map((s, i) => ({ label: `L${i + 1}`, slot: s })),
   ];
   const filled = slots.flatMap(({ label, slot }) => (slot ? [{ label, slot, weapon: weaponById.get(slot.weaponId)! }] : []));
-  const weight = filled.reduce((sum, f) => sum + f.weapon.weight, 0) + equippedRings.reduce((sum, r) => sum + r.weight, 0);
+  const pieces = build.armor.flatMap((id) => (id == null ? [] : [armorById.get(id)!]));
+  const ammoWorn = build.ammo.flatMap((id) => (id == null ? [] : [ammoById.get(id)!]));
+  const weight = [...filled.map((f) => f.weapon), ...equippedRings, ...pieces, ...ammoWorn].reduce((sum, x) => sum + x.weight, 0);
+  const defense = baseDefense(graphs, stats);
+  const worn = combineArmor(pieces);
+  const resist = baseResist(graphs, stats);
+  // Rings that change max HP, FP or damage taken are not checked in game yet: values are without them.
+  const ringNote = (kinds: string[]) => (equippedRings.some((r) => r.effects.some((e) => kinds.includes(e.kind))) ? 'Ring effects not included' : undefined);
 
   const ars = filled.map((f) => ({
     ...f,
@@ -206,8 +229,8 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
 
       <dl class="plan-summary">
         <div><dt>Soul level</dt><dd>{soulLevel(cls, build.stats)}</dd></div>
-        <div><dt>HP</dt><dd>{DASH}</dd></div>
-        <div><dt>FP</dt><dd>{DASH}</dd></div>
+        <div><dt>HP</dt><dd title={ringNote(['maxHp'])}>{maxHp(graphs, stats.vig)}</dd></div>
+        <div><dt>FP</dt><dd>{maxFp(graphs, stats.att)}</dd></div>
         <div><dt>Stamina</dt><dd>{DASH}</dd></div>
         <div><dt>Equip load</dt><dd>{DASH}</dd></div>
         <div><dt>Weight</dt><dd>{weight.toFixed(1)}</dd></div>
@@ -253,7 +276,13 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           </div>
           <div class="plan-row">
             <span class="plan-label">Covenant</span>
-            <Select label="Covenant" value="" options={[]} placeholder="" onChange={() => {}} />
+            <Select
+              label="Covenant"
+              value={build.covenant == null ? '' : String(build.covenant)}
+              options={COVENANT_OPTIONS}
+              placeholder=""
+              onChange={(v) => set({ covenant: v ? Number(v) : null })}
+            />
           </div>
 
           <p class="plan-line">
@@ -345,13 +374,22 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             </div>
           ))}
 
-          <Title count="0/4">Armor</Title>
-          {ARMOR_SLOTS.map((part) => (
-            <div key={part} class="plan-row">
-              <span class="plan-label">{part}</span>
-              <Select label={part} value="" options={[]} onChange={() => {}} />
-            </div>
-          ))}
+          <Title count={`${pieces.length}/4`}>Armor</Title>
+          {ARMOR_SLOTS.map(([, part], i) => {
+            const id = build.armor[i];
+            const clear = () => set({ armor: build.armor.map((x, j) => (j === i ? null : x)) });
+            return (
+              <div key={part} class="plan-row">
+                <span class="plan-label slot-label">{part}{id != null && <RemoveButton label={`Clear ${part}`} onClick={clear} />}</span>
+                <Select
+                  label={part}
+                  value={id == null ? '' : String(id)}
+                  options={ARMOR_OPTIONS[i]}
+                  onChange={(v) => set({ armor: build.armor.map((x, j) => (j === i ? Number(v) : x)) })}
+                />
+              </div>
+            );
+          })}
 
           <Title count={`${usedSlots}/${slotCount}`}>Spells</Title>
           {spellRows.length === 0 ? (
@@ -424,12 +462,21 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           )}
 
           <Title>Ammunition</Title>
-          {AMMO_SLOTS.map((name) => (
-            <div key={name} class="plan-row">
-              <span class="plan-label">{name}</span>
-              <Select label={name} value="" options={[]} onChange={() => {}} />
-            </div>
-          ))}
+          {AMMO_SLOTS.map(([name, options], i) => {
+            const id = build.ammo[i];
+            const clear = () => set({ ammo: build.ammo.map((x, j) => (j === i ? null : x)) });
+            return (
+              <div key={name} class="plan-row">
+                <span class="plan-label slot-label">{name}{id != null && <RemoveButton label={`Clear ${name}`} onClick={clear} />}</span>
+                <Select
+                  label={name}
+                  value={id == null ? '' : String(id)}
+                  options={options}
+                  onChange={(v) => set({ ammo: build.ammo.map((x, j) => (j === i ? Number(v) : x)) })}
+                />
+              </div>
+            );
+          })}
         </section>
 
         <aside class="plan-col plan-results" aria-label="Results">
@@ -475,7 +522,8 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           <table class="plan-table kv-table">
             <tbody>
               <tr><td class="t-left plan-label">Equip load</td><td>{DASH}</td></tr>
-              <tr><td class="t-left plan-label">Weight</td><td>{weight.toFixed(1)} <span class="dim">weapons, rings</span></td></tr>
+              <tr><td class="t-left plan-label">Weight</td><td>{weight.toFixed(1)}</td></tr>
+              <tr><td class="t-left plan-label">Poise</td><td title={ringNote(['poise'])}>{worn.poise.toFixed(2)} <span class="dim">armor</span></td></tr>
               <tr><td class="t-left plan-label">Attunement slots</td><td title="Slot table not yet checked in game">{slotCount}</td></tr>
               {OTHER_STATS.map((n) => (
                 <tr key={n}><td class="t-left plan-label">{n}</td><td>{DASH}</td></tr>
@@ -489,11 +537,15 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           </div>
 
           <Title>Defense</Title>
+          <p class="plan-note">
+            Assumes all four armor pieces are worn.
+            <a class="info-i" href="#/defense-info" aria-label="Why: defense with empty armor slots" title="Why: defense with empty armor slots">i</a>
+          </p>
           <table class="plan-table kv-table">
-            <thead><tr><th class="t-left" /><th>Defense</th><th>Absorption</th></tr></thead>
+            <thead><tr><th class="t-left" /><th>Defense</th><th title={ringNote(['damageTaken'])}>Absorption</th></tr></thead>
             <tbody>
-              {DEFENSE_ROWS.map((r) => (
-                <tr key={r}><td class="t-left plan-label">{r}</td><td>{DASH}</td><td>{DASH}</td></tr>
+              {DEFENSE_ROWS.map(([k, r]) => (
+                <tr key={k}><td class="t-left plan-label">{r}</td><td>{defense[k]}</td><td>{worn.absorption[k].toFixed(1)}</td></tr>
               ))}
             </tbody>
           </table>
@@ -502,12 +554,12 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           <table class="plan-table kv-table">
             <thead><tr><th class="t-left" /><th>Resistance</th><th>Armor</th></tr></thead>
             <tbody>
-              {RESIST_ROWS.map((r) => (
-                <tr key={r}><td class="t-left plan-label">{r}</td><td>{DASH}</td><td>{DASH}</td></tr>
+              {RESIST_ROWS.map(([k, r]) => (
+                <tr key={k}><td class="t-left plan-label">{r}</td><td>{resist[k] + worn.resist[k]}</td><td>{worn.resist[k]}</td></tr>
               ))}
             </tbody>
           </table>
-          <button type="button" class="build-btn" disabled title="No armor data yet">Optimal armor</button>
+          <button type="button" class="build-btn" disabled title="Not available yet">Optimal armor</button>
         </aside>
       </div>
     </div>

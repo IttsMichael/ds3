@@ -6,11 +6,12 @@ import { BUILD_STATS, MAX_ITEMS, MAX_SPELLS, classStats, type Build, type Weapon
  * Share-link format, parts joined by "_":
  *   version _ class name _ 9 stats (menu order, ".") _ R1 _ R2 _ R3 _ L1 _ L2 _ L3 _ ring1..4
  *   version 2 adds: _ gender (m/f) _ hollowing _ two-handed (0/1) _ spells (".") _ items (".")
+ *   version 3 adds: _ head _ chest _ hands _ legs _ arrow1 _ arrow2 _ bolt1 _ bolt2 _ covenant (ids)
  * A weapon is "id.Infusion.level", a ring its version id, a spell or item its
  * SpEffect id; empty = nothing equipped. Old links must keep decoding: change
  * the format only with a new version number.
  */
-const VERSION = '2';
+const VERSION = '3';
 
 export interface BuildData {
   classes: StartingClass[];
@@ -19,22 +20,31 @@ export interface BuildData {
   /** SpEffect ids that can go in the spell and item slots. */
   spellIds: Set<number>;
   itemIds: Set<number>;
+  /** Armor ids per slot (head, chest, hands, legs), arrow ids (incl. greatarrows), bolt ids, covenant ids. */
+  armorIds: Set<number>[];
+  arrowIds: Set<number>;
+  boltIds: Set<number>;
+  covenantIds: Set<number>;
 }
 
 export function defaultBuild(cls: StartingClass): Build {
   return {
     className: cls.name, stats: classStats(cls), right: [null, null, null], left: [null, null, null], rings: [null, null, null, null],
     gender: 'male', hollowing: 0, twoHanded: false, spells: [], items: [],
+    armor: [null, null, null, null], ammo: [null, null, null, null], covenant: null,
   };
 }
 
 export const slotCode = (s: WeaponSlot | null) => (s ? `${s.weaponId}.${s.infusion}.${s.level}` : '');
+
+const id = (n: number | null) => (n == null ? '' : String(n));
 
 export function encodeBuild(b: Build): string {
   return [
     VERSION, b.className, BUILD_STATS.map((k) => b.stats[k]).join('.'),
     ...b.right.map(slotCode), ...b.left.map(slotCode), ...b.rings.map((r) => (r == null ? '' : String(r))),
     b.gender === 'female' ? 'f' : 'm', String(b.hollowing), b.twoHanded ? '1' : '0', b.spells.join('.'), b.items.join('.'),
+    ...b.armor.map(id), ...b.ammo.map(id), id(b.covenant),
   ].join('_');
 }
 
@@ -66,11 +76,11 @@ export function decodeBuild(code: string, data: BuildData): { build: Build; inva
     return null; // broken %-escape
   }
   const version = parts[0];
-  if (version !== '1' && version !== '2') return null;
+  if (version !== '1' && version !== '2' && version !== '3') return null;
   const cls = data.classes.find((c) => c.name === parts[1]);
   if (!cls) return null;
 
-  let invalid = parts.length !== (version === '1' ? 13 : 18);
+  let invalid = parts.length !== { '1': 13, '2': 18, '3': 27 }[version];
   const build = defaultBuild(cls);
   const base = classStats(cls);
 
@@ -120,6 +130,21 @@ export function decodeBuild(code: string, data: BuildData): { build: Build; inva
   };
   build.spells = list(parts[16], data.spellIds, MAX_SPELLS);
   build.items = list(parts[17], data.itemIds, MAX_ITEMS);
+
+  if (version === '2') return { build, invalid };
+
+  const one = (text: string | undefined, ids: Set<number>): number | null => {
+    if (!text) return null;
+    const n = int(text, 0, Number.MAX_SAFE_INTEGER);
+    if (n == null || !ids.has(n)) {
+      invalid = true;
+      return null;
+    }
+    return n;
+  };
+  build.armor = data.armorIds.map((ids, i) => one(parts[18 + i], ids));
+  build.ammo = [data.arrowIds, data.arrowIds, data.boltIds, data.boltIds].map((ids, i) => one(parts[22 + i], ids));
+  build.covenant = one(parts[26], data.covenantIds);
 
   return { build, invalid };
 }

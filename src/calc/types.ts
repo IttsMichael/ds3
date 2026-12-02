@@ -238,3 +238,46 @@ export interface Enemy {
    */
   multiplier: number[];
 }
+
+export type ArmorSlot = 'head' | 'chest' | 'hands' | 'legs';
+
+/** armor.json: cutRates are damage multipliers (0.84 = 16% absorbed), poiseRate likewise. */
+export interface Armor {
+  id: number;
+  name: string;
+  slug: string;
+  slot: ArmorSlot;
+  sortId: number;
+  weight: number;
+  poiseRate: number;
+  cutRates: Record<'physical' | 'strike' | 'slash' | 'thrust' | 'magic' | 'fire' | 'lightning' | 'dark', number>;
+  resist: Record<'bleed' | 'poison' | 'frost' | 'curse', number>;
+  durability: number;
+  spEffectIds: number[];
+  effects: unknown[];
+}
+
+/** ammo.json */
+export interface Ammo {
+  id: number;
+  name: string;
+  slug: string;
+  kind: 'arrow' | 'greatarrow' | 'bolt';
+  sortId: number;
+  weight: number;
+  damage: Record<'physical' | 'magic' | 'fire' | 'lightning' | 'dark', number>;
+  physType: string | null;
+  status: Partial<Record<'bleed' | 'poison' | 'frost', number>>;
+  dragonslayer: boolean;
+  maxCount: number;
+}
+
+/** covenants.json */
+export interface Covenant {
+  id: number;
+  name: string;
+  slug: string;
+  sortId: number;
+  spEffectId: number;
+  effects: unknown[];
+}
