@@ -842,6 +842,12 @@ def build_spells(raw_goods: dict, raw_magic: dict, names: dict[int, str]) -> lis
 QUICK_ITEMS_NOT_STORABLE = {150: "Estus Flask", 190: "Ashen Estus Flask", 117: "Darksign", 103: "Black Separation Crystal", 115: "Black Eye Orb", 119: "Way of White Circlet"}
 
 
+# goodsUseAnim values of the throwing animations (Paramdex has no names for them; read off
+# the items that use them: 2 Kukri/Dung Pie, 3 Firebomb, 17 Throwing Knife, 20 Rope Firebomb,
+# 26 Church Guardian Shiv)
+THROW_ANIMS = {2, 3, 17, 20, 26}
+
+
 def build_items(raw_goods: dict, names: dict[int, str]) -> list[dict]:
     """items.json: quick items (EquipParamGoods goodsType 0). Storable rows with an icon, plus
     QUICK_ITEMS_NOT_STORABLE. Left out: soul items and boss souls (their use effect,
@@ -860,7 +866,8 @@ def build_items(raw_goods: dict, names: dict[int, str]) -> list[dict]:
         if g["isDeposit"] != 1 and row_id not in QUICK_ITEMS_NOT_STORABLE:
             continue
         seen.add(name)
-        out.append({"id": row_id, "name": name, "sortId": g["sortId"], "weight": round(g["weight"], 1), "maxCount": g["maxNum"]})
+        out.append({"id": row_id, "name": name, "sortId": g["sortId"], "weight": round(g["weight"], 1), "maxCount": g["maxNum"],
+                    "throwable": g["goodsUseAnim"] in THROW_ANIMS})
     return out
 
 

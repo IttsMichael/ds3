@@ -5,6 +5,7 @@
     "sortId": 15010,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "white-sign-soapstone"
   },
   {
@@ -13,6 +14,7 @@
     "sortId": 15020,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "red-sign-soapstone"
   },
   {
@@ -21,6 +23,7 @@
     "sortId": 15060,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "red-eye-orb"
   },
   {
@@ -29,6 +32,7 @@
     "sortId": 15030,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "black-separation-crystal"
   },
   {
@@ -37,6 +41,7 @@
     "sortId": 15110,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "roster-of-knights"
   },
   {
@@ -45,6 +50,7 @@
     "sortId": 15050,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "cracked-red-eye-orb"
   },
   {
@@ -53,6 +59,7 @@
     "sortId": 15070,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "black-eye-orb"
   },
   {
@@ -61,6 +68,7 @@
     "sortId": 11010,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "darksign"
   },
   {
@@ -69,6 +77,7 @@
     "sortId": 15100,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "way-of-white-circlet"
   },
   {
@@ -77,6 +86,7 @@
     "sortId": 2010,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "estus-flask"
   },
   {
@@ -85,6 +95,7 @@
     "sortId": 2020,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "ashen-estus-flask"
   },
   {
@@ -93,6 +104,7 @@
     "sortId": 6010,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "divine-blessing"
   },
   {
@@ -101,6 +113,7 @@
     "sortId": 6020,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "hidden-blessing"
   },
   {
@@ -109,6 +122,7 @@
     "sortId": 6040,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": false,
     "slug": "green-blossom"
   },
   {
@@ -117,6 +131,7 @@
     "sortId": 6050,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": false,
     "slug": "budding-green-blossom"
   },
   {
@@ -125,6 +140,7 @@
     "sortId": 6130,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "bloodred-moss-clump"
   },
   {
@@ -133,6 +149,7 @@
     "sortId": 6140,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "purple-moss-clump"
   },
   {
@@ -141,6 +158,7 @@
     "sortId": 6150,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "blooming-purple-moss-clump"
   },
   {
@@ -149,6 +167,7 @@
     "sortId": 6170,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "purging-stone"
   },
   {
@@ -157,6 +176,7 @@
     "sortId": 6160,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "rime-blue-moss-clump"
   },
   {
@@ -165,6 +185,7 @@
     "sortId": 6070,
     "weight": 0.0,
     "maxCount": 20,
+    "throwable": false,
     "slug": "repair-powder"
   },
   {
@@ -173,6 +194,7 @@
     "sortId": 6200,
     "weight": 0.0,
     "maxCount": 30,
+    "throwable": true,
     "slug": "kukri"
   },
   {
@@ -181,6 +203,7 @@
     "sortId": 6210,
     "weight": 0.0,
     "maxCount": 20,
+    "throwable": true,
     "slug": "firebomb"
   },
   {
@@ -189,6 +212,7 @@
     "sortId": 6260,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": true,
     "slug": "dung-pie"
   },
   {
@@ -197,6 +221,7 @@
     "sortId": 6360,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": true,
     "slug": "alluring-skull"
   },
   {
@@ -205,6 +230,7 @@
     "sortId": 6370,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": true,
     "slug": "undead-hunter-charm"
   },
   {
@@ -213,6 +239,7 @@
     "sortId": 6230,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": true,
     "slug": "black-firebomb"
   },
   {
@@ -221,6 +248,7 @@
     "sortId": 6220,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": true,
     "slug": "rope-firebomb"
   },
   {
@@ -229,6 +257,7 @@
     "sortId": 6250,
     "weight": 0.0,
     "maxCount": 20,
+    "throwable": true,
     "slug": "lightning-urn"
   },
   {
@@ -237,6 +266,7 @@
     "sortId": 6240,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": true,
     "slug": "rope-black-firebomb"
   },
   {
@@ -245,6 +275,7 @@
     "sortId": 6270,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": true,
     "slug": "stalk-dung-pie"
   },
   {
@@ -253,6 +284,7 @@
     "sortId": 6380,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": true,
     "slug": "duel-charm"
   },
   {
@@ -261,6 +293,7 @@
     "sortId": 6180,
     "weight": 0.0,
     "maxCount": 40,
+    "throwable": true,
     "slug": "throwing-knife"
   },
   {
@@ -269,6 +302,7 @@
     "sortId": 6190,
     "weight": 0.0,
     "maxCount": 40,
+    "throwable": true,
     "slug": "poison-throwing-knife"
   },
   {
@@ -277,6 +311,7 @@
     "sortId": 6200,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": true,
     "slug": "church-guardian-shiv"
   },
   {
@@ -285,6 +320,7 @@
     "sortId": 6280,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "charcoal-pine-resin"
   },
   {
@@ -293,6 +329,7 @@
     "sortId": 6300,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "gold-pine-resin"
   },
   {
@@ -301,6 +338,7 @@
     "sortId": 6330,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "human-pine-resin"
   },
   {
@@ -309,6 +347,7 @@
     "sortId": 6350,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "carthus-rouge"
   },
   {
@@ -317,6 +356,7 @@
     "sortId": 6320,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "pale-pine-resin"
   },
   {
@@ -325,6 +365,7 @@
     "sortId": 6290,
     "weight": 0.0,
     "maxCount": 20,
+    "throwable": false,
     "slug": "charcoal-pine-bundle"
   },
   {
@@ -333,6 +374,7 @@
     "sortId": 6310,
     "weight": 0.0,
     "maxCount": 20,
+    "throwable": false,
     "slug": "gold-pine-bundle"
   },
   {
@@ -341,6 +383,7 @@
     "sortId": 6340,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "rotten-pine-resin"
   },
   {
@@ -349,6 +392,7 @@
     "sortId": 6460,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "homeward-bone"
   },
   {
@@ -357,6 +401,7 @@
     "sortId": 6470,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "coiled-sword-fragment"
   },
   {
@@ -365,6 +410,7 @@
     "sortId": 6450,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "prism-stone"
   },
   {
@@ -373,6 +419,7 @@
     "sortId": 7010,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "binoculars"
   },
   {
@@ -381,6 +428,7 @@
     "sortId": 9010,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "dragon-head-stone"
   },
   {
@@ -389,6 +437,7 @@
     "sortId": 9020,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "dragon-torso-stone"
   },
   {
@@ -397,6 +446,7 @@
     "sortId": 15080,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "dried-finger"
   },
   {
@@ -405,6 +455,7 @@
     "sortId": 9030,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "twinkling-dragon-head-stone"
   },
   {
@@ -413,6 +464,7 @@
     "sortId": 9040,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "twinkling-dragon-torso-stone"
   },
   {
@@ -421,6 +473,7 @@
     "sortId": 15090,
     "weight": 0.0,
     "maxCount": 3,
+    "throwable": false,
     "slug": "seed-of-a-giant-tree"
   },
   {
@@ -429,6 +482,7 @@
     "sortId": 6120,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": false,
     "slug": "mossfruit"
   },
   {
@@ -437,6 +491,7 @@
     "sortId": 6410,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": false,
     "slug": "young-white-branch"
   },
   {
@@ -445,6 +500,7 @@
     "sortId": 6390,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": false,
     "slug": "rusted-coin"
   },
   {
@@ -453,6 +509,7 @@
     "sortId": 6030,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": false,
     "slug": "siegbräu"
   },
   {
@@ -461,6 +518,7 @@
     "sortId": 6400,
     "weight": 0.0,
     "maxCount": 10,
+    "throwable": false,
     "slug": "rusted-gold-coin"
   },
   {
@@ -469,6 +527,7 @@
     "sortId": 6080,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "blue-bug-pellet"
   },
   {
@@ -477,6 +536,7 @@
     "sortId": 6090,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "red-bug-pellet"
   },
   {
@@ -485,6 +545,7 @@
     "sortId": 6100,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "yellow-bug-pellet"
   },
   {
@@ -493,6 +554,7 @@
     "sortId": 6110,
     "weight": 0.0,
     "maxCount": 5,
+    "throwable": false,
     "slug": "black-bug-pellet"
   },
   {
@@ -501,6 +563,7 @@
     "sortId": 3010,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "ember"
   },
   {
@@ -509,6 +572,7 @@
     "sortId": 10010,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "hello-carving"
   },
   {
@@ -517,6 +581,7 @@
     "sortId": 10020,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "thank-you-carving"
   },
   {
@@ -525,6 +590,7 @@
     "sortId": 10030,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "very-good!-carving"
   },
   {
@@ -533,6 +599,7 @@
     "sortId": 10040,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "im-sorry-carving"
   },
   {
@@ -541,6 +608,7 @@
     "sortId": 10050,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "help-me!-carving"
   },
   {
@@ -549,6 +617,7 @@
     "sortId": 9130,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "ritual-spear-fragment"
   },
   {
@@ -557,6 +626,7 @@
     "sortId": 9150,
     "weight": 0.0,
     "maxCount": 1,
+    "throwable": false,
     "slug": "divine-spear-fragment"
   },
   {
@@ -565,6 +635,7 @@
     "sortId": 8010,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "lorettas-bone"
   },
   {
@@ -573,6 +644,7 @@
     "sortId": 4010,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "estus-shard"
   },
   {
@@ -581,6 +653,7 @@
     "sortId": 5010,
     "weight": 0.0,
     "maxCount": 99,
+    "throwable": false,
     "slug": "undead-bone-shard"
   }
 ]

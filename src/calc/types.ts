@@ -261,4 +261,6 @@ export interface QuickItem {
   sortId: number;
   weight: number;
   maxCount: number;
+  /** Uses a throwing animation (EquipParamGoods goodsUseAnim). */
+  throwable: boolean;
 }

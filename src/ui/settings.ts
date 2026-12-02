@@ -4,6 +4,7 @@ import type { Sort } from './tableModel';
 import { INFUSION_ORDER } from './tableModel';
 import { BUFF_CATEGORIES, BUFF_SCALES, BUFF_TYPES, type BuffSort } from './buffModel';
 import { RING_CATEGORIES, type RingSort } from './ringModel';
+import { SPELL_TYPES, type SpellSort } from './spellModel';
 
 export interface Settings {
   stats: Stats;
@@ -33,6 +34,9 @@ export interface Settings {
   ringNgPlus: boolean;
   ringSearch: string;
   ringSort: RingSort | null;
+  spellTypes: string[];
+  spellSearch: string;
+  spellSort: SpellSort | null;
 }
 
 export interface BuildSettings {
@@ -67,6 +71,9 @@ export const DEFAULT_SETTINGS: Settings = {
   ringNgPlus: false,
   ringSearch: '',
   ringSort: null,
+  spellTypes: [...SPELL_TYPES],
+  spellSearch: '',
+  spellSort: null,
 };
 
 const KEY = 'ds3-toolkit.calculator.v1';
