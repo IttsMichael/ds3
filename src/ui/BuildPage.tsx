@@ -263,7 +263,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               label="Covenant"
               value={build.covenant == null ? '' : String(build.covenant)}
               options={COVENANT_OPTIONS}
-              placeholder=""
+              placeholder="No covenant"
               onChange={(v) => set({ covenant: v ? Number(v) : null })}
             />
           </div>
@@ -351,6 +351,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                 label={`Ring ${i + 1}`}
                 value={id == null ? '' : String(id)}
                 options={RING_OPTIONS}
+                placeholder="No ring"
                 onChange={(v) => set({ rings: build.rings.map((x, j) => (j === i ? (v ? Number(v) : null) : x)) })}
               />
               <span class="effect" title={id == null ? undefined : ringEffect.get(id)}>{id == null ? '' : ringEffect.get(id)}</span>
@@ -368,7 +369,8 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                   label={part}
                   value={id == null ? '' : String(id)}
                   options={ARMOR_OPTIONS[i]}
-                  onChange={(v) => set({ armor: build.armor.map((x, j) => (j === i ? Number(v) : x)) })}
+                  placeholder="Naked"
+                  onChange={(v) => set({ armor: build.armor.map((x, j) => (j === i ? (v ? Number(v) : null) : x)) })}
                 />
               </div>
             );
@@ -406,7 +408,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               <div key={row.kind === 'spell' ? `${row.id}-${row.i}` : `empty-${n}`} class={lowInt || lowFth ? 'plan-row list-row cannot-cast' : 'plan-row list-row'}>
                 {/* × only for a spell that no longer fits the slots (e.g. after lowering Attunement) */}
                 {row.kind === 'spell' && over ? num(() => setList('spells', build.spells, row.i, row.id, ''), spell!.name) : num()}
-                <Select label={`Spell slot ${n + 1}`} value={id == null ? '' : String(id)} options={SPELL_OPTIONS} onChange={(v) => setList('spells', build.spells, row.kind === 'spell' ? row.i : -1, id, v)} />
+                <Select label={`Spell slot ${n + 1}`} value={id == null ? '' : String(id)} options={SPELL_OPTIONS} placeholder="No spell" onChange={(v) => setList('spells', build.spells, row.kind === 'spell' ? row.i : -1, id, v)} />
                 <span>{spell?.fp ?? DASH}</span>
                 <span class={spell && over ? 'unmet' : undefined} title={spell && over ? 'Not enough attunement slots' : undefined}>{spell?.slots ?? DASH}</span>
                 {spell && (spell.int || spell.fth) ? (
@@ -437,7 +439,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                     }}
                   />
                 </span>
-                <Select label={`Item ${i + 1}`} value={id == null ? '' : String(id)} options={ITEM_OPTIONS} onChange={(v) => setList('items', build.items, i, id, v)} />
+                <Select label={`Item ${i + 1}`} value={id == null ? '' : String(id)} options={ITEM_OPTIONS} placeholder="No item" onChange={(v) => setList('items', build.items, i, id, v)} />
                 <span />
                 <span>{item ? seconds(item.duration) : DASH}</span>
                 <span />
@@ -462,7 +464,8 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                   label={name}
                   value={id == null ? '' : String(id)}
                   options={options}
-                  onChange={(v) => set({ ammo: build.ammo.map((x, j) => (j === i ? Number(v) : x)) })}
+                  placeholder={name.startsWith('Bolt') ? 'No bolt' : 'No arrow'}
+                  onChange={(v) => set({ ammo: build.ammo.map((x, j) => (j === i ? (v ? Number(v) : null) : x)) })}
                 />
               </div>
             );
@@ -577,6 +580,7 @@ function WeaponPicker({ label, name, slot, stats, twoHanded, onChange }: {
         label={`${name} weapon`}
         value={slot ? String(slot.weaponId) : ''}
         options={WEAPON_OPTIONS}
+        placeholder="Bare Fists"
         onChange={(v) => {
           const w = weaponById.get(Number(v));
           if (!w) return onChange(null);
