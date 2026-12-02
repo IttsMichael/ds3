@@ -879,6 +879,57 @@ def build_covenants(raw_accessories: dict, raw_sp_effects: dict, names: dict[int
     return out
 
 
+SPELL_SCHOOLS = {0: "sorcery", 1: "miracle", 2: "pyromancy"}  # Magic ezStateBehaviorType
+
+
+def build_spells(raw_goods: dict, raw_magic: dict, names: dict[int, str]) -> list[dict]:
+    """spells.json: every spell item (EquipParamGoods goodsType 5) with its Magic row:
+    FP cost (refIdFpCost1, Soul Arrow 7 as in game), attunement slots and stat requirements."""
+    out = []
+    for row_id in sorted(int(k) for k in raw_goods):
+        g = raw_goods[str(row_id)]
+        if g["goodsType"] != 5 or row_id not in names or str(row_id) not in raw_magic:
+            continue
+        m = raw_magic[str(row_id)]
+        out.append({
+            "id": row_id,
+            "name": names[row_id],
+            "school": SPELL_SCHOOLS[m["ezStateBehaviorType"]],
+            "sortId": g["sortId"],
+            "fp": m["refIdFpCost1"],
+            "slots": m["slotLength"],
+            "int": m["requirementIntellect"],
+            "fth": m["requirementFaith"],
+        })
+    return out
+
+
+# Quick items the game marks as not storable (isDeposit 0) that are still real quick items
+QUICK_ITEMS_NOT_STORABLE = {150: "Estus Flask", 190: "Ashen Estus Flask", 117: "Darksign", 103: "Black Separation Crystal", 115: "Black Eye Orb", 119: "Way of White Circlet"}
+
+
+def build_items(raw_goods: dict, names: dict[int, str]) -> list[dict]:
+    """items.json: quick items (EquipParamGoods goodsType 0). Storable rows with an icon, plus
+    QUICK_ITEMS_NOT_STORABLE. Left out: soul items and boss souls (their use effect,
+    refVirtualWepId, is 304000-304999; owner's call 2026-12-02) and covenant offerings
+    (menuAdhocType 1 without a use effect: Pale Tongue, Sunlight Medal, ...). Duplicate names
+    (Budding Green Blossom, Young White Branch) are kept once."""
+    out, seen = [], set()
+    for row_id in sorted(int(k) for k in raw_goods):
+        g = raw_goods[str(row_id)]
+        name = names.get(row_id)
+        if g["goodsType"] != 0 or not name or g["iconId"] <= 0 or name in seen:
+            continue
+        use = g["refVirtualWepId"]
+        if 304000 <= use < 305000 or (g["menuAdhocType"] == 1 and use <= 0):
+            continue
+        if g["isDeposit"] != 1 and row_id not in QUICK_ITEMS_NOT_STORABLE:
+            continue
+        seen.add(name)
+        out.append({"id": row_id, "name": name, "sortId": g["sortId"], "weight": round(g["weight"], 1), "maxCount": g["maxNum"]})
+    return out
+
+
 def slugify(name: str) -> str:
     """Convert weapon/ring name to URL slug."""
     return name.lower().replace("'", "").replace(" ", "-").replace("---", "-")
@@ -1219,6 +1270,16 @@ def main():
     with open(OUT_DIR / "covenants.json", "w") as f:
         json.dump(covenants, f, indent=2, ensure_ascii=False)
     print(f"  covenants.json: {len(covenants)} covenants")
+
+    print("Building spells.json, items.json...")
+    goods_names = load_names(paramdex_dir, "EquipParamGoods")
+    raw_goods = load_raw("EquipParamGoods")
+    for fname, rows in [("spells.json", build_spells(raw_goods, load_raw("Magic"), goods_names)), ("items.json", build_items(raw_goods, goods_names))]:
+        for r in rows:
+            r["slug"] = slugify(r["name"])
+        with open(OUT_DIR / fname, "w") as f:
+            json.dump(rows, f, indent=2, ensure_ascii=False)
+        print(f"  {fname}: {len(rows)}")
 
     print("Building enemies.json...")
     enemies = build_enemies(load_raw("NpcParam"), raw_sp_effects, load_names(paramdex_dir, "NpcParam"))

@@ -42,3 +42,25 @@ describe('covenants.json', () => {
     ]);
   });
 });
+
+import spells from '../data/spells.json';
+import items from '../data/items.json';
+
+describe('spells.json', () => {
+  it('has all spell items with FP, slots and requirements from the Magic param', () => {
+    expect(spells).toHaveLength(106);
+    expect(new Set(spells.map((s) => s.school))).toEqual(new Set(['sorcery', 'miracle', 'pyromancy']));
+    expect(spells.find((s) => s.name === 'Soul Arrow')).toMatchObject({ school: 'sorcery', fp: 7, slots: 1, int: 10, fth: 0 });
+    expect(spells.find((s) => s.name === 'Fireball')).toMatchObject({ school: 'pyromancy', int: 6, fth: 6 });
+    expect(spells.find((s) => s.name === 'Lightning Spear')).toMatchObject({ school: 'miracle', fth: 20 });
+  });
+});
+
+describe('items.json', () => {
+  it('has quick items without souls, offerings, gestures, test rows or duplicates', () => {
+    const names = items.map((i) => i.name);
+    expect(names).toEqual(expect.arrayContaining(['Estus Flask', 'Ashen Estus Flask', 'Darksign', 'Firebomb', 'Ember', 'Cracked Red Eye Orb']));
+    expect(names.some((n) => /soul of|fading soul|pale tongue|sunlight medal|monitoring|beckon/i.test(n))).toBe(false);
+    expect(new Set(names).size).toBe(names.length);
+  });
+});

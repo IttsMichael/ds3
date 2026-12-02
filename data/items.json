@@ -1,0 +1,586 @@
+[
+  {
+    "id": 100,
+    "name": "White Sign Soapstone",
+    "sortId": 15010,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "white-sign-soapstone"
+  },
+  {
+    "id": 101,
+    "name": "Red Sign Soapstone",
+    "sortId": 15020,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "red-sign-soapstone"
+  },
+  {
+    "id": 102,
+    "name": "Red Eye Orb",
+    "sortId": 15060,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "red-eye-orb"
+  },
+  {
+    "id": 103,
+    "name": "Black Separation Crystal",
+    "sortId": 15030,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "black-separation-crystal"
+  },
+  {
+    "id": 108,
+    "name": "Roster of Knights",
+    "sortId": 15110,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "roster-of-knights"
+  },
+  {
+    "id": 111,
+    "name": "Cracked Red Eye Orb",
+    "sortId": 15050,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "cracked-red-eye-orb"
+  },
+  {
+    "id": 115,
+    "name": "Black Eye Orb",
+    "sortId": 15070,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "black-eye-orb"
+  },
+  {
+    "id": 117,
+    "name": "Darksign",
+    "sortId": 11010,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "darksign"
+  },
+  {
+    "id": 119,
+    "name": "Way of White Circlet",
+    "sortId": 15100,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "way-of-white-circlet"
+  },
+  {
+    "id": 150,
+    "name": "Estus Flask",
+    "sortId": 2010,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "estus-flask"
+  },
+  {
+    "id": 190,
+    "name": "Ashen Estus Flask",
+    "sortId": 2020,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "ashen-estus-flask"
+  },
+  {
+    "id": 240,
+    "name": "Divine Blessing",
+    "sortId": 6010,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "divine-blessing"
+  },
+  {
+    "id": 241,
+    "name": "Hidden Blessing",
+    "sortId": 6020,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "hidden-blessing"
+  },
+  {
+    "id": 260,
+    "name": "Green Blossom",
+    "sortId": 6040,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "green-blossom"
+  },
+  {
+    "id": 261,
+    "name": "Budding Green Blossom",
+    "sortId": 6050,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "budding-green-blossom"
+  },
+  {
+    "id": 270,
+    "name": "Bloodred Moss Clump",
+    "sortId": 6130,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "bloodred-moss-clump"
+  },
+  {
+    "id": 271,
+    "name": "Purple Moss Clump",
+    "sortId": 6140,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "purple-moss-clump"
+  },
+  {
+    "id": 272,
+    "name": "Blooming Purple Moss Clump",
+    "sortId": 6150,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "blooming-purple-moss-clump"
+  },
+  {
+    "id": 274,
+    "name": "Purging Stone",
+    "sortId": 6170,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "purging-stone"
+  },
+  {
+    "id": 276,
+    "name": "Rime-blue Moss Clump",
+    "sortId": 6160,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "rime-blue-moss-clump"
+  },
+  {
+    "id": 280,
+    "name": "Repair Powder",
+    "sortId": 6070,
+    "weight": 0.0,
+    "maxCount": 20,
+    "slug": "repair-powder"
+  },
+  {
+    "id": 290,
+    "name": "Kukri",
+    "sortId": 6200,
+    "weight": 0.0,
+    "maxCount": 30,
+    "slug": "kukri"
+  },
+  {
+    "id": 292,
+    "name": "Firebomb",
+    "sortId": 6210,
+    "weight": 0.0,
+    "maxCount": 20,
+    "slug": "firebomb"
+  },
+  {
+    "id": 293,
+    "name": "Dung Pie",
+    "sortId": 6260,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "dung-pie"
+  },
+  {
+    "id": 294,
+    "name": "Alluring Skull",
+    "sortId": 6360,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "alluring-skull"
+  },
+  {
+    "id": 296,
+    "name": "Undead Hunter Charm",
+    "sortId": 6370,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "undead-hunter-charm"
+  },
+  {
+    "id": 297,
+    "name": "Black Firebomb",
+    "sortId": 6230,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "black-firebomb"
+  },
+  {
+    "id": 299,
+    "name": "Rope Firebomb",
+    "sortId": 6220,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "rope-firebomb"
+  },
+  {
+    "id": 300,
+    "name": "Lightning Urn",
+    "sortId": 6250,
+    "weight": 0.0,
+    "maxCount": 20,
+    "slug": "lightning-urn"
+  },
+  {
+    "id": 302,
+    "name": "Rope Black Firebomb",
+    "sortId": 6240,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "rope-black-firebomb"
+  },
+  {
+    "id": 303,
+    "name": "Stalk Dung Pie",
+    "sortId": 6270,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "stalk-dung-pie"
+  },
+  {
+    "id": 304,
+    "name": "Duel Charm",
+    "sortId": 6380,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "duel-charm"
+  },
+  {
+    "id": 310,
+    "name": "Throwing Knife",
+    "sortId": 6180,
+    "weight": 0.0,
+    "maxCount": 40,
+    "slug": "throwing-knife"
+  },
+  {
+    "id": 311,
+    "name": "Poison Throwing Knife",
+    "sortId": 6190,
+    "weight": 0.0,
+    "maxCount": 40,
+    "slug": "poison-throwing-knife"
+  },
+  {
+    "id": 315,
+    "name": "Church Guardian Shiv",
+    "sortId": 6200,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "church-guardian-shiv"
+  },
+  {
+    "id": 330,
+    "name": "Charcoal Pine Resin",
+    "sortId": 6280,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "charcoal-pine-resin"
+  },
+  {
+    "id": 331,
+    "name": "Gold Pine Resin",
+    "sortId": 6300,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "gold-pine-resin"
+  },
+  {
+    "id": 334,
+    "name": "Human Pine Resin",
+    "sortId": 6330,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "human-pine-resin"
+  },
+  {
+    "id": 335,
+    "name": "Carthus Rouge",
+    "sortId": 6350,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "carthus-rouge"
+  },
+  {
+    "id": 336,
+    "name": "Pale Pine Resin",
+    "sortId": 6320,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "pale-pine-resin"
+  },
+  {
+    "id": 340,
+    "name": "Charcoal Pine Bundle",
+    "sortId": 6290,
+    "weight": 0.0,
+    "maxCount": 20,
+    "slug": "charcoal-pine-bundle"
+  },
+  {
+    "id": 341,
+    "name": "Gold Pine Bundle",
+    "sortId": 6310,
+    "weight": 0.0,
+    "maxCount": 20,
+    "slug": "gold-pine-bundle"
+  },
+  {
+    "id": 343,
+    "name": "Rotten Pine Resin",
+    "sortId": 6340,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "rotten-pine-resin"
+  },
+  {
+    "id": 350,
+    "name": "Homeward Bone",
+    "sortId": 6460,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "homeward-bone"
+  },
+  {
+    "id": 351,
+    "name": "Coiled Sword Fragment",
+    "sortId": 6470,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "coiled-sword-fragment"
+  },
+  {
+    "id": 370,
+    "name": "Prism Stone",
+    "sortId": 6450,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "prism-stone"
+  },
+  {
+    "id": 371,
+    "name": "Binoculars",
+    "sortId": 7010,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "binoculars"
+  },
+  {
+    "id": 377,
+    "name": "Dragon Head Stone",
+    "sortId": 9010,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "dragon-head-stone"
+  },
+  {
+    "id": 378,
+    "name": "Dragon Torso Stone",
+    "sortId": 9020,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "dragon-torso-stone"
+  },
+  {
+    "id": 385,
+    "name": "Dried Finger",
+    "sortId": 15080,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "dried-finger"
+  },
+  {
+    "id": 387,
+    "name": "Twinkling Dragon Head Stone",
+    "sortId": 9030,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "twinkling-dragon-head-stone"
+  },
+  {
+    "id": 388,
+    "name": "Twinkling Dragon Torso Stone",
+    "sortId": 9040,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "twinkling-dragon-torso-stone"
+  },
+  {
+    "id": 440,
+    "name": "Seed of a Giant Tree",
+    "sortId": 15090,
+    "weight": 0.0,
+    "maxCount": 3,
+    "slug": "seed-of-a-giant-tree"
+  },
+  {
+    "id": 452,
+    "name": "Mossfruit",
+    "sortId": 6120,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "mossfruit"
+  },
+  {
+    "id": 454,
+    "name": "Young White Branch",
+    "sortId": 6410,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "young-white-branch"
+  },
+  {
+    "id": 455,
+    "name": "Rusted Coin",
+    "sortId": 6390,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "rusted-coin"
+  },
+  {
+    "id": 456,
+    "name": "Siegbräu",
+    "sortId": 6030,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "siegbräu"
+  },
+  {
+    "id": 457,
+    "name": "Rusted Gold Coin",
+    "sortId": 6400,
+    "weight": 0.0,
+    "maxCount": 10,
+    "slug": "rusted-gold-coin"
+  },
+  {
+    "id": 458,
+    "name": "Blue Bug Pellet",
+    "sortId": 6080,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "blue-bug-pellet"
+  },
+  {
+    "id": 459,
+    "name": "Red Bug Pellet",
+    "sortId": 6090,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "red-bug-pellet"
+  },
+  {
+    "id": 460,
+    "name": "Yellow Bug Pellet",
+    "sortId": 6100,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "yellow-bug-pellet"
+  },
+  {
+    "id": 461,
+    "name": "Black Bug Pellet",
+    "sortId": 6110,
+    "weight": 0.0,
+    "maxCount": 5,
+    "slug": "black-bug-pellet"
+  },
+  {
+    "id": 500,
+    "name": "Ember",
+    "sortId": 3010,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "ember"
+  },
+  {
+    "id": 520,
+    "name": "Hello Carving",
+    "sortId": 10010,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "hello-carving"
+  },
+  {
+    "id": 521,
+    "name": "Thank you Carving",
+    "sortId": 10020,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "thank-you-carving"
+  },
+  {
+    "id": 522,
+    "name": "Very good! Carving",
+    "sortId": 10030,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "very-good!-carving"
+  },
+  {
+    "id": 523,
+    "name": "I'm sorry Carving",
+    "sortId": 10040,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "im-sorry-carving"
+  },
+  {
+    "id": 524,
+    "name": "Help me! Carving",
+    "sortId": 10050,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "help-me!-carving"
+  },
+  {
+    "id": 650,
+    "name": "Ritual Spear Fragment",
+    "sortId": 9130,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "ritual-spear-fragment"
+  },
+  {
+    "id": 651,
+    "name": "Divine Spear Fragment",
+    "sortId": 9150,
+    "weight": 0.0,
+    "maxCount": 1,
+    "slug": "divine-spear-fragment"
+  },
+  {
+    "id": 2118,
+    "name": "Loretta's Bone",
+    "sortId": 8010,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "lorettas-bone"
+  },
+  {
+    "id": 2141,
+    "name": "Estus Shard",
+    "sortId": 4010,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "estus-shard"
+  },
+  {
+    "id": 2143,
+    "name": "Undead Bone Shard",
+    "sortId": 5010,
+    "weight": 0.0,
+    "maxCount": 99,
+    "slug": "undead-bone-shard"
+  }
+]
