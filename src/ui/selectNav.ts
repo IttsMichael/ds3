@@ -12,14 +12,8 @@ export function moveIndex(count: number, index: number, key: string): number | n
   }
 }
 
-/** Type-ahead: first label starting with `query` after `index` (wrapping), else -1. */
-export function findTypeahead(labels: string[], index: number, query: string): number {
-  const q = query.toLowerCase();
-  // a repeated single letter cycles through the matches; a longer query may stay on the current one
-  const from = q.length > 1 ? index : index + 1;
-  for (let k = 0; k < labels.length; k++) {
-    const i = (from + k + labels.length) % labels.length;
-    if (labels[i].toLowerCase().startsWith(q)) return i;
-  }
-  return -1;
+/** Indexes of the labels that contain every word of `query` (any order, any case); all for an empty query. */
+export function filterOptions(labels: string[], query: string): number[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return labels.flatMap((l, i) => (words.every((w) => l.toLowerCase().includes(w)) ? [i] : []));
 }

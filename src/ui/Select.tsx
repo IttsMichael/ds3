@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
-import { findTypeahead, moveIndex } from './selectNav';
+import { filterOptions, moveIndex } from './selectNav';
 
 export interface SelectOption {
   value: string;
@@ -32,11 +32,12 @@ const EDGE = 16;
 const GAP = 4;
 
 /**
- * Themed dropdown (button + listbox). Not a native select: browsers like
- * Firefox draw native lists themselves, up to the full window height. Keeps
- * the keyboard behaviour of a select: arrows, Home/End, Page keys, type-ahead,
- * Enter/Space to pick, Escape to close. With only one possible choice it is
- * plain text: nothing to pick.
+ * Themed dropdown with search (button + listbox). Not a native select: browsers
+ * like Firefox draw native lists themselves, up to the full window height.
+ * Open, a search box covers the button, holding the current choice selected:
+ * typing replaces it, and the list shows only labels with every typed word.
+ * Arrows and Page keys move, Enter picks, Escape closes. With only one
+ * possible choice it is plain text: nothing to pick.
  */
 export function Select({ label, value, options, onChange, placeholder, disabled, title }: SelectProps) {
   const groups: SelectGroup[] = isGroups(options) ? options : [{ group: '', options }];
@@ -44,9 +45,11 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
   const id = useId();
   const btn = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const search = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState<{ up: boolean; right: boolean; max: number } | null>(null);
   const [active, setActive] = useState(0);
-  const typed = useRef({ text: '', at: 0 });
+  /** null until the user types: the box then shows the current choice and the whole list. */
+  const [query, setQuery] = useState<string | null>(null);
 
   // close on a click outside
   useEffect(() => {
@@ -60,7 +63,14 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
   // keep the active option in view
   useEffect(() => {
     if (open) list.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: 'nearest' });
-  }, [open, active]);
+  }, [open, active, query]);
+  // focus the search box on open; with a typed first letter the caret goes after it
+  useEffect(() => {
+    const el = search.current;
+    if (!open || !el) return;
+    el.focus();
+    if (query == null) el.select();
+  }, [!!open]);
 
   if (placeholder == null && items.length === 1) {
     return (
@@ -72,7 +82,9 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
   }
 
   const current = items.findIndex((o) => o.value === value);
-  const show = () => {
+  // a search hides the empty choice; delete the text to get it back
+  const shown = query ? filterOptions(items.map((o) => o.label), query).filter((i) => items[i].value !== '') : items.map((_, i) => i);
+  const show = (typed: string | null = null) => {
     if (items.length === 0) return; // slot without data yet: nothing to pick
     const r = btn.current!.getBoundingClientRect();
     const below = window.innerHeight - r.bottom - GAP - EDGE;
@@ -81,42 +93,43 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
     // a list wider than its box grows to the left when it would pass the window's right edge
     const right = r.left + LIST_W > document.documentElement.clientWidth - EDGE;
     setOpen({ up, right, max: Math.min(LIST_MAX, up ? above : below) });
-    setActive(Math.max(0, current));
+    setQuery(typed);
+    setActive(typed ? 0 : Math.max(0, current));
   };
-  const choose = (i: number) => {
+  const close = () => {
     setOpen(null);
     btn.current?.focus();
+  };
+  const choose = (i: number) => {
+    close();
     if (items[i].value !== value) onChange(items[i].value);
   };
 
-  const onKey = (e: KeyboardEvent) => {
+  // closed: the button opens the list; a letter opens it with that letter typed
+  const onButtonKey = (e: KeyboardEvent) => {
+    if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      e.preventDefault();
+      show();
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      show(e.key);
+    }
+  };
+  const onSearchKey = (e: KeyboardEvent) => {
     if (e.key === 'Tab') return setOpen(null);
-    if (e.key === 'Escape' && open) {
+    if (e.key === 'Escape') {
       e.preventDefault();
-      return setOpen(null);
+      return close();
     }
-    if (!open) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
-        e.preventDefault();
-        show();
-      }
-      return;
-    }
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === 'Enter') {
       e.preventDefault();
-      return choose(active);
+      return shown.length ? choose(shown[active] ?? shown[0]) : undefined;
     }
-    const next = moveIndex(items.length, active, e.key);
+    // Home/End stay with the text box
+    const next = e.key === 'Home' || e.key === 'End' ? null : moveIndex(shown.length, active, e.key);
     if (next != null) {
       e.preventDefault();
-      return setActive(next);
-    }
-    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      const t = typed.current;
-      t.text = e.timeStamp - t.at < 600 ? t.text + e.key : e.key;
-      t.at = e.timeStamp;
-      const i = findTypeahead(items.map((o) => o.label), active, t.text);
-      if (i >= 0) setActive(i);
+      setActive(next);
     }
   };
 
@@ -136,13 +149,36 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
         disabled={disabled}
         title={title}
         onClick={() => (open ? setOpen(null) : show())}
-        onKeyDown={onKey}
+        onKeyDown={onButtonKey}
       >
         {current >= 0 ? items[current].label : ''}
       </button>
       {open && (
+        <input
+          ref={search}
+          class="select select-search"
+          type="text"
+          role="combobox"
+          aria-label={`Search ${label}`}
+          aria-expanded="true"
+          aria-controls={id}
+          aria-autocomplete="list"
+          aria-activedescendant={shown.length ? `${id}-${shown[active]}` : undefined}
+          autocomplete="off"
+          spellcheck={false}
+          value={query ?? (current >= 0 ? items[current].label : '')}
+          onInput={(e) => {
+            setQuery((e.target as HTMLInputElement).value);
+            setActive(0);
+          }}
+          onKeyDown={onSearchKey}
+        />
+      )}
+      {open && (
         <ul ref={list} id={id} role="listbox" aria-label={label} class={`select-list${open.up ? ' up' : ''}${open.right ? ' right' : ''}`} style={{ maxHeight: `${open.max}px` }}>
-          {items.flatMap((o, i) => {
+          {shown.length === 0 && <li class="select-none" role="presentation">No matches</li>}
+          {shown.flatMap((i, k) => {
+            const o = items[i];
             const head = o.group && o.group !== lastGroup ? [<li key={`g-${o.group}`} class="select-group" role="presentation">{o.group}</li>] : [];
             lastGroup = o.group;
             return [
@@ -150,11 +186,11 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
               <li
                 key={o.value}
                 id={`${id}-${i}`}
-                data-i={i}
+                data-i={k}
                 role="option"
                 aria-selected={i === current}
-                class={`${i === active ? 'active' : ''}${i === current ? ' current' : ''}`}
-                onMouseMove={() => i !== active && setActive(i)}
+                class={`${k === active ? 'active' : ''}${i === current ? ' current' : ''}`}
+                onMouseMove={() => k !== active && setActive(k)}
                 onClick={() => choose(i)}
               >
                 {o.label || '\u00a0'}

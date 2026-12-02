@@ -1471,6 +1471,20 @@ col.ring-location {
   color: var(--accent);
   font-weight: var(--weight-bold);
 }
+input.select-search {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  border-color: var(--accent);
+  /* must hide the button under it; outranks the planner's transparent .select rules */
+  background-color: var(--bg-solid) !important;
+  cursor: text;
+  outline: none;
+}
+.select-none {
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-dim);
+}
 .select-group {
   padding: var(--space-2) var(--space-3) var(--space-1);
   font-size: var(--size-small);

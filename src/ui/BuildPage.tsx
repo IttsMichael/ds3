@@ -408,7 +408,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                 {row.kind === 'spell' && over ? num(() => setList('spells', build.spells, row.i, row.id, ''), spell!.name) : num()}
                 <Select label={`Spell slot ${n + 1}`} value={id == null ? '' : String(id)} options={SPELL_OPTIONS} onChange={(v) => setList('spells', build.spells, row.kind === 'spell' ? row.i : -1, id, v)} />
                 <span>{spell?.fp ?? DASH}</span>
-                <span>{spell?.slots ?? DASH}</span>
+                <span class={spell && over ? 'unmet' : undefined} title={spell && over ? 'Not enough attunement slots' : undefined}>{spell?.slots ?? DASH}</span>
                 {spell && (spell.int || spell.fth) ? (
                   <span class="reqs" title={lowInt || lowFth ? 'Requirements; red: not met, the spell cannot be cast' : 'Requirements'}>
                     {spell.int > 0 && <span><span class="dim">Int</span> <span class={lowInt ? 'unmet' : undefined}>{spell.int}</span></span>}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { findTypeahead, moveIndex } from './selectNav';
+import { filterOptions, moveIndex } from './selectNav';
 
 describe('moveIndex', () => {
   it('moves and clamps', () => {
@@ -11,16 +11,14 @@ describe('moveIndex', () => {
   });
 });
 
-describe('findTypeahead', () => {
-  const labels = ['Dagger', 'Claymore', 'Club', 'Dark Sword'];
-  it('cycles through matches of a repeated letter', () => {
-    expect(findTypeahead(labels, 0, 'c')).toBe(1);
-    expect(findTypeahead(labels, 1, 'c')).toBe(2);
-    expect(findTypeahead(labels, 2, 'c')).toBe(1);
+describe('filterOptions', () => {
+  const labels = ['Great Chaos Fire Orb', 'Fire Orb', 'Soul Arrow', 'Great Heavy Soul Arrow'];
+  it('matches every word, in any order and case', () => {
+    expect(filterOptions(labels, 'orb chaos')).toEqual([0]);
+    expect(filterOptions(labels, 'SOUL')).toEqual([2, 3]);
+    expect(filterOptions(labels, 'zz')).toEqual([]);
   });
-  it('keeps the current option while a longer query still matches', () => {
-    expect(findTypeahead(labels, 1, 'cla')).toBe(1);
-    expect(findTypeahead(labels, 0, 'dar')).toBe(3);
-    expect(findTypeahead(labels, 0, 'zz')).toBe(-1);
+  it('keeps everything for an empty query', () => {
+    expect(filterOptions(labels, '  ')).toEqual([0, 1, 2, 3]);
   });
 });
