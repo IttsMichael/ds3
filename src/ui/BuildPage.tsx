@@ -358,12 +358,18 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             <div class="plan-row list-row list-head" aria-hidden="true"><span /><span /><span>FP</span><span>Length</span><span>Buff</span></div>
           )}
           {spellRows.map((row, n) => {
-            const over = n >= slotCount;
-            const num = <span class={over ? 'plan-label unmet' : 'plan-label'} title={over ? 'Not enough attunement slots' : undefined}>{n + 1}</span>;
+            // past the slots, or a spell whose slots run past them: it cannot be carried
+            const over = n >= slotCount || (row.kind === 'spell' && n + spellById.get(row.id)!.slots > slotCount);
+            const num = (remove?: () => void, what?: string) => (
+              <span class={over ? 'plan-label slot-label unmet' : 'plan-label slot-label'} title={over ? 'Not enough attunement slots' : undefined}>
+                {n + 1}
+                {remove && <RemoveButton label={`Remove ${what}`} onClick={remove} />}
+              </span>
+            );
             if (row.kind === 'taken') {
               return (
                 <div key={`taken-${n}`} class="plan-row list-row taken">
-                  {num}
+                  {num()}
                   <Select label={`Spell slot ${n + 1}`} value="" options={[]} placeholder="" disabled title={`Used by ${row.by}`} onChange={() => {}} />
                   <span /><span /><span />
                 </div>
@@ -375,8 +381,9 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             const buff = Math.max(-1, ...catalysts.map((c) => calculateSpellBuff(c.weapon, c.slot.infusion, stats, c.slot.level, lookupTables) ?? -1));
             return (
               <div key={row.kind === 'spell' ? `${row.id}-${row.i}` : `empty-${n}`} class="plan-row list-row">
-                {num}
-                <Select label={`Spell slot ${n + 1}`} value={id == null ? '' : String(id)} options={SPELL_OPTIONS} placeholder="" onChange={(v) => setList('spells', build.spells, row.kind === 'spell' ? row.i : -1, id, v)} />
+                {/* × only for a spell that no longer fits the slots (e.g. after lowering Attunement) */}
+                {row.kind === 'spell' && over ? num(() => setList('spells', build.spells, row.i, row.id, ''), spell!.name) : num()}
+                <Select label={`Spell slot ${n + 1}`} value={id == null ? '' : String(id)} options={SPELL_OPTIONS} onChange={(v) => setList('spells', build.spells, row.kind === 'spell' ? row.i : -1, id, v)} />
                 <span>{spell?.fp ?? DASH}</span>
                 <span>{spell ? seconds(spell.duration) : DASH}</span>
                 <span title={spell ? 'Spell buff of the best equipped catalyst for this spell' : undefined}>{buff >= 0 ? buff : DASH}</span>
@@ -390,8 +397,17 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             const item = id == null ? null : itemById.get(id)!;
             return (
               <div key={id == null ? `empty-${i}` : `${id}-${i}`} class="plan-row list-row">
-                <span class="plan-label">{i + 1}</span>
-                <Select label={`Item ${i + 1}`} value={id == null ? '' : String(id)} options={ITEM_OPTIONS} placeholder="" onChange={(v) => setList('items', build.items, i, id, v)} />
+                <span class="plan-label slot-label">
+                  {i + 1}
+                  <RemoveButton
+                    label={item ? `Remove ${item.name} and its slot` : `Remove item slot ${i + 1}`}
+                    onClick={() => {
+                      if (id != null) setList('items', build.items, i, id, '');
+                      setItemRows(itemCount - 1);
+                    }}
+                  />
+                </span>
+                <Select label={`Item ${i + 1}`} value={id == null ? '' : String(id)} options={ITEM_OPTIONS} onChange={(v) => setList('items', build.items, i, id, v)} />
                 <span />
                 <span>{item ? seconds(item.duration) : DASH}</span>
                 <span />
@@ -543,6 +559,15 @@ function WeaponPicker({ label, name, slot, stats, twoHanded, onChange }: {
         <span class="span3" />
       )}
     </div>
+  );
+}
+
+/** Small × beside a slot: clears it (spells) or removes the row (items). */
+function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button type="button" class="remove-slot" aria-label={label} title={label} onClick={onClick}>
+      ×
+    </button>
   );
 }
 

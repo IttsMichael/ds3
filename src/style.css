@@ -1698,6 +1698,31 @@ col.ring-location {
 .plan-line .none {
   color: var(--text-dim);
 }
+/* slot number with a × at the right of the label column, right beside the dropdown */
+.slot-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.remove-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-dim);
+  font-size: var(--size-ui);
+  line-height: 1;
+  cursor: pointer;
+}
+.remove-slot:hover {
+  color: var(--text);
+  background: var(--row-hover);
+}
 /* "+ Add slot": text-style action, like the Plan link on weapon rows */
 .add-slot {
   justify-self: start;
