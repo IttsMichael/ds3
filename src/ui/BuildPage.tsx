@@ -331,12 +331,14 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           <Title count={`${equippedRings.length}/4`}>Rings</Title>
           {build.rings.map((id, i) => (
             <div key={i} class="plan-row ring-row">
-              <span class="plan-label">{i + 1}</span>
+              <span class="plan-label slot-label">
+                {i + 1}
+                {id != null && <RemoveButton label={`Clear ring slot ${i + 1}`} onClick={() => set({ rings: build.rings.map((x, j) => (j === i ? null : x)) })} />}
+              </span>
               <Select
                 label={`Ring ${i + 1}`}
                 value={id == null ? '' : String(id)}
                 options={RING_OPTIONS}
-                placeholder=""
                 onChange={(v) => set({ rings: build.rings.map((x, j) => (j === i ? (v ? Number(v) : null) : x)) })}
               />
               <span class="effect" title={id == null ? undefined : ringEffect.get(id)}>{id == null ? '' : ringEffect.get(id)}</span>
@@ -347,7 +349,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           {ARMOR_SLOTS.map((part) => (
             <div key={part} class="plan-row">
               <span class="plan-label">{part}</span>
-              <Select label={part} value="" options={[]} placeholder="" onChange={() => {}} />
+              <Select label={part} value="" options={[]} onChange={() => {}} />
             </div>
           ))}
 
@@ -370,7 +372,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               return (
                 <div key={`taken-${n}`} class="plan-row list-row taken">
                   {num()}
-                  <Select label={`Spell slot ${n + 1}`} value="" options={[]} placeholder="" disabled title={`Used by ${row.by}`} onChange={() => {}} />
+                  <Select label={`Spell slot ${n + 1}`} value="taken" options={[{ value: 'taken', label: row.by }]} placeholder="" disabled title={`Also used by ${row.by} (takes more than one slot)`} onChange={() => {}} />
                   <span /><span /><span />
                 </div>
               );
@@ -425,7 +427,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           {AMMO_SLOTS.map((name) => (
             <div key={name} class="plan-row">
               <span class="plan-label">{name}</span>
-              <Select label={name} value="" options={[]} placeholder="" onChange={() => {}} />
+              <Select label={name} value="" options={[]} onChange={() => {}} />
             </div>
           ))}
         </section>
@@ -525,12 +527,14 @@ function WeaponPicker({ label, name, slot, stats, twoHanded, onChange }: {
   const unmet = weapon ? unmetRequirements(weapon, effectiveStats(weapon, stats, twoHanded)) : [];
   return (
     <div class="plan-row weapon-row">
-      <span class="plan-label" title={name}>{label}</span>
+      <span class="plan-label slot-label" title={name}>
+        {label}
+        {slot && <RemoveButton label={`Clear ${name}`} onClick={() => onChange(null)} />}
+      </span>
       <Select
         label={`${name} weapon`}
         value={slot ? String(slot.weaponId) : ''}
         options={WEAPON_OPTIONS}
-        placeholder=""
         onChange={(v) => {
           const w = weaponById.get(Number(v));
           if (!w) return onChange(null);
@@ -562,7 +566,7 @@ function WeaponPicker({ label, name, slot, stats, twoHanded, onChange }: {
   );
 }
 
-/** Small × beside a slot: clears it (spells) or removes the row (items). */
+/** Small × beside a slot: clears it (weapons, rings, spells that no longer fit) or removes the row (items). */
 function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button type="button" class="remove-slot" aria-label={label} title={label} onClick={onClick}>

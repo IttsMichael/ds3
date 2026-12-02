@@ -73,6 +73,7 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
 
   const current = items.findIndex((o) => o.value === value);
   const show = () => {
+    if (items.length === 0) return; // slot without data yet: nothing to pick
     const r = btn.current!.getBoundingClientRect();
     const below = window.innerHeight - r.bottom - GAP - EDGE;
     const above = r.top - GAP - EDGE;
