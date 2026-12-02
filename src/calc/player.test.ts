@@ -1,0 +1,38 @@
+import { describe, it, expect } from 'vitest';
+import graphs from '../../data/calcCorrectGraph.json';
+import armor from '../../data/armor.json';
+import { absorptionShown, baseResist, maxFp, maxHp, statTotal } from './player';
+
+const g = graphs as any;
+// In-game values from the owner's screenshots (2026-12-02), unembered, nothing equipped.
+const A = { vig: 40, att: 10, end: 10, vit: 10, str: 10, dex: 10, int: 30, fth: 30, lck: 10 }; // SL 71
+const B = { vig: 27, att: 10, end: 23, vit: 16, str: 14, dex: 12, int: 32, fth: 32, lck: 10 }; // SL 87
+
+describe('player values', () => {
+  it('HP', () => {
+    expect(maxHp(g, 40)).toBe(1213);
+    expect(maxHp(g, 27)).toBe(1000);
+    expect(maxHp(g, 28)).toBe(1019);
+  });
+  it('FP', () => {
+    expect(maxFp(g, 10)).toBe(93);
+    expect(maxFp(g, 11)).toBe(98);
+  });
+  it('stat total is SL + 89', () => {
+    expect(statTotal(A)).toBe(71 + 89);
+    expect(statTotal(B)).toBe(87 + 89);
+  });
+  it('resistances', () => {
+    expect(baseResist(g, A)).toEqual({ bleed: 130, poison: 130, frost: 160, curse: 130 });
+    expect(baseResist(g, B)).toEqual({ bleed: 146, poison: 146, frost: 146, curse: 146 });
+    expect(baseResist(g, { ...B, vit: 17 })).toEqual({ bleed: 147, poison: 147, frost: 147, curse: 147 });
+  });
+  it('Drang Armor as the menu shows it', () => {
+    const d = armor.find((a) => a.name === 'Drang Armor')!;
+    expect(Object.values(d.cutRates).map(absorptionShown)).toEqual([9.3, 8.6, 7.7, 5.5, 9.7, 7.5, 10.9, 9.7]);
+    expect(absorptionShown(d.poiseRate)).toBe(0.8);
+    // resistance with armor = base + armor (A: bleed 172, poison 192, frost 226, curse 175)
+    const r = baseResist(g, A);
+    expect([r.bleed + d.resist.bleed, r.poison + d.resist.poison, r.frost + d.resist.frost, r.curse + d.resist.curse]).toEqual([172, 192, 226, 175]);
+  });
+});
