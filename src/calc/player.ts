@@ -16,7 +16,6 @@ const curve = (graphs: Graphs, id: number, x: number) => Math.floor(calcCorrect(
 /** Max HP, unembered, no rings. */
 export const maxHp = (graphs: Graphs, vig: number) => curve(graphs, 100, vig);
 
-/** Max FP, no rings. */
 export const maxFp = (graphs: Graphs, att: number) => curve(graphs, 101, att);
 
 /** Sum of the nine stats; soul level is this minus 89. */
@@ -32,7 +31,6 @@ export function baseResist(graphs: Graphs, s: BuildStats) {
   return { bleed: base, poison: base, frost: base + curve(graphs, 120, s.vig), curse: base };
 }
 
-/** Defense without armor, as the level-up screen shows it. */
 export function baseDefense(graphs: Graphs, s: BuildStats) {
   const c = (id: number, x: number) => calcCorrect(x, graphs[String(id)]);
   const base = c(102, statTotal(s));

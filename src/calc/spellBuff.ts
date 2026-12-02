@@ -6,16 +6,7 @@ import { floorDisplay, getReinforce } from './ar';
 export const SPELL_BUFF_PENALTY_PER_STAT = 40;
 
 /**
- * Spell buff of a catalyst (weapons that can cast sorceries, miracles or
- * pyromancies); null for other weapons.
- *
- *   SB = 100 × (1 + (intCoeff × intRate × CalcCorrect_magic(INT)
- *                  + fthCoeff × fthRate × CalcCorrect_lightning(FTH)) / 10000)
- *
- * The INT part uses the weapon's magic curve id, the FTH part its lightning
- * curve id. If INT or FTH is below requirement, SB = 100 − 40 per unmet stat
- * (STR/DEX requirements do not matter).
- *
+ * STR/DEX requirements do not matter.
  * Sources: formula shape from ds3-frame-dps (MIT), which uses the dark curve
  * for FTH; the lightning curve fits all 363 soulsplanner values instead. In
  * game: Sorcerer's Staff +10 at 60 INT = 226, Saint's Talisman +10 at 10 FTH
@@ -35,10 +26,6 @@ export function calculateSpellBuff(
   return floorDisplay(100 + parts.int + parts.fth);
 }
 
-/**
- * The INT and FTH terms of the spell buff, unrounded (SB = 100 + int + fth when
- * requirements are met). Buff spells scale with one or both of them (weaponBuff.ts).
- */
 export function spellBuffParts(
   weapon: Weapon,
   infusionName: string,

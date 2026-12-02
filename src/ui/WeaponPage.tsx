@@ -16,7 +16,6 @@ interface WeaponPageProps {
   onChange: (patch: Partial<Settings>) => void;
 }
 
-/** One weapon: key facts and every infusion with the current stats. */
 export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: WeaponPageProps) {
   const groups = useMemo(() => {
     const rows = buildRows([weapon], { stats: s.stats, level: s.level, twoHanding: s.twoHanding, enemy: s.enemy, enemyOnAR: s.enemyOnAR }, tables);

@@ -12,15 +12,12 @@ interface Column {
   icon?: IconName;
   cls: string;
   cell: (r: Row) => preact.ComponentChildren;
-  /** Only in the detailed table (weapon page), not in the main list. */
   detail?: boolean;
 }
 
-/** Empty values show a dash (en dash), as a visible "none". */
 const DASH = <span class="none" aria-label="none">–</span>;
 const blank = (v: number | null | undefined) => (v ? v : DASH);
 
-/** Best DPS, ~ for estimates; links to the explanation. */
 function dpsCell(r: Row) {
   const d = r.dps;
   if (!d) return DASH;
@@ -98,7 +95,6 @@ const ALL_COLUMN_GROUPS: ColumnGroup[] = [
   },
 ];
 
-/** Column layout for one table mode; the first column of each group gets a divider line. */
 function layout(detailed: boolean) {
   const groups = ALL_COLUMN_GROUPS.map((g) => ({
     ...g,
@@ -118,13 +114,11 @@ interface WeaponTableProps {
   groups: Group[];
   sort: Sort | null;
   onSort: (sort: Sort) => void;
-  /** Show the weapon class under the name (when rows are not grouped). */
   showType: boolean;
   /** Weapon page: first column shows only the infusion, no link, and all columns (status, spell buff). */
   singleWeapon?: boolean;
   /** Changes when sort or filters change: rendering restarts at the top. */
   resetKey?: string;
-  /** Heading of the attack power columns (they show damage when the enemy applies to them). */
   attackLabel?: string;
 }
 
@@ -188,7 +182,6 @@ function TableRow({ r, singleWeapon, showType, cols }: { r: Row; singleWeapon: b
   );
 }
 
-/** Heading of the attack power group: menu AR, or damage against the chosen enemy. */
 export function attackLabel(s: { enemyOnAR: boolean }): string {
   return s.enemyOnAR ? 'Damage per hit vs enemy' : 'Attack power';
 }

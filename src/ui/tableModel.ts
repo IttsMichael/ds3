@@ -22,8 +22,6 @@ import { bestDps, type BestDps } from '../calc/dps';
 import { damageAgainst } from '../calc/defense';
 import { scalingGrade, scalingValue, type Grade } from '../calc/grade';
 
-/** Pure table logic for the weapon calculator: rows, filters, sorting, groups. */
-
 export const REQ_STATS = ['str', 'dex', 'int', 'fth'] as const;
 export const SCALING_STATS: ScalingStat[] = ['str', 'dex', 'int', 'fth', 'lck'];
 export const INFUSION_ORDER = [
@@ -36,7 +34,6 @@ export interface CalcSettings {
   /** Global upgrade level 0-10; +5 weapons use half (levelForWeapon). */
   level: number;
   twoHanding: boolean;
-  /** Target for DPS. */
   enemy: Enemy;
   /** Attack power as damage of one hit against the enemy instead of menu AR. */
   enemyOnAR: boolean;
@@ -50,11 +47,8 @@ export interface Row {
   ar: ARResult;
   status: StatusValues;
   spellBuff: number | null;
-  /** Highest sustained DPS of any attack chain; null without chains. */
   dps: BestDps | null;
-  /** Scaling per stat; zero/null when the stat affects nothing on this weapon. */
   scaling: Record<ScalingStat, { value: number; grade: Grade | null }>;
-  /** Requirement stats not met with the current stats and grip. */
   unmet: Set<string>;
 }
 
@@ -119,7 +113,6 @@ export interface Filters {
   infusions: Set<string>;
   effectiveOnly: boolean;
   buffableOnly: boolean;
-  /** Keep only the best infusion per weapon: highest total AR, or highest DPS with `bestBy: 'dps'`. */
   bestOnly: boolean;
   bestBy?: 'ar' | 'dps';
   search: string;
@@ -171,18 +164,15 @@ export interface Sort {
   dir: SortDir;
 }
 
-/** Direction of the first click: names and costs low first, everything else high first. */
 export function defaultDir(key: SortKey): SortDir {
   return key === 'name' || key.startsWith('req.') ? 'asc' : 'desc';
 }
 
-/** Click on a header: new column starts with its default, same column flips. */
 export function nextSort(current: Sort | null, key: SortKey): Sort {
   if (current?.key === key) return { key, dir: current.dir === 'asc' ? 'desc' : 'asc' };
   return { key, dir: defaultDir(key) };
 }
 
-/** Sort value; null means "no value" (always sorted last). */
 export function sortValue(r: Row, key: SortKey): number | string | null {
   if (key === 'name') return `${r.weapon.name} ${INFUSION_ORDER.indexOf(r.infusion)}`;
   if (key === 'dps') return r.dps?.dps ?? null;
@@ -218,7 +208,6 @@ export interface Group {
   rows: Row[];
 }
 
-/** Split sorted rows into weapon classes in menu order, keeping the sort inside each class. */
 export function groupRows(rows: Row[], showGroups: boolean): Group[] {
   if (!showGroups) return [{ type: null, rows }];
   const groups = new Map<string, Row[]>();
@@ -233,7 +222,6 @@ export function groupRows(rows: Row[], showGroups: boolean): Group[] {
     .map(([type, list]) => ({ type, rows: list }));
 }
 
-/** Weapon classes in menu order. */
 export function weaponTypes(weapons: Weapon[]): string[] {
   const first = new Map<string, number>();
   for (const w of weapons) first.set(w.weaponType, Math.min(first.get(w.weaponType) ?? Infinity, w.sortId));

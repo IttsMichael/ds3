@@ -27,7 +27,6 @@ const RATE_LABELS: Record<string, [string, string]> = {
 const isRingOnly = (e: RingEffect): e is Exclude<RingEffect, BuffEffect> =>
   ['stat', 'poise', 'castSpeed', 'slots', 'bowRange', 'killHeal', 'aggro'].includes(e.kind) || e.kind in RATE_LABELS;
 
-/** Short text for the list table. */
 export function ringEffectShort(e: RingEffect): string {
   if (!isRingOnly(e)) return effectShort(e);
   switch (e.kind) {
@@ -42,7 +41,6 @@ export function ringEffectShort(e: RingEffect): string {
   }
 }
 
-/** Full text for the ring's page. */
 export function ringEffectDetail(e: RingEffect): string {
   if (!isRingOnly(e)) return effectDetail(e, -1);
   switch (e.kind) {
@@ -58,7 +56,6 @@ export function ringEffectDetail(e: RingEffect): string {
   }
 }
 
-/** One row of the Rings list: one version of a ring. */
 export interface RingRow {
   slug: string;
   name: string;
@@ -67,13 +64,11 @@ export interface RingRow {
   effectValue: number | null;
   weight: number;
   level: number;
-  /** Table text leaves something out: the list links to the full effects. */
   simplified: boolean;
   ring: RingInfo;
   version: Version;
 }
 
-/** Size of the main effect for sorting: % change or flat amount. */
 function size(e: RingEffect | undefined): number | null {
   if (!e) return null;
   if ('rate' in e) return Math.abs(pct(e.rate));
@@ -109,7 +104,6 @@ export interface RingFilters {
   search: string;
 }
 
-/** Base rings only unless NG+ versions are shown; search words must all appear in the name. */
 export function filterRings(rows: RingRow[], f: RingFilters): RingRow[] {
   const words = f.search.toLowerCase().split(/\s+/).filter(Boolean);
   return rows.filter((r) => (f.ngPlus || r.level === 0) && f.categories.includes(r.category) && words.every((w) => r.name.toLowerCase().includes(w)));
@@ -125,7 +119,6 @@ function value(r: RingRow, key: RingSortKey): number | string | null {
   }
 }
 
-/** Stable sort; game menu order without a sort. null always last. */
 export function sortRings(rows: RingRow[], sort: RingSort | null): RingRow[] {
   if (!sort) return rows;
   const sign = sort.dir === 'asc' ? 1 : -1;
@@ -136,16 +129,13 @@ export function sortRings(rows: RingRow[], sort: RingSort | null): RingRow[] {
   });
 }
 
-/** First click: effect high first, everything else low first; same column flips. */
 export function nextRingSort(current: RingSort | null, key: RingSortKey): RingSort {
   if (current?.key === key) return { key, dir: current.dir === 'asc' ? 'desc' : 'asc' };
   return { key, dir: key === 'effect' ? 'desc' : 'asc' };
 }
 
-/** Same stat values as the weapon buff tables. */
 export const EXAMPLE_STATS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 99];
 
-/** Example tables with one row per NG+ version: hit-sized values, stats, and effects over time. */
 export function ringExamples(ring: RingInfo): ExampleTable[] {
   const hits: ExampleTable['rows'] = [];
   const stats: ExampleTable['rows'] = [];

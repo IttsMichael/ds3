@@ -1,4 +1,3 @@
-/** Keyboard movement in a dropdown list of `count` options; null for keys it does not handle. */
 export function moveIndex(count: number, index: number, key: string): number | null {
   const last = count - 1;
   switch (key) {
@@ -12,7 +11,6 @@ export function moveIndex(count: number, index: number, key: string): number | n
   }
 }
 
-/** Indexes of the labels that contain every word of `query` (any order, any case); all for an empty query. */
 export function filterOptions(labels: string[], query: string): number[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return labels.flatMap((l, i) => (words.every((w) => l.toLowerCase().includes(w)) ? [i] : []));

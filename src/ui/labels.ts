@@ -7,12 +7,10 @@ const IRREGULAR_PLURALS: Record<string, string> = {
   Flame: 'Pyromancy Flames',
 };
 
-/** Plural label for a weapon category, e.g. "Dagger" → "Daggers". */
 export function pluralType(type: string): string {
   return IRREGULAR_PLURALS[type] ?? `${type}s`;
 }
 
-/** Short names of the attack chains (DPS). */
 export const CHAIN_LABELS: Record<ChainName, string> = {
   oneHandR1: '1H R1',
   oneHandR2: '1H R2',
@@ -23,10 +21,8 @@ export const CHAIN_LABELS: Record<ChainName, string> = {
 
 const BUFF_KINDS: Record<WeaponBuff['kind'], string> = { consumable: 'Consumable', sorcery: 'Sorcery', miracle: 'Miracle', pyromancy: 'Pyromancy' };
 
-/** "Consumable", "Sorcery", "Miracle" or "Pyromancy". */
 export const buffKind = (b: WeaponBuff): string => BUFF_KINDS[b.kind];
 
-/** What the buff does, e.g. "+95 lightning", "45 poison per hit", "Physical ×1.075". */
 export function buffEffect(b: WeaponBuff): string {
   if (b.element) return `+${b.base} ${b.element}`;
   if (b.status) return `${b.status.buildup} ${b.status.type} per hit`;
@@ -34,7 +30,6 @@ export function buffEffect(b: WeaponBuff): string {
   return 'Invisible weapon';
 }
 
-/** Which spell buff term the added AR scales with. */
 export function buffScaling(b: WeaponBuff): string {
   if (b.scalesInt && b.scalesFth) return 'INT × FTH';
   return b.scalesInt ? 'INT' : b.scalesFth ? 'FTH' : '–';

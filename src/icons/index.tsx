@@ -19,7 +19,6 @@ export type IconName = keyof typeof SRC;
 
 interface IconProps {
   name: IconName;
-  /** Accessible name and tooltip. */
   label: string;
 }
 

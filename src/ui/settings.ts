@@ -18,25 +18,17 @@ export interface Settings {
   infusions: string[];
   search: string;
   sort: Sort | null;
-  /** Target for DPS. */
   enemy: Enemy;
-  /** Also show attack power as damage against the enemy. */
   enemyOnAR: boolean;
-  /** Best-stats search: starting class and free points for the five damage stats. */
   build: BuildSettings;
-  /** Weapon ids whose page has the best-stats section open. */
   bestStatsOpen: number[];
-  /** Best-stats search counts the best resin or bundle (buffable infusions). */
   buffs: boolean;
-  /** …and buff spells cast from a catalyst, whose stats then count too. */
   spellBuffs: boolean;
-  /** Buffs page: ticked categories, types and scaling, search and sort. */
   buffCategories: string[];
   buffTypes: string[];
   buffScales: string[];
   buffSearch: string;
   buffSort: BuffSort | null;
-  /** Rings page: ticked categories, NG+ versions shown, search and sort. */
   ringCategories: string[];
   ringNgPlus: boolean;
   ringSearch: string;
@@ -45,7 +37,6 @@ export interface Settings {
 
 export interface BuildSettings {
   className: string;
-  /** Free levels for STR/DEX/INT/FTH/LCK on top of the class start. */
   points: number;
 }
 

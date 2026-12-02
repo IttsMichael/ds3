@@ -31,7 +31,6 @@ function parseHash(hash: string): Route {
   return { page: 'home' };
 }
 
-/** Scroll position of the weapon list, kept while other pages are open. */
 let homeScrollY = 0;
 
 export function useRoute(): Route {

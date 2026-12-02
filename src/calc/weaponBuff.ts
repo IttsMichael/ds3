@@ -2,17 +2,11 @@ import type { DamageValues, LookupTables, Weapon, WeaponBuff } from './types';
 import { spellBuffParts } from './spellBuff';
 import { DAMAGE_TYPES, floorDisplay, type ARResult } from './ar';
 
-/** Catalyst spell buff terms (spellBuffParts); null for consumables. */
 export type CatalystParts = { int: number; fth: number } | null;
 
 /**
- * AR a buff adds to its element, unrounded:
- *
- *   base × (1 + INT part / 100 if scalesInt) × (1 + FTH part / 100 if scalesFth)
- *
  * base and the scaling flags come from SpEffectParam (magicAtkPower etc.,
- * bAdjustMagicAbility / bAdjustFaithAbility); the parts are the catalyst's two
- * spell buff terms. Source: fitted to the owner's in-game readings
+ * bAdjustMagicAbility / bAdjustFaithAbility). Source: fitted to the owner's in-game readings
  * (weaponBuff.test.ts); the common "base × spell buff / 100" does not fit them.
  * Spells scaling with one stat ignore the other term (Sunless Talisman).
  *
@@ -31,8 +25,7 @@ export function buffAmount(buff: WeaponBuff, parts: CatalystParts): number {
 }
 
 /**
- * AR with a buff: the buff adds to its element, physical is multiplied by
- * physRate (Blessed Weapon). The Status screen floors the sum of the unrounded
+ * The Status screen floors the sum of the unrounded
  * values (Long Sword 122.12 physical + CMW 122.44 shows 244, not 245), so total
  * is floor(sum exact) here, unlike calculateAR's sum of floored types.
  */
@@ -44,12 +37,7 @@ export function applyBuff(ar: ARResult, buff: WeaponBuff, parts: CatalystParts):
   return { total: floorDisplay(DAMAGE_TYPES.reduce((sum, t) => sum + exact[t], 0)), perType, exact };
 }
 
-/**
- * Example added AR of a scaling buff for each catalyst that casts it, at fully
- * upgraded catalysts and the given stat values (INT and FTH both set to the
- * value). null where the stat is below the spell's or catalyst's requirement.
- * Sorted by the value at the highest stat.
- */
+/** Fully upgraded catalysts, INT and FTH both set to the value. */
 export function catalystExamples(
   buff: WeaponBuff,
   catalysts: Weapon[],

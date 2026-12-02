@@ -1,6 +1,5 @@
 import { Icon, ICON_CHANGES, ICON_CREDITS, ICON_OWNER } from '../icons';
 
-/** Credits for third-party assets used on the site. */
 export function CreditsPage() {
   return (
     <div class="credits-page">

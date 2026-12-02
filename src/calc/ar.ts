@@ -35,9 +35,8 @@ export function floorDisplay(value: number): number {
 }
 
 export interface ARResult {
-  /** Total AR (sum of the floored per-type values). */
   total: number;
-  /** Per-damage-type AR breakdown, floored as the menu shows it. */
+  /** Floored, as the menu shows it. */
   perType: DamageValues;
   /**
    * Per-damage-type AR before flooring. Damage is computed from these: in game
@@ -47,7 +46,6 @@ export interface ARResult {
   exact: DamageValues;
 }
 
-/** Throws if the level or infusion is not valid for this weapon. */
 export function getReinforce(
   weapon: Weapon,
   infusionName: string,
@@ -79,19 +77,11 @@ export function effectiveStats(weapon: Weapon, stats: Stats, twoHanding: boolean
   return { ...stats, str: Math.min(99, Math.floor(stats.str * 1.5)) };
 }
 
-/** Requirement stats below the weapon's requirements (after two-handing). */
 export function unmetRequirements(weapon: Weapon, stats: Stats): ScalingStat[] {
   return REQUIREMENT_STATS.filter((s) => stats[s] < weapon.requirements[s]);
 }
 
 /**
- * Attack rating per damage type d:
- *   base_d = baseDamage_d × reinforce.atkRate_d
- *   AR_d   = base_d × (1 + Σ_s coeff_s × reinforce.scalingRate_s / 100
- *                          × CalcCorrect_d(stat_s) / 100)
- * over stats s that AttackElementCorrectParam flags for d. If any flagged
- * stat is below requirement, AR_d = base_d × 0.6 instead.
- *
  * Sources: formula shape from ds3-frame-dps (MIT); curve ids, luck rate and
  * penalty verified against soulsplanner (every weapon × infusion × level
  * across 19 settings) and in-game readings listed in ar.test.ts.

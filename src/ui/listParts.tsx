@@ -1,11 +1,9 @@
-/** Parts shared by the Buffs and Rings lists. */
 
 interface Sort<K extends string> {
   key: K;
   dir: 'asc' | 'desc';
 }
 
-/** Sortable column header in the weapon table's style; plain header without onSort. */
 export function SortHeader<K extends string>({ k, label, title, cls, sort, onSort, next }: {
   k: K;
   label: string;

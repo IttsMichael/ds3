@@ -24,11 +24,7 @@ export interface OtherStats {
   vit: number;
 }
 
-/**
- * Points available for the five damage stats: the class's starting values plus
- * one point per soul level gained, minus points spent elsewhere (Vigor etc.).
- * Each soul level is exactly one stat point.
- */
+/** Each soul level is exactly one stat point. */
 export function damageStatPoints(cls: StartingClass, soulLevel: number, spare: number): number {
   return STATS.reduce((sum, s) => sum + cls.stats[s], 0) + soulLevel - cls.soulLevel - spare;
 }
@@ -42,19 +38,13 @@ export interface BuffChoice {
 
 export type BestStats =
   | { ok: true; stats: Stats; value: number; unused: number; buff?: BuffChoice }
-  /** Not enough points to meet the weapon's requirements. */
   | { ok: false; soulLevelNeeded: number };
 
-/** What is maximised: total AR, or spell buff for catalysts. */
 export function bestStatsGoal(weapon: Weapon): 'ar' | 'spellBuff' {
   return weapon.castsSpells ? 'spellBuff' : 'ar';
 }
 
 /**
- * Stat split with the highest total AR (spell buff for catalysts) for one
- * infusion, given the class (minimum values), soul level and points kept for
- * other stats. Requirements must be met (two-handing counts STR × 1.5).
- *
  * Both formulas are a sum of one term per stat once requirements are met
  * (see calculateAR / calculateSpellBuff), so an exact knapsack over the stats
  * finds the best split. Ties go to the split using fewer points.
@@ -162,12 +152,7 @@ export function bestStats(
   return { ok: true, stats, value, unused: budget - used, ...(choice && { buff: choice }) };
 }
 
-/**
- * Best split over every allowed buff: none, each resin/bundle (consumables),
- * and each buff spell cast from each catalyst that casts its kind (spells).
- * Only for infusions that take buffs (InfusionData.buffable). Catalysts use
- * the same global upgrade setting as the weapon (levelForWeapon).
- */
+/** Catalysts use the same global upgrade setting as the weapon (levelForWeapon). */
 export function bestStatsWithBuffs(
   weapon: Weapon,
   infusionName: string,
@@ -220,7 +205,6 @@ function usefulCatalysts(buff: WeaponBuff, catalysts: Weapon[], globalLevel: num
   return catalysts.filter((_, j) => !catalysts.some((_, i) => i !== j && beats(i, j) && (!beats(j, i) || i < j)));
 }
 
-/** Lowest value per stat: the class start, raised to the weapon's requirement. */
 function minStats(weapon: Weapon, cls: StartingClass, twoHanding: boolean, choice?: BuffChoice): Stats {
   const min = { ...cls.stats };
   for (const s of ['str', 'dex', 'int', 'fth'] as const) min[s] = Math.max(min[s], weapon.requirements[s]);
@@ -235,7 +219,6 @@ function minStats(weapon: Weapon, cls: StartingClass, twoHanding: boolean, choic
   return min;
 }
 
-/** Each stat's share of the value as a function of that stat alone. */
 function statGains(
   weapon: Weapon,
   infusionName: string,

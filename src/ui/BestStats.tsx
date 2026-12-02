@@ -16,13 +16,11 @@ const catalysts = allWeapons.filter((w) => w.casts.length > 0);
 
 const startingClass = (b: BuildSettings) => classes.find((c) => c.name === b.className) ?? classes[classes.length - 1];
 
-/** Short message when the weapon's requirements cannot be met; hover shows the points needed. */
 function TooLow({ build, needed, cell }: { build: BuildSettings; needed: number; cell?: number }) {
   const tip = `Needs ${needed - startingClass(build).soulLevel} points`;
   return cell ? <td colSpan={cell} class="too-low" title={tip}>Not enough points</td> : <span class="too-low" title={tip}>Not enough points</span>;
 }
 
-/** Best split for every infusion, highest value first (unreachable ones last). */
 function bestPerInfusion(weapon: Weapon, s: Settings, tables: LookupTables): { infusion: string; result: BestStats }[] {
   const cls = startingClass(s.build);
   const level = levelForWeapon(weapon, s.level);
@@ -38,7 +36,6 @@ function bestPerInfusion(weapon: Weapon, s: Settings, tables: LookupTables): { i
   return rows.sort((x, y) => value(y.result) - value(x.result));
 }
 
-/** Highest-value infusion's stats, or null if no infusion is reachable at this level. */
 function overallBest(rows: { result: BestStats }[]): Stats | null {
   let best: { stats: Stats; value: number } | null = null;
   for (const { result: r } of rows) if (r.ok && (!best || r.value > best.value)) best = r;
@@ -68,7 +65,6 @@ function NumberField({ label, value, min, max, onChange, info }: { label: string
   );
 }
 
-/** Weapon buff toggles: resins and bundles, optionally buff spells. */
 function BuffToggles({ settings: s, onChange }: { settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
   return (
     <div class="toggles buff-toggles">
@@ -84,13 +80,11 @@ function BuffToggles({ settings: s, onChange }: { settings: Settings; onChange: 
   );
 }
 
-/** Chosen buff, e.g. "Gold Pine Bundle" or "Crystal Magic Weapon · Sorcerer's Staff". */
 function buffLabel(r: BestStats): string {
   if (!r.ok || !r.buff) return '–';
   return r.buff.catalyst ? `${r.buff.buff.name} · ${r.buff.catalyst.name}` : r.buff.buff.name;
 }
 
-/** Starting class and free points for the five damage stats. */
 function BuildForm({ build, onChange, children }: { build: BuildSettings; onChange: (b: BuildSettings) => void; children?: preact.ComponentChildren }) {
   const set = (patch: Partial<BuildSettings>) => onChange({ ...build, ...patch });
   return (
@@ -111,7 +105,6 @@ function BuildForm({ build, onChange, children }: { build: BuildSettings; onChan
   );
 }
 
-/** Weapon page: best stats for every infusion, each one applicable. */
 export function BestStatsSection({ weapon, tables, settings: s, onChange }: { weapon: Weapon; tables: LookupTables; settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
   const rows = useMemo(() => bestPerInfusion(weapon, s, tables), [weapon, tables, s.build, s.level, s.twoHanding, s.enemyOnAR, s.enemy, s.buffs, s.spellBuffs]);
   const spell = bestStatsGoal(weapon) === 'spellBuff';
@@ -171,10 +164,8 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
   );
 }
 
-/** Rows shown before the search narrows the weapon list. */
 const MAX_ROWS = 40;
 
-/** Main page: pick weapon and level, apply the best stats and open the weapon. */
 export function BestStatsDialog({ weapons, tables, settings: s, onChange, onClose }: { weapons: Weapon[]; tables: LookupTables; settings: Settings; onChange: (patch: Partial<Settings>) => void; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [search, setSearch] = useState('');

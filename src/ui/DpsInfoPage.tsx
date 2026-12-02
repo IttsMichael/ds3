@@ -1,4 +1,3 @@
-/** How DPS is calculated, why some values are estimates (~) and by how much they can be off. */
 export function DpsInfoPage() {
   return (
     <div class="info-page">

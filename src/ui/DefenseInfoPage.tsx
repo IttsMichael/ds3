@@ -1,4 +1,3 @@
-/** Why the planner's defense is the full-armor value: measured in-game numbers for empty armor slots. */
 const ROWS: [string, number, number, string][] = [
   ['Nothing', 66, 74, '59%'],
   ['Hands only', 69, 78, '63%'],

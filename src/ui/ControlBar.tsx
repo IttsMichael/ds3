@@ -8,9 +8,7 @@ interface ControlBarProps {
   onChange: (patch: Partial<Settings>) => void;
   /** Weapon page: only stats, upgrade and grip (list filters do not apply). */
   compact?: boolean;
-  /** Bosses and enemies for the enemy picker. */
   enemies: Enemy[];
-  /** Shows the "Optimize stats" button next to the stats. */
   onOptimize?: () => void;
   /** Weapon page: the button toggles the best-stats section, shown pressed while open. */
   optimizeOpen?: boolean;
@@ -38,7 +36,6 @@ function clampStat(value: number): number {
   return Math.max(1, Math.min(99, Math.round(value)));
 }
 
-/** Stats, upgrade level and main toggles, above the table. */
 export function ControlBar({ settings, onChange, compact = false, enemies, onOptimize, optimizeOpen }: ControlBarProps) {
   const [picking, setPicking] = useState(false);
   return (

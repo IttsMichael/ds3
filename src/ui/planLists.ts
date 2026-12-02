@@ -3,7 +3,6 @@ import type { BuildData } from './buildCode';
 
 const SCHOOLS = [['sorcery', 'Sorceries'], ['miracle', 'Miracles'], ['pyromancy', 'Pyromancies']] as const;
 
-/** Every spell, by game order. */
 export const SPELLS = [...spells].sort((a, b) => a.sortId - b.sortId);
 export const SPELL_OPTIONS = SCHOOLS.map(([school, group]) => ({
   group,
@@ -32,7 +31,6 @@ const legacy = (buffs: { spEffectId: number; name: string }[], list: { id: numbe
 
 export const ARMOR_SLOT_KEYS = ['head', 'chest', 'hands', 'legs'] as const;
 
-/** What a share link may contain. */
 export const LINK_DATA: Omit<BuildData, 'classes' | 'weapons' | 'rings'> = {
   spellIds: new Set(spells.map((s) => s.id)),
   itemIds: new Set(items.map((i) => i.id)),

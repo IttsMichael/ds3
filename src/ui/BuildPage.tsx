@@ -42,19 +42,16 @@ const RING_OPTIONS = [...ringInfo].sort((a, b) => a.sortId - b.sortId).flatMap((
 const CLASS_OPTIONS = classes.map((c) => ({ value: c.name, label: c.name }));
 const TYPE_LABELS = { physical: 'Physical', magic: 'Magic', fire: 'Fire', lightning: 'Lightning', dark: 'Dark' };
 const ringById = new Map<number, RingVersion>(ringInfo.flatMap((r) => r.versions.map((v) => [v.id, v] as [number, RingVersion])));
-/** Short effect text per ring version, as on the Rings page. */
 const ringEffect = new Map(ringRows(ringInfo, ringNotes).map((r) => [r.version.id, r.effect]));
 const spellById = new Map(SPELLS.map((x) => [x.id, x]));
 const itemById = new Map(ITEMS.map((x) => [x.id, x]));
 const GENDER_OPTIONS = [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }];
 
-/** Empty values: a dim en dash, as in the weapon table. */
 const DASH = <span class="none" aria-label="none">–</span>;
 const seconds = (d: number) => (d > 0 ? `${d} s` : DASH);
 
 // Layout slots for values the planner has no data for yet (formulas or game data not extracted): they show a dash.
 const OTHER_STATS = ['Item discovery', 'Stamina regen'];
-/** Quick item rows shown before "+ Add slot". */
 const ITEM_ROWS = 5;
 const DEFENSE_ROWS = [['physical', 'Physical'], ['strike', 'VS Strike'], ['slash', 'VS Slash'], ['thrust', 'VS Thrust'], ['magic', 'Magic'], ['fire', 'Fire'], ['lightning', 'Lightning'], ['dark', 'Dark']] as const;
 const RESIST_ROWS = [['bleed', 'Bleed'], ['poison', 'Poison'], ['frost', 'Frost'], ['curse', 'Curse']] as const;
@@ -85,7 +82,6 @@ function save(code: string) {
 
 const shareUrl = (code: string) => `${location.origin}${location.pathname}#/build/${code}`;
 
-/** Section title in the weapon table's category style ("Daggers 13"); count only where there is one. */
 function Title({ children, count }: { children: preact.ComponentChildren; count?: string }) {
   return (
     <h3 class="plan-title">
@@ -121,7 +117,6 @@ function Delta({ value }: { value: number }) {
   );
 }
 
-/** Build planner: class, stats, weapons and rings; the build lives in the URL. */
 export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> }) {
   const [state, setState] = useState(() => load(route));
   // A pasted or opened link arrives as a new route object, even for the same code.
@@ -161,7 +156,6 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
   }));
   const bestAR = ars.length ? Math.max(...ars.map((a) => (build.twoHanded ? a.twoHand : a.oneHand).total)) : null;
 
-  /** Soft caps of all equipped weapons, per stat. */
   const caps = useMemo(() => {
     const out: Partial<Record<keyof BuildStats, Set<number>>> = {};
     for (const f of filled) {
@@ -612,7 +606,6 @@ function WeaponPicker({ label, name, slot, stats, twoHanded, onChange }: {
   );
 }
 
-/** Small × beside a slot: clears it (weapons, rings, spells that no longer fit) or removes the row (items). */
 function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button type="button" class="remove-slot" aria-label={label} title={label} onClick={onClick}>
@@ -621,7 +614,6 @@ function RemoveButton({ label, onClick }: { label: string; onClick: () => void }
   );
 }
 
-/** Number input that only commits whole values in [min, 99]; arrow keys step it (native). */
 function StatInput({ label, value, min, title, onChange }: { label: string; value: number; min: number; title?: string; onChange: (v: number) => void }) {
   return (
     <input

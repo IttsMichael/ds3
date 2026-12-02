@@ -9,21 +9,18 @@
 :root {
   color-scheme: dark;
 
-  /* page background "dying ember": dark red-brown fading to near black */
   --bg-top: #351b17;
   --bg-bottom: #110d0b;
   --page-gradient: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
-  --header-bg: var(--bg-top); /* sticky table header: matches the top of the page */
+  --header-bg: var(--bg-top);
   --bg-solid: #1f1310; /* where content scrolls underneath (pinned name column) */
 
-  /* text */
   --text: #f4efe4;
   --text-dim: rgb(255 255 255 / 0.72);
-  --accent: #d9c7a7; /* pale bone: weapon names, checked boxes, active sort, current page, buttons */
-  --unmet: #ff7a6e; /* stat requirement not met */
+  --accent: #d9c7a7;
+  --unmet: #ff7a6e;
   --text-on-accent: #1a1208;
 
-  /* lines and shades (white over the background) */
   --line: rgb(255 255 255 / 0.23); /* table border and group dividers (decorative) */
   --control-line: rgb(255 255 255 / 0.5); /* input outlines: >= 3:1 */
   --checkbox-line: rgb(255 255 255 / 0.7);
@@ -32,20 +29,19 @@
   --group-bg: rgb(255 255 255 / 0.08);
   --button-hover-bg: rgb(217 199 167 / 0.12);
   --accent-line: rgb(217 199 167 / 0.6); /* outlined buttons: >= 3:1 */
-  --control-bg: rgb(255 255 255 / 0.04); /* filled controls (build planner) */
+  --control-bg: rgb(255 255 255 / 0.04);
   --gain: #8fd18b; /* value went up (build planner change markers); >= 4.5:1 */
 
-  /* type */
   --font-ui: 'Inter', 'Arial Narrow', sans-serif;
   --font-logo: 'Cinzel', Georgia, serif;
   --weight: 500;
   --weight-bold: 600;
-  --weight-heavy: 700; /* weapon category rows */
+  --weight-heavy: 700;
   --size-small: 12px;
   --size-name: 15px;
   --size-ui: 16px;
   --size-heading: 20px;
-  --size-group: 18px; /* weapon category rows */
+  --size-group: 18px;
 
   /* spacing scale: nothing else is used */
   --space-1: 4px;
@@ -55,7 +51,6 @@
   --space-5: 24px;
   --space-6: 32px;
 
-  /* shapes */
   --radius: 4px;
   --control-h: 36px;
   --header-h: 56px;
@@ -74,7 +69,6 @@
   --icon-size: 22px;
   /* check mark and dash for the custom checkbox (colour = --text-on-accent; data URIs cannot use variables) */
   --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.4 7.5 13 14 5.6' fill='none' stroke='%231a1208' stroke-width='2.2'/%3E%3C/svg%3E");
-  /* select chevron (colour = --accent) */
   --chevron-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23d9c7a7' stroke-width='1.6'/%3E%3C/svg%3E");
   --dash-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9h9' stroke='%231a1208' stroke-width='2.2'/%3E%3C/svg%3E");
 }
@@ -197,7 +191,6 @@ select:hover {
   border-color: var(--text);
 }
 
-/* checkbox: outlined square, filled accent with a dark check when on */
 input[type='checkbox'] {
   appearance: none;
   -webkit-appearance: none;
@@ -221,7 +214,6 @@ input[type='checkbox']:indeterminate {
   border-color: var(--accent);
 }
 
-/* outlined field with the label in the border (fieldset + legend) */
 .field {
   width: var(--field-w);
   height: calc(var(--control-h) + var(--space-2));
@@ -262,7 +254,6 @@ input[type='search']:focus-visible {
   background: transparent;
 }
 
-/* enemy (DPS target): a field that opens the picker */
 .enemy-field {
   width: auto;
   min-width: 180px;
@@ -304,12 +295,10 @@ input[type='search']:focus-visible {
   padding: var(--space-5);
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) * 2);
-  /* same "dying ember" gradient as the page, so the window looks like part of it */
   background: var(--page-gradient);
   color: var(--text);
   box-shadow: 0 12px 48px rgb(0 0 0 / 0.7);
 }
-/* header, controls, then the list fills the rest */
 .enemy-picker[open] {
   display: flex;
   flex-direction: column;
@@ -360,7 +349,6 @@ input[type='search']:focus-visible {
   /* keep the scrollbar off the text on the right */
   padding-right: var(--space-2);
   scrollbar-gutter: stable;
-  /* thin, warm scrollbar instead of the grey system one */
   scrollbar-width: thin;
   scrollbar-color: var(--accent-line) transparent;
 }
@@ -509,13 +497,11 @@ header .github:hover {
   min-height: calc(var(--control-h) - var(--space-1));
   cursor: pointer;
 }
-/* infusions: two columns of checkbox and name */
 .infusion-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: var(--space-2);
 }
-/* weapon types: parent group with its types indented under it */
 .type-group .child {
   padding-left: var(--space-5);
 }
@@ -605,12 +591,10 @@ col.total,
 col.dps {
   width: var(--col-w-wide);
 }
-/* long names wrap instead of widening the column */
 .weapon-table td.name {
   white-space: normal;
 }
 
-/* two header rows, both sticky */
 .weapon-table thead th {
   position: sticky;
   z-index: 2;
@@ -637,7 +621,6 @@ col.dps {
   border-left: 1px solid var(--line);
 }
 
-/* sort headers */
 .sortable button {
   all: unset;
   display: inline-flex;
@@ -655,7 +638,6 @@ col.dps {
   width: var(--arrow-size);
   font-size: var(--arrow-size);
 }
-/* column headers: the arrow sits beside the label without moving it */
 .col-names .arrow {
   position: absolute;
   left: calc(100% + 2px);
@@ -664,7 +646,6 @@ col.dps {
   display: none;
 }
 
-/* rows: alternating shade < hover */
 .weapon-table tbody tr:where(:nth-child(even of :not(.group-row))) td {
   background: var(--row-alt);
 }
@@ -689,7 +670,6 @@ td.dps .approx {
   right: 100%;
 }
 
-/* weapon name column */
 .weapon-table .name {
   position: sticky;
   left: 0;
@@ -701,7 +681,6 @@ td.dps .approx {
 .weapon-table thead .name {
   z-index: 3;
 }
-/* weapon names in the accent colour, semi-bold */
 td.name,
 td.name a {
   font-size: var(--size-name);
@@ -742,7 +721,6 @@ td.name a.plan-link {
   }
 }
 
-/* weapon category rows: bigger, heavier, with space and a line above */
 .group-row th {
   position: sticky;
   left: 0;
@@ -752,7 +730,6 @@ td.name a.plan-link {
   text-align: left;
   font-size: var(--size-group);
   font-weight: var(--weight-heavy);
-  /* transparent gap on top, then a shaded band with a line along its top edge */
   background:
     linear-gradient(var(--line), var(--line)) 0 var(--space-4) / 100% 1px no-repeat,
     linear-gradient(var(--group-bg), var(--group-bg)) 0 100% / 100% var(--row-h) no-repeat;
@@ -781,7 +758,6 @@ td.name a.plan-link {
   font-size: var(--size-heading);
   font-weight: var(--weight-bold);
 }
-/* each part of the weapon page: heading with a line above, space between */
 .page-section {
   margin-top: var(--space-5);
   padding-top: var(--space-4);
@@ -809,7 +785,6 @@ td.name a.plan-link {
   scroll-margin-top: var(--space-4);
 }
 
-/* "More below" hint at the bottom of the window */
 .scroll-hint {
   position: fixed;
   right: var(--space-5);
@@ -844,7 +819,6 @@ td.name a.plan-link {
 }
 
 /* ---------- Best stats ---------- */
-/* the section folds out below the facts, pushing the page down */
 .fold-out {
   display: grid;
   grid-template-rows: 1fr;
@@ -912,7 +886,6 @@ td.name a.plan-link {
 .info-field input {
   width: 9ch;
 }
-/* "i" in a field label: hover or focus shows the explanation */
 .info {
   position: relative;
   display: inline-flex;
@@ -979,7 +952,6 @@ td.name a.plan-link {
 .info-field input {
   width: 9ch;
 }
-/* "i" in a field label: hover or focus shows the explanation */
 .info {
   position: relative;
   display: inline-flex;
@@ -1030,7 +1002,6 @@ td.name a.plan-link {
 .too-low {
   text-align: left;
 }
-/* control bar button with the same box as the stat fields */
 .field-btn {
   align-self: flex-end;
   /* a field's visible border starts at the middle of its legend (line-height 1) */
@@ -1235,7 +1206,6 @@ td.name a.plan-link {
     gap: var(--space-3);
   }
 }
-/* best-stats buff toggles: one row under the build form */
 .buff-toggles {
   grid-template-columns: repeat(2, auto);
   justify-content: start;
@@ -1250,7 +1220,6 @@ td.name a.plan-link {
 col.buff-col {
   width: var(--col-w-wide);
 }
-/* example values: room for "+7.5%" and "+250" */
 col.buff-example {
   width: 66px;
 }
@@ -1292,12 +1261,10 @@ col.buff-effect {
 .buff-page ul.effects li + li {
   margin-top: var(--space-1);
 }
-/* the "i" after a simplified effect is a link to the buff's page */
 a.info {
   cursor: pointer;
   text-decoration: none;
 }
-/* ring versions: location column takes the rest, text wraps */
 col.ring-location {
   width: 420px;
 }
@@ -1361,7 +1328,6 @@ col.ring-location {
   opacity: 0.5;
   cursor: not-allowed;
 }
-/* empty slot: no fill and dim text */
 .select.is-empty {
   background-color: transparent;
   color: var(--text-dim);
@@ -1427,7 +1393,6 @@ col.ring-location {
   }
 }
 
-/* only one choice: plain text, aligned like the text inside a select */
 /* open list: below the box (above when there is no room), never taller than the space to the window edge */
 .select-list {
   position: absolute;
@@ -1551,7 +1516,6 @@ input.select-search {
   cursor: not-allowed;
 }
 
-/* summary strip: pinned at the top while the page scrolls */
 .plan-summary {
   position: sticky;
   top: 0;
@@ -1593,7 +1557,6 @@ input.select-search {
   border-left: 1px solid var(--line);
 }
 
-/* section title = weapon table category row ("Daggers 13") */
 .plan-title {
   height: var(--row-h);
   line-height: var(--row-h);
@@ -1614,7 +1577,6 @@ input.select-search {
   vertical-align: 0.18em;
 }
 
-/* one 36px row: label column, then controls */
 .plan-row {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
@@ -1643,7 +1605,6 @@ input.select-search {
   height: calc(var(--control-h) - var(--space-2));
 }
 .plan-equip .plan-row {
-  /* label | item | infusion / FP | upgrade / length | requirements / buff */
   grid-template-columns: 64px minmax(0, 1fr) 120px 76px 132px;
 }
 .weapon-row .span3 {
@@ -1663,7 +1624,6 @@ input.select-search {
   font-size: var(--size-small);
   color: var(--text-dim);
 }
-/* spell the stats cannot cast: its name in the unmet colour */
 .cannot-cast button.select {
   color: var(--unmet);
   font-weight: var(--weight-bold);
@@ -1722,7 +1682,6 @@ input.select-search {
 .plan-line .none {
   color: var(--text-dim);
 }
-/* slot number with a × at the right of the label column, right beside the dropdown */
 .slot-label {
   display: flex;
   align-items: center;
@@ -1747,7 +1706,6 @@ input.select-search {
   color: var(--text);
   background: var(--row-hover);
 }
-/* "+ Add slot": text-style action, like the Plan link on weapon rows */
 .add-slot {
   justify-self: start;
   padding: 0;
@@ -1772,7 +1730,6 @@ input.select-search {
   color: var(--text-dim);
 }
 
-/* tables: weapon table cells (36px rows, zebra, hover) */
 .plan-table {
   width: 100%;
   border-collapse: separate;
@@ -1820,7 +1777,6 @@ input.select-search {
   text-underline-offset: 3px;
 }
 
-/* attack rating: one block per weapon (name row, 1H, 2H) */
 .ar-table .c-grip {
   width: 32px;
 }

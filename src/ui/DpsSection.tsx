@@ -15,7 +15,6 @@ interface DpsSectionProps {
   tables: LookupTables;
 }
 
-/** Highest sustained DPS per infusion and attack chain, with the chains' frames and motion values. */
 export function DpsSection({ weapon, chains, stats, level, enemy, tables }: DpsSectionProps) {
   const cols = CHAINS.filter((c) => chains[c.key]);
   if (cols.length === 0) return null;

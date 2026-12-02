@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 
-/** Pixels from the bottom at which the page counts as scrolled to the end. */
 const END_MARGIN = 120;
 
-/**
- * "More below" button at the bottom of the window while the page continues
- * below; scrolls down one screen. Hidden near the end of the page.
- */
 export function ScrollHint() {
   const [more, setMore] = useState(false);
 

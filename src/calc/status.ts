@@ -10,16 +10,7 @@ import { floorDisplay, getReinforce } from './ar';
 export const STATUS_LUCK_GRAPH_ID = 7;
 
 /**
- * Status buildup per hit.
- *
- *   bleed/poison = base × (1 + lckCoeff × lckRate / 100 × CalcCorrect_7(LCK) / 100)
- *   frost        = base (no luck scaling)
- *
- * base comes from the weapon's SpEffect for this upgrade level (extraction).
- * lckCoeff is the weapon's luck scaling coefficient, lckRate the reinforce
- * luck rate (same values as for AR). Requirements and two-handing do not
- * affect it.
- *
+ * Requirements and two-handing do not affect it.
  * Sources: fitted to soulsplanner (all bleed/poison/frost values); in game:
  * Long Sword Blood +10 at 30 LCK = 61 bleed.
  */

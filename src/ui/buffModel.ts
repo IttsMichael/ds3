@@ -1,7 +1,6 @@
 import type { BuffEffect, ElementRates, OtherBuff, WeaponBuff } from '../calc/types';
 import { buffEffect, buffScaling } from './labels';
 
-/** Filter values as the list shows them. */
 export const BUFF_CATEGORIES = ['Weapon', 'Damage', 'Defense', 'Regen', 'Utility'];
 export const BUFF_TYPES = ['Item', 'Sorcery', 'Pyromancy', 'Miracle', 'Weapon art'];
 export const BUFF_SCALES = ['INT', 'FTH', 'INT × FTH', '–'];
@@ -9,14 +8,12 @@ export const BUFF_SCALES = ['INT', 'FTH', 'INT × FTH', '–'];
 const TYPE_LABELS: Record<string, string> = { consumable: 'Item', item: 'Item', sorcery: 'Sorcery', pyromancy: 'Pyromancy', miracle: 'Miracle', 'weapon art': 'Weapon art' };
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-/** One row of the Buffs list: weapon buffs and other buffs in one shape. */
 export interface BuffRow {
   slug: string;
   name: string;
   type: string;
   category: string;
   effect: string;
-  /** Sort value of the effect; null sorts last. */
   effectValue: number | null;
   scales: string;
   /** Seconds; -1 until cancelled, 0 until triggered. */
@@ -53,14 +50,12 @@ export function ratesText(rates: ElementRates): string {
 const pct = (rate: number) => Math.round((rate - 1) * 1000) / 10;
 const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
 
-/** The element with the biggest gain (lowest rate for damage taken), and its rate. */
 function biggest(rates: ElementRates, lowest = false): [string, number] {
   const values = Object.values(rates);
   if (values.every((v) => v === values[0])) return ['all', values[0]];
   return Object.entries(rates).reduce((a, b) => ((lowest ? b[1] < a[1] : b[1] > a[1]) ? b : a));
 }
 
-/** Short text for the list table: one number, e.g. "+20% damage", "−40% physical taken". */
 export function effectShort(e: BuffEffect): string {
   switch (e.kind) {
     case 'damageDealt': { const [el, r] = biggest(e.rates); return `${signed(pct(r))}% ${el === 'all' ? '' : el + ' '}damage`; }
@@ -99,7 +94,6 @@ export function effectSimplified(e: BuffEffect): boolean {
   return e.kind === 'sight' || (e.kind === 'hpRegen' && e.interval !== 1);
 }
 
-/** Full text for the buff's page, with what it means in practice. */
 export function effectDetail(e: BuffEffect, duration: number): string {
   const total = (perTick: number, interval: number, unit: string) => (duration >= 5 ? ` (${Math.round((perTick * duration) / interval * 10) / 10}${unit} over ${duration} s)` : '');
   const mp = hasMultiplayer(e) ? ` In PvP: ${ratesText(e.multiplayer!)}.` : '';
@@ -119,7 +113,6 @@ export function effectDetail(e: BuffEffect, duration: number): string {
   }
 }
 
-/** Size of the main effect, for sorting: % change or flat amount. */
 function effectSize(e: BuffEffect | undefined): number | null {
   if (!e) return null;
   const pct = (r: ElementRates) => Math.max(...Object.values(r).map((v) => Math.abs(v - 1))) * 100;
@@ -156,7 +149,6 @@ export interface BuffFilters {
   search: string;
 }
 
-/** Search words must all appear in the name; category, type and scaling must be ticked. */
 export function filterBuffs(rows: BuffRow[], f: BuffFilters): BuffRow[] {
   const words = f.search.toLowerCase().split(/\s+/).filter(Boolean);
   return rows.filter((r) => f.categories.includes(r.category) && f.types.includes(r.type) && f.scales.includes(r.scales) && words.every((w) => r.name.toLowerCase().includes(w)));
@@ -178,7 +170,6 @@ function value(r: BuffRow, key: BuffSortKey): number | string | null {
   }
 }
 
-/** Stable sort; data order without a sort. null (no value) always goes last. */
 export function sortBuffs(rows: BuffRow[], sort: BuffSort | null): BuffRow[] {
   if (!sort) return rows;
   const sign = sort.dir === 'asc' ? 1 : -1;
@@ -189,13 +180,11 @@ export function sortBuffs(rows: BuffRow[], sort: BuffSort | null): BuffRow[] {
   });
 }
 
-/** First click: names, groups and costs low first, effect and duration high first; same column flips. */
 export function nextBuffSort(current: BuffSort | null, key: BuffSortKey): BuffSort {
   if (current?.key === key) return { key, dir: current.dir === 'asc' ? 'desc' : 'asc' };
   return { key, dir: key === 'effect' || key === 'duration' ? 'desc' : 'asc' };
 }
 
-/** Same 10 values on every example table. */
 export const EXAMPLE_HITS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
 
 /** 10 points in time over the buff: 10..100 s if it lasts until cancelled, 1..10 s for a short pulse (Warmth's aura). */
@@ -205,13 +194,11 @@ export function exampleTimes(duration: number): number[] {
 }
 
 export interface ExampleTable {
-  /** Corner header, e.g. "Hit" or "Seconds". */
   axis: string;
   columns: number[];
   rows: { label: string; values: string[] }[];
 }
 
-/** Rows to show for per-element rates, grouped like ratesText. */
 export const distinct = (rates: ElementRates): [string, number][] => {
   const values = Object.values(rates);
   if (values.every((v) => v === values[0])) return [['all', values[0]]];
@@ -220,7 +207,6 @@ export const distinct = (rates: ElementRates): [string, number][] => {
   return base === 1 ? listed : [...listed, ['others', base]];
 };
 
-/** Example tables: hit-sized effects at 100..1000, over-time effects at 10 points of the duration. */
 export function effectExamples(b: OtherBuff): ExampleTable[] {
   const hits: ExampleTable['rows'] = [];
   const time: ExampleTable['rows'] = [];

@@ -11,7 +11,6 @@ const MAX_ROWS = 80;
 const toAbsorption = (multiplier: number) => Math.round((1 - multiplier) * 1000) / 10;
 const toMultiplier = (absorption: number) => Math.round((1 - absorption / 100) * 1000) / 1000;
 
-/** Short summary of an enemy's values, for the list and the control bar. */
 export function enemySummary(e: Enemy): string {
   const d = e.defense.map(Math.round);
   const defense = d.every((v) => v === d[0]) ? `Def ${d[0]}` : `Def ${d.join('/')}`;
@@ -26,7 +25,6 @@ interface EnemyPickerProps {
   onClose: () => void;
 }
 
-/** Modal: pick a boss or enemy (copies its defense), or set every value by hand. */
 export function EnemyPicker({ enemies, current, onPick, onClose }: EnemyPickerProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [search, setSearch] = useState('');

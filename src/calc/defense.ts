@@ -2,15 +2,6 @@ import { DAMAGE_TYPES, floorDisplay, type ARResult } from './ar';
 import type { Enemy, PhysType } from './types';
 
 /**
- * Damage of one attack value against one defense value (Dark Souls series
- * attack/defense curve), before absorption. With r = attack / defense:
- *   r < 0.125 : 0.1 × attack
- *   r < 1     : (19.2/49 × (r - 0.125)² + 0.1) × attack
- *   r < 2.5   : (-0.4/3 × (r - 2.5)² + 0.7) × attack
- *   r < 8     : (-0.8/121 × (r - 8)² + 0.9) × attack
- *   else      : 0.9 × attack
- * Defense 0 means no reduction.
- *
  * Source: heyobi/ds3-frame-dps (MIT, tools/compute_dps.py and docs/calc.js);
  * the same formula in a DS3 community post (Steam, 2017, citing r/darksouls3).
  * Checked in game (defense.test.ts): 11 hits on Iudex Gundyr and Vordt, AR 89 to
@@ -30,12 +21,7 @@ export function damageAfterDefense(attack: number, defense: number): number {
   return m * attack;
 }
 
-/**
- * Damage of one hit: per damage type d, attack AR_d × motion value_d / 100
- * through the defense curve, times the enemy's damage taken multiplier (the
- * physical one by the hit's physical type).
- * mv: [physical, magic, fire, lightning, dark, physical type].
- */
+/** mv: [physical, magic, fire, lightning, dark, physical type]. */
 export function hitDamage(ar: number[], mv: number[], enemy: Enemy): number {
   let damage = 0;
   for (let d = 0; d < 5; d++) {
@@ -47,7 +33,6 @@ export function hitDamage(ar: number[], mv: number[], enemy: Enemy): number {
   return damage;
 }
 
-/** No defense, no absorption: damage = attack rating × motion value. */
 export const NO_DEFENSE: Enemy = { name: 'No defense', defense: [0, 0, 0, 0, 0], multiplier: [1, 1, 1, 1, 1, 1, 1, 1] };
 
 /**
@@ -61,12 +46,7 @@ export const TYPICAL_ENEMY: Enemy = {
   multiplier: [1, 1, 1, 1, 1, 1, 1, 1],
 };
 
-/**
- * Attack power turned into damage of one hit at 100% motion value against the
- * enemy, per damage type (physical with the weapon's default physical type),
- * from the unrounded AR, then floored like the game's damage numbers.
- * Total = sum of the floored values.
- */
+/** From the unrounded AR, then floored like the game's damage numbers. */
 export function damageAgainst(ar: ARResult, physType: PhysType, enemy: Enemy): ARResult {
   const perType = { ...ar.perType };
   const exact = { ...ar.exact };

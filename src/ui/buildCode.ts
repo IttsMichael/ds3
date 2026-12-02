@@ -18,13 +18,11 @@ export interface BuildData {
   classes: StartingClass[];
   weapons: Weapon[];
   rings: RingInfo[];
-  /** Item ids that can go in the spell and item slots. */
   spellIds: Set<number>;
   itemIds: Set<number>;
   /** Links before version 4 stored buff SpEffect ids: SpEffect id → item id. */
   legacySpells: Map<number, number>;
   legacyItems: Map<number, number>;
-  /** Armor ids per slot (head, chest, hands, legs), arrow ids (incl. greatarrows), bolt ids, covenant ids. */
   armorIds: Set<number>[];
   arrowIds: Set<number>;
   boltIds: Set<number>;
@@ -52,14 +50,12 @@ export function encodeBuild(b: Build): string {
   ].join('_');
 }
 
-/** Whole number in [min, max], else null. */
 function int(text: string | undefined, min: number, max: number): number | null {
   if (!text || !/^\d+$/.test(text)) return null;
   const n = Number(text);
   return n >= min && n <= max ? n : null;
 }
 
-/** "id.Infusion.level" → weapon slot, or null if any part is invalid. */
 export function decodeSlot(text: string, weapons: Weapon[]): WeaponSlot | null {
   const [id, infusion, level] = text.split('.');
   const weapon = weapons.find((w) => String(w.id) === id);
@@ -67,11 +63,7 @@ export function decodeSlot(text: string, weapons: Weapon[]): WeaponSlot | null {
   return weapon && lvl != null ? { weaponId: weapon.id, infusion, level: lvl } : null;
 }
 
-/**
- * Links can be old, cut off or edited by hand: every part is checked.
- * Returns null if the link is not a build at all; otherwise the build, with
- * each invalid part reset, and `invalid` set when that happened.
- */
+/** Links can be old, cut off or edited by hand: every part is checked. */
 export function decodeBuild(code: string, data: BuildData): { build: Build; invalid: boolean } | null {
   let parts: string[];
   try {

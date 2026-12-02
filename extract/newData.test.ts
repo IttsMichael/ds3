@@ -3,7 +3,6 @@ import armor from '../data/armor.json';
 import ammo from '../data/ammo.json';
 import covenants from '../data/covenants.json';
 
-// Extracted data, not yet used by the site: checks that the filters keep real items only.
 describe('armor.json', () => {
   it('has only named, obtainable pieces in four slots', () => {
     expect(new Set(armor.map((a) => a.slot))).toEqual(new Set(['head', 'chest', 'hands', 'legs']));

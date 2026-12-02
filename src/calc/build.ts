@@ -1,7 +1,6 @@
 import type { RingInfo, Stats } from './types';
 import type { OtherStats, StartingClass } from './bestStats';
 
-/** All nine stats. */
 export type BuildStats = OtherStats & Stats;
 
 /** In-game level-up menu order. */
@@ -16,7 +15,6 @@ export interface WeaponSlot {
 export interface Build {
   className: string;
   stats: BuildStats;
-  /** Right hand 1-3, left hand 1-3. */
   right: (WeaponSlot | null)[];
   left: (WeaponSlot | null)[];
   /** Ring version ids (RingInfo versions[].id), 4 slots. */
@@ -26,7 +24,7 @@ export interface Build {
   hollowing: number;
   /** Requirements are checked with two-handed STR. */
   twoHanded: boolean;
-  /** Buff spells and items by SpEffect id, in slot order (no gaps). */
+  /** Item ids, in slot order (no gaps). */
   spells: number[];
   items: number[];
   /** Armor ids: head, chest, hands, legs. */
@@ -60,7 +58,6 @@ const RING_STAT: Record<string, keyof BuildStats> = {
 
 export type RingVersion = RingInfo['versions'][number];
 
-/** Flat stat bonuses of the equipped rings, added up. */
 export function ringStatBonus(rings: RingVersion[]): Partial<BuildStats> {
   const bonus: Partial<BuildStats> = {};
   for (const r of rings) {
@@ -102,10 +99,7 @@ export function optimalClass(classes: StartingClass[], stats: BuildStats): { cls
  */
 const SLOT_THRESHOLDS = [10, 14, 18, 24, 30, 40, 50, 60, 80, 99];
 
-/**
- * Spell slots for an Attunement value (ring stat bonus included) plus the rings'
- * extra slots (extracted SpEffectParam, ringInfo "slots" effects), at most MAX_SPELLS.
- */
+/** Ring extra slots: extracted SpEffectParam (ringInfo "slots" effects). */
 export function attunementSlots(att: number, rings: RingVersion[]): number {
   const base = SLOT_THRESHOLDS.filter((t) => att >= t).length;
   const extra = rings.reduce((sum, r) => sum + r.effects.reduce((n, e) => n + (e.kind === 'slots' ? e.value : 0), 0), 0);

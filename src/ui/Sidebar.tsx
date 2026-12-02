@@ -27,7 +27,6 @@ function parentGroups(allGroups: string[]): { name: string; types: string[] }[] 
 // Long filter lists start collapsed on phones so the table is reachable.
 const WIDE = typeof matchMedia === 'undefined' || matchMedia('(min-width: 901px)').matches;
 
-/** Filters: infusions (icon list) and weapon types (grouped checkbox list). */
 export function Sidebar({ settings, allGroups, onChange }: SidebarProps) {
   const groups = settings.groups ?? allGroups;
   const setGroups = (next: string[]) => onChange({ groups: next.length === allGroups.length ? null : next });

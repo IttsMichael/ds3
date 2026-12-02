@@ -22,7 +22,6 @@ const Header = (p: { k: RingSortKey; label: string; title?: string; cls: string;
   <SortHeader {...p} next={nextRingSort} />
 );
 
-/** List table in the weapon table's style; every version links to its ring's page. */
 function RingTable({ rows, sort, onSort }: { rows: RingRow[]; sort: RingSort | null; onSort: (s: RingSort) => void }) {
   return (
     <div class="table-wrap">
@@ -56,7 +55,6 @@ function RingTable({ rows, sort, onSort }: { rows: RingRow[]; sort: RingSort | n
   );
 }
 
-/** Every ring: category filter, NG+ toggle, search and sortable columns. */
 export function RingListPage({ settings: s, onChange }: { settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
   const shown = sortRings(filterRings(ROWS, { categories: s.ringCategories, ngPlus: s.ringNgPlus, search: s.ringSearch }), s.ringSort);
   return (
@@ -121,7 +119,6 @@ function Examples({ tables }: { tables: ExampleTable[] }) {
   );
 }
 
-/** One ring and all its NG+ versions: summary, versions table, effects and examples. */
 export function RingPage({ slug }: { slug: string }) {
   const ring = ringInfo.find((r) => r.slug === slug);
   if (!ring) return <p class="empty">Ring not found.</p>;

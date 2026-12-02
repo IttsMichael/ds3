@@ -1,21 +1,7 @@
 #!/usr/bin/env python3
-"""
-Transform raw extracted param tables into UI-ready JSON files.
+"""data/raw/*.json (from extract_params.py) + Paramdex names -> data/*.json.
 
-Reads from data/raw/*.json (output of extract_params.py) plus Paramdex
-name files, and produces:
-  - data/weapons.json       (denormalized weapon data with all infusions)
-  - data/rings.json          (ring data with parsed effects)
-  - data/calcCorrectGraph.json
-  - data/reinforceParamWeapon.json
-  - data/attackElementCorrect.json
-  - data/classes.json         (starting classes: soul level and damage stats)
-
-Usage:
-    python extract/build_data.py <paramdex_dir>
-
-Example:
-    python extract/build_data.py ~/Paramdex
+Usage: python extract/build_data.py ~/Paramdex
 """
 
 import json
@@ -97,7 +83,6 @@ def load_raw(name: str) -> dict:
 
 
 def load_names(paramdex_dir: Path, table_name: str) -> dict[int, str]:
-    """Load name mappings from Paramdex Names directory."""
     names_path = paramdex_dir / "DS3" / "Names" / f"{table_name}.txt"
     names = {}
     if names_path.exists():
@@ -105,7 +90,6 @@ def load_names(paramdex_dir: Path, table_name: str) -> dict[int, str]:
             line = line.strip()
             if not line:
                 continue
-            # Format: "id name" (space-separated, ID first)
             parts = line.split(" ", 1)
             if len(parts) == 2:
                 try:
@@ -116,7 +100,6 @@ def load_names(paramdex_dir: Path, table_name: str) -> dict[int, str]:
 
 
 def build_calc_correct_graph(raw: dict) -> dict:
-    """Build lookup table for CalcCorrectGraph."""
     result = {}
     for row_id, row in raw.items():
         entry = {
@@ -147,7 +130,6 @@ def build_calc_correct_graph(raw: dict) -> dict:
 
 
 def build_reinforce_param(raw: dict) -> dict:
-    """Build lookup table for ReinforceParamWeapon."""
     result = {}
     for row_id, row in raw.items():
         entry = {
@@ -174,24 +156,13 @@ def build_reinforce_param(raw: dict) -> dict:
 
 
 def build_attack_element_correct(raw: dict) -> dict:
-    """Build lookup table for AttackElementCorrectParam.
-
-    The first 32 fields are single-bit boolean flags packed into a u32.
-    After deduplication in extraction, they're named: 0x00, 0x00_1, ..., 0x00_31
-    The first 25 bits form a 5x5 matrix:
-      Rows = damage types: physical, magic, fire, lightning, dark
-      Cols = stats: str, dex, int, fth, lck
-    Bit index = damageType * 5 + stat
-
-    NOTE: This ordering needs verification against in-game values.
-    If AR calculations don't match, this is the likely culprit (see plan risks).
-    """
+    """AttackElementCorrectParam: the first 25 bit flags (named 0x00, 0x00_1, ...)
+    say which stat scales which damage type; bit = damage type * 5 + stat."""
     DAMAGE_TYPES = ["physical", "magic", "fire", "lightning", "dark"]
     STATS = ["str", "dex", "int", "fth", "lck"]
 
     result = {}
     for row_id, row in raw.items():
-        # Read the 25 boolean flags from the deduplicated field names
         flags = []
         for i in range(25):
             key = "0x00" if i == 0 else f"0x00_{i}"
@@ -222,42 +193,22 @@ def build_weapons(
     raw_reinforce: dict,
     raw_sp_effects: dict,
 ) -> list[dict]:
-    """Build denormalized weapons.json.
-
-    Groups infusion variants under their base weapon. Each base weapon
-    has an ID that's a multiple of 1000000 + a weapon index. Infused
-    variants are at base + infusion_offset.
-    """
-    # First, group weapons by base ID
-    # Base weapon IDs: the originEquipWep fields or we can detect by pattern
-    # A weapon row is a "base" if its ID modulo 100 == 0 and it has base damage
-    # Actually, we should use originEquipWep to find infusion relationships
-
-    # Collect all weapons, keyed by ID
+    """weapons.json: infusion variants (base id + INFUSION_OFFSETS) under their base weapon."""
     all_weapons = {}
     for row_id_str, row in raw_weapons.items():
         row_id = int(row_id_str)
         all_weapons[row_id] = row
 
-    # Find base weapons: those whose IDs are referenced by origin fields,
-    # or which have a "normal" infusion pattern.
-    # Base weapon IDs typically end in 00 within their range (e.g., 3000000 for Long Sword)
-    # Infused variants are base_id + infusion_offset
 
-    # Strategy: iterate all weapon IDs, find those that look like base weapons
-    # (ID % 10000 < 100), then look for infused variants at known offsets
     weapons = []
     seen_ids = set()
 
     for row_id in sorted(all_weapons.keys()):
-        # Skip if already processed as an infusion variant
         if row_id in seen_ids:
             continue
 
         row = all_weapons[row_id]
 
-        # Skip weapons with no base physical damage and no other damage
-        # (usually dummy/unused entries)
         has_damage = any(
             row.get(f, 0) > 0
             for f in ["atkBasePhysics", "atkBaseMagic", "atkBaseFire",
@@ -266,7 +217,6 @@ def build_weapons(
         if not has_damage:
             continue
 
-        # Classify weapon type from sortId prefix
         sort_id = row.get("sortId", 0)
         sort_prefix = sort_id // 10000
         weapon_type = SORT_PREFIX_TO_TYPE.get(sort_prefix)
@@ -275,10 +225,8 @@ def build_weapons(
 
         name = weapon_names.get(row_id, f"Weapon {row_id}")
 
-        # Build infusions dict
         infusions = {}
 
-        # Check this weapon and known infusion offsets
         for inf_offset, inf_name in INFUSION_OFFSETS.items():
             variant_id = row_id + inf_offset
             if inf_offset == 0:
@@ -302,7 +250,7 @@ def build_weapons(
             "id": row_id,
             "name": name,
             "weaponType": weapon_type,
-            "sortId": sort_id,  # in-game menu order
+            "sortId": sort_id,
             "weight": round(row.get("weight", 0), 1),
             "maxUpgrade": levels.pop(),
             "paired": row.get("displayTypeId") in PAIRED_DISPLAY_TYPES,
@@ -359,7 +307,6 @@ def _status_by_level(row: dict, raw_reinforce: dict, raw_sp_effects: dict) -> li
 
 
 def _extract_infusion_data(row: dict, raw_reinforce: dict, raw_sp_effects: dict) -> dict:
-    """Extract damage/scaling/link data for one weapon infusion variant."""
     return {
         "baseDamage": {
             "physical": row.get("atkBasePhysics", 0),
@@ -459,9 +406,7 @@ def build_weapon_buffs(raw_sp_effects: dict, raw_magic: dict) -> list[dict]:
             "scalesFth": bool(sp["bAdjustFaithAbility"]) and bool(elements),
             "duration": sp["effectEndurance"],
             "requirements": {"int": 0, "fth": 0},
-            # buildup per hit for status buffs
             "status": status,
-            # spells: FP cost and attunement slots
             "fpCost": None,
             "slots": None,
         }
@@ -481,7 +426,6 @@ def build_weapon_buffs(raw_sp_effects: dict, raw_magic: dict) -> list[dict]:
 # Weapon arts: SpEffect named after the art in Paramdex; skill = the skill name
 # in weaponNotes.json (the page lists those weapons), or the weapon's own name.
 OTHER_BUFFS = [
-    # damage
     ("Power Within", 102440000, "pyromancy", 2440000, "damage", None),
     ("Sacred Oath", 103563000, "miracle", 3563000, "damage", None),
     ("Carthus Beacon", 102650000, "pyromancy", 2650000, "damage", None),
@@ -495,7 +439,6 @@ OTHER_BUFFS = [
     ("Awakening", 130120701, "weapon art", None, "damage", "Awakening"),
     ("Oath of Sunlight", 130021100, "weapon art", None, "damage", "Oath of Sunlight"),
     ("Lothric War Banner", 130092510, "weapon art", None, "damage", "Lothric War Banner"),
-    # weapon buffs from weapon arts
     ("Stance of Judgment", 130061702, "weapon art", None, "weapon", "Stance of Judgment"),
     ("Profaned Flame", 130061801, "weapon art", None, "weapon", "Profaned Flame"),
     ("Elfriede's Blackflame", 130022401, "weapon art", None, "weapon", "Elfriede's Blackflame"),
@@ -503,7 +446,6 @@ OTHER_BUFFS = [
     ("Ember (Firelink Greatsword)", 130063401, "weapon art", None, "weapon", "Firelink Greatsword"),
     ("Ember (Ringed Knight Spear)", 1092401, "weapon art", None, "weapon", "Ringed Knight Spear"),
     ("Flame of Lorian", 130069501, "weapon art", None, "weapon", "Flame of Lorian"),
-    # defense
     ("Magic Shield", 101330000, "sorcery", 1330000, "defense", None),
     ("Great Magic Shield", 101331000, "sorcery", 1331000, "defense", None),
     ("Iron Flesh", 102430000, "pyromancy", 2430000, "defense", None),
@@ -518,7 +460,6 @@ OTHER_BUFFS = [
     ("Black Bug Pellet", 3940, "item", 461, "defense", None),
     ("Perseverance", 120700, "weapon art", None, "defense", "Perseverance"),
     ("Mad King's Folly", 130092600, "weapon art", None, "defense", "Mad King's Folly"),
-    # regen
     ("Replenishment", 103504000, "miracle", 3504000, "regen", None),
     ("Bountiful Light", 103507000, "miracle", 3507000, "regen", None),
     ("Bountiful Sunlight", 103505000, "miracle", 3505000, "regen", None),
@@ -528,7 +469,6 @@ OTHER_BUFFS = [
     ("Galvanize", 130082401, "weapon art", None, "regen", "Galvanize"),
     ("Gentle Prayer", 150001001, "weapon art", None, "regen", "Gentle Prayer"),
     ("Pray for Favor", 150004001, "weapon art", None, "regen", "Pray for Favor"),
-    # utility
     ("Rusted Coin", 3880, "item", 455, "utility", None),
     ("Rusted Gold Coin", 3890, "item", 457, "utility", None),
     ("Hidden Body", 101341000, "sorcery", 1341000, "utility", None),
@@ -548,7 +488,6 @@ ELEMENTS = ["physical", "magic", "fire", "lightning", "dark"]
 
 
 def _rates(sp: dict, fields: list[str]) -> dict | None:
-    """Per-element rates; None if all are 1 (no effect)."""
     values = dict(zip(ELEMENTS, (round(sp[f], 4) for f in fields)))
     return None if all(v == 1 for v in values.values()) else values
 
@@ -632,7 +571,6 @@ def build_rings(
     raw_sp_effects: dict,
     ring_names: dict[int, str],
 ) -> list[dict]:
-    """Build rings.json with parsed effects."""
     rings = []
 
     for row_id_str, row in raw_accessories.items():
@@ -750,10 +688,8 @@ def build_ring_info(raw_accessories: dict, raw_sp_effects: dict, ring_names: dic
 
 
 def _parse_ring_effects(sp: dict) -> dict:
-    """Parse SpEffectParam fields into human-readable ring effects."""
     effects = {}
 
-    # Stat boosts (flat additions)
     stat_fields = {
         "str": "Strength",
         "dex": "Dexterity",
@@ -770,7 +706,6 @@ def _parse_ring_effects(sp: dict) -> dict:
         if val and val != 0:
             effects[short] = val
 
-    # Attack rate multipliers
     atk_rate_fields = {
         "physAtkRate": "physAtkRate",
         "magAtkRate": "magicAtkRate",
@@ -787,7 +722,7 @@ def _parse_ring_effects(sp: dict) -> dict:
 
 
 ARMOR_SLOTS = {0: "head", 1: "chest", 2: "hands", 3: "legs"}  # protectorCategory
-CUT_RATE_FIELDS = {  # damage multiplier per type: 0.84 = 16% absorbed (display conversion unverified)
+CUT_RATE_FIELDS = {
     "physical": "PhysDamageCutRate", "strike": "StrikeDamageCutRate", "slash": "SlashDamageCutRate",
     "thrust": "ThrustDamageCutRate", "magic": "MagicDamageCutRate", "fire": "FireDamageCutRate",
     "lightning": "ThunderDamageCutRate", "dark": "DarkDamageCutRate",
@@ -816,7 +751,6 @@ def build_armor(raw_protectors: dict, raw_sp_effects: dict, names: dict[int, str
             "slot": ARMOR_SLOTS[row["protectorCategory"]],
             "sortId": row["sortId"],
             "weight": round(row["weight"], 1),
-            # Poise field as stored (0.792); the menu value is likely (1 - x) * 100, unverified
             "poiseRate": round(row["Poise"], 4),
             "cutRates": {k: round(row[f], 4) for k, f in CUT_RATE_FIELDS.items()},
             "resist": {k: row[f] for k, f in RESIST_FIELDS.items()},
@@ -931,7 +865,6 @@ def build_items(raw_goods: dict, names: dict[int, str]) -> list[dict]:
 
 
 def slugify(name: str) -> str:
-    """Convert weapon/ring name to URL slug."""
     return name.lower().replace("'", "").replace(" ", "-").replace("---", "-")
 
 
@@ -1218,7 +1151,6 @@ def main():
 
     print("Building weapons.json...")
     weapons = build_weapons(raw_weapons, weapon_names, raw_reinforce, raw_sp_effects)
-    # Add slug for URL routing
     for w in weapons:
         w["slug"] = slugify(w["name"])
     with open(OUT_DIR / "weapons.json", "w") as f:

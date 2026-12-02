@@ -9,7 +9,6 @@ import {
 import { DEFAULT_SETTINGS, type Settings } from './settings';
 import { FilterList, SortHeader } from './listParts';
 
-
 const COLUMNS: { key: BuffSortKey; label: string; title?: string; cls: string }[] = [
   { key: 'category', label: 'Category', cls: 'buff-wide' },
   { key: 'type', label: 'Type', cls: 'buff-wide' },
@@ -32,7 +31,6 @@ const Header = (p: { k: BuffSortKey; label: string; title?: string; cls: string;
   <SortHeader {...p} next={nextBuffSort} />
 );
 
-/** Stats table in the weapon table's style: every buff on the list page, one row on a buff's page. */
 function BuffTable({ rows, links, sort = null, onSort }: { rows: BuffRow[]; links: boolean; sort?: BuffSort | null; onSort?: (s: BuffSort) => void }) {
   return (
     <div class="table-wrap">
@@ -73,7 +71,6 @@ function BuffTable({ rows, links, sort = null, onSort }: { rows: BuffRow[]; link
   );
 }
 
-/** Every buff: filters, search and sortable columns. */
 export function BuffListPage({ settings: s, onChange }: { settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
   const shown = sortBuffs(filterBuffs(ROWS, { categories: s.buffCategories, types: s.buffTypes, scales: s.buffScales, search: s.buffSearch }), s.buffSort);
   return (
@@ -102,7 +99,6 @@ export function BuffListPage({ settings: s, onChange }: { settings: Settings; on
 }
 
 const catalysts = weapons.filter((w) => w.casts.length > 0);
-/** Same stat values on every buff's example table. */
 const EXAMPLE_STATS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 99];
 
 /** Stat the example columns stand for: what it scales with, else what it requires. */
@@ -112,7 +108,6 @@ function exampleStat(b: WeaponBuff): string {
   return int && fth ? 'INT = FTH' : int ? 'INT' : fth ? 'FTH' : 'Any stat';
 }
 
-/** One row per catalyst for scaling spells, one row for everything else. */
 function exampleRows(b: WeaponBuff): { label: string; values: (string | null)[] }[] {
   if (b.element && (b.scalesInt || b.scalesFth)) {
     return catalystExamples(b, catalysts, EXAMPLE_STATS, lookupTables).map(({ catalyst, values }) => ({
@@ -131,7 +126,6 @@ function exampleRows(b: WeaponBuff): { label: string; values: (string | null)[] 
   return [{ label, values: EXAMPLE_STATS.map((v) => (met(v) ? value : null)) }];
 }
 
-/** Example values at the same 10 stat values for every buff. */
 function Examples({ b }: { b: WeaponBuff }) {
   const stat = exampleStat(b);
   const rows = exampleRows(b);
@@ -173,14 +167,12 @@ function Examples({ b }: { b: WeaponBuff }) {
   );
 }
 
-/** How the added AR is worked out, for buffs that scale. */
 function scalingText(b: WeaponBuff): string | null {
   if (!b.element || !(b.scalesInt || b.scalesFth)) return null;
   const terms = [b.scalesInt && '(1 + INT part / 100)', b.scalesFth && '(1 + FTH part / 100)'].filter(Boolean).join(' × ');
   return `Added AR = ${b.base} × ${terms}, using the catalyst's spell buff parts (spell buff = 100 + INT part + FTH part).`;
 }
 
-/** Example tables of an info-only buff (same layout as the weapon buff tables). */
 function OtherExamples({ tables }: { tables: ExampleTable[] }) {
   if (!tables.length) return <p class="note">No numbers to show: see the description above.</p>;
   return (
@@ -219,7 +211,6 @@ function artWeapons(skill: string): string[] {
   return weapons.filter((w) => weaponNotes[w.id]?.skill === skill).map((w) => w.name);
 }
 
-/** One buff: summary, location and every number. */
 export function BuffPage({ slug }: { slug: string }) {
   const row = ROWS.find((r) => r.slug === slug);
   if (!row) return <p class="empty">Buff not found.</p>;

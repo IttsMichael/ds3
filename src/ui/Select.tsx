@@ -12,7 +12,6 @@ export interface SelectGroup {
 }
 
 interface SelectProps {
-  /** Accessible name. */
   label: string;
   value: string;
   options: SelectOption[] | SelectGroup[];
@@ -25,19 +24,14 @@ interface SelectProps {
 
 const isGroups = (o: SelectOption[] | SelectGroup[]): o is SelectGroup[] => o.length > 0 && 'group' in o[0];
 
-/** Most the open list is allowed to be, its widest, the space it keeps from the window edges and its gap to the box. */
 const LIST_MAX = 420;
 const LIST_W = 360;
 const EDGE = 16;
 const GAP = 4;
 
 /**
- * Themed dropdown with search (button + listbox). Not a native select: browsers
- * like Firefox draw native lists themselves, up to the full window height.
- * Open, a search box covers the button, holding the current choice selected:
- * typing replaces it, and the list shows only labels with every typed word.
- * Arrows and Page keys move, Enter picks, Escape closes. With only one
- * possible choice it is plain text: nothing to pick.
+ * Not a native select: browsers like Firefox draw native lists themselves, up
+ * to the full window height.
  */
 export function Select({ label, value, options, onChange, placeholder, disabled, title }: SelectProps) {
   const groups: SelectGroup[] = isGroups(options) ? options : [{ group: '', options }];
@@ -51,7 +45,6 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
   /** null until the user types: the box then shows the current choice and the whole list. */
   const [query, setQuery] = useState<string | null>(null);
 
-  // close on a click outside
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
@@ -60,7 +53,6 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [open]);
-  // keep the active option in view
   useEffect(() => {
     if (open) list.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [open, active, query]);
@@ -85,7 +77,7 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
   // a search hides the empty choice; delete the text to get it back
   const shown = query ? filterOptions(items.map((o) => o.label), query).filter((i) => items[i].value !== '') : items.map((_, i) => i);
   const show = (typed: string | null = null) => {
-    if (items.length === 0) return; // slot without data yet: nothing to pick
+    if (items.length === 0) return;
     const r = btn.current!.getBoundingClientRect();
     const below = window.innerHeight - r.bottom - GAP - EDGE;
     const above = r.top - GAP - EDGE;
@@ -105,7 +97,6 @@ export function Select({ label, value, options, onChange, placeholder, disabled,
     if (items[i].value !== value) onChange(items[i].value);
   };
 
-  // closed: the button opens the list; a letter opens it with that letter typed
   const onButtonKey = (e: KeyboardEvent) => {
     if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
       e.preventDefault();

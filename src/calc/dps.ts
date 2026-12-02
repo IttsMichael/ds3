@@ -21,10 +21,6 @@ function stepDamage(ar: number[], step: AttackStep, enemy: Enemy): number {
 }
 
 /**
- * Sustained damage per second of an attack chain against an enemy:
- *   hit damage = Σ_d defense curve(AR_d × motionValue_d / 100, defense_d) × multiplier
- *                (see defense.ts; without defense simply AR_d × motionValue_d / 100)
- *   DPS        = Σ damage over the loop / (Σ loop step frames / 60)
  * Only the loop counts (e.g. R1 2-3-2-3: the first R1 is not repeated). A
  * step lasts until the first frame the next attack can start, so DPS assumes
  * every next input is buffered. The range covers each step's possible frames
@@ -60,11 +56,6 @@ export interface BestDps extends ChainDps {
   exact: boolean;
 }
 
-/**
- * The highest sustained DPS of any attack chain of this weapon and infusion
- * against the enemy (by best estimate), each chain with its own grip. Null if the weapon has no
- * chains (catalysts, bows).
- */
 export function bestDps(
   weapon: Weapon,
   infusion: string,
