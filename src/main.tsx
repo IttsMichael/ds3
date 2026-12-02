@@ -91,7 +91,8 @@ function App() {
         {route.page === 'build' && <BuildPage route={route} />}
       </main>
       <footer>
-        Unofficial fan project, not affiliated with or endorsed by FromSoftware or Bandai Namco. Dark Souls is a trademark of its owners.{' '}
+        Unofficial fan project, not affiliated with or endorsed by FromSoftware or Bandai Namco. Dark Souls is a trademark of its owners.
+        Data from Dark Souls III 1.15.2. Runs in your browser: no accounts, no tracking; settings stay on your device.{' '}
         <a href="#/credits">Credits</a>
       </footer>
       {route.page !== 'build' && <ScrollHint />}
