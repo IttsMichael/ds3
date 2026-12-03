@@ -4,7 +4,7 @@ import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '..
 import { BUILD_STATS, MAX_ITEMS, attunementSlots, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
 import { softCaps } from '../calc/softCaps';
 import { baseDefense, baseResist, combineArmor, maxFp, maxHp } from '../calc/player';
-import { NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, takenRates, type RingConditions, type RingGoal } from '../calc/rings';
+import { NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, ringSummary, takenRates, type RingConditions, type RingGoal, type RingScore } from '../calc/rings';
 import { ringRows } from './ringModel';
 import { Icon } from '../icons';
 import { Select } from './Select';
@@ -165,15 +165,23 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
     oneHand: calculateAR(f.weapon, f.slot.infusion, stats, f.slot.level, false, lookupTables),
     twoHand: calculateAR(f.weapon, f.slot.infusion, stats, f.slot.level, true, lookupTables),
   }));
+  type Alternative = { ids: (number | null)[]; names: string; damage: number; taken: number; hp: number };
+  const [alternatives, setAlternatives] = useState<Alternative[] | null>(null);
   const optimize = (goal: RingGoal) => {
-    const picked = optimizeRings(goal, ringInfo, {
+    const score: RingScore = {
       damage: (rs, r) => Math.max(0, ...filled.map((f) =>
         ringDamage(calculateAR(f.weapon, f.slot.infusion, withBonus(build.stats, ringStatBonus(rs)), f.slot.level, build.twoHanded, lookupTables).perType, r).total)),
       hp: (rs) => maxHp(graphs, build.stats.vig + (ringStatBonus(rs).vig ?? 0)) * maxHpRate(rs),
       conditions,
       weight: weight - ringWeight,
-    });
-    set({ rings: [0, 1, 2, 3].map((i) => picked[i]?.id ?? null) });
+    };
+    const alts = optimizeRings(goal, ringInfo, score).map((rs) => ({
+      ids: [0, 1, 2, 3].map((i) => rs[i]?.id ?? null),
+      names: rs.length ? rs.map((r) => r.name).join(' · ') : 'No ring helps',
+      ...ringSummary(rs, score),
+    }));
+    setAlternatives(alts);
+    set({ rings: alts[0].ids });
   };
   const bestAR = ars.length ? Math.max(...ars.map((a) => (build.twoHanded ? a.twoHand : a.oneHand).total)) : null;
 
@@ -368,6 +376,22 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               onChange={(v) => v && optimize(v as RingGoal)}
             />
           </div>
+          {alternatives && (
+            <div class="ring-alts" role="group" aria-label="Ring alternatives">
+              {alternatives.map((a) => {
+                const current = a.ids.every((id, i) => id === build.rings[i]);
+                return (
+                  <button key={a.names} type="button" class={current ? 'ring-alt current' : 'ring-alt'} aria-pressed={current} onClick={() => set({ rings: a.ids })}>
+                    <span>{a.names}</span>
+                    <span class="dim">
+                      {Math.floor(a.damage)} damage · {a.taken === 1 ? '±0' : `${a.taken < 1 ? '−' : '+'}${Math.abs(Math.round((a.taken - 1) * 1000) / 10)}`}% taken · {Math.floor(a.hp)} HP
+                    </span>
+                  </button>
+                );
+              })}
+              <button type="button" class="remove-slot" aria-label="Hide alternatives" title="Hide alternatives" onClick={() => setAlternatives(null)}>×</button>
+            </div>
+          )}
           {build.rings.map((id, i) => (
             <div key={i} class="plan-row ring-row">
               <span class="plan-label slot-label">

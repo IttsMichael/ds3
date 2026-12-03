@@ -4,7 +4,7 @@ import { calculateAR } from './ar';
 import { classStats, ringStatBonus, withBonus } from './build';
 import { maxHp } from './player';
 import {
-  NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, takenRates,
+  NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, ringSummary, takenRates,
   type RingScore,
 } from './rings';
 
@@ -56,28 +56,42 @@ describe('optimize rings', () => {
 
   it('only base (NG) versions', () => {
     for (const goal of ['damage', 'defense', 'mix'] as const) {
-      for (const r of optimizeRings(goal, ringInfo, score(30))) expect(r.level).toBe(0);
+      for (const r of optimizeRings(goal, ringInfo, score(30)).flat()) expect(r.level).toBe(0);
     }
   });
 
   it('damage: Heavy Claymore takes the Strength ring; Red Tearstone only with low HP', () => {
-    const plain = names(optimizeRings('damage', ringInfo, score(30)));
+    const plain = names(optimizeRings('damage', ringInfo, score(30))[0]);
     expect(plain).toContain("Knight's Ring");
     expect(plain).not.toContain('Red Tearstone Ring');
-    expect(names(optimizeRings('damage', ringInfo, score(30, { ...NO_CONDITIONS, lowHp: true })))).toContain('Red Tearstone Ring');
+    expect(names(optimizeRings('damage', ringInfo, score(30, { ...NO_CONDITIONS, lowHp: true }))[0])).toContain('Red Tearstone Ring');
   });
 
   it('defense: Lloyd\'s Shield only with full HP', () => {
-    expect(names(optimizeRings('defense', ringInfo, score(30)))).not.toContain("Lloyd's Shield Ring");
-    expect(names(optimizeRings('defense', ringInfo, score(30, { ...NO_CONDITIONS, fullHp: true })))).toContain("Lloyd's Shield Ring");
+    expect(names(optimizeRings('defense', ringInfo, score(30))[0])).not.toContain("Lloyd's Shield Ring");
+    expect(names(optimizeRings('defense', ringInfo, score(30, { ...NO_CONDITIONS, fullHp: true }))[0])).toContain("Lloyd's Shield Ring");
   });
 
   it("mix: both Lloyd's, Chloranthy, then Flynn's when light, else the best HP/defense ring", () => {
     const fixed = ["Lloyd's Sword Ring", "Lloyd's Shield Ring", 'Chloranthy Ring'];
-    expect(names(optimizeRings('mix', ringInfo, score(1)))).toEqual([...fixed, "Flynn's Ring"].sort());
-    const heavy = optimizeRings('mix', ringInfo, score(40));
+    expect(names(optimizeRings('mix', ringInfo, score(1))[0])).toEqual([...fixed, "Flynn's Ring"].sort());
+    const heavy = optimizeRings('mix', ringInfo, score(40))[0];
     expect(names(heavy.slice(0, 3))).toEqual([...fixed].sort());
     expect(heavy[3].name).not.toBe("Flynn's Ring");
     expect(heavy).toHaveLength(4);
+  });
+
+  it('alternatives: up to five distinct sets, best first, none just adding rings that do nothing', () => {
+    for (const goal of ['damage', 'defense', 'mix'] as const) {
+      const sets = optimizeRings(goal, ringInfo, score(5));
+      expect(sets.length).toBeGreaterThan(1);
+      expect(sets.length).toBeLessThanOrEqual(5);
+      expect(new Set(sets.map((x) => names(x).join())).size).toBe(sets.length);
+    }
+    const s = score(5);
+    const dmg = optimizeRings('damage', ringInfo, s).map((x) => ringSummary(x, s).damage);
+    expect(dmg).toEqual([...dmg].sort((a, b) => b - a));
+    // Red Tearstone does nothing without low HP: never appears
+    expect(optimizeRings('damage', ringInfo, s).flat().map((r) => r.name)).not.toContain('Red Tearstone Ring');
   });
 });

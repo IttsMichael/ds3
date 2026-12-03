@@ -1736,6 +1736,40 @@ input.select-search {
   padding: 0 var(--space-1);
   color: var(--text-dim);
 }
+/* Optimize rings: alternatives, best first; the applied one is highlighted */
+.ring-alts {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-2);
+  padding-right: var(--space-6);
+}
+.ring-alt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font-size: var(--size-small);
+  text-align: left;
+  cursor: pointer;
+}
+.ring-alt:hover {
+  background: var(--button-hover-bg);
+}
+.ring-alt.current {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.ring-alts > .remove-slot {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
 .plan-note {
   margin: 0;
   padding: 0 var(--space-1) var(--space-2);
