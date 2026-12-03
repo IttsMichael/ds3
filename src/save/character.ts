@@ -63,7 +63,8 @@ const STAT_OFFSETS: Record<keyof BuildStats, number> = {
 const LEVEL_OFFSET = -223;
 // Current, max, base, 4 bytes each, same reference point. Base HP and FP match the Vigor and
 // Attunement curves in the owner's saves; the game keeps them as stored when stats change
-// (owner's test 2026-12-03: Vigor 27 → 28 by edit still showed 1000 HP).
+// (owner's test 2026-12-03: Vigor 27 → 28 by edit still showed 1000 HP; with HP written too,
+// the game showed level 88, Vigor 28, 1019 HP).
 const POOL_OFFSETS = { hp: -311, fp: -299, stamina: -283 } as const;
 
 const readPool = (v: DataView, at: number): Pool => ({ current: v.getUint32(at, true), max: v.getUint32(at + 4, true), base: v.getUint32(at + 8, true) });
