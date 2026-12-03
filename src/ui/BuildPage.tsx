@@ -49,7 +49,6 @@ const itemById = new Map(ITEMS.map((x) => [x.id, x]));
 const RING_GOALS = [
   { value: 'damage', label: 'Highest damage' },
   { value: 'defense', label: 'Highest defense' },
-  { value: 'mix', label: "Mix: both Lloyd's, Chloranthy, Flynn's or HP/defense" },
 ];
 const ALT_TIP = 'AR: best equipped weapon with these rings, for the grip set above. Damage taken: change from the rings alone (not armor), physical and the average of physical, magic, fire, lightning and dark; minus is less damage. HP: max HP with these rings.';
 const takenText = (rate: number) => {

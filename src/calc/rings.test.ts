@@ -55,7 +55,7 @@ describe('optimize rings', () => {
   });
 
   it('only base (NG) versions', () => {
-    for (const goal of ['damage', 'defense', 'mix'] as const) {
+    for (const goal of ['damage', 'defense'] as const) {
       for (const r of optimizeRings(goal, ringInfo, score(30)).flat()) expect(r.level).toBe(0);
     }
   });
@@ -63,7 +63,7 @@ describe('optimize rings', () => {
   const fillers = ['Chloranthy Ring', 'Ring of Favor', 'Ring of Steel Protection'];
 
   it('always four rings', () => {
-    for (const goal of ['damage', 'defense', 'mix'] as const) {
+    for (const goal of ['damage', 'defense'] as const) {
       // damage: the first set may leave slots empty (see below)
       for (const set of optimizeRings(goal, ringInfo, score(30)).slice(goal === 'damage' ? 1 : 0)) expect(set).toHaveLength(4);
     }
@@ -113,12 +113,11 @@ describe('optimize rings', () => {
     expect(names(optimizeRings('defense', ringInfo, s)[0])).toContain("Prisoner's Chain");
   });
 
-  it("damage: never below the mix when both carry Flynn's (filler weight counts)", () => {
-    // fake weapon: stat rings do nothing, so the damage set is Flynn's, Lloyd's Sword and two fillers
+  it('damage: four-ring options fill with the lightest fillers (their weight lowers Flynn\'s bonus)', () => {
+    // fake weapon: stat rings do nothing, so the damage sets are Flynn's, Lloyd's Sword and fillers
     const s: RingScore = { ...score(1, { ...NO_CONDITIONS, fullHp: true }), damage: (_, r) => ({ physical: Math.floor(355 * r.physical), magic: 0, fire: 0, lightning: 0, dark: 0 }) };
-    const mix = optimizeRings('mix', ringInfo, s)[0];
-    expect(names(mix)).toContain("Flynn's Ring");
-    expect(ringSummary(optimizeRings('damage', ringInfo, s)[0], s).damage).toBeGreaterThanOrEqual(ringSummary(mix, s).damage);
+    const full = optimizeRings('damage', ringInfo, s).find((x) => x.length === 4)!;
+    expect(names(full)).toEqual(["Flynn's Ring", "Lloyd's Sword Ring", 'Chloranthy Ring', 'Ring of Steel Protection'].sort());
   });
 
   it('damage: no ring just for being light (Raw Broadsword gets no Scholar or Priestess Ring)', () => {
@@ -154,17 +153,8 @@ describe('optimize rings', () => {
     expect(names(optimizeRings('damage', ringInfo, s)[0])).toEqual(expect.arrayContaining(["Knight's Ring", "Hunter's Ring"]));
   });
 
-  it("mix: both Lloyd's, Chloranthy, then Flynn's when light, else the best HP/defense ring", () => {
-    const fixed = ["Lloyd's Sword Ring", "Lloyd's Shield Ring", 'Chloranthy Ring'];
-    expect(names(optimizeRings('mix', ringInfo, score(1))[0])).toEqual([...fixed, "Flynn's Ring"].sort());
-    const heavy = optimizeRings('mix', ringInfo, score(40))[0];
-    expect(names(heavy.slice(0, 3))).toEqual([...fixed].sort());
-    expect(heavy[3].name).not.toBe("Flynn's Ring");
-    expect(heavy).toHaveLength(4);
-  });
-
   it('alternatives: up to four distinct sets, best first, none just adding rings that do nothing', () => {
-    for (const goal of ['defense', 'mix'] as const) {
+    for (const goal of ['defense'] as const) {
       const sets = optimizeRings(goal, ringInfo, score(5));
       expect(sets.length).toBeGreaterThan(1);
       expect(sets.length).toBeLessThanOrEqual(4);

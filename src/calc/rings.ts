@@ -77,7 +77,7 @@ export const maxHpRate = (rings: RingVersion[]) =>
 
 // ---------- Optimize rings ----------
 
-export type RingGoal = 'damage' | 'defense' | 'mix';
+export type RingGoal = 'damage' | 'defense';
 
 export interface RingScore {
   /** AR per type of the best equipped weapon with these rings' stat bonuses, times `rates`. */
@@ -88,9 +88,6 @@ export interface RingScore {
   /** Carried weight for Flynn's Ring: the optimizer assumes no armor (owner's rule), so weapons and ammo only. */
   weight: number;
 }
-
-/** Flynn's Ring in the mix while it keeps at least half its bonus (weight with all four rings). */
-export const FLYNN_LOW_WEIGHT = 10;
 
 /** Fill free slots in this order when nothing else helps (owner's choice). */
 const FILLERS = ['Chloranthy Ring', 'Ring of Favor', 'Ring of Steel Protection'];
@@ -137,7 +134,6 @@ function topSets(candidates: RingVersion[], max: number, score: (rings: RingVers
  *   set leaves out fillers whose weight lowers damage (via Flynn's), so it can have fewer than four.
  * defense: hits you can take. First set by HP / physical damage taken (so Prisoner's Chain's Vigor can
  *   beat its extra damage taken); the others by HP / average damage taken over all elements.
- * mix: both Lloyd's, Chloranthy, then Flynn's when light, else HP / defense rings by HP / average taken.
  * Free slots get Chloranthy, Ring of Favor, Ring of Steel Protection (for damage lightest first: Flynn's loses bonus with weight).
  */
 export function optimizeRings(goal: RingGoal, rings: RingInfo[], s: RingScore, count = ALTERNATIVES): RingVersion[][] {
@@ -184,19 +180,9 @@ export function optimizeRings(goal: RingGoal, rings: RingInfo[], s: RingScore, c
     return unique([first, ...sets]);
   }
 
-  if (goal === 'defense') {
-    // hits you can take: HP / damage taken. First set physical only, the others over all elements.
-    const candidates = base.filter((r) => ringActive(r, s.conditions) && (Object.values(taken(r)).some((t) => t < 1) || s.hp([r]) > s.hp([])));
-    const physical = (set: RingVersion[]) => s.hp(set) / takenRates(set, s.conditions).physical;
-    const [first] = topSets(candidates, 4, physical, 1);
-    return unique([first, ...topSets(candidates, 4, ehp, count + 1)].map((x) => full(x)));
-  }
-
-  const fixed = [named("Lloyd's Sword Ring"), named("Lloyd's Shield Ring"), named('Chloranthy Ring')];
-  const flynn = named("Flynn's Ring");
-  const light = s.weight + ringWeight([...fixed, flynn]) <= FLYNN_LOW_WEIGHT;
-  const options = base
-    .filter((r) => !fixed.includes(r) && (has(r, ['damageTaken', 'maxHp']) || r.effects.some((e) => e.kind === 'stat' && e.stat === 'Vigor')))
-    .sort((a, b) => ehp([...fixed, b]) - ehp([...fixed, a]));
-  return (light ? [flynn, ...options] : options).slice(0, count).map((r) => [...fixed, r]);
+  // defense, hits you can take: HP / damage taken. First set physical only, the others over all elements.
+  const candidates = base.filter((r) => ringActive(r, s.conditions) && (Object.values(taken(r)).some((t) => t < 1) || s.hp([r]) > s.hp([])));
+  const physical = (set: RingVersion[]) => s.hp(set) / takenRates(set, s.conditions).physical;
+  const [first] = topSets(candidates, 4, physical, 1);
+  return unique([first, ...topSets(candidates, 4, ehp, count + 1)].map((x) => full(x)));
 }
