@@ -182,11 +182,13 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
   const [alternatives, setAlternatives] = useState<Alternative[] | null>(null);
   const optimize = (goal: RingGoal) => {
     const score: RingScore = {
-      damage: (rs, r) => Math.max(0, ...filled.map((f) =>
-        ringDamage(calculateAR(f.weapon, f.slot.infusion, withBonus(build.stats, ringStatBonus(rs)), f.slot.level, build.twoHanded, lookupTables).perType, r).total)),
+      damage: (rs, r) => filled
+        .map((f) => ringDamage(calculateAR(f.weapon, f.slot.infusion, withBonus(build.stats, ringStatBonus(rs)), f.slot.level, build.twoHanded, lookupTables).perType, r))
+        .reduce((best, d) => (d.total > best.total ? d : best)).perType,
       hp: (rs) => maxHp(graphs, build.stats.vig + (ringStatBonus(rs).vig ?? 0)) * maxHpRate(rs),
       conditions,
-      weight: weight - ringWeight,
+      // no armor: Flynn's Ring is judged on weapons and ammo only
+      weight: weight - ringWeight - pieces.reduce((sum, p) => sum + p.weight, 0),
     };
     const alts = optimizeRings(goal, ringInfo, score).map((rs) => ({
       ids: [0, 1, 2, 3].map((i) => rs[i]?.id ?? null),

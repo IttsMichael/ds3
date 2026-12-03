@@ -48,7 +48,7 @@ describe('optimize rings', () => {
   const claymore = weapons.find((w) => w.name === 'Claymore')!;
   const stats = { ...classStats(knight), vig: 30, str: 30, dex: 30 };
   const score = (weight: number, conditions = NO_CONDITIONS): RingScore => ({
-    damage: (rs, rates) => ringDamage(calculateAR(claymore, 'Heavy', withBonus(stats, ringStatBonus(rs)), 10, false, lookupTables).perType, rates).total,
+    damage: (rs, rates) => ringDamage(calculateAR(claymore, 'Heavy', withBonus(stats, ringStatBonus(rs)), 10, false, lookupTables).perType, rates).perType,
     hp: (rs) => maxHp(lookupTables.calcCorrectGraph, stats.vig + (ringStatBonus(rs).vig ?? 0)) * maxHpRate(rs),
     conditions,
     weight,
@@ -60,16 +60,49 @@ describe('optimize rings', () => {
     }
   });
 
-  it('damage: Heavy Claymore takes the Strength ring; Red Tearstone only with low HP', () => {
+  const fillers = ['Chloranthy Ring', 'Ring of Favor', 'Ring of Steel Protection'];
+
+  it('always four rings', () => {
+    for (const goal of ['damage', 'defense', 'mix'] as const) {
+      for (const set of optimizeRings(goal, ringInfo, score(30))) expect(set).toHaveLength(4);
+    }
+  });
+
+  it("damage: Flynn's Ring in every set; Heavy Claymore takes the Strength ring; Red Tearstone only with low HP", () => {
+    for (const set of optimizeRings('damage', ringInfo, score(30))) expect(names(set)).toContain("Flynn's Ring");
     const plain = names(optimizeRings('damage', ringInfo, score(30))[0]);
     expect(plain).toContain("Knight's Ring");
     expect(plain).not.toContain('Red Tearstone Ring');
     expect(names(optimizeRings('damage', ringInfo, score(30, { ...NO_CONDITIONS, lowHp: true }))[0])).toContain('Red Tearstone Ring');
   });
 
-  it('defense: Lloyd\'s Shield only with full HP', () => {
+  it('damage: nothing else helps → fillers', () => {
+    const none: RingScore = { ...score(0), damage: () => ({ physical: 100, magic: 0, fire: 0, lightning: 0, dark: 0 }) };
+    expect(names(optimizeRings('damage', ringInfo, none)[0])).toEqual(["Flynn's Ring", ...fillers].sort());
+  });
+
+  it('damage: equal totals go to physical', () => {
+    // fake weapon: Knight's Ring adds 15 physical, Fire Clutch 15 fire
+    const split: RingScore = {
+      ...score(0),
+      damage: (rs, r) => ({ physical: Math.floor(100 * r.physical) + (rs.some((x) => x.name === "Knight's Ring") ? 15 : 0), magic: 0, fire: Math.floor(100 * r.fire), lightning: 0, dark: 0 }),
+    };
+    const sets = optimizeRings('damage', ringInfo, split).map(names);
+    expect(sets[0]).toEqual(expect.arrayContaining(["Knight's Ring", 'Fire Clutch Ring']));
+    const knightOnly = sets.findIndex((x) => x.includes("Knight's Ring") && !x.includes('Fire Clutch Ring'));
+    const clutchOnly = sets.findIndex((x) => x.includes('Fire Clutch Ring') && !x.includes("Knight's Ring"));
+    expect(knightOnly).toBeGreaterThan(0);
+    expect(knightOnly).toBeLessThan(clutchOnly);
+  });
+
+  it('defense: first set physical only (Steel Protection, Lloyd\'s Shield at full HP), then HP, then fillers; others may add elemental rings', () => {
+    const c = { ...NO_CONDITIONS, fullHp: true };
+    const sets = optimizeRings('defense', ringInfo, score(30, c));
+    expect(names(sets[0])).toEqual(["Lloyd's Shield Ring", 'Ring of Steel Protection', 'Life Ring', 'Ring of Favor'].sort());
+    for (const set of sets) expect(names(set)).toEqual(expect.arrayContaining(['Ring of Steel Protection', "Lloyd's Shield Ring"]));
+    expect(sets.slice(1).flat().some((r) => r.name.includes('Stoneplate'))).toBe(true);
+    // no full HP: no Lloyd's Shield
     expect(names(optimizeRings('defense', ringInfo, score(30))[0])).not.toContain("Lloyd's Shield Ring");
-    expect(names(optimizeRings('defense', ringInfo, score(30, { ...NO_CONDITIONS, fullHp: true }))[0])).toContain("Lloyd's Shield Ring");
   });
 
   it("mix: both Lloyd's, Chloranthy, then Flynn's when light, else the best HP/defense ring", () => {
@@ -82,7 +115,7 @@ describe('optimize rings', () => {
   });
 
   it('alternatives: up to five distinct sets, best first, none just adding rings that do nothing', () => {
-    for (const goal of ['damage', 'defense', 'mix'] as const) {
+    for (const goal of ['defense', 'mix'] as const) {
       const sets = optimizeRings(goal, ringInfo, score(5));
       expect(sets.length).toBeGreaterThan(1);
       expect(sets.length).toBeLessThanOrEqual(5);
