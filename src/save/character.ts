@@ -1,5 +1,6 @@
 import { BUILD_STATS, type BuildStats } from '../calc/build';
-import { statTotal } from '../calc/player';
+import { maxFp, maxHp, statTotal } from '../calc/player';
+import type { CalcCorrectGraphEntry } from '../calc/types';
 
 /**
  * Reading a decrypted character entry (USER_DATA000-009) and the system entry (USER_DATA010).
@@ -17,11 +18,21 @@ export interface SaveCharacter {
   /** 0 = first playthrough. Confirmed by the owner (NG+ reads 1). */
   ngCycle: number;
   steamId: bigint | null;
+  hp: Pool;
+  fp: Pool;
+  stamina: Pool;
   /** Item ids, 0xFFFFFFFF = empty. Weapons R1-R3 / L1-L3, armor head/chest/hands/legs, rings 1-4. */
   right: number[];
   left: number[];
   armor: number[];
   rings: number[];
+}
+
+/** As stored: base = from the stat curve, max = with ring and ember effects. */
+export interface Pool {
+  current: number;
+  max: number;
+  base: number;
 }
 
 export interface SaveSystem {
@@ -50,6 +61,22 @@ const STAT_OFFSETS: Record<keyof BuildStats, number> = {
   vig: -267, att: -263, end: -259, vit: -227, str: -255, dex: -251, int: -247, fth: -243, lck: -239,
 };
 const LEVEL_OFFSET = -223;
+// Current, max, base, 4 bytes each, same reference point. Base HP and FP match the Vigor and
+// Attunement curves in the owner's saves; the game keeps them as stored when stats change
+// (owner's test 2026-12-03: Vigor 27 → 28 by edit still showed 1000 HP).
+const POOL_OFFSETS = { hp: -311, fp: -299, stamina: -283 } as const;
+
+const readPool = (v: DataView, at: number): Pool => ({ current: v.getUint32(at, true), max: v.getUint32(at + 4, true), base: v.getUint32(at + 8, true) });
+
+function writePool(v: DataView, at: number, base: number) {
+  const old = readPool(v, at);
+  // Keep the stored ring/ember share of the maximum; a full pool stays full.
+  const max = old.base ? Math.floor((base * old.max) / old.base) : base;
+  const current = old.current === old.max ? max : Math.min(old.current, max);
+  v.setUint32(at, current, true);
+  v.setUint32(at + 4, max, true);
+  v.setUint32(at + 8, base, true);
+}
 
 function utf16(v: DataView, o: number, bytes: number): string {
   let s = '';
@@ -84,6 +111,9 @@ export function readCharacter(plain: Uint8Array, slot: number): SaveCharacter | 
     stats,
     ngCycle: v.getUint16(newGamePlusOffset(v, end), true),
     steamId: steamId(v, end),
+    hp: readPool(v, fixed + POOL_OFFSETS.hp),
+    fp: readPool(v, fixed + POOL_OFFSETS.fp),
+    stamina: readPool(v, fixed + POOL_OFFSETS.stamina),
     left: [hands[0], hands[2], hands[4]],
     right: [hands[1], hands[3], hands[5]],
     armor: u32s(v, nameAt + 0x21c, 4),
@@ -91,13 +121,18 @@ export function readCharacter(plain: Uint8Array, slot: number): SaveCharacter | 
   };
 }
 
-/** A copy with new stats and the level they give (stat total − 89). Nothing else changes. */
-export function withStats(plain: Uint8Array<ArrayBuffer>, stats: BuildStats): Uint8Array<ArrayBuffer> {
+/**
+ * A copy with new stats, the level they give (stat total − 89) and HP and FP from their curves.
+ * Stamina is not written: its formula is unknown, so callers must keep Endurance unchanged.
+ */
+export function withStats(plain: Uint8Array<ArrayBuffer>, stats: BuildStats, graphs: Record<string, CalcCorrectGraphEntry>): Uint8Array<ArrayBuffer> {
   const out = plain.slice();
   const v = new DataView(out.buffer);
   const fixed = itemTableEnd(v) + 0x13f;
   for (const k of BUILD_STATS) v.setUint32(fixed + STAT_OFFSETS[k], stats[k], true);
   v.setUint32(fixed + LEVEL_OFFSET, statTotal(stats) - 89, true);
+  writePool(v, fixed + POOL_OFFSETS.hp, maxHp(graphs, stats.vig));
+  writePool(v, fixed + POOL_OFFSETS.fp, maxFp(graphs, stats.att));
   return out;
 }
 

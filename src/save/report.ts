@@ -1,6 +1,7 @@
 import { BUILD_STATS, classStats, optimalClass, type Build, type WeaponSlot } from '../calc/build';
 import type { StartingClass } from '../calc/bestStats';
-import type { Weapon } from '../calc/types';
+import type { CalcCorrectGraphEntry, Weapon } from '../calc/types';
+import { maxFp, maxHp } from '../calc/player';
 import { EMPTY, type SaveCharacter, type SaveSystem } from './character';
 
 /** Weapon id = base + infusion offset + level (extract/build_data.py INFUSION_OFFSETS). */
@@ -34,6 +35,7 @@ export interface ReportData {
   classes: StartingClass[];
   weapons: Weapon[];
   ringIds: Set<number>;
+  graphs: Record<string, CalcCorrectGraphEntry>;
 }
 
 export function checkCharacter(c: SaveCharacter, system: SaveSystem, checksumOk: boolean, data: ReportData): Check[] {
@@ -62,6 +64,13 @@ export function checkCharacter(c: SaveCharacter, system: SaveSystem, checksumOk:
     },
     // Every class has stat total − level = 89 (calc/build.ts soulLevel).
     { label: 'Level matches the stats', ok: statTotal - 89 === c.level, detail: statTotal - 89 === c.level ? undefined : `stats give level ${statTotal - 89}` },
+    {
+      label: 'HP and FP match the stats',
+      ok: c.hp.base === maxHp(data.graphs, c.stats.vig) && c.fp.base === maxFp(data.graphs, c.stats.att),
+      detail: c.hp.base !== maxHp(data.graphs, c.stats.vig) || c.fp.base !== maxFp(data.graphs, c.stats.att)
+        ? `stored ${c.hp.base} HP, ${c.fp.base} FP; stats give ${maxHp(data.graphs, c.stats.vig)}, ${maxFp(data.graphs, c.stats.att)}`
+        : undefined,
+    },
     {
       label: 'Stats between the class start and 99',
       ok: cls ? statsOff.length === 0 : false,

@@ -6,7 +6,7 @@ import { parseSl2, decryptEntry, encryptEntry, entryIv } from './sl2';
 import { readCharacter, readSystem, EMPTY, type SaveCharacter, type SaveSystem } from './character';
 import { checkCharacter, characterBuild, readWeapon, type ReportData } from './report';
 import { writeStats } from './write';
-import { classes, weapons, ringInfo, armor } from '../data';
+import { classes, weapons, ringInfo, armor, lookupTables } from '../data';
 
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
 const text = (s: string) => new TextEncoder().encode(s);
@@ -65,7 +65,7 @@ describe('sl2 container', () => {
   });
 });
 
-const data: ReportData = { classes, weapons, ringIds: new Set(ringInfo.flatMap((r) => r.versions.map((v) => v.id))) };
+const data: ReportData = { classes, weapons, graphs: lookupTables.calcCorrectGraph, ringIds: new Set(ringInfo.flatMap((r) => r.versions.map((v) => v.id))) };
 
 describe('weapon ids', () => {
   it('splits base, infusion and level', () => {
@@ -78,6 +78,8 @@ describe('weapon ids', () => {
 
 const knight: SaveCharacter = {
   slot: 0, name: 'Test', classIndex: 0, level: 9, ngCycle: 0, steamId: 1n,
+  // Fresh Knight with the Life Ring (+7% max HP), as stored in the owner's first save.
+  hp: { current: 485, max: 485, base: 454 }, fp: { current: 93, max: 93, base: 93 }, stamina: { current: 95, max: 95, base: 95 },
   stats: { vig: 12, att: 10, end: 11, vit: 15, str: 13, dex: 12, int: 9, fth: 9, lck: 7 },
   right: [2010000, 110000, 110000], left: [EMPTY, 110000, 110000], armor: [EMPTY, EMPTY, EMPTY, EMPTY], rings: [20000, EMPTY, EMPTY, EMPTY],
 };
@@ -87,7 +89,7 @@ const failed = (c: SaveCharacter, s = system) => checkCharacter(c, s, true, data
 describe('consistency checks', () => {
   it('a fresh Knight passes everything', () => expect(failed(knight)).toEqual([]));
   it('catches a level that does not match the stats', () =>
-    expect(failed({ ...knight, stats: { ...knight.stats, vig: 13 } })).toEqual(['Level matches the stats']));
+    expect(failed({ ...knight, stats: { ...knight.stats, lck: 8 } })).toEqual(['Level matches the stats']));
   it('catches a stat below the class start', () =>
     expect(failed({ ...knight, level: 8, stats: { ...knight.stats, str: 12 } }, { ...system, summaries: [{ name: 'Test', level: 8 }] })).toEqual(['Stats between the class start and 99']));
   it('catches another Steam ID and a stale load screen', () =>
@@ -96,6 +98,8 @@ describe('consistency checks', () => {
     const deprived = { ...knight, classIndex: 99, stats: { vig: 10, att: 10, end: 10, vit: 10, str: 10, dex: 10, int: 10, fth: 10, lck: 10 } };
     expect(characterBuild(deprived, { ...data, armorIds: new Set() }).className).toBe('Deprived');
   });
+  it('catches HP left over from other stats (the first in-game test file)', () =>
+    expect(failed({ ...knight, level: 10, stats: { ...knight.stats, vig: 13 } }, { ...system, summaries: [{ name: 'Test', level: 10 }] })).toEqual(['HP and FP match the stats']));
   it('catches an upgrade level the weapon cannot have', () =>
     expect(failed({ ...knight, right: [2010011, 110000, 110000] })).toEqual(['Weapon infusions and upgrade levels exist']));
 });
@@ -139,7 +143,7 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
   it('writeStats changes only the chosen character and its load-screen level', async () => {
     const before = readCharacter(await decryptEntry(file, entries[0]), 0)!;
     const stats = { ...before.stats, vig: before.stats.vig + 1 };
-    const out = await writeStats(file, 0, stats, classes);
+    const out = await writeStats(file, 0, stats, data);
     const after = parseSl2(out);
     expect(after.every((e) => e.checksumOk)).toBe(true);
     for (const e of after) {
@@ -151,15 +155,20 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
     expect(c.stats).toEqual(stats);
     expect(c.level).toBe(before.level + 1);
     expect(sys.summaries[0]).toEqual({ name: before.name, level: before.level + 1 });
-    expect({ ...c, stats: before.stats, level: before.level }).toEqual(before);
+    // Vigor 27 → 28: 1000 → 1019 HP, as the HP curve and the wiki table give; no HP ring, so max = base.
+    expect(before.hp).toEqual({ current: 1000, max: 1000, base: 1000 });
+    expect(c.hp).toEqual({ current: 1019, max: 1019, base: 1019 });
+    expect(c.fp).toEqual(before.fp);
+    expect({ ...c, stats: before.stats, level: before.level, hp: before.hp }).toEqual(before);
     expect(checkCharacter(c, sys, true, data).filter((x) => x.ok === false)).toEqual([]);
   });
 
   it('writeStats refuses stats below the class start, above 99, and empty slots', async () => {
     const c = readCharacter(await decryptEntry(file, entries[0]), 0)!;
-    await expect(writeStats(file, 0, { ...c.stats, vig: 5 }, classes)).rejects.toThrow(/vig must be/);
-    await expect(writeStats(file, 0, { ...c.stats, str: 100 }, classes)).rejects.toThrow(/str must be/);
-    await expect(writeStats(file, 0, { ...c.stats, dex: 12.5 }, classes)).rejects.toThrow(/dex must be/);
-    await expect(writeStats(file, 1, c.stats, classes)).rejects.toThrow(/empty/);
+    await expect(writeStats(file, 0, { ...c.stats, vig: 5 }, data)).rejects.toThrow(/vig must be/);
+    await expect(writeStats(file, 0, { ...c.stats, str: 100 }, data)).rejects.toThrow(/str must be/);
+    await expect(writeStats(file, 0, { ...c.stats, dex: 12.5 }, data)).rejects.toThrow(/dex must be/);
+    await expect(writeStats(file, 1, c.stats, data)).rejects.toThrow(/empty/);
+    await expect(writeStats(file, 0, { ...c.stats, end: c.stats.end + 1 }, data)).rejects.toThrow(/Endurance/);
   });
 });

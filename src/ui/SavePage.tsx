@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { BUILD_STATS, classStats, type BuildStats } from '../calc/build';
 import { statTotal } from '../calc/player';
-import { classes, weapons, ringInfo, armor } from '../data';
+import { classes, weapons, ringInfo, armor, lookupTables } from '../data';
 import { parseSl2, decryptEntry, type Sl2Entry } from '../save/sl2';
 import { readCharacter, readSystem, EMPTY, type SaveCharacter, type SaveSystem } from '../save/character';
 import { checkCharacter, characterBuild, readWeapon, type ReportData } from '../save/report';
@@ -9,7 +9,7 @@ import { writeStats } from '../save/write';
 import { encodeBuild } from './buildCode';
 import { STAT_LABELS, StatInput } from './BuildPage';
 
-const DATA: ReportData = { classes, weapons, ringIds: new Set(ringInfo.flatMap((r) => r.versions.map((v) => v.id))) };
+const DATA: ReportData = { classes, weapons, graphs: lookupTables.calcCorrectGraph, ringIds: new Set(ringInfo.flatMap((r) => r.versions.map((v) => v.id))) };
 const ARMOR_IDS = new Set(armor.map((a) => a.id));
 const RING_NAMES = new Map(ringInfo.flatMap((r) => r.versions.map((v) => [v.id, v.name] as const)));
 const ARMOR_NAMES = new Map(armor.map((a) => [a.id, a.name]));
@@ -88,7 +88,13 @@ function CharacterDetail({ c, system, checksumOk, onWrite }: { c: SaveCharacter;
               <tr key={k}>
                 <th class="t-left">{STAT_LABELS[k]}</th>
                 <td>{c.stats[k]}</td>
-                <td><StatInput label={STAT_LABELS[k]} value={stats[k]} min={base[k]} onChange={(v) => setStats({ ...stats, [k]: v })} /></td>
+                <td>
+                  {k === 'end' ? (
+                    <span title="Locked until the stamina formula is known">{stats[k]}</span>
+                  ) : (
+                    <StatInput label={STAT_LABELS[k]} value={stats[k]} min={base[k]} onChange={(v) => setStats({ ...stats, [k]: v })} />
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -148,7 +154,7 @@ export function SavePage() {
   const onWrite = async (stats: BuildStats) => {
     if (!loaded) return;
     try {
-      const out = await writeStats(loaded.bytes, selected, stats, classes);
+      const out = await writeStats(loaded.bytes, selected, stats, DATA);
       download(out, loaded.fileName);
       setLoaded(await load(out, loaded.fileName));
       setLoads((n) => n + 1);
