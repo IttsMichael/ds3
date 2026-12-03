@@ -62,6 +62,17 @@ export async function encryptEntry(plain: Uint8Array<ArrayBuffer>, iv: Uint8Arra
   return out;
 }
 
+/** A copy of the file with some entries replaced, each re-encrypted with its own IV and a new checksum. */
+export async function replaceEntries(file: Uint8Array, changes: { entry: Sl2Entry; plain: Uint8Array<ArrayBuffer> }[]): Promise<Uint8Array<ArrayBuffer>> {
+  const out = file.slice();
+  for (const { entry, plain } of changes) {
+    const blob = await encryptEntry(plain, entryIv(file, entry));
+    if (blob.length !== entry.size) throw new Error(`Entry ${entry.index}: size changed (${blob.length}, was ${entry.size}).`);
+    out.set(blob, entry.offset);
+  }
+  return out;
+}
+
 export const entryIv = (file: Uint8Array, e: Sl2Entry) => file.slice(e.offset + 16, e.offset + 32);
 
 function equal(a: Uint8Array, b: Uint8Array) {

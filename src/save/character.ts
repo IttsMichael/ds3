@@ -1,4 +1,5 @@
 import { BUILD_STATS, type BuildStats } from '../calc/build';
+import { statTotal } from '../calc/player';
 
 /**
  * Reading a decrypted character entry (USER_DATA000-009) and the system entry (USER_DATA010).
@@ -90,6 +91,16 @@ export function readCharacter(plain: Uint8Array, slot: number): SaveCharacter | 
   };
 }
 
+/** A copy with new stats and the level they give (stat total − 89). Nothing else changes. */
+export function withStats(plain: Uint8Array<ArrayBuffer>, stats: BuildStats): Uint8Array<ArrayBuffer> {
+  const out = plain.slice();
+  const v = new DataView(out.buffer);
+  const fixed = itemTableEnd(v) + 0x13f;
+  for (const k of BUILD_STATS) v.setUint32(fixed + STAT_OFFSETS[k], stats[k], true);
+  v.setUint32(fixed + LEVEL_OFFSET, statTotal(stats) - 89, true);
+  return out;
+}
+
 // Block chain from main_ds3.py parse_save.
 function newGamePlusOffset(v: DataView, end: number): number {
   let o = end + 0x13f + 0x1dd + 0x8808 + 0x11c;
@@ -115,11 +126,17 @@ function steamId(v: DataView, end: number): bigint | null {
 
 // Found in the owner's save: Steam ID at 8 (equals the save folder name); one 0x22A-byte summary
 // per slot, name at 0x10A2, level 0x22 after the name.
+const summaryAt = (slot: number) => 0x10a2 + slot * 0x22a;
+
 export function readSystem(plain: Uint8Array): SaveSystem {
   const v = new DataView(plain.buffer, plain.byteOffset, plain.byteLength);
-  const summaries = Array.from({ length: 10 }, (_, i) => {
-    const at = 0x10a2 + i * 0x22a;
-    return { name: utf16(v, at, 32), level: v.getUint32(at + 0x22, true) };
-  });
+  const summaries = Array.from({ length: 10 }, (_, i) => ({ name: utf16(v, summaryAt(i), 32), level: v.getUint32(summaryAt(i) + 0x22, true) }));
   return { steamId: v.getBigUint64(8, true), summaries };
+}
+
+/** A copy of the system data with a new load-screen level for one slot. */
+export function withSummaryLevel(plain: Uint8Array<ArrayBuffer>, slot: number, level: number): Uint8Array<ArrayBuffer> {
+  const out = plain.slice();
+  new DataView(out.buffer).setUint32(summaryAt(slot) + 0x22, level, true);
+  return out;
 }

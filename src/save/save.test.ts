@@ -5,6 +5,7 @@ import { md5 } from './md5';
 import { parseSl2, decryptEntry, encryptEntry, entryIv } from './sl2';
 import { readCharacter, readSystem, EMPTY, type SaveCharacter, type SaveSystem } from './character';
 import { checkCharacter, characterBuild, readWeapon, type ReportData } from './report';
+import { writeStats } from './write';
 import { classes, weapons, ringInfo, armor } from '../data';
 
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
@@ -133,5 +134,32 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
     const build = characterBuild(c, { ...data, armorIds: new Set(armor.map((a) => a.id)) });
     expect(build.right[0]).toEqual({ weaponId: 2240000, infusion: 'Normal', level: 5 });
     expect(build.armor.every((id) => id != null)).toBe(true);
+  });
+
+  it('writeStats changes only the chosen character and its load-screen level', async () => {
+    const before = readCharacter(await decryptEntry(file, entries[0]), 0)!;
+    const stats = { ...before.stats, vig: before.stats.vig + 1 };
+    const out = await writeStats(file, 0, stats, classes);
+    const after = parseSl2(out);
+    expect(after.every((e) => e.checksumOk)).toBe(true);
+    for (const e of after) {
+      const same = hex(out.subarray(e.offset, e.offset + e.size)) === hex(file.subarray(e.offset, e.offset + e.size));
+      expect([e.index, same]).toEqual([e.index, e.index !== 0 && e.index !== 10]);
+    }
+    const c = readCharacter(await decryptEntry(out, after[0]), 0)!;
+    const sys = readSystem(await decryptEntry(out, after[10]));
+    expect(c.stats).toEqual(stats);
+    expect(c.level).toBe(before.level + 1);
+    expect(sys.summaries[0]).toEqual({ name: before.name, level: before.level + 1 });
+    expect({ ...c, stats: before.stats, level: before.level }).toEqual(before);
+    expect(checkCharacter(c, sys, true, data).filter((x) => x.ok === false)).toEqual([]);
+  });
+
+  it('writeStats refuses stats below the class start, above 99, and empty slots', async () => {
+    const c = readCharacter(await decryptEntry(file, entries[0]), 0)!;
+    await expect(writeStats(file, 0, { ...c.stats, vig: 5 }, classes)).rejects.toThrow(/vig must be/);
+    await expect(writeStats(file, 0, { ...c.stats, str: 100 }, classes)).rejects.toThrow(/str must be/);
+    await expect(writeStats(file, 0, { ...c.stats, dex: 12.5 }, classes)).rejects.toThrow(/dex must be/);
+    await expect(writeStats(file, 1, c.stats, classes)).rejects.toThrow(/empty/);
   });
 });
