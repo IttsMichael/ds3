@@ -63,6 +63,42 @@ export function decodeSlot(text: string, weapons: Weapon[]): WeaponSlot | null {
   return weapon && lvl != null ? { weaponId: weapon.id, infusion, level: lvl } : null;
 }
 
+const DAMAGE_STATS = ['str', 'dex', 'int', 'fth', 'lck'] as const;
+
+/** Text after "#/build/equip/": weapon slot, optionally _ class _ Str.Dex.Int.Fth.Lck _ two-handed (0/1). */
+export const equipCode = (slot: WeaponSlot, className: string, stats: Record<(typeof DAMAGE_STATS)[number], number>, twoHanded: boolean) =>
+  encodeURIComponent([slotCode(slot), className, DAMAGE_STATS.map((k) => stats[k]).join('.'), twoHanded ? '1' : '0'].join('_'));
+
+/**
+ * Puts the weapon in R1. With class and stats (from Optimize stats) those replace the
+ * planner's; Vigor, Attunement, Endurance and Vitality are kept, raised to the class start.
+ * null: the link is broken.
+ */
+export function applyEquip(build: Build, text: string, data: Pick<BuildData, 'classes' | 'weapons'>): Build | null {
+  let parts: string[];
+  try {
+    parts = decodeURIComponent(text).split('_');
+  } catch {
+    return null;
+  }
+  const slot = decodeSlot(parts[0], data.weapons);
+  if (!slot) return null;
+  const out = { ...build, right: [slot, ...build.right.slice(1)] };
+  if (parts.length === 1) return out;
+  const cls = data.classes.find((c) => c.name === parts[1]);
+  const values = (parts[2] ?? '').split('.');
+  if (!cls || parts.length !== 4 || values.length !== 5 || !['0', '1'].includes(parts[3])) return null;
+  const base = classStats(cls);
+  const stats = { ...build.stats };
+  for (const k of BUILD_STATS) stats[k] = Math.max(base[k], stats[k]);
+  for (const [i, k] of DAMAGE_STATS.entries()) {
+    const v = int(values[i], base[k], 99);
+    if (v == null) return null;
+    stats[k] = v;
+  }
+  return { ...out, className: cls.name, stats, twoHanded: parts[3] === '1' };
+}
+
 /** Links can be old, cut off or edited by hand: every part is checked. */
 export function decodeBuild(code: string, data: BuildData): { build: Build; invalid: boolean } | null {
   let parts: string[];

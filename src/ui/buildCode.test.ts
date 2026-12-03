@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { decodeBuild, decodeSlot, defaultBuild, encodeBuild } from './buildCode';
+import { applyEquip, decodeBuild, decodeSlot, defaultBuild, encodeBuild, equipCode } from './buildCode';
+import { classStats } from '../calc/build';
 import { ammo, armor, classes, covenants, ringInfo, weapons } from '../data';
 import type { Build } from '../calc/build';
 import { LINK_DATA } from './planLists';
@@ -101,5 +102,34 @@ describe('decodeSlot', () => {
     expect(decodeSlot('6020000.Heavy.11', weapons)).toBeNull();
     expect(decodeSlot('6020000.Nope.1', weapons)).toBeNull();
     expect(decodeSlot('1.Heavy.1', weapons)).toBeNull();
+  });
+});
+
+describe('equip link', () => {
+  const build = { ...defaultBuild(knight), stats: { ...classStats(knight), vig: 30, end: 25 }, rings: [20460, null, null, null] };
+  const slot = { weaponId: 6020000, infusion: 'Heavy', level: 10 };
+  const deprived = classes.find((c) => c.name === 'Deprived')!;
+
+  it('weapon only: R1, the rest kept', () => {
+    expect(applyEquip(build, '6020000.Heavy.10', data)).toEqual({ ...build, right: [slot, null, null] });
+  });
+
+  it('with class and stats: replaces the five damage stats, keeps Vigor, Attunement, Endurance, Vitality (at least the class start)', () => {
+    const code = equipCode(slot, 'Deprived', { str: 40, dex: 20, int: 10, fth: 10, lck: 10 }, true);
+    const out = applyEquip(build, code, data)!;
+    const base = classStats(deprived);
+    expect(out.className).toBe('Deprived');
+    expect(out.twoHanded).toBe(true);
+    expect(out.right[0]).toEqual(slot);
+    expect(out.rings).toEqual(build.rings);
+    expect(out.stats).toEqual({ vig: 30, att: Math.max(base.att, 10), end: 25, vit: Math.max(base.vit, build.stats.vit), str: 40, dex: 20, int: 10, fth: 10, lck: 10 });
+  });
+
+  it('broken links: null', () => {
+    expect(applyEquip(build, '1.Heavy.10', data)).toBeNull();
+    expect(applyEquip(build, '6020000.Heavy.10_Nobody_40.20.10.10.10_0', data)).toBeNull();
+    expect(applyEquip(build, '6020000.Heavy.10_Knight_1.20.10.10.10_0', data)).toBeNull(); // below class start
+    expect(applyEquip(build, '6020000.Heavy.10_Knight_40.20_0', data)).toBeNull();
+    expect(applyEquip(build, '%E0', data)).toBeNull();
   });
 });

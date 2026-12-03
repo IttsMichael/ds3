@@ -4,6 +4,7 @@ import { levelForWeapon } from '../calc/ar';
 import { bestStats, bestStatsGoal, bestStatsWithBuffs, type BestStats } from '../calc/bestStats';
 import { classes, weaponBuffs, weapons as allWeapons } from '../data';
 import { INFUSION_ORDER } from './tableModel';
+import { equipCode } from './buildCode';
 import { navigate } from './Router';
 import type { BuildSettings, Settings } from './settings';
 
@@ -145,10 +146,17 @@ export function BestStatsSection({ weapon, tables, settings: s, onChange }: { we
                     <td>{r.value}</td>
                     {buffs && <td class="name">{buffLabel(r)}</td>}
                     <td>{r.unused || '–'}</td>
-                    <td>
+                    <td class="best-actions">
                       {current ? <span class="dim">In use</span> : (
                         <button type="button" class="back-btn" onClick={() => onChange({ stats: r.stats })}>Use</button>
                       )}
+                      <a
+                        class="back-btn"
+                        href={`#/build/equip/${equipCode({ weaponId: weapon.id, infusion, level: levelForWeapon(weapon, s.level) }, startingClass(s.build).name, r.stats, s.twoHanding)}`}
+                        title="Open the build planner with this weapon in R1, this class and these stats"
+                      >
+                        Plan
+                      </a>
                     </td>
                   </>
                 ) : (

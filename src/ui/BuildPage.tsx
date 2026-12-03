@@ -8,7 +8,7 @@ import { ringRows } from './ringModel';
 import { Icon } from '../icons';
 import { Select } from './Select';
 import { ITEMS, ITEM_OPTIONS, LINK_DATA, SPELLS, SPELL_OPTIONS } from './planLists';
-import { decodeBuild, decodeSlot, defaultBuild, encodeBuild } from './buildCode';
+import { applyEquip, decodeBuild, defaultBuild, encodeBuild } from './buildCode';
 import { INFUSION_ORDER, REQ_STATS, weaponTypes } from './tableModel';
 import type { Route } from './Router';
 
@@ -58,7 +58,7 @@ const RESIST_ROWS = [['bleed', 'Bleed'], ['poison', 'Poison'], ['frost', 'Frost'
 const graphs = lookupTables.calcCorrectGraph;
 const DEFENSE_TIP = 'The status screen shows less defense while an armor slot is empty. Click for the measured values.';
 
-/** From the link, else the last build in this browser, else a fresh Knight; `equip` puts a weapon in R1. */
+/** From the link, else the last build in this browser, else a fresh Knight; `equip` puts a weapon in R1 (and maybe class and stats). */
 function load(route: Extract<Route, { page: 'build' }>): { build: Build; invalid: boolean } {
   let saved: string | null = null;
   try {
@@ -68,8 +68,8 @@ function load(route: Extract<Route, { page: 'build' }>): { build: Build; invalid
   }
   const state = decodeBuild(route.code ?? saved ?? '', DATA) ?? { build: defaultBuild(classes[0]), invalid: !!route.code };
   if (route.equip == null) return state;
-  const slot = decodeSlot(route.equip, weapons);
-  return slot ? { build: { ...state.build, right: [slot, ...state.build.right.slice(1)] }, invalid: false } : { ...state, invalid: true };
+  const build = applyEquip(state.build, route.equip, DATA);
+  return build ? { build, invalid: false } : { ...state, invalid: true };
 }
 
 function save(code: string) {
