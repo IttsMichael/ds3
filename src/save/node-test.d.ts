@@ -6,4 +6,3 @@ declare module 'node:fs' {
 declare module 'node:os' {
   export function homedir(): string;
 }
-declare const process: { env: Record<string, string | undefined> };

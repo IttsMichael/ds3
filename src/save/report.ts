@@ -1,4 +1,4 @@
-import { BUILD_STATS, classStats, type Build, type WeaponSlot } from '../calc/build';
+import { BUILD_STATS, classStats, optimalClass, type Build, type WeaponSlot } from '../calc/build';
 import type { StartingClass } from '../calc/bestStats';
 import type { Weapon } from '../calc/types';
 import { EMPTY, type SaveCharacter, type SaveSystem } from './character';
@@ -81,7 +81,8 @@ export function characterBuild(c: SaveCharacter, data: ReportData & { armorIds: 
   const slot = (id: number) => (id === EMPTY || id === FISTS ? null : readWeapon(id, data.weapons)?.slot ?? null);
   const known = (ids: Set<number>) => (id: number) => (ids.has(id) ? id : null);
   return {
-    className: data.classes[c.classIndex]?.name ?? data.classes[0].name,
+    // An unknown class byte: the class that fits the stats, so the planner does not raise any of them.
+    className: (data.classes[c.classIndex] ?? optimalClass(data.classes, c.stats).cls).name,
     stats: { ...c.stats },
     right: c.right.map(slot),
     left: c.left.map(slot),

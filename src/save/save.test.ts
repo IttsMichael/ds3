@@ -91,12 +91,16 @@ describe('consistency checks', () => {
     expect(failed({ ...knight, level: 8, stats: { ...knight.stats, str: 12 } }, { ...system, summaries: [{ name: 'Test', level: 8 }] })).toEqual(['Stats between the class start and 99']));
   it('catches another Steam ID and a stale load screen', () =>
     expect(failed({ ...knight, steamId: 2n }, { steamId: 1n, summaries: [{ name: 'Test', level: 10 }] })).toEqual(['Steam ID matches the save file', 'Load screen shows the same name and level']));
+  it('planner link: an unknown class byte falls back to a class that fits the stats', () => {
+    const deprived = { ...knight, classIndex: 99, stats: { vig: 10, att: 10, end: 10, vit: 10, str: 10, dex: 10, int: 10, fth: 10, lck: 10 } };
+    expect(characterBuild(deprived, { ...data, armorIds: new Set() }).className).toBe('Deprived');
+  });
   it('catches an upgrade level the weapon cannot have', () =>
     expect(failed({ ...knight, right: [2010011, 110000, 110000] })).toEqual(['Weapon infusions and upgrade levels exist']));
 });
 
 // The owner's save, kept outside the repo (CLAUDE.md: no game files in the repo). Skipped where it is missing (CI).
-const SAVE = process.env.DS3_SAVE ?? `${homedir()}/ds3-saves/DS30000.sl2`;
+const SAVE = `${homedir()}/ds3-saves/DS30000.sl2`;
 
 describe.skipIf(!existsSync(SAVE))('owner save', () => {
   const file = new Uint8Array(readFileSync(SAVE));

@@ -21,7 +21,11 @@ interface Loaded {
 async function load(file: File): Promise<Loaded> {
   const bytes = new Uint8Array(await file.arrayBuffer());
   const entries = parseSl2(bytes);
-  const system = readSystem(await decryptEntry(bytes, entries[10]));
+  // Other FromSoftware saves are BND4 too, but do not decrypt with the DS3 key.
+  const systemData = await decryptEntry(bytes, entries[10]).catch(() => {
+    throw new Error('Not a Dark Souls III PC save (it could not be decrypted).');
+  });
+  const system = readSystem(systemData);
   const slots = await Promise.all(
     entries.slice(0, 10).map(async (entry) => {
       try {
