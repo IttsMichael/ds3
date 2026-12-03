@@ -1,28 +1,31 @@
 import type { DamageType, DamageValues, ElementRates, RingInfo } from './types';
 import type { RingVersion } from './build';
 
-// Ring effects on damage dealt and taken. Rates come from SpEffectParam (ringInfo.json).
-// UNVERIFIED in game: that several rings multiply, that damageDealt applies per element to AR, and that
-// the "multiplayer" value is the PvP one. Ask the owner for in-game values before trusting these.
+// Ring effects on damage dealt and taken, PvE only. Rates come from SpEffectParam (ringInfo.json).
+// Approximate by the owner's choice (2026-12-03): rings multiply and damageDealt is applied to AR per
+// element; not checked in game.
 
 export interface RingConditions {
-  pvp: boolean;
   /** Red / Blue Tearstone: "HP below 20%". */
   lowHp: boolean;
   /** Lloyd's Sword / Shield: "HP above 99%". */
   fullHp: boolean;
 }
 
-export const NO_CONDITIONS: RingConditions = { pvp: false, lowHp: false, fullHp: false };
+export const NO_CONDITIONS: RingConditions = { lowHp: false, fullHp: false };
 
 const TYPES: DamageType[] = ['physical', 'magic', 'fire', 'lightning', 'dark'];
 const one = (): ElementRates => ({ physical: 1, magic: 1, fire: 1, lightning: 1, dark: 1 });
 
 /**
- * Flynn's Ring: the data holds the full bonus. Ring notes (wiki, unverified): full only below
- * about 2.4 carried weight, then it falls off. The fall-off is not known, so above this it counts as 0.
+ * Share of Flynn's Ring bonus left at a carried weight. The data holds the full bonus; the fall-off is
+ * approximate, straight lines through the ring notes' wiki points: full up to 2.4, half at 10, none at 30.
  */
-export const FLYNN_FULL_WEIGHT = 2.4;
+export function flynnShare(weight: number): number {
+  if (weight <= 2.4) return 1;
+  if (weight <= 10) return 1 - 0.5 * (weight - 2.4) / (10 - 2.4);
+  return Math.max(0, 0.5 * (1 - (weight - 10) / 20));
+}
 const isFlynn = (r: RingVersion) => r.name.startsWith("Flynn's Ring");
 
 export function ringActive(r: RingVersion, c: RingConditions): boolean {
@@ -35,10 +38,10 @@ export function ringActive(r: RingVersion, c: RingConditions): boolean {
 export function damageRates(rings: RingVersion[], c: RingConditions, weight: number): ElementRates {
   const out = one();
   for (const r of rings) {
-    if (!ringActive(r, c) || (isFlynn(r) && weight > FLYNN_FULL_WEIGHT)) continue;
+    if (!ringActive(r, c)) continue;
+    const share = isFlynn(r) ? flynnShare(weight) : 1;
     for (const e of r.effects) {
-      const rates = e.kind === 'attackRate' ? e.rates : e.kind === 'damageDealt' ? (c.pvp ? e.multiplayer ?? e.rates : e.rates) : null;
-      if (rates) for (const t of TYPES) out[t] *= rates[t];
+      if (e.kind === 'attackRate' || e.kind === 'damageDealt') for (const t of TYPES) out[t] *= 1 + (e.rates[t] - 1) * share;
     }
   }
   return out;
@@ -51,8 +54,7 @@ export function takenRates(rings: RingVersion[], c: RingConditions): ElementRate
     if (!ringActive(r, c)) continue;
     for (const e of r.effects) {
       if (e.kind !== 'damageTaken') continue;
-      const rates = c.pvp ? e.multiplayer ?? e.rates : e.rates;
-      for (const t of TYPES) out[t] *= rates[t];
+      for (const t of TYPES) out[t] *= e.rates[t];
     }
   }
   return out;
@@ -87,7 +89,7 @@ export interface RingScore {
   weight: number;
 }
 
-/** Flynn's Ring in the mix when the weight with all four rings is at most this. Owner's rule; threshold is a placeholder. */
+/** Flynn's Ring in the mix while it keeps at least half its bonus (weight with all four rings). */
 export const FLYNN_LOW_WEIGHT = 10;
 
 const DAMAGE_STATS = new Set(['Strength', 'Dexterity', 'Intelligence', 'Faith', 'Luck']);

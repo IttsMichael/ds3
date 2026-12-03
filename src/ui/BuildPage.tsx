@@ -4,7 +4,7 @@ import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '..
 import { BUILD_STATS, MAX_ITEMS, attunementSlots, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
 import { softCaps } from '../calc/softCaps';
 import { baseDefense, baseResist, combineArmor, maxFp, maxHp } from '../calc/player';
-import { FLYNN_FULL_WEIGHT, NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, takenRates, type RingConditions, type RingGoal } from '../calc/rings';
+import { NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, takenRates, type RingConditions, type RingGoal } from '../calc/rings';
 import { ringRows } from './ringModel';
 import { Icon } from '../icons';
 import { Select } from './Select';
@@ -158,7 +158,6 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
   const rates = damageRates(equippedRings, conditions, weight);
   const taken = takenRates(equippedRings, conditions);
   const ratesChange = Object.values(rates).some((r) => r !== 1);
-  const flynnOff = weight > FLYNN_FULL_WEIGHT && equippedRings.some((r) => r.name.startsWith("Flynn's Ring"));
   const ringNote = (kinds: string[]) => (equippedRings.some((r) => r.effects.some((e) => kinds.includes(e.kind))) ? 'Ring effects not included' : undefined);
 
   const ars = filled.map((f) => ({
@@ -365,7 +364,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
               options={RING_GOALS}
               placeholder="Optimize rings"
               disabled={filled.length === 0}
-              title={filled.length === 0 ? 'Equip a weapon first' : 'Replaces all four rings with base (NG) versions; uses PvP, Low HP and Full HP below'}
+              title={filled.length === 0 ? 'Equip a weapon first' : 'Replaces all four rings with base (NG) versions; uses Low HP and Full HP below'}
               onChange={(v) => v && optimize(v as RingGoal)}
             />
           </div>
@@ -537,7 +536,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                   {ratesChange && (() => {
                     const d = ringDamage((build.twoHanded ? a.twoHand : a.oneHand).perType, rates);
                     return (
-                      <tr class="ring-dmg" title="AR with ring damage effects, for the grip set above (unverified in game)">
+                      <tr class="ring-dmg" title="AR with ring damage effects (approximate), for the grip set above">
                         <td class="t-left dim">Rings</td>
                         <td class="t-left">
                           <span class="ar-split">
@@ -555,8 +554,6 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             </table>
           )}
 
-          {flynnOff && <p class="plan-note">Flynn's Ring not counted: its bonus falls off above {FLYNN_FULL_WEIGHT} weight.</p>}
-
           <Title>Stats</Title>
           <table class="plan-table kv-table">
             <tbody>
@@ -570,7 +567,6 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             </tbody>
           </table>
           <div class="plan-row checks">
-            <label title="Ring effects use their multiplayer values"><input type="checkbox" checked={conditions.pvp} onChange={(e) => setConditions({ ...conditions, pvp: (e.target as HTMLInputElement).checked })} /> PvP</label>
             <label title="HP below 20%: Red and Blue Tearstone Rings"><input type="checkbox" checked={conditions.lowHp} onChange={(e) => setConditions({ ...conditions, lowHp: (e.target as HTMLInputElement).checked, fullHp: false })} /> Low HP</label>
             <label title="HP above 99%: Lloyd's Sword and Shield Rings"><input type="checkbox" checked={conditions.fullHp} onChange={(e) => setConditions({ ...conditions, fullHp: (e.target as HTMLInputElement).checked, lowHp: false })} /> Full HP</label>
           </div>
@@ -581,7 +577,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             <a class="info tip-left" href="#/defense-info" data-tip={DEFENSE_TIP} aria-label={DEFENSE_TIP}>i</a>
           </p>
           <table class="plan-table kv-table">
-            <thead><tr><th class="t-left" /><th>Defense</th><th>Absorption</th><th title="Armor and ring damage-taken effects combined (unverified in game)">With rings</th></tr></thead>
+            <thead><tr><th class="t-left" /><th>Defense</th><th>Absorption</th><th title="Armor and ring damage-taken effects combined (approximate)">With rings</th></tr></thead>
             <tbody>
               {DEFENSE_ROWS.map(([k, r]) => (
                 <tr key={k}>

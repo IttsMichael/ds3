@@ -4,7 +4,7 @@ import { calculateAR } from './ar';
 import { classStats, ringStatBonus, withBonus } from './build';
 import { maxHp } from './player';
 import {
-  FLYNN_FULL_WEIGHT, NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, takenRates,
+  NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, takenRates,
   type RingScore,
 } from './rings';
 
@@ -20,19 +20,19 @@ describe('ring rates', () => {
     expect(damageRates(rs, { ...NO_CONDITIONS, fullHp: true }, 0).dark).toBeCloseTo(1.1);
   });
 
-  it('PvP uses the multiplayer value; rates multiply', () => {
+  it('rates multiply', () => {
     const rs = [ring('Fire Clutch Ring'), ring("Lloyd's Sword Ring")];
-    const c = { ...NO_CONDITIONS, fullHp: true };
-    expect(damageRates(rs, c, 0).fire).toBeCloseTo(1.15 * 1.1);
-    expect(damageRates(rs, { ...c, pvp: true }, 0).fire).toBeCloseTo(1.08 * 1.1);
-    expect(takenRates([ring('Fire Clutch Ring')], { ...NO_CONDITIONS, pvp: true }).physical).toBeCloseTo(1.15);
-    // no multiplayer value: same in PvP
-    expect(takenRates([ring('Carthus Bloodring')], { ...NO_CONDITIONS, pvp: true }).magic).toBeCloseTo(1.3);
+    expect(damageRates(rs, { ...NO_CONDITIONS, fullHp: true }, 0).fire).toBeCloseTo(1.15 * 1.1);
+    expect(takenRates([ring('Fire Clutch Ring'), ring('Carthus Bloodring')], NO_CONDITIONS).physical).toBeCloseTo(1.1 * 1.3);
   });
 
-  it("Flynn's Ring only at full bonus weight", () => {
-    expect(damageRates([ring("Flynn's Ring")], NO_CONDITIONS, FLYNN_FULL_WEIGHT).physical).toBeCloseTo(1.15);
-    expect(damageRates([ring("Flynn's Ring")], NO_CONDITIONS, FLYNN_FULL_WEIGHT + 0.1).physical).toBe(1);
+  it("Flynn's Ring: full up to 2.4 weight, half at 10, none from 30", () => {
+    const flynn = (w: number) => damageRates([ring("Flynn's Ring")], NO_CONDITIONS, w).physical;
+    expect(flynn(2.4)).toBeCloseTo(1.15);
+    expect(flynn(10)).toBeCloseTo(1.075);
+    expect(flynn(20)).toBeCloseTo(1.0375);
+    expect(flynn(30)).toBe(1);
+    expect(flynn(50)).toBe(1);
   });
 
   it('damage floors per type; absorption combines like armor', () => {
