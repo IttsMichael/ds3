@@ -99,7 +99,7 @@ const DAMAGE_STATS = new Set(['Strength', 'Dexterity', 'Intelligence', 'Faith', 
 const ringWeight = (rings: RingVersion[]) => rings.reduce((s, r) => s + r.weight, 0);
 const total = (d: DamageValues) => TYPES.reduce((n, t) => n + d[t], 0);
 
-export const ALTERNATIVES = 5;
+export const ALTERNATIVES = 4;
 
 /** What a ring set gives: damage of the best weapon, physical and average damage taken rates, max HP. */
 export function ringSummary(set: RingVersion[], s: RingScore) {

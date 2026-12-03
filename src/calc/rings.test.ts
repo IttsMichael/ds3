@@ -163,11 +163,11 @@ describe('optimize rings', () => {
     expect(heavy).toHaveLength(4);
   });
 
-  it('alternatives: up to five distinct sets, best first, none just adding rings that do nothing', () => {
+  it('alternatives: up to four distinct sets, best first, none just adding rings that do nothing', () => {
     for (const goal of ['defense', 'mix'] as const) {
       const sets = optimizeRings(goal, ringInfo, score(5));
       expect(sets.length).toBeGreaterThan(1);
-      expect(sets.length).toBeLessThanOrEqual(5);
+      expect(sets.length).toBeLessThanOrEqual(4);
       expect(new Set(sets.map((x) => names(x).join())).size).toBe(sets.length);
     }
     const s = score(5);
