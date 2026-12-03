@@ -713,7 +713,7 @@ function RemoveButton({ label, onClick }: { label: string; onClick: () => void }
   );
 }
 
-function StatInput({ label, value, min, title, onChange }: { label: string; value: number; min: number; title?: string; onChange: (v: number) => void }) {
+export function StatInput({ label, value, min, title, onChange }: { label: string; value: number; min: number; title?: string; onChange: (v: number) => void }) {
   return (
     <input
       class="stat-input"
