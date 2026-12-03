@@ -95,7 +95,7 @@ export function optimalClass(classes: StartingClass[], stats: BuildStats): { cls
 
 /**
  * Attunement values at which a new spell slot opens. Source: the community-documented
- * DS3 table (wikis); the thresholds are not in the extracted params. UNVERIFIED in game.
+ * DS3 table (wikis), accepted by the owner (2026-12-03); the thresholds are not in the extracted params.
  */
 const SLOT_THRESHOLDS = [10, 14, 18, 24, 30, 40, 50, 60, 80, 99];
 
