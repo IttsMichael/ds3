@@ -104,8 +104,9 @@ describe('consistency checks', () => {
     expect(failed({ ...knight, right: [2010011, 110000, 110000] })).toEqual(['Weapon infusions and upgrade levels exist']));
 });
 
-// The owner's save, kept outside the repo (CLAUDE.md: no game files in the repo). Skipped where it is missing (CI).
-const SAVE = `${homedir()}/ds3-saves/DS30000.sl2`;
+// The owner's save of 2026-12-03 17:40, pinned for the tests (do not overwrite; DS30000.sl2 next to it is
+// used for experiments). Kept outside the repo (CLAUDE.md: no game files in the repo). Skipped where missing (CI).
+const SAVE = `${homedir()}/ds3-saves/test-fixture.sl2`;
 
 describe.skipIf(!existsSync(SAVE))('owner save', () => {
   const file = new Uint8Array(readFileSync(SAVE));
