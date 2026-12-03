@@ -9,9 +9,7 @@ export type Route =
   | { page: 'spell'; slug: string }
   | { page: 'rings' }
   | { page: 'ring'; slug: string }
-  | { page: 'credits' }
-  | { page: 'dps-info' }
-  | { page: 'defense-info' }
+  | { page: 'info'; section?: string }
   | { page: 'build'; code?: string; equip?: string };
 
 function parseHash(hash: string): Route {
@@ -26,9 +24,11 @@ function parseHash(hash: string): Route {
   if (parts[0] === 'spell' && parts[1]) return { page: 'spell', slug: parts[1] };
   if (parts[0] === 'rings' && !parts[1]) return { page: 'rings' };
   if (parts[0] === 'ring' && parts[1]) return { page: 'ring', slug: parts[1] };
-  if (parts[0] === 'credits') return { page: 'credits' };
-  if (parts[0] === 'dps-info') return { page: 'dps-info' };
-  if (parts[0] === 'defense-info') return { page: 'defense-info' };
+  if (parts[0] === 'info') return { page: 'info', section: parts[1] || undefined };
+  // old links, from before the info pages were merged
+  if (parts[0] === 'credits') return { page: 'info', section: 'credits' };
+  if (parts[0] === 'dps-info') return { page: 'info', section: 'dps' };
+  if (parts[0] === 'defense-info') return { page: 'info', section: 'defense' };
   if (parts[0] === 'build' && parts[1] === 'equip') return { page: 'build', equip: parts[2] };
   if (parts[0] === 'build') return { page: 'build', code: parts[1] || undefined };
 
@@ -55,9 +55,11 @@ export function useRoute(): Route {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // Weapon list: back where you left it. Every other page: from the top.
+  // Weapon list: back where you left it. Info: at the linked section. Every other page: from the top.
   useLayoutEffect(() => {
-    window.scrollTo(0, route.page === 'home' ? homeScrollY : 0);
+    const section = route.page === 'info' && route.section ? document.getElementById(route.section) : null;
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, route.page === 'home' ? homeScrollY : 0);
   }, [route]);
 
   return route;

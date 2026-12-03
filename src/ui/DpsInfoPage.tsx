@@ -1,7 +1,6 @@
 export function DpsInfoPage() {
   return (
-    <div class="info-page">
-      <a class="back" href="#" onClick={(e) => { e.preventDefault(); history.back(); }}>← Back</a>
+    <section id="dps" class="info-page page-section">
       <h2>DPS inaccuracy</h2>
       <p>
         Damage per second when you repeat an attack chain as fast as the game allows, with every next attack
@@ -77,6 +76,6 @@ export function DpsInfoPage() {
         </tbody>
       </table>
       <p>Hover a ~ value to see its possible range.</p>
-    </div>
+    </section>
   );
 }

@@ -2,7 +2,7 @@ import { Icon, ICON_CHANGES, ICON_CREDITS, ICON_OWNER } from '../icons';
 
 export function CreditsPage() {
   return (
-    <div class="credits-page">
+    <section id="credits" class="credits-page page-section">
       <h2>Credits</h2>
       <p>
         Damage and status icons: original Dark Souls III interface icons, © {ICON_OWNER}. They are not openly licensed
@@ -44,6 +44,6 @@ export function CreditsPage() {
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
   );
 }

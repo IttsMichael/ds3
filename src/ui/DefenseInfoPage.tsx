@@ -11,8 +11,7 @@ const ROWS: [string, number, number, string][] = [
 
 export function DefenseInfoPage() {
   return (
-    <div class="info-page">
-      <a class="back" href="#" onClick={(e) => { e.preventDefault(); history.back(); }}>← Back</a>
+    <section id="defense" class="info-page page-section">
       <h2>Defense with empty armor slots</h2>
       <p>
         The game shows defense in two places, and they can disagree. The level-up screen shows defense from your stats
@@ -51,6 +50,6 @@ export function DefenseInfoPage() {
         </li>
         <li>The table was measured on one character; other stats may give slightly different shares.</li>
       </ul>
-    </div>
+    </section>
   );
 }

@@ -30,7 +30,7 @@ export function DpsSection({ weapon, chains, stats, level, enemy, tables }: DpsS
   return (
     <section id="dps" class="page-section dps">
       <h3>
-        DPS <a class="info-link" href="#/dps-info">Info</a>
+        DPS <a class="info-link" href="#/info/dps">Info</a>
       </h3>
       <p class="note">
         Sustained damage per second repeating each attack chain, against the enemy chosen above ({enemy.name}). Grip

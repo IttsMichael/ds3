@@ -24,7 +24,7 @@ function dpsCell(r: Row) {
   const value = Math.round(d.dps);
   const range = d.exact ? '' : ` (between ${Math.round(d.dpsMin)} and ${Math.round(d.dpsMax)})`;
   return (
-    <a href="#/dps-info" title={`${CHAIN_LABELS[d.chain]}${range}. How DPS is calculated`}>
+    <a href="#/info/dps" title={`${CHAIN_LABELS[d.chain]}${range}. How DPS is calculated`}>
       {!d.exact && <span class="approx">~</span>}
       {value}
     </a>

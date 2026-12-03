@@ -621,7 +621,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           <Title>Defense</Title>
           <p class="plan-note">
             Assumes all four armor pieces are worn.
-            <a class="info tip-left" href="#/defense-info" data-tip={DEFENSE_TIP} aria-label={DEFENSE_TIP}>i</a>
+            <a class="info tip-left" href="#/info/defense" data-tip={DEFENSE_TIP} aria-label={DEFENSE_TIP}>i</a>
           </p>
           <table class="plan-table kv-table">
             <thead><tr><th class="t-left" /><th>Defense</th><th>Absorption</th><th title="Armor and ring damage-taken effects combined (approximate)">With rings</th></tr></thead>

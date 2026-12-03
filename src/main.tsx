@@ -8,15 +8,13 @@ import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import './style.css';
 import { weapons, lookupTables, attackChains, enemies } from './data';
-import { useRoute } from './ui/Router';
+import { useRoute, type Route } from './ui/Router';
 import { Sidebar } from './ui/Sidebar';
 import { ControlBar } from './ui/ControlBar';
-import { CreditsPage } from './ui/CreditsPage';
+import { InfoPage } from './ui/InfoPage';
 import { SpellListPage, SpellPage } from './ui/SpellPages';
-import { DefenseInfoPage } from './ui/DefenseInfoPage';
 import { CalculatorPage } from './ui/CalculatorPage';
 import { WeaponPage } from './ui/WeaponPage';
-import { DpsInfoPage } from './ui/DpsInfoPage';
 import { BuffListPage, BuffPage } from './ui/BuffPages';
 import { RingListPage, RingPage } from './ui/RingPages';
 import { BuildPage } from './ui/BuildPage';
@@ -34,6 +32,10 @@ function App() {
   useEffect(() => saveSettings(settings), [settings]);
   const [optimizing, setOptimizing] = useState(false);
 
+  const tab = NAV.find(([, , pages]) => pages.includes(route.page));
+  // The planner keeps its own last build, and edits change its URL without a route change.
+  if (tab && tab[0] !== 'Build planner') lastPage[tab[0]] = location.hash;
+
   const weapon = route.page === 'weapon' ? weapons.find((w) => w.slug === route.slug) : undefined;
   const calcPage = route.page === 'home' || route.page === 'weapon';
 
@@ -42,12 +44,11 @@ function App() {
       <header>
         <h1><a href="#/">DS3 Toolkit</a></h1>
         <nav>
-          <a href="#/" class={calcPage ? 'current' : undefined}>Weapons</a>
-          <a href="#/buffs" class={route.page === 'buffs' || route.page === 'buff' ? 'current' : undefined}>Buffs</a>
-          <a href="#/spells" class={route.page === 'spells' || route.page === 'spell' ? 'current' : undefined}>Spells</a>
-          <a href="#/rings" class={route.page === 'rings' || route.page === 'ring' ? 'current' : undefined}>Rings</a>
-          <a href="#/build" class={route.page === 'build' ? 'current' : undefined}>Build planner</a>
-          <a href="#/credits" class={route.page === 'credits' ? 'current' : undefined}>Credits</a>
+          {NAV.map(([label, root, pages]) => {
+            const here = pages.includes(route.page);
+            // the current tab leads to its start page, the others back to the page last open there
+            return <a key={label} href={here ? root : (lastPage[label] ?? root)} class={here ? 'current' : undefined}>{label}</a>;
+          })}
         </nav>
         <a class="github" href="https://github.com/IttsMichael/ds3-toolkit" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" title="Source code on GitHub">
           {/* GitHub mark (Octicons "mark-github", MIT) */}
@@ -57,7 +58,7 @@ function App() {
         </a>
       </header>
 
-      <main class={route.page === 'home' || route.page === 'buffs' || route.page === 'spells' || route.page === 'rings' ? 'layout' : undefined}>
+      <main class={route.page === 'home' || route.page === 'buffs' || route.page === 'spells' || route.page === 'rings' || route.page === 'info' ? 'layout' : undefined}>
         {route.page === 'home' && <Sidebar settings={settings} allGroups={ALL_GROUPS} onChange={update} />}
         {calcPage && (
           <div class="content">
@@ -87,9 +88,7 @@ function App() {
         {route.page === 'buff' && <BuffPage slug={route.slug} />}
         {route.page === 'spells' && <SpellListPage settings={settings} onChange={update} />}
         {route.page === 'spell' && <SpellPage slug={route.slug} />}
-        {route.page === 'credits' && <CreditsPage />}
-        {route.page === 'dps-info' && <DpsInfoPage />}
-        {route.page === 'defense-info' && <DefenseInfoPage />}
+        {route.page === 'info' && <InfoPage section={route.section} />}
         {route.page === 'rings' && <RingListPage settings={settings} onChange={update} />}
         {route.page === 'ring' && <RingPage slug={route.slug} />}
         {route.page === 'build' && <BuildPage route={route} />}
@@ -97,12 +96,23 @@ function App() {
       <footer>
         Unofficial fan project, not affiliated with or endorsed by FromSoftware or Bandai Namco. Dark Souls is a trademark of its owners.
         Data from Dark Souls III 1.15.2. Runs in your browser: no accounts, no tracking; settings stay on your device.{' '}
-        <a href="#/credits">Credits</a>
+        <a href="#/info/credits">Credits</a>
       </footer>
       {route.page !== 'build' && <ScrollHint />}
     </div>
   );
 }
+
+const NAV: [string, string, Route['page'][]][] = [
+  ['Weapons', '#/', ['home', 'weapon']],
+  ['Buffs', '#/buffs', ['buffs', 'buff']],
+  ['Spells', '#/spells', ['spells', 'spell']],
+  ['Rings', '#/rings', ['rings', 'ring']],
+  ['Build planner', '#/build', ['build']],
+  ['Info', '#/info', ['info']],
+];
+// shortcut: forgotten on reload (the open page itself survives, it is in the URL)
+const lastPage: Record<string, string> = {};
 
 const toggle = (ids: number[], id: number) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
 
