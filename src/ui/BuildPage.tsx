@@ -3,7 +3,7 @@ import { ammo, armor, classes, covenants, lookupTables, otherBuffs, ringInfo, ri
 import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '../calc/ar';
 import { BUILD_STATS, MAX_ITEMS, attunementSlots, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
 import { softCaps } from '../calc/softCaps';
-import { baseDefense, baseResist, combineArmor, defenseShare, maxFp, maxHp } from '../calc/player';
+import { baseDefense, baseResist, combineArmor, maxFp, maxHp } from '../calc/player';
 import { NO_CONDITIONS, absorptionWithRings, damageRates, maxHpRate, optimizeRings, ringDamage, ringSummary, takenRates, type RingConditions, type RingGoal, type RingScore } from '../calc/rings';
 import { ringRows } from './ringModel';
 import { Icon } from '../icons';
@@ -62,7 +62,7 @@ const ITEM_ROWS = 5;
 const DEFENSE_ROWS = [['physical', 'Physical'], ['strike', 'VS Strike'], ['slash', 'VS Slash'], ['thrust', 'VS Thrust'], ['magic', 'Magic'], ['fire', 'Fire'], ['lightning', 'Lightning'], ['dark', 'Dark']] as const;
 const RESIST_ROWS = [['bleed', 'Bleed'], ['poison', 'Poison'], ['frost', 'Frost'], ['curse', 'Curse']] as const;
 const graphs = lookupTables.calcCorrectGraph;
-const DEFENSE_TIP = 'The status screen shows less defense while an armor slot is empty; the planner uses measured shares (approximate for some combinations). Click for the values.';
+const DEFENSE_TIP = 'The status screen shows less defense while an armor slot is empty. Click for the measured values.';
 
 /** From the link, else the last build in this browser, else a fresh Knight; `equip` puts a weapon in R1 (and maybe class and stats). */
 function load(route: Extract<Route, { page: 'build' }>): { build: Build; invalid: boolean } {
@@ -149,8 +149,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
   const pieces = build.armor.flatMap((id) => (id == null ? [] : [armorById.get(id)!]));
   const ammoWorn = build.ammo.flatMap((id) => (id == null ? [] : [ammoById.get(id)!]));
   const weight = [...filled.map((f) => f.weapon), ...equippedRings, ...pieces, ...ammoWorn].reduce((sum, x) => sum + x.weight, 0);
-  const fullDefense = baseDefense(graphs, stats);
-  const share = defenseShare(build.armor.map((id) => id != null));
+  const defense = baseDefense(graphs, stats);
   const worn = combineArmor(pieces);
   const resist = baseResist(graphs, stats);
   // Rings that change max HP, FP or damage taken are not checked in game yet: values are without them.
@@ -613,7 +612,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
 
           <Title>Defense</Title>
           <p class="plan-note">
-            {share === 1 ? 'All four armor pieces worn.' : 'Lower while an armor slot is empty (approximate).'}
+            Assumes all four armor pieces are worn.
             <a class="info tip-left" href="#/defense-info" data-tip={DEFENSE_TIP} aria-label={DEFENSE_TIP}>i</a>
           </p>
           <table class="plan-table kv-table">
@@ -621,7 +620,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             <tbody>
               {DEFENSE_ROWS.map(([k, r]) => (
                 <tr key={k}>
-                  <td class="t-left plan-label">{r}</td><td title={share === 1 ? undefined : `${fullDefense[k]} with all four pieces`}>{Math.floor(fullDefense[k] * share)}</td><td>{worn.absorption[k].toFixed(1)}</td>
+                  <td class="t-left plan-label">{r}</td><td>{defense[k]}</td><td>{worn.absorption[k].toFixed(1)}</td>
                   <td>{absorptionWithRings(worn.absorption[k], taken[k in taken ? (k as keyof typeof taken) : 'physical']).toFixed(1)}</td>
                 </tr>
               ))}

@@ -21,8 +21,8 @@ export function DefenseInfoPage() {
       </p>
       <p>
         Every armor piece restores the same share of defense for its slot; which piece you wear only changes
-        absorption, poise and resistances. The planner shows the status screen value: the measured share for the slots
-        you fill, and the full value with all four pieces, which is also what the level-up screen shows. Absorption, poise and resistances always use the pieces
+        absorption, poise and resistances. The planner shows the full value, the one you have when wearing all four
+        pieces, which is also what the level-up screen shows. Absorption, poise and resistances always use the pieces
         you picked.
       </p>
 
@@ -47,7 +47,7 @@ export function DefenseInfoPage() {
       <ul>
         <li>
           The shares do not simply add up: head and chest together give more than the two alone. The rule is not in
-          the game files: for combinations not in the table the planner adds the single-slot gains, an approximation.
+          the game files, so the planner does not calculate defense for empty slots.
         </li>
         <li>The table was measured on one character; other stats may give slightly different shares.</li>
       </ul>

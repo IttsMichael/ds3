@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import graphs from '../../data/calcCorrectGraph.json';
 import armor from '../../data/armor.json';
-import { absorptionShown, baseDefense, combineArmor, baseResist, defenseShare, maxFp, maxHp, statTotal } from './player';
+import { absorptionShown, baseDefense, combineArmor, baseResist, maxFp, maxHp, statTotal } from './player';
 
 const g = graphs as any;
 // In-game values from the owner's screenshots (2026-12-02), unembered, nothing equipped.
@@ -67,29 +67,5 @@ describe('player values', () => {
     expect([r.bleed + c.resist.bleed, r.poison + c.resist.poison, r.frost + c.resist.frost, r.curse + c.resist.curse]).toEqual([248, 206, 245, 178]);
     // with every slot filled the status screen shows the level-up defense
     expect(def(baseDefense(g, A))).toEqual([111, 125, 111, 111, 125]);
-  });
-});
-
-describe('defense with empty armor slots', () => {
-  // [head, chest, hands, legs] worn → status screen physical / magic, full 111 / 125 (DefenseInfoPage, measured)
-  const measured: [boolean[], number, number][] = [
-    [[false, false, false, false], 66, 74],
-    [[false, false, true, false], 69, 78],
-    [[true, false, false, false], 73, 82],
-    [[false, false, false, true], 75, 85],
-    [[false, true, false, false], 82, 92],
-    [[false, false, true, true], 79, 89],
-    [[true, true, false, false], 91, 103],
-    [[true, true, true, true], 111, 125],
-  ];
-  it('matches every measured combination', () => {
-    for (const [worn, phys, magic] of measured) {
-      expect(Math.floor(111 * defenseShare(worn))).toBe(phys);
-      expect(Math.floor(125 * defenseShare(worn))).toBe(magic);
-    }
-  });
-  it('unmeasured: empty share plus single-slot gains, below full', () => {
-    expect(defenseShare([true, false, true, false])).toBeCloseTo(0.595 + 0.065 + 0.03);
-    expect(defenseShare([true, true, true, false])).toBeLessThan(1);
   });
 });
