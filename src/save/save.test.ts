@@ -163,12 +163,21 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
     expect(checkCharacter(c, sys, true, data).filter((x) => x.ok === false)).toEqual([]);
   });
 
+  it('writeStats sets stamina from Endurance (23 → 24: 118 → 120)', async () => {
+    const before = readCharacter(await decryptEntry(file, entries[0]), 0)!;
+    expect(before.stamina).toEqual({ current: 118, max: 118, base: 118 });
+    const out = await writeStats(file, 0, { ...before.stats, end: 24 }, data);
+    const c = readCharacter(await decryptEntry(out, parseSl2(out)[0]), 0)!;
+    expect(c.stamina).toEqual({ current: 120, max: 120, base: 120 });
+    expect(checkCharacter(c, readSystem(await decryptEntry(out, parseSl2(out)[10])), true, data).filter((x) => x.ok === false)).toEqual([]);
+  });
+
   it('writeStats refuses stats below the class start, above 99, and empty slots', async () => {
     const c = readCharacter(await decryptEntry(file, entries[0]), 0)!;
     await expect(writeStats(file, 0, { ...c.stats, vig: 5 }, data)).rejects.toThrow(/vig must be/);
     await expect(writeStats(file, 0, { ...c.stats, str: 100 }, data)).rejects.toThrow(/str must be/);
     await expect(writeStats(file, 0, { ...c.stats, dex: 12.5 }, data)).rejects.toThrow(/dex must be/);
     await expect(writeStats(file, 1, c.stats, data)).rejects.toThrow(/empty/);
-    await expect(writeStats(file, 0, { ...c.stats, end: c.stats.end + 1 }, data)).rejects.toThrow(/Endurance/);
+    await expect(writeStats(file, 0, { ...c.stats, end: 47 }, data)).rejects.toThrow(/Endurance 47/);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import graphs from '../../data/calcCorrectGraph.json';
 import armor from '../../data/armor.json';
-import { absorptionShown, baseDefense, combineArmor, baseResist, maxFp, maxHp, statTotal } from './player';
+import { absorptionShown, baseDefense, combineArmor, baseResist, maxFp, maxHp, maxStamina, statTotal } from './player';
 
 const g = graphs as any;
 // In-game values from the owner's screenshots (2026-12-02), unembered, nothing equipped.
@@ -67,5 +67,12 @@ describe('player values', () => {
     expect([r.bleed + c.resist.bleed, r.poison + c.resist.poison, r.frost + c.resist.frost, r.curse + c.resist.curse]).toEqual([248, 206, 245, 178]);
     // with every slot filled the status screen shows the level-up defense
     expect(def(baseDefense(g, A))).toEqual([111, 125, 111, 111, 125]);
+  });
+});
+
+describe('maxStamina (owner level-up previews and Fextralife Endurance table)', () => {
+  it('known values, and undefined between the measured points above 41', () => {
+    expect([9, 10, 11, 23, 32, 40, 41, 45, 99].map(maxStamina)).toEqual([92, 94, 95, 118, 139, 160, 160, 160, 170]);
+    expect(maxStamina(47)).toBeUndefined();
   });
 });

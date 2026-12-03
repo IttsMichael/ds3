@@ -18,6 +18,20 @@ export const maxHp = (graphs: Graphs, vig: number) => curve(graphs, 100, vig);
 
 export const maxFp = (graphs: Graphs, att: number) => curve(graphs, 101, att);
 
+/**
+ * Base stamina by Endurance. No CalcCorrectGraph curve gives these. Source: the owner's level-up
+ * previews 2026-12-03 (9-40 and 45-99 below), identical to the Fextralife Endurance table for 9-40,
+ * which adds 41. Other values are unknown: a straight line fits all points above 40 but is not
+ * confirmed between them.
+ */
+const STAMINA: Record<number, number> = {
+  ...Object.fromEntries([92, 94, 95, 97, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 125, 127, 129, 132, 134, 136, 139, 141, 144, 146, 149, 152, 154, 157, 160, 160].map((s, i) => [i + 9, s])),
+  45: 160, 50: 161, 60: 163, 70: 165, 80: 166, 90: 168, 99: 170,
+};
+
+/** Undefined where the value is not known (see STAMINA). */
+export const maxStamina = (end: number): number | undefined => STAMINA[end];
+
 /** Sum of the nine stats; soul level is this minus 89. */
 export const statTotal = (s: BuildStats) => BUILD_STATS.reduce((n, k) => n + s[k], 0);
 

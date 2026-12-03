@@ -1,5 +1,5 @@
 import { BUILD_STATS, type BuildStats } from '../calc/build';
-import { maxFp, maxHp, statTotal } from '../calc/player';
+import { maxFp, maxHp, maxStamina, statTotal } from '../calc/player';
 import type { CalcCorrectGraphEntry } from '../calc/types';
 
 /**
@@ -123,8 +123,8 @@ export function readCharacter(plain: Uint8Array, slot: number): SaveCharacter | 
 }
 
 /**
- * A copy with new stats, the level they give (stat total − 89) and HP and FP from their curves.
- * Stamina is not written: its formula is unknown, so callers must keep Endurance unchanged.
+ * A copy with new stats, the level they give (stat total − 89) and HP, FP and stamina from them.
+ * Throws for an Endurance whose stamina is not known.
  */
 export function withStats(plain: Uint8Array<ArrayBuffer>, stats: BuildStats, graphs: Record<string, CalcCorrectGraphEntry>): Uint8Array<ArrayBuffer> {
   const out = plain.slice();
@@ -134,6 +134,9 @@ export function withStats(plain: Uint8Array<ArrayBuffer>, stats: BuildStats, gra
   v.setUint32(fixed + LEVEL_OFFSET, statTotal(stats) - 89, true);
   writePool(v, fixed + POOL_OFFSETS.hp, maxHp(graphs, stats.vig));
   writePool(v, fixed + POOL_OFFSETS.fp, maxFp(graphs, stats.att));
+  const stamina = maxStamina(stats.end);
+  if (stamina == null) throw new Error(`Stamina at Endurance ${stats.end} is not known yet.`);
+  writePool(v, fixed + POOL_OFFSETS.stamina, stamina);
   return out;
 }
 

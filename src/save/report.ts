@@ -1,7 +1,7 @@
 import { BUILD_STATS, classStats, optimalClass, type Build, type WeaponSlot } from '../calc/build';
 import type { StartingClass } from '../calc/bestStats';
 import type { CalcCorrectGraphEntry, Weapon } from '../calc/types';
-import { maxFp, maxHp } from '../calc/player';
+import { maxFp, maxHp, maxStamina } from '../calc/player';
 import { EMPTY, type SaveCharacter, type SaveSystem } from './character';
 
 /** Weapon id = base + infusion offset + level (extract/build_data.py INFUSION_OFFSETS). */
@@ -70,6 +70,11 @@ export function checkCharacter(c: SaveCharacter, system: SaveSystem, checksumOk:
       detail: c.hp.base !== maxHp(data.graphs, c.stats.vig) || c.fp.base !== maxFp(data.graphs, c.stats.att)
         ? `stored ${c.hp.base} HP, ${c.fp.base} FP; stats give ${maxHp(data.graphs, c.stats.vig)}, ${maxFp(data.graphs, c.stats.att)}`
         : undefined,
+    },
+    {
+      label: 'Stamina matches Endurance',
+      ok: maxStamina(c.stats.end) == null ? null : c.stamina.base === maxStamina(c.stats.end),
+      detail: maxStamina(c.stats.end) == null ? `not known for Endurance ${c.stats.end}` : c.stamina.base === maxStamina(c.stats.end) ? undefined : `stored ${c.stamina.base}, Endurance gives ${maxStamina(c.stats.end)}`,
     },
     {
       label: 'Stats between the class start and 99',

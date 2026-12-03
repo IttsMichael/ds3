@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { BUILD_STATS, classStats, type BuildStats } from '../calc/build';
-import { statTotal } from '../calc/player';
+import { maxStamina, statTotal } from '../calc/player';
 import { classes, weapons, ringInfo, armor, lookupTables } from '../data';
 import { parseSl2, decryptEntry, type Sl2Entry } from '../save/sl2';
 import { readCharacter, readSystem, EMPTY, type SaveCharacter, type SaveSystem } from '../save/character';
@@ -74,6 +74,7 @@ function CharacterDetail({ c, system, checksumOk, onWrite }: { c: SaveCharacter;
   const base = cls ? classStats(cls) : c.stats;
   const changed = BUILD_STATS.some((k) => stats[k] !== c.stats[k]);
   const failing = checks.some((x) => x.ok === false);
+  const staminaUnknown = maxStamina(stats.end) == null;
   return (
     <div class="save-detail">
       <h3>
@@ -89,11 +90,7 @@ function CharacterDetail({ c, system, checksumOk, onWrite }: { c: SaveCharacter;
                 <th class="t-left">{STAT_LABELS[k]}</th>
                 <td>{c.stats[k]}</td>
                 <td>
-                  {k === 'end' ? (
-                    <span title="Locked until the stamina formula is known">{stats[k]}</span>
-                  ) : (
-                    <StatInput label={STAT_LABELS[k]} value={stats[k]} min={base[k]} onChange={(v) => setStats({ ...stats, [k]: v })} />
-                  )}
+                  <StatInput label={STAT_LABELS[k]} value={stats[k]} min={base[k]} onChange={(v) => setStats({ ...stats, [k]: v })} />
                 </td>
               </tr>
             ))}
@@ -117,11 +114,12 @@ function CharacterDetail({ c, system, checksumOk, onWrite }: { c: SaveCharacter;
         </ul>
       </div>
       <div class="save-actions">
-        <button type="button" class="build-btn" disabled={!changed || failing || !cls} onClick={() => onWrite(stats)}>Download edited save</button>
+        <button type="button" class="build-btn" disabled={!changed || failing || !cls || staminaUnknown} onClick={() => onWrite(stats)}>Download edited save</button>
         <a class="build-btn" href={`#/build/${encodeBuild(characterBuild(c, { ...DATA, armorIds: ARMOR_IDS }))}`}>Open in build planner</a>
       </div>
       <p class="plan-note">
         {failing ? 'This character fails a check above, so it is not changed. ' : ''}
+        {staminaUnknown ? `Stamina at Endurance ${stats.end} is not known yet: use 9-41, 45, 50, 60, 70, 80, 90 or 99. ` : ''}
         Back up your save first. Load the edited character in Offline Mode, then quit to the main menu before you go online.
       </p>
     </div>

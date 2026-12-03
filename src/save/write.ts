@@ -8,8 +8,7 @@ import { readCharacter, withStats, withSummaryLevel } from './character';
 /**
  * The save with one character's stats changed: its stats and level, and the level on its
  * load-screen summary. Every other entry stays byte-identical. Throws on anything unsafe.
- * HP and FP are written from their curves (the game does not recompute them on load).
- * Endurance must stay as it is: stamina's formula is unknown, so it cannot be kept in step.
+ * HP, FP and stamina are written with the stats (the game does not recompute them on load).
  */
 export async function writeStats(
   file: Uint8Array,
@@ -31,7 +30,6 @@ export async function writeStats(
   for (const k of BUILD_STATS) {
     if (!Number.isInteger(stats[k]) || stats[k] < base[k] || stats[k] > 99) throw new Error(`${k} must be ${base[k]}-99 for a ${cls.name}.`);
   }
-  if (stats.end !== c.stats.end) throw new Error('Endurance cannot be changed yet (stamina formula unknown).');
   return replaceEntries(file, [
     { entry, plain: withStats(plain, stats, data.graphs) },
     { entry: system, plain: withSummaryLevel(await decryptEntry(file, system), slot, statTotal(stats) - 89) },
