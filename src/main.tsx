@@ -67,8 +67,8 @@ function App() {
               onChange={update}
               compact={route.page === 'weapon'}
               enemies={enemies}
-              onOptimize={route.page === 'home' || !weapon ? () => setOptimizing(true) : () => update({ bestStatsOpen: toggle(settings.bestStatsOpen, weapon.id) })}
-              optimizeOpen={weapon ? settings.bestStatsOpen.includes(weapon.id) : undefined}
+              onOptimize={route.page === 'home' || !weapon ? () => setOptimizing(true) : () => update({ bestStatsClosed: toggle(settings.bestStatsClosed, weapon.id) })}
+              optimizeOpen={weapon ? !settings.bestStatsClosed.includes(weapon.id) : undefined}
             />
             {optimizing && (
               <BestStatsDialog weapons={weapons} tables={lookupTables} settings={settings} onChange={update} onClose={() => setOptimizing(false)} />

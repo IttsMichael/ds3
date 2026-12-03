@@ -106,13 +106,13 @@ function BuildForm({ build, onChange, children }: { build: BuildSettings; onChan
   );
 }
 
-export function BestStatsSection({ weapon, tables, settings: s, onChange }: { weapon: Weapon; tables: LookupTables; settings: Settings; onChange: (patch: Partial<Settings>) => void }) {
+export function BestStatsSection({ weapon, tables, settings: s, onChange, scroll }: { weapon: Weapon; tables: LookupTables; settings: Settings; onChange: (patch: Partial<Settings>) => void; scroll: boolean }) {
   const rows = useMemo(() => bestPerInfusion(weapon, s, tables), [weapon, tables, s.build, s.level, s.twoHanding, s.enemyOnAR, s.enemy, s.buffs, s.spellBuffs]);
   const spell = bestStatsGoal(weapon) === 'spellBuff';
   const buffs = !spell && s.buffs;
   const ref = useRef<HTMLElement>(null);
   // opened from the stat row at the top: bring the section into view if it is below the fold
-  useEffect(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), []);
+  useEffect(() => { if (scroll) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, []);
   return (
     <section id="best-stats" class="page-section best-stats fold-out" ref={ref}>
       <div class="fold-inner">
@@ -188,7 +188,7 @@ export function BestStatsDialog({ weapons, tables, settings: s, onChange, onClos
 
   const go = () => {
     if (!weapon || !stats) return;
-    onChange({ stats, bestStatsOpen: s.bestStatsOpen.includes(weapon.id) ? s.bestStatsOpen : [...s.bestStatsOpen, weapon.id] });
+    onChange({ stats, bestStatsClosed: s.bestStatsClosed.filter((id) => id !== weapon.id) });
     dialog.current?.close();
     navigate(`weapon/${weapon.slug}`);
   };

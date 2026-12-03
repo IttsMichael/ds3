@@ -22,7 +22,8 @@ export interface Settings {
   enemy: Enemy;
   enemyOnAR: boolean;
   build: BuildSettings;
-  bestStatsOpen: number[];
+  /** Weapon ids whose Optimize stats section the user closed; open by default. */
+  bestStatsClosed: number[];
   buffs: boolean;
   spellBuffs: boolean;
   buffCategories: string[];
@@ -59,7 +60,7 @@ export const DEFAULT_SETTINGS: Settings = {
   enemy: TYPICAL_ENEMY,
   enemyOnAR: false,
   build: { className: 'Deprived', points: 60 },
-  bestStatsOpen: [],
+  bestStatsClosed: [],
   buffs: true,
   spellBuffs: false,
   buffCategories: [...BUFF_CATEGORIES],
@@ -85,7 +86,7 @@ export function loadSettings(): Settings {
     if (!raw) return DEFAULT_SETTINGS;
     const saved = JSON.parse(raw) as Partial<Settings>;
     const enemy = isEnemy(saved.enemy) ? saved.enemy : DEFAULT_SETTINGS.enemy;
-    return { ...DEFAULT_SETTINGS, ...saved, stats: { ...DEFAULT_SETTINGS.stats, ...saved.stats }, enemy, build: { ...DEFAULT_SETTINGS.build, ...saved.build }, bestStatsOpen: Array.isArray(saved.bestStatsOpen) ? saved.bestStatsOpen : [] };
+    return { ...DEFAULT_SETTINGS, ...saved, stats: { ...DEFAULT_SETTINGS.stats, ...saved.stats }, enemy, build: { ...DEFAULT_SETTINGS.build, ...saved.build }, bestStatsClosed: Array.isArray(saved.bestStatsClosed) ? saved.bestStatsClosed : [] };
   } catch {
     return DEFAULT_SETTINGS;
   }

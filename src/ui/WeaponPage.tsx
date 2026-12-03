@@ -1,4 +1,4 @@
-import { useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useRef } from 'preact/hooks';
 import type { AttackChain, ChainName, Weapon, LookupTables } from '../calc/types';
 import { weaponNotes } from '../data';
 import { DpsSection } from './DpsSection';
@@ -21,6 +21,10 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
     const rows = buildRows([weapon], { stats: s.stats, level: s.level, twoHanding: s.twoHanding, enemy: s.enemy, enemyOnAR: s.enemyOnAR }, tables);
     return groupRows(sortRows(rows, s.sort), false);
   }, [weapon, tables, s.stats, s.level, s.twoHanding, s.enemy, s.enemyOnAR, s.sort]);
+
+  // the section is open on entry; scroll to it only when the user opens it later
+  const entered = useRef<number | null>(null);
+  useEffect(() => { entered.current = weapon.id; }, [weapon.id]);
 
   const r = weapon.requirements;
   const note = weaponNotes[weapon.id];
@@ -45,7 +49,7 @@ export function WeaponPage({ weapon, tables, chains, settings: s, onChange }: We
         <div><dt>Max upgrade</dt><dd>+{weapon.maxUpgrade}</dd></div>
         <div><dt>Buffable</dt><dd>{weapon.buffable ? 'Yes' : 'No'}</dd></div>
       </dl>
-      {s.bestStatsOpen.includes(weapon.id) && <BestStatsSection weapon={weapon} tables={tables} settings={s} onChange={onChange} />}
+      {!s.bestStatsClosed.includes(weapon.id) && <BestStatsSection weapon={weapon} tables={tables} settings={s} onChange={onChange} scroll={entered.current === weapon.id} />}
       <section id="infusions" class="page-section">
         <h3>Infusions</h3>
         <WeaponTable groups={groups} sort={s.sort} onSort={(sort) => onChange({ sort })} showType={false} singleWeapon attackLabel={attackLabel(s)} />
