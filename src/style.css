@@ -1736,6 +1736,47 @@ input.select-search {
   padding: 0 var(--space-1);
   color: var(--text-dim);
 }
+/* Optimize rings: a button opening the three goals */
+.plan-row.ring-opt {
+  grid-template-columns: auto;
+  justify-content: start;
+}
+.ring-menu {
+  position: relative;
+}
+.ring-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ring-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.ring-menu-list {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  display: grid;
+  min-width: 260px;
+  padding: var(--space-1);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--bg-solid);
+}
+.ring-menu-list button {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ring-menu-list button:hover,
+.ring-menu-list button:focus-visible {
+  background: var(--button-hover-bg);
+}
+
 /* Optimize rings: alternatives, best first; the applied one is highlighted */
 .ring-alts {
   position: relative;

@@ -153,7 +153,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
   const worn = combineArmor(pieces);
   const resist = baseResist(graphs, stats);
   // Rings that change max HP, FP or damage taken are not checked in game yet: values are without them.
-  const [conditions, setConditions] = useState<RingConditions>(NO_CONDITIONS);
+  const [conditions, setConditions] = useState<RingConditions>({ ...NO_CONDITIONS, fullHp: true });
   const ringWeight = equippedRings.reduce((sum, r) => sum + r.weight, 0);
   const rates = damageRates(equippedRings, conditions, weight);
   const taken = takenRates(equippedRings, conditions);
@@ -166,6 +166,19 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
     twoHand: calculateAR(f.weapon, f.slot.infusion, stats, f.slot.level, true, lookupTables),
   }));
   type Alternative = { ids: (number | null)[]; names: string; damage: number; taken: number; hp: number };
+  const ringMenu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (e: Event) => {
+      const menu = ringMenu.current;
+      if (menu?.open && (e instanceof KeyboardEvent ? e.key === 'Escape' : !menu.contains(e.target as Node))) menu.open = false;
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, []);
   const [alternatives, setAlternatives] = useState<Alternative[] | null>(null);
   const optimize = (goal: RingGoal) => {
     const score: RingScore = {
@@ -364,17 +377,19 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
           </div>
 
           <Title count={`${equippedRings.length}/4`}>Rings</Title>
-          <div class="plan-row">
-            <span class="plan-label">Optimize</span>
-            <Select
-              label="Optimize rings"
-              value=""
-              options={RING_GOALS}
-              placeholder="Optimize rings"
-              disabled={filled.length === 0}
-              title={filled.length === 0 ? 'Equip a weapon first' : 'Replaces all four rings with base (NG) versions; uses Low HP and Full HP below'}
-              onChange={(v) => v && optimize(v as RingGoal)}
-            />
+          <div class="plan-row ring-opt">
+            {filled.length === 0 ? (
+              <button type="button" class="build-btn" disabled title="Equip a weapon first">Optimize rings</button>
+            ) : (
+              <details class="ring-menu" ref={ringMenu} title="Replaces all four rings with base (NG) versions; uses Low HP and Full HP below">
+                <summary class="build-btn">Optimize rings ▾</summary>
+                <div class="ring-menu-list">
+                  {RING_GOALS.map((g) => (
+                    <button key={g.value} type="button" onClick={() => { ringMenu.current!.open = false; optimize(g.value as RingGoal); }}>{g.label}</button>
+                  ))}
+                </div>
+              </details>
+            )}
           </div>
           {alternatives && (
             <div class="ring-alts" role="group" aria-label="Ring alternatives">
