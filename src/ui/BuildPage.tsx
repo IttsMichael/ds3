@@ -156,7 +156,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
   const defense = baseDefense(graphs, stats);
   const worn = combineArmor(pieces);
   const resist = baseResist(graphs, stats);
-  // Rings that change max HP, FP or damage taken are not checked in game yet: values are without them.
+  // HP, FP and poise shown are without ring effects; ring damage and damage taken are approximate (calc/rings.ts).
   const [conditions, setConditions] = useState<RingConditions>({ ...NO_CONDITIONS, fullHp: true });
   const ringWeight = equippedRings.reduce((sum, r) => sum + r.weight, 0);
   const rates = damageRates(equippedRings, conditions, weight);
@@ -389,8 +389,8 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
             {filled.length === 0 ? (
               <button type="button" class="build-btn" disabled title="Equip a weapon first">Optimize rings</button>
             ) : (
-              <details class="ring-menu" ref={ringMenu} title="Replaces all four rings with base (NG) versions; uses Low HP and Full HP below">
-                <summary class="build-btn">Optimize rings ▾</summary>
+              <details class="ring-menu" ref={ringMenu}>
+                <summary class="build-btn" title="Replaces all four rings with base (NG) versions; uses Low HP and Full HP below">Optimize rings ▾</summary>
                 <div class="ring-menu-list">
                   {RING_GOALS.map((g) => (
                     <button key={g.value} type="button" onClick={() => { ringMenu.current!.open = false; optimize(g.value as RingGoal); }}>{g.label}</button>
