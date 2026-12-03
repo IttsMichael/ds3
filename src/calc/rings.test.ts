@@ -64,7 +64,8 @@ describe('optimize rings', () => {
 
   it('always four rings', () => {
     for (const goal of ['damage', 'defense', 'mix'] as const) {
-      for (const set of optimizeRings(goal, ringInfo, score(30))) expect(set).toHaveLength(4);
+      // damage: the first set may leave slots empty (see below)
+      for (const set of optimizeRings(goal, ringInfo, score(30)).slice(goal === 'damage' ? 1 : 0)) expect(set).toHaveLength(4);
     }
   });
 
@@ -129,6 +130,19 @@ describe('optimize rings', () => {
     const all = optimizeRings('damage', ringInfo, s).flat().map((r) => r.name);
     expect(all).not.toContain('Scholar Ring');
     expect(all).not.toContain('Priestess Ring');
+  });
+
+  it("damage: first set leaves out fillers whose weight lowers Flynn's bonus; the rest have four", () => {
+    const s: RingScore = { ...score(1, { ...NO_CONDITIONS, fullHp: true }), damage: (_, r) => ({ physical: Math.floor(355 * r.physical), magic: 0, fire: 0, lightning: 0, dark: 0 }) };
+    const [first, ...rest] = optimizeRings('damage', ringInfo, s);
+    expect(names(first)).toEqual(["Flynn's Ring", "Lloyd's Sword Ring"].sort());
+    for (const set of rest) expect(set).toHaveLength(4);
+    for (const set of rest) expect(ringSummary(set, s).damage).toBeLessThanOrEqual(ringSummary(first, s).damage);
+  });
+
+  it('damage: fillers that cost nothing stay in the first set', () => {
+    // past 30 weight Flynn's gives nothing, so filler weight cannot lower damage
+    expect(optimizeRings('damage', ringInfo, score(40))[0]).toHaveLength(4);
   });
 
   it("mix: both Lloyd's, Chloranthy, then Flynn's when light, else the best HP/defense ring", () => {

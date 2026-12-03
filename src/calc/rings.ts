@@ -133,7 +133,8 @@ function topSets(candidates: RingVersion[], max: number, score: (rings: RingVers
 
 /**
  * Up to `count` four-ring sets, best first, from each ring's base (NG) version.
- * damage: Flynn's Ring always, then the most total damage; equal totals go to more physical.
+ * damage: Flynn's Ring always, then the most total damage; equal totals go to more physical. The first
+ *   set leaves out fillers whose weight lowers damage (via Flynn's), so it can have fewer than four.
  * defense: hits you can take. First set by HP / physical damage taken (so Prisoner's Chain's Vigor can
  *   beat its extra damage taken); the others by HP / average damage taken over all elements.
  * mix: both Lloyd's, Chloranthy, then Flynn's when light, else HP / defense rings by HP / average taken.
@@ -169,8 +170,17 @@ export function optimizeRings(goal: RingGoal, rings: RingInfo[], s: RingScore, c
     const light = FILLERS.map(named).sort((a, b) => a.weight - b.weight);
     const filled = (set: RingVersion[]) => full([flynn, ...set], light);
     // totals are whole numbers: physical (< 10000) only breaks ties
-    const score = (set: RingVersion[]) => { const x = ringSummary(filled(set), s); return x.damage * 1e4 + x.physical; };
-    return unique(topSets(candidates, 3, score, count).map(filled));
+    const value = (set: RingVersion[]) => { const x = ringSummary(set, s); return x.damage * 1e4 + x.physical; };
+    const score = (set: RingVersion[]) => value(filled(set));
+    const sets = topSets(candidates, 3, score, count).map(filled);
+    // first set: drop fillers (last added first) while that raises damage, so it may have fewer than four
+    let first = sets[0];
+    for (let n = first.length; n > 1; n--) {
+      const fewer = first.slice(0, -1);
+      if (light.includes(first[first.length - 1]) && value(fewer) > value(first)) first = fewer;
+      else break;
+    }
+    return unique([first, ...sets]);
   }
 
   if (goal === 'defense') {
