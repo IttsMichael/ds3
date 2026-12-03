@@ -9,11 +9,11 @@ import { BUILD_STATS, type BuildStats } from '../calc/build';
 export interface SaveCharacter {
   slot: number;
   name: string;
-  /** Index into classes.json (Knight 0 ... Deprived 9). UNVERIFIED: inferred from the owner's saves. */
+  /** Index into classes.json (Knight 0 ... Deprived 9). Confirmed by the owner (2026-12-03): Knight → Deprived edited with an online editor showed up here. */
   classIndex: number;
   level: number;
   stats: BuildStats;
-  /** 0 = first playthrough. UNVERIFIED reading. */
+  /** 0 = first playthrough. Confirmed by the owner (NG+ reads 1). */
   ngCycle: number;
   steamId: bigint | null;
   /** Item ids, 0xFFFFFFFF = empty. Weapons R1-R3 / L1-L3, armor head/chest/hands/legs, rings 1-4. */

@@ -61,7 +61,6 @@ function CharacterDetail({ c, system, checksumOk }: { c: SaveCharacter; system: 
       <h3>
         {c.name} <span class="count">level {c.level} · {cls?.name ?? `class ${c.classIndex}`} · {c.ngCycle ? `NG+${c.ngCycle}` : 'NG'}</span>
       </h3>
-      <p class="plan-note">Class and NG cycle are read from places in the save that are not confirmed yet.</p>
       <div class="save-columns">
         <table class="save-table">
           <tbody>
