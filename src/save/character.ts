@@ -72,8 +72,7 @@ export function readCharacter(plain: Uint8Array, slot: number): SaveCharacter | 
   const stats = Object.fromEntries(BUILD_STATS.map((k) => [k, v.getUint32(fixed + STAT_OFFSETS[k], true)])) as unknown as BuildStats;
 
   const nameAt = end + 120;
-  // Equipment after the name: L1 R1 L2 R2 L3 R3 (L1/R1 checked on a fresh Knight: Knight Shield, Long Sword;
-  // the alternation for slots 2-3 is inferred), then 6 ammo slots, armor (checked: Knight and Fallen Knight sets),
+  // Equipment after the name: L1 R1 L2 R2 L3 R3 (confirmed in game by the owner with six different weapons), then 6 ammo slots, armor (checked: Knight and Fallen Knight sets),
   // one unknown slot, 4 rings (checked: the owner's four rings).
   const hands = u32s(v, nameAt + 0x1ec, 6);
   return {

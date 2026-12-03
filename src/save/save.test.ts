@@ -116,10 +116,13 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
     const chars = await Promise.all(entries.slice(0, 10).map(async (e) => readCharacter(await decryptEntry(file, e), e.index)));
     expect(chars.filter(Boolean)).toHaveLength(1);
     const c = chars[0]!;
-    // Read from the save copy of 2026-12-03; to be confirmed in game by the owner.
+    // The owner's save copy of 2026-12-03 (second copy, after more play).
     expect(c.level).toBe(87);
     expect(c.stats).toEqual({ vig: 27, att: 10, end: 23, vit: 16, str: 14, dex: 12, int: 32, fth: 32, lck: 10 });
-    expect(readWeapon(c.right[0], weapons)?.weapon.name).toBe('Onyx Blade');
+    // Equipped in game by the owner for this check (L1 is the Grass Crest Shield, not in our data).
+    const hand = (id: number) => { const r = readWeapon(id, weapons); return r && `${r.weapon.name} +${r.slot.level}`; };
+    expect(c.right.map(hand)).toEqual(['Onyx Blade +5', 'Broadsword +0', 'Broken Straight Sword +0']);
+    expect(c.left.map(hand)).toEqual([null, 'Long Sword +1', 'Barbed Straight Sword +0']);
     expect(c.rings).toEqual([20660, 20670, 20540, 20010]);
     expect(c.steamId).toBe(sys.steamId);
     expect(checkCharacter(c, sys, true, data).filter((x) => x.ok === false)).toEqual([]);
