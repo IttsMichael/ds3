@@ -1993,3 +1993,77 @@ input.select-search {
     margin-left: calc(-64px - var(--space-2));
   }
 }
+
+/* Save file page (#/save, not linked yet) */
+.save-page h2 .count,
+.save-detail h3 .count {
+  margin-left: var(--space-1);
+  font-size: var(--size-small);
+  font-weight: var(--weight);
+  color: var(--text-dim);
+}
+.save-page input[type='file'] {
+  margin: var(--space-2) 0 var(--space-4);
+}
+.save-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.save-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--control-bg);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.save-slot:hover:not(:disabled) {
+  background: var(--row-hover);
+}
+.save-slot.current {
+  border-color: var(--accent);
+}
+.save-slot:disabled {
+  color: var(--text-dim);
+  cursor: default;
+}
+.save-slot-name {
+  font-size: var(--size-name);
+  font-weight: var(--weight-bold);
+}
+.save-slot.current .save-slot-name {
+  color: var(--accent);
+}
+.save-detail h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+}
+.save-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: var(--space-3) 0 var(--space-4);
+}
+.save-table th,
+.save-table td {
+  padding: var(--space-1) var(--space-2);
+  vertical-align: top;
+}
+.save-table th {
+  text-align: left;
+  color: var(--text-dim);
+  font-weight: var(--weight);
+}
+.save-checks li {
+  list-style: none;
+  margin-bottom: var(--space-2);
+}

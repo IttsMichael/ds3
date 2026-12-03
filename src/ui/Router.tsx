@@ -10,7 +10,9 @@ export type Route =
   | { page: 'rings' }
   | { page: 'ring'; slug: string }
   | { page: 'info'; section?: string }
-  | { page: 'build'; code?: string; equip?: string };
+  | { page: 'build'; code?: string; equip?: string }
+  /** Not linked from the site yet. */
+  | { page: 'save' };
 
 function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '');
@@ -29,6 +31,7 @@ function parseHash(hash: string): Route {
   if (parts[0] === 'credits') return { page: 'info', section: 'credits' };
   if (parts[0] === 'dps-info') return { page: 'info', section: 'dps' };
   if (parts[0] === 'defense-info') return { page: 'info', section: 'defense' };
+  if (parts[0] === 'save') return { page: 'save' };
   if (parts[0] === 'build' && parts[1] === 'equip') return { page: 'build', equip: parts[2] };
   if (parts[0] === 'build') return { page: 'build', code: parts[1] || undefined };
 

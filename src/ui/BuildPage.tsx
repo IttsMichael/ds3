@@ -27,7 +27,7 @@ const COVENANT_OPTIONS = toOptions(covenants);
 const DATA = { classes, weapons, rings: ringInfo, ...LINK_DATA };
 const KEY = 'ds3-toolkit.build.v1';
 
-const STAT_LABELS: Record<keyof BuildStats, string> = {
+export const STAT_LABELS: Record<keyof BuildStats, string> = {
   vig: 'Vigor', att: 'Attunement', end: 'Endurance', vit: 'Vitality',
   str: 'Strength', dex: 'Dexterity', int: 'Intelligence', fth: 'Faith', lck: 'Luck',
 };
