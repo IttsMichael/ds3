@@ -184,6 +184,8 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
     };
   }, []);
   const [alternatives, setAlternatives] = useState<Alternative[] | null>(null);
+  // another build was opened: the list belongs to the old one
+  useEffect(() => setAlternatives(null), [route]);
   const optimize = (goal: RingGoal) => {
     const score: RingScore = {
       damage: (rs, r) => filled

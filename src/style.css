@@ -1625,8 +1625,9 @@ input.select-search {
 }
 .reqs {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--space-2);
+  gap: 0 var(--space-2);
   white-space: nowrap;
 }
 .ring-row .effect {
