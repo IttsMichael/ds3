@@ -160,7 +160,11 @@ export function optimizeRings(goal: RingGoal, rings: RingInfo[], s: RingScore, c
 
   if (goal === 'damage') {
     const flynn = named("Flynn's Ring");
-    const candidates = base.filter((r) => r !== flynn && (has(r, ['attackRate', 'damageDealt']) || r.effects.some((e) => e.kind === 'stat' && DAMAGE_STATS.has(e.stat))));
+    // only rings whose own effect adds damage, compared at the same weight: a light ring that does
+    // nothing would otherwise win by leaving Flynn's a little more bonus
+    const atWeight = (set: RingVersion[]) => total(s.damage(set, damageRates(set, s.conditions, s.weight)));
+    const candidates = base.filter((r) => r !== flynn && (has(r, ['attackRate', 'damageDealt']) || r.effects.some((e) => e.kind === 'stat' && DAMAGE_STATS.has(e.stat)))
+      && atWeight([r]) > atWeight([]));
     // fillers lightest first and scored with the set: their weight lowers Flynn's bonus
     const light = FILLERS.map(named).sort((a, b) => a.weight - b.weight);
     const filled = (set: RingVersion[]) => full([flynn, ...set], light);

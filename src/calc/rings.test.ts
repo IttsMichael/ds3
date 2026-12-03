@@ -120,6 +120,17 @@ describe('optimize rings', () => {
     expect(ringSummary(optimizeRings('damage', ringInfo, s)[0], s).damage).toBeGreaterThanOrEqual(ringSummary(mix, s).damage);
   });
 
+  it('damage: no ring just for being light (Raw Broadsword gets no Scholar or Priestess Ring)', () => {
+    const broadsword = weapons.find((w) => w.name === 'Broadsword')!;
+    const s: RingScore = {
+      ...score(1, { ...NO_CONDITIONS, fullHp: true }),
+      damage: (rs, rates) => ringDamage(calculateAR(broadsword, 'Raw', withBonus(stats, ringStatBonus(rs)), 10, false, lookupTables).perType, rates).perType,
+    };
+    const all = optimizeRings('damage', ringInfo, s).flat().map((r) => r.name);
+    expect(all).not.toContain('Scholar Ring');
+    expect(all).not.toContain('Priestess Ring');
+  });
+
   it("mix: both Lloyd's, Chloranthy, then Flynn's when light, else the best HP/defense ring", () => {
     const fixed = ["Lloyd's Sword Ring", "Lloyd's Shield Ring", 'Chloranthy Ring'];
     expect(names(optimizeRings('mix', ringInfo, score(1))[0])).toEqual([...fixed, "Flynn's Ring"].sort());
