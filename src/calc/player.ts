@@ -22,7 +22,8 @@ export const maxFp = (graphs: Graphs, att: number) => curve(graphs, 101, att);
  * Base stamina by Endurance. No CalcCorrectGraph curve gives these. Source: the owner's level-up
  * previews 2026-12-03 (9-40 and 45-99 below), identical to the Fextralife Endurance table for 9-40,
  * which adds 41. Other values are unknown: a straight line fits all points above 40 but is not
- * confirmed between them.
+ * confirmed between them. Written by the save editor and confirmed in game: Endurance 23 → 24
+ * showed 120 stamina (owner, 2026-12-03).
  */
 const STAMINA: Record<number, number> = {
   ...Object.fromEntries([92, 94, 95, 97, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 125, 127, 129, 132, 134, 136, 139, 141, 144, 146, 149, 152, 154, 157, 160, 160].map((s, i) => [i + 9, s])),
