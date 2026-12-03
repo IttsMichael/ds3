@@ -133,8 +133,8 @@ function topSets(candidates: RingVersion[], max: number, score: (rings: RingVers
 /**
  * Up to `count` four-ring sets, best first, from each ring's base (NG) version.
  * damage: Flynn's Ring always, then the most total damage; equal totals go to more physical.
- * defense: first set only physical (lowest physical taken, then most HP); the others may add
- *   elemental absorption, ranked by HP / average damage taken. Physical rings are in every set.
+ * defense: hits you can take. First set by HP / physical damage taken (so Prisoner's Chain's Vigor can
+ *   beat its extra damage taken); the others by HP / average damage taken over all elements.
  * mix: both Lloyd's, Chloranthy, then Flynn's when light, else HP / defense rings by HP / average taken.
  * Free slots get Chloranthy, Ring of Favor, Ring of Steel Protection.
  */
@@ -167,17 +167,11 @@ export function optimizeRings(goal: RingGoal, rings: RingInfo[], s: RingScore, c
   }
 
   if (goal === 'defense') {
-    const hpUp = (r: RingVersion) => s.hp([r]) > s.hp([]) && Object.values(taken(r)).every((t) => t <= 1);
-    const physical = base.filter((r) => ringActive(r, s.conditions) && taken(r).physical < 1 && Object.values(taken(r)).every((t) => t <= 1))
-      .sort((a, b) => taken(a).physical - taken(b).physical)
-      .slice(0, 4);
-    const hpRings = base.filter((r) => !physical.includes(r) && hpUp(r)).sort((a, b) => s.hp([b]) - s.hp([a]));
-    const first = full([...physical, ...hpRings].slice(0, 4));
-    const free = 4 - physical.length;
-    const elemental = base.filter((r) => !physical.includes(r) && has(r, ['damageTaken']) && ringActive(r, s.conditions)
-      && Object.values(taken(r)).every((t) => t <= 1) && Object.values(taken(r)).some((t) => t < 1));
-    const others = free ? topSets([...hpRings, ...elemental.filter((r) => !hpRings.includes(r))], free, (set) => ehp([...physical, ...set]), count) : [];
-    return unique([first, ...others.map((set) => full([...physical, ...set]))]);
+    // hits you can take: HP / damage taken. First set physical only, the others over all elements.
+    const candidates = base.filter((r) => ringActive(r, s.conditions) && (Object.values(taken(r)).some((t) => t < 1) || s.hp([r]) > s.hp([])));
+    const physical = (set: RingVersion[]) => s.hp(set) / takenRates(set, s.conditions).physical;
+    const [first] = topSets(candidates, 4, physical, 1);
+    return unique([first, ...topSets(candidates, 4, ehp, count + 1)].map(full));
   }
 
   const fixed = [named("Lloyd's Sword Ring"), named("Lloyd's Shield Ring"), named('Chloranthy Ring')];

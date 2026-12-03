@@ -95,14 +95,21 @@ describe('optimize rings', () => {
     expect(knightOnly).toBeLessThan(clutchOnly);
   });
 
-  it('defense: first set physical only (Steel Protection, Lloyd\'s Shield at full HP), then HP, then fillers; others may add elemental rings', () => {
+  it('defense: first set by HP / physical taken; the others by HP / average taken', () => {
     const c = { ...NO_CONDITIONS, fullHp: true };
     const sets = optimizeRings('defense', ringInfo, score(30, c));
-    expect(names(sets[0])).toEqual(["Lloyd's Shield Ring", 'Ring of Steel Protection', 'Life Ring', 'Ring of Favor'].sort());
-    for (const set of sets) expect(names(set)).toEqual(expect.arrayContaining(['Ring of Steel Protection', "Lloyd's Shield Ring"]));
+    const physEhp = (set: typeof sets[0]) => ringSummary(set, score(30, c)).hp / takenRates(set, c).physical;
+    expect(names(sets[0])).toContain("Lloyd's Shield Ring");
+    for (const set of sets.slice(1)) expect(physEhp(set)).toBeLessThanOrEqual(physEhp(sets[0]) + 1e-9);
     expect(sets.slice(1).flat().some((r) => r.name.includes('Stoneplate'))).toBe(true);
     // no full HP: no Lloyd's Shield
     expect(names(optimizeRings('defense', ringInfo, score(30))[0])).not.toContain("Lloyd's Shield Ring");
+  });
+
+  it("defense: Vigor 10 takes Prisoner's Chain (+5 Vigor beats +4% taken)", () => {
+    const low = { ...classStats(knight), vig: 10 };
+    const s: RingScore = { ...score(30, { ...NO_CONDITIONS, fullHp: true }), hp: (rs) => maxHp(lookupTables.calcCorrectGraph, low.vig + (ringStatBonus(rs).vig ?? 0)) * maxHpRate(rs) };
+    expect(names(optimizeRings('defense', ringInfo, s)[0])).toContain("Prisoner's Chain");
   });
 
   it("mix: both Lloyd's, Chloranthy, then Flynn's when light, else the best HP/defense ring", () => {
