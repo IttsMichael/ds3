@@ -51,6 +51,11 @@ const RING_GOALS = [
   { value: 'defense', label: 'Highest defense' },
   { value: 'mix', label: "Mix: both Lloyd's, Chloranthy, Flynn's or HP/defense" },
 ];
+const ALT_TIP = 'AR: best equipped weapon with these rings, for the grip set above. Damage taken: change from the rings alone (not armor), physical and the average of physical, magic, fire, lightning and dark; minus is less damage. HP: max HP with these rings.';
+const takenText = (rate: number) => {
+  const p = Math.round((rate - 1) * 1000) / 10;
+  return p === 0 ? '±0%' : `${p < 0 ? '−' : '+'}${Math.abs(p)}%`;
+};
 const GENDER_OPTIONS = [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }];
 
 const DASH = <span class="none" aria-label="none">–</span>;
@@ -165,7 +170,7 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
     oneHand: calculateAR(f.weapon, f.slot.infusion, stats, f.slot.level, false, lookupTables),
     twoHand: calculateAR(f.weapon, f.slot.infusion, stats, f.slot.level, true, lookupTables),
   }));
-  type Alternative = { ids: (number | null)[]; names: string; damage: number; taken: number; hp: number };
+  type Alternative = { ids: (number | null)[]; names: string; damage: number; takenPhysical: number; taken: number; hp: number };
   const ringMenu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (e: Event) => {
@@ -400,8 +405,8 @@ export function BuildPage({ route }: { route: Extract<Route, { page: 'build' }> 
                 return (
                   <button key={a.names} type="button" class={current ? 'ring-alt current' : 'ring-alt'} aria-pressed={current} onClick={() => set({ rings: a.ids })}>
                     <span>{a.names}</span>
-                    <span class="dim">
-                      {Math.floor(a.damage)} damage · {a.taken === 1 ? '±0' : `${a.taken < 1 ? '−' : '+'}${Math.abs(Math.round((a.taken - 1) * 1000) / 10)}`}% taken · {Math.floor(a.hp)} HP
+                    <span class="dim" title={ALT_TIP}>
+                      AR {Math.floor(a.damage)} · Damage taken {takenText(a.takenPhysical)} phys / {takenText(a.taken)} avg · HP {Math.floor(a.hp)}
                     </span>
                   </button>
                 );

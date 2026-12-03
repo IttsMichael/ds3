@@ -101,10 +101,11 @@ const total = (d: DamageValues) => TYPES.reduce((n, t) => n + d[t], 0);
 
 export const ALTERNATIVES = 5;
 
-/** What a ring set gives: damage of the best weapon, average damage taken rate, max HP. */
+/** What a ring set gives: damage of the best weapon, physical and average damage taken rates, max HP. */
 export function ringSummary(set: RingVersion[], s: RingScore) {
   const d = s.damage(set, damageRates(set, s.conditions, s.weight + ringWeight(set)));
-  return { damage: total(d), physical: d.physical, taken: meanTaken(takenRates(set, s.conditions)), hp: s.hp(set) };
+  const t = takenRates(set, s.conditions);
+  return { damage: total(d), physical: d.physical, takenPhysical: t.physical, taken: meanTaken(t), hp: s.hp(set) };
 }
 
 /**
