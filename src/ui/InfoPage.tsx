@@ -1,10 +1,12 @@
 import { DpsInfoPage } from './DpsInfoPage';
 import { DefenseInfoPage } from './DefenseInfoPage';
+import { QuirksInfoPage } from './QuirksInfoPage';
 import { CreditsPage } from './CreditsPage';
 
 const SECTIONS = [
   { id: 'dps', label: 'DPS inaccuracy' },
   { id: 'defense', label: 'Defense with empty armor slots' },
+  { id: 'quirks', label: 'Game quirks' },
   { id: 'credits', label: 'Credits' },
 ];
 
@@ -28,6 +30,7 @@ export function InfoPage({ section }: { section?: string }) {
       <div class="content info-sections">
         <DpsInfoPage />
         <DefenseInfoPage />
+        <QuirksInfoPage />
         <CreditsPage />
       </div>
     </>
