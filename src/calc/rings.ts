@@ -161,17 +161,18 @@ export function optimizeRings(goal: RingGoal, rings: RingInfo[], s: RingScore, c
 
   if (goal === 'damage') {
     const flynn = named("Flynn's Ring");
-    // only rings whose own effect adds damage, compared at the same weight: a light ring that does
-    // nothing would otherwise win by leaving Flynn's a little more bonus
+    const candidates = base.filter((r) => r !== flynn && (has(r, ['attackRate', 'damageDealt']) || r.effects.some((e) => e.kind === 'stat' && DAMAGE_STATS.has(e.stat))));
+    // every ring must add damage itself, compared at the same weight (a light ring that does nothing would
+    // otherwise win by leaving Flynn's a little more bonus); checked in the set, as a stat ring may only
+    // help once another one meets a requirement
     const atWeight = (set: RingVersion[]) => total(s.damage(set, damageRates(set, s.conditions, s.weight)));
-    const candidates = base.filter((r) => r !== flynn && (has(r, ['attackRate', 'damageDealt']) || r.effects.some((e) => e.kind === 'stat' && DAMAGE_STATS.has(e.stat)))
-      && atWeight([r]) > atWeight([]));
+    const useful = (set: RingVersion[]) => set.every((r) => atWeight(set.filter((x) => x !== r)) < atWeight(set));
     // fillers lightest first and scored with the set: their weight lowers Flynn's bonus
     const light = FILLERS.map(named).sort((a, b) => a.weight - b.weight);
     const filled = (set: RingVersion[]) => full([flynn, ...set], light);
     // totals are whole numbers: physical (< 10000) only breaks ties
     const value = (set: RingVersion[]) => { const x = ringSummary(set, s); return x.damage * 1e4 + x.physical; };
-    const score = (set: RingVersion[]) => value(filled(set));
+    const score = (set: RingVersion[]) => (useful(set) ? value(filled(set)) : -Infinity);
     const sets = topSets(candidates, 3, score, count).map(filled);
     // first set: drop fillers (last added first) while that raises damage, so it may have fewer than four
     let first = sets[0];

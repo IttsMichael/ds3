@@ -145,6 +145,15 @@ describe('optimize rings', () => {
     expect(optimizeRings('damage', ringInfo, score(40))[0]).toHaveLength(4);
   });
 
+  it("damage: a stat ring that only helps with another one still counts (Heavy Claymore at Dex 12, requirement 13)", () => {
+    const st = { ...classStats(knight), str: 40, dex: 12 };
+    const s: RingScore = {
+      ...score(9, { ...NO_CONDITIONS, fullHp: true }),
+      damage: (rs, rates) => ringDamage(calculateAR(claymore, 'Heavy', withBonus(st, ringStatBonus(rs)), 10, false, lookupTables).perType, rates).perType,
+    };
+    expect(names(optimizeRings('damage', ringInfo, s)[0])).toEqual(expect.arrayContaining(["Knight's Ring", "Hunter's Ring"]));
+  });
+
   it("mix: both Lloyd's, Chloranthy, then Flynn's when light, else the best HP/defense ring", () => {
     const fixed = ["Lloyd's Sword Ring", "Lloyd's Shield Ring", 'Chloranthy Ring'];
     expect(names(optimizeRings('mix', ringInfo, score(1))[0])).toEqual([...fixed, "Flynn's Ring"].sort());
