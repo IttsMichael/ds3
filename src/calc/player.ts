@@ -45,6 +45,21 @@ export function baseDefense(graphs: Graphs, s: BuildStats) {
 }
 
 /**
+ * Share of full defense the status screen shows, by armor slots worn (head, chest, hands, legs).
+ * Measured in game 2026-12-02 (DefenseInfoPage table: physical 111 / magic 125 full); each share
+ * floors to both measured values. Unmeasured combinations add the single-slot gains to the empty share:
+ * approximate, accepted by the owner.
+ */
+const SHARE: Record<string, number> = {
+  '0000': 0.595, '0010': 0.625, '1000': 0.66, '0001': 0.682, '0100': 0.74, '0011': 0.715, '1100': 0.825, '1111': 1,
+};
+export function defenseShare(worn: boolean[]): number {
+  const key = worn.map((w) => (w ? '1' : '0')).join('');
+  if (key in SHARE) return SHARE[key];
+  return worn.reduce((s, w, i) => s + (w ? SHARE[['1000', '0100', '0010', '0001'][i]] - SHARE['0000'] : 0), SHARE['0000']);
+}
+
+/**
  * Armor pieces combined: absorption and poise multiply ((1 - product of rates) x 100),
  * resistances add. Matches the status screen with full Herald set (2026-12-02):
  * 24.454 physical, 7.694 lightning, poise 18.36, armor resist 118 / 76 / 85 / 48.
