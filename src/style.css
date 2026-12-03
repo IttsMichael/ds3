@@ -704,30 +704,6 @@ td.name .type {
   color: var(--text-dim);
 }
 
-/* "Plan" link: opens the build planner with this weapon; shown on row hover or focus, always on touch screens */
-.weapon-table td.name:has(.plan-link) {
-  padding-right: calc(var(--space-3) + var(--space-6) + var(--space-2));
-}
-td.name a.plan-link {
-  position: absolute;
-  top: 50%;
-  right: var(--space-3);
-  transform: translateY(-50%);
-  font-size: var(--size-small);
-  font-weight: var(--weight);
-  text-decoration: underline;
-  opacity: 0;
-}
-.weapon-table tr:hover .plan-link,
-.plan-link:focus-visible {
-  opacity: 1;
-}
-@media (hover: none) {
-  td.name a.plan-link {
-    opacity: 1;
-  }
-}
-
 .group-row th {
   position: sticky;
   left: 0;

@@ -45,9 +45,6 @@ export function GuideInfoPage() {
           infusion with your stats, and DPS per attack chain (one- and two-handed R1 and R2, dual L1) with frames,
           motion values and the attacks that repeat. Optimize stats opens right on the page.
         </li>
-        <li>
-          Plan in a row opens the build planner with that weapon in the right hand.
-        </li>
       </ul>
 
       <h3>Buffs, spells and rings</h3>

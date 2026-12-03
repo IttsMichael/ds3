@@ -169,11 +169,6 @@ function TableRow({ r, singleWeapon, showType, cols }: { r: Row; singleWeapon: b
           </a>
         )}
         {showType && <span class="type">{r.weapon.weaponType}</span>}
-        {!singleWeapon && (
-          <a class="plan-link" href={`#/build/equip/${r.weapon.id}.${r.infusion}.${r.level}`} title="Open the build planner with this weapon in R1">
-            Plan
-          </a>
-        )}
       </td>
       {cols.columns.map((c) => (
         <td key={c.key} class={c.cls}>{c.cell(r)}</td>
