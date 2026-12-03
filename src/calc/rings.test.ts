@@ -112,6 +112,14 @@ describe('optimize rings', () => {
     expect(names(optimizeRings('defense', ringInfo, s)[0])).toContain("Prisoner's Chain");
   });
 
+  it("damage: never below the mix when both carry Flynn's (filler weight counts)", () => {
+    // fake weapon: stat rings do nothing, so the damage set is Flynn's, Lloyd's Sword and two fillers
+    const s: RingScore = { ...score(1, { ...NO_CONDITIONS, fullHp: true }), damage: (_, r) => ({ physical: Math.floor(355 * r.physical), magic: 0, fire: 0, lightning: 0, dark: 0 }) };
+    const mix = optimizeRings('mix', ringInfo, s)[0];
+    expect(names(mix)).toContain("Flynn's Ring");
+    expect(ringSummary(optimizeRings('damage', ringInfo, s)[0], s).damage).toBeGreaterThanOrEqual(ringSummary(mix, s).damage);
+  });
+
   it("mix: both Lloyd's, Chloranthy, then Flynn's when light, else the best HP/defense ring", () => {
     const fixed = ["Lloyd's Sword Ring", "Lloyd's Shield Ring", 'Chloranthy Ring'];
     expect(names(optimizeRings('mix', ringInfo, score(1))[0])).toEqual([...fixed, "Flynn's Ring"].sort());
