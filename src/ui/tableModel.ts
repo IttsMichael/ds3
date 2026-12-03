@@ -129,7 +129,7 @@ export function filterRows(rows: Row[], f: Filters): Row[] {
     if (!f.groups.has(r.weapon.weaponType)) return false;
     if (!f.infusions.has(r.infusion)) return false;
     if (f.effectiveOnly && r.unmet.size > 0) return false;
-    if (f.buffableOnly && !r.weapon.buffable) return false;
+    if (f.buffableOnly && !r.weapon.infusions[r.infusion].buffable) return false;
     if (words.length) {
       const text = `${r.weapon.name} ${r.infusion}`.toLowerCase();
       if (!words.every((w) => text.includes(w))) return false;

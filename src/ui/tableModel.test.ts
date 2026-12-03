@@ -70,6 +70,15 @@ describe('filterRows', () => {
     const out = filterRows(rows, { ...allFilters(), buffableOnly: true });
     expect(out.some((r) => r.weapon.name === 'Butcher Knife')).toBe(false);
     expect(out.some((r) => r.weapon.name === "Dragonslayer's Axe")).toBe(true);
+    expect(out.every((r) => r.weapon.infusions[r.infusion].buffable)).toBe(true);
+  });
+
+  it('buffable only with best only picks the best buffable infusion', () => {
+    const out = filterRows(rows, { ...allFilters(), buffableOnly: true, bestOnly: true });
+    const ls = rows.filter((r) => r.weapon.name === 'Long Sword' && r.weapon.infusions[r.infusion].buffable);
+    const best = out.find((r) => r.weapon.name === 'Long Sword')!;
+    expect(best.weapon.infusions[best.infusion].buffable).toBe(true);
+    expect(best.ar.total).toBe(Math.max(...ls.map((r) => r.ar.total)));
   });
 
   it('best only keeps one row per weapon with the highest total', () => {
