@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { enterNext } from './enterNext';
 import { ammo, armor, classes, covenants, lookupTables, otherBuffs, ringInfo, ringNotes, weaponBuffs, weapons } from '../data';
 import { DAMAGE_TYPES, calculateAR, effectiveStats, unmetRequirements } from '../calc/ar';
 import { BUILD_STATS, MAX_ITEMS, attunementSlots, classStats, optimalClass, ringStatBonus, soulLevel, withBonus, type Build, type BuildStats, type RingVersion, type WeaponSlot } from '../calc/build';
@@ -723,6 +724,7 @@ function StatInput({ label, value, min, title, onChange }: { label: string; valu
       max={99}
       inputMode="numeric"
       value={value}
+      onKeyDown={enterNext}
       onInput={(e) => {
         const v = parseInt((e.target as HTMLInputElement).value, 10);
         if (v >= min && v <= 99) onChange(v);

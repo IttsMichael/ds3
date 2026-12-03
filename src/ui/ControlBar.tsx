@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import type { Enemy, Stats } from '../calc/types';
 import { EnemyPicker, enemySummary } from './EnemyPicker';
 import type { Settings } from './settings';
+import { enterNext } from './enterNext';
 
 interface ControlBarProps {
   settings: Settings;
@@ -51,6 +52,7 @@ export function ControlBar({ settings, onChange, compact = false, enemies, onOpt
               max={99}
               inputMode="numeric"
               value={settings.stats[key]}
+              onKeyDown={enterNext}
               onInput={(e) => {
                 // live update while typing, only for complete valid values
                 const v = parseInt((e.target as HTMLInputElement).value, 10);
