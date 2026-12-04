@@ -71,6 +71,21 @@ export function StatsPage() {
       </table>
       <p class="note">Without rings or embers. Stat total = soul level + 89.</p>
 
+      <h3>Weapon scaling</h3>
+      <table class="credits-table">
+        <thead><tr><th>Curve</th><th>Used for</th>{capHeads}</tr></thead>
+        <tbody>
+          {[...WEAPON_CURVE_USES.keys()].sort((a, b) => a - b).map((id) => (
+            <tr key={id}>
+              <td>{id}</td>
+              <td>{[...WEAPON_CURVE_USES.get(id)!].sort((a, b) => b[1] - a[1]).map(([type, n]) => `${type} (${n})`).join(', ')}</td>
+              <Caps id={id} unit="%" />
+            </tr>
+          ))}
+          <tr><td>7</td><td>Luck → bleed, poison</td><Caps id={7} unit="%" /></tr>
+        </tbody>
+      </table>
+      <p class="note">% of the weapon's full scaling bonus. In brackets: number of weapon infusions using it.</p>
       <h3>By level</h3>
       <table class="credits-table">
         <thead>
@@ -90,21 +105,6 @@ export function StatsPage() {
       </table>
       <p class="note">HP from Vigor, FP and slots from Attunement, stamina from Endurance. Highlighted: HP/FP soft caps. – = not measured yet.</p>
 
-      <h3>Weapon scaling</h3>
-      <table class="credits-table">
-        <thead><tr><th>Curve</th><th>Used for</th>{capHeads}</tr></thead>
-        <tbody>
-          {[...WEAPON_CURVE_USES.keys()].sort((a, b) => a - b).map((id) => (
-            <tr key={id}>
-              <td>{id}</td>
-              <td>{[...WEAPON_CURVE_USES.get(id)!].sort((a, b) => b[1] - a[1]).map(([type, n]) => `${type} (${n})`).join(', ')}</td>
-              <Caps id={id} unit="%" />
-            </tr>
-          ))}
-          <tr><td>7</td><td>Luck → bleed, poison</td><Caps id={7} unit="%" /></tr>
-        </tbody>
-      </table>
-      <p class="note">% of the weapon's full scaling bonus. In brackets: number of weapon infusions using it.</p>
     </section>
   );
 }
