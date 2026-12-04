@@ -19,6 +19,7 @@ import { BuffListPage, BuffPage } from './ui/BuffPages';
 import { RingListPage, RingPage } from './ui/RingPages';
 import { BuildPage } from './ui/BuildPage';
 import { SavePage } from './ui/SavePage';
+import { StatsPage } from './ui/StatsPage';
 import { ScrollHint } from './ui/ScrollHint';
 import { BestStatsDialog } from './ui/BestStats';
 import { loadSettings, saveSettings, type Settings } from './ui/settings';
@@ -94,6 +95,7 @@ function App() {
         {route.page === 'ring' && <RingPage slug={route.slug} />}
         {route.page === 'build' && <BuildPage route={route} />}
         {route.page === 'save' && <SavePage />}
+        {route.page === 'stats' && <StatsPage />}
       </main>
       <footer>
         Unofficial fan project, not affiliated with or endorsed by FromSoftware or Bandai Namco. Dark Souls is a trademark of its owners.
