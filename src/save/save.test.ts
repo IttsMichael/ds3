@@ -5,8 +5,9 @@ import { md5 } from './md5';
 import { parseSl2, decryptEntry, encryptEntry, entryIv } from './sl2';
 import { readCharacter, readSystem, EMPTY, type SaveCharacter, type SaveSystem } from './character';
 import { checkCharacter, characterBuild, readWeapon, type ReportData } from './report';
-import { writeStats } from './write';
-import { classes, weapons, ringInfo, armor, lookupTables } from '../data';
+import { writeCharacter } from './write';
+import { buildEquipData, checkEquipment, slotOptions } from './equip';
+import { classes, weapons, ringInfo, armor, ammo, lookupTables } from '../data';
 
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
 const text = (s: string) => new TextEncoder().encode(s);
@@ -66,6 +67,8 @@ describe('sl2 container', () => {
 });
 
 const data: ReportData = { classes, weapons, graphs: lookupTables.calcCorrectGraph, ringIds: new Set(ringInfo.flatMap((r) => r.versions.map((v) => v.id))) };
+const writeData = { ...data, equip: buildEquipData(ringInfo, armor, ammo) };
+const writeStats = (file: Uint8Array, slot: number, stats: SaveCharacter['stats']) => writeCharacter(file, slot, stats, [], writeData);
 
 describe('weapon ids', () => {
   it('splits base, infusion and level', () => {
@@ -81,7 +84,7 @@ const knight: SaveCharacter = {
   // Fresh Knight with the Life Ring (+7% max HP), as stored in the owner's first save.
   hp: { current: 485, max: 485, base: 454 }, fp: { current: 93, max: 93, base: 93 }, stamina: { current: 95, max: 95, base: 95 },
   stats: { vig: 12, att: 10, end: 11, vit: 15, str: 13, dex: 12, int: 9, fth: 9, lck: 7 },
-  right: [2010000, 110000, 110000], left: [EMPTY, 110000, 110000], armor: [EMPTY, EMPTY, EMPTY, EMPTY], rings: [20000, EMPTY, EMPTY, EMPTY],
+  right: [2010000, 110000, 110000], left: [EMPTY, 110000, 110000], armor: [EMPTY, EMPTY, EMPTY, EMPTY], rings: [20000, EMPTY, EMPTY, EMPTY], handles: [], inventory: [],
 };
 const system: SaveSystem = { steamId: 1n, summaries: [{ name: 'Test', level: 9 }] };
 const failed = (c: SaveCharacter, s = system) => checkCharacter(c, s, true, data).filter((x) => x.ok === false).map((x) => x.label);
@@ -144,7 +147,7 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
   it('writeStats changes only the chosen character and its load-screen level', async () => {
     const before = readCharacter(await decryptEntry(file, entries[0]), 0)!;
     const stats = { ...before.stats, vig: before.stats.vig + 1 };
-    const out = await writeStats(file, 0, stats, data);
+    const out = await writeStats(file, 0, stats);
     const after = parseSl2(out);
     expect(after.every((e) => e.checksumOk)).toBe(true);
     for (const e of after) {
@@ -167,7 +170,7 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
   it('writeStats sets stamina from Endurance (23 → 24: 118 → 120)', async () => {
     const before = readCharacter(await decryptEntry(file, entries[0]), 0)!;
     expect(before.stamina).toEqual({ current: 118, max: 118, base: 118 });
-    const out = await writeStats(file, 0, { ...before.stats, end: 24 }, data);
+    const out = await writeStats(file, 0, { ...before.stats, end: 24 });
     const c = readCharacter(await decryptEntry(out, parseSl2(out)[0]), 0)!;
     expect(c.stamina).toEqual({ current: 120, max: 120, base: 120 });
     expect(checkCharacter(c, readSystem(await decryptEntry(out, parseSl2(out)[10])), true, data).filter((x) => x.ok === false)).toEqual([]);
@@ -175,10 +178,71 @@ describe.skipIf(!existsSync(SAVE))('owner save', () => {
 
   it('writeStats refuses stats below the class start, above 99, and empty slots', async () => {
     const c = readCharacter(await decryptEntry(file, entries[0]), 0)!;
-    await expect(writeStats(file, 0, { ...c.stats, vig: 5 }, data)).rejects.toThrow(/vig must be/);
-    await expect(writeStats(file, 0, { ...c.stats, str: 100 }, data)).rejects.toThrow(/str must be/);
-    await expect(writeStats(file, 0, { ...c.stats, dex: 12.5 }, data)).rejects.toThrow(/dex must be/);
-    await expect(writeStats(file, 1, c.stats, data)).rejects.toThrow(/empty/);
-    await expect(writeStats(file, 0, { ...c.stats, end: 47 }, data)).rejects.toThrow(/Endurance 47/);
+    await expect(writeStats(file, 0, { ...c.stats, vig: 5 })).rejects.toThrow(/vig must be/);
+    await expect(writeStats(file, 0, { ...c.stats, str: 100 })).rejects.toThrow(/str must be/);
+    await expect(writeStats(file, 0, { ...c.stats, dex: 12.5 })).rejects.toThrow(/dex must be/);
+    await expect(writeStats(file, 1, c.stats)).rejects.toThrow(/empty/);
+    await expect(writeStats(file, 0, { ...c.stats, end: 47 })).rejects.toThrow(/Endurance 47/);
   });
 });
+
+// The equipment test file confirmed in game by the owner (2026-12-04, "test 4", written by a scratch script): SAVE with R1 Anri's
+// Straight Sword +5, head Knight Helm, ring 4 Covetous Silver Serpent Ring, L1 Small Leather Shield.
+const EQUIP_SAVE = `${homedir()}/ds3-saves/test-equip-fixture.sl2`;
+
+describe.skipIf(!existsSync(SAVE) || !existsSync(EQUIP_SAVE))('equipment writing', () => {
+  const file = new Uint8Array(readFileSync(SAVE));
+  const confirmed = new Uint8Array(readFileSync(EQUIP_SAVE));
+  // Inventory rows in SAVE: Anri's Straight Sword +5 49, Knight Helm 6, Covetous 48, Small Leather Shield 32.
+  const test4 = [{ equipSlot: 1, row: 49 }, { equipSlot: 12, row: 6 }, { equipSlot: 20, row: 48 }, { equipSlot: 0, row: 32 }];
+  const character = async () => readCharacter(await decryptEntry(file, parseSl2(file)[0]), 0)!;
+
+  it('writes the file confirmed in game, byte for byte', async () => {
+    const c = await character();
+    const out = await writeCharacter(file, 0, c.stats, test4, writeData);
+    const outEntries = parseSl2(out);
+    const wanted = parseSl2(confirmed);
+    for (let i = 0; i < 12; i++) {
+      const got = await decryptEntry(out, outEntries[i]);
+      const want = await decryptEntry(confirmed, wanted[i]);
+      // One known fix: test 4 stored the L1 shield's load-screen key with 28 id bits (0x81315410); the game
+      // keeps 24 bits (0x80315410), as in all 110 equipped slots of five game-written saves.
+      if (i === 10) new DataView(want.buffer).setUint32(0x10a2 + 0x152, 0x80315410, true);
+      expect([i, hex(got) === hex(want)]).toEqual([i, true]);
+    }
+    const after = readCharacter(await decryptEntry(out, parseSl2(out)[0]), 0)!;
+    expect([after.right[0], after.left[0], after.armor[0], after.rings[3]]).toEqual([2230005, 20010000, 19500000, 20400]);
+  });
+
+  it('lists only owned items that fit the slot', async () => {
+    const c = await character();
+    const eq = writeData.equip;
+    const ids = (kind: Parameters<typeof slotOptions>[1]) => slotOptions(c, kind, eq).map((i) => i.id & 0x0fffffff);
+    expect(ids('weapon')).toContain(2230005);
+    expect(ids('weapon')).toContain(21200000);
+    expect(ids('weapon')).not.toContain(110000);
+    expect(ids('head')).toContain(19500000);
+    expect(ids('head').every((id) => eq.armorParts.get(id) === 'head')).toBe(true);
+    expect(ids('ring')).toEqual(expect.arrayContaining([20010, 20400]));
+  });
+
+  it('refuses doubles, a second version of a ring, rings that change HP/stats and items that do not fit', async () => {
+    const c = await character();
+    const eq = writeData.equip;
+    const rowOf = (handle: number) => c.inventory.find((i) => i.handle === handle)!.row;
+    // R2's sword into R1 as well
+    expect(checkEquipment(c, [{ equipSlot: 1, row: rowOf(c.handles[3]) }], eq)).toEqual(['R2: that item is already equipped in another slot.']);
+    // Moving it is fine when R2 gets something else
+    expect(checkEquipment(c, [{ equipSlot: 1, row: rowOf(c.handles[3]) }, { equipSlot: 3, row: 49 }], eq)).toEqual([]);
+    // Life Ring (owned, raises max HP)
+    const life = c.inventory.find((i) => (i.id & 0x0fffffff) === 20000)!;
+    expect(checkEquipment(c, [{ equipSlot: 20, row: life.row }], eq)[0]).toMatch(/cannot be equipped here yet/);
+    // Knight Helm into a hand, an empty row
+    expect(checkEquipment(c, [{ equipSlot: 1, row: 6 }], eq)).toEqual(['R1: that item does not fit or is not owned.']);
+    expect(checkEquipment(c, [{ equipSlot: 1, row: 1900 }], eq)).toEqual(['R1: that item does not fit or is not owned.']);
+    // Same ring twice: Chloranthy (ring 4) into ring 1 too
+    expect(checkEquipment(c, [{ equipSlot: 17, row: rowOf(c.handles[20]) }], eq)).toContain('Two versions of the same ring cannot be worn together.');
+    await expect(writeCharacter(file, 0, c.stats, [{ equipSlot: 1, row: 6 }], writeData)).rejects.toThrow(/does not fit/);
+  });
+});
+

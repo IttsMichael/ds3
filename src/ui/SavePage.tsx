@@ -1,11 +1,12 @@
 import { useState } from 'preact/hooks';
 import { BUILD_STATS, classStats, type BuildStats } from '../calc/build';
 import { maxStamina, statTotal } from '../calc/player';
-import { classes, weapons, ringInfo, armor, lookupTables, shieldNames } from '../data';
+import { classes, weapons, ringInfo, armor, ammo, lookupTables, shieldNames } from '../data';
 import { parseSl2, decryptEntry, type Sl2Entry } from '../save/sl2';
 import { readCharacter, readSystem, EMPTY, type SaveCharacter, type SaveSystem } from '../save/character';
 import { checkCharacter, characterBuild, readWeapon, INFUSIONS, type ReportData } from '../save/report';
-import { writeStats } from '../save/write';
+import { writeCharacter } from '../save/write';
+import { EDITABLE_SLOTS, buildEquipData, checkEquipment, slotOptions, type EquipChange } from '../save/equip';
 import { encodeBuild } from './buildCode';
 import { STAT_LABELS, StatInput } from './BuildPage';
 
@@ -13,6 +14,7 @@ const DATA: ReportData = { classes, weapons, graphs: lookupTables.calcCorrectGra
 const ARMOR_IDS = new Set(armor.map((a) => a.id));
 const RING_NAMES = new Map(ringInfo.flatMap((r) => r.versions.map((v) => [v.id, v.name] as const)));
 const ARMOR_NAMES = new Map(armor.map((a) => [a.id, a.name]));
+const EQUIP = buildEquipData(ringInfo, armor, ammo);
 
 interface Loaded {
   fileName: string;
@@ -52,12 +54,40 @@ function weaponName(id: number): string {
 
 const itemName = (names: Map<number, string>) => (id: number) => (id === EMPTY ? '' : names.get(id) ?? `Not in our data (id ${id})`);
 
-function List({ label, values }: { label: string; values: string[] }) {
+function equipName(kind: string, id: number): string {
+  const plain = id & 0x0fffffff;
+  if (kind === 'weapon') return weaponName(plain) || 'Empty';
+  return (kind === 'ring' ? itemName(RING_NAMES) : itemName(ARMOR_NAMES))(plain) || 'Empty';
+}
+
+/** One dropdown per editable slot, listing owned items that fit; value = inventory row. */
+function EquipmentTable({ c, rows, onChange }: { c: SaveCharacter; rows: Record<number, number>; onChange: (slot: number, row: number) => void }) {
   return (
-    <tr>
-      <th class="t-left">{label}</th>
-      <td class="t-left">{values.some(Boolean) ? values.map((v, i) => <div key={i}>{v || <span class="none">–</span>}</div>) : <span class="none">–</span>}</td>
-    </tr>
+    <table class="save-table">
+      <tbody>
+        {EDITABLE_SLOTS.map(({ slot, label, kind }) => {
+          const current = c.inventory.find((i) => i.handle === c.handles[slot]);
+          const options = slotOptions(c, kind, EQUIP);
+          const value = rows[slot] ?? current?.row ?? -1;
+          const names = options.map((o) => equipName(kind, o.id));
+          return (
+            <tr key={slot}>
+              <th class="t-left">{label}</th>
+              <td class="t-left">
+                <select aria-label={label} value={value} onChange={(e) => onChange(slot, Number((e.currentTarget as HTMLSelectElement).value))}>
+                  {!options.some((o) => o.row === value) && <option value={value} disabled>{current ? equipName(kind, current.id) : 'Empty'}</option>}
+                  {options.map((o, i) => (
+                    <option key={o.row} value={o.row}>
+                      {names[i]}{names.indexOf(names[i]) !== i || names.lastIndexOf(names[i]) !== i ? ` (copy ${names.slice(0, i + 1).filter((n) => n === names[i]).length})` : ''}
+                    </option>
+                  ))}
+                </select>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
@@ -69,12 +99,17 @@ function download(bytes: Uint8Array<ArrayBuffer>, fileName: string) {
   URL.revokeObjectURL(a.href);
 }
 
-function CharacterDetail({ c, system, checksumOk, onWrite }: { c: SaveCharacter; system: SaveSystem; checksumOk: boolean; onWrite: (stats: BuildStats) => void }) {
+function CharacterDetail({ c, system, checksumOk, onWrite }: { c: SaveCharacter; system: SaveSystem; checksumOk: boolean; onWrite: (stats: BuildStats, equipment: EquipChange[]) => void }) {
   const checks = checkCharacter(c, system, checksumOk, DATA);
   const cls = classes[c.classIndex];
   const [stats, setStats] = useState(c.stats);
   const base = cls ? classStats(cls) : c.stats;
-  const changed = BUILD_STATS.some((k) => stats[k] !== c.stats[k]);
+  const [rows, setRows] = useState<Record<number, number>>({});
+  const equipment = Object.entries(rows)
+    .map(([slot, row]) => ({ equipSlot: Number(slot), row }))
+    .filter(({ equipSlot, row }) => c.inventory.find((i) => i.row === row)?.handle !== c.handles[equipSlot]);
+  const equipProblems = checkEquipment(c, equipment, EQUIP);
+  const changed = BUILD_STATS.some((k) => stats[k] !== c.stats[k]) || equipment.length > 0;
   const failing = checks.some((x) => x.ok === false);
   const staminaUnknown = maxStamina(stats.end) == null;
   return (
@@ -98,14 +133,7 @@ function CharacterDetail({ c, system, checksumOk, onWrite }: { c: SaveCharacter;
             ))}
           </tbody>
         </table>
-        <table class="save-table">
-          <tbody>
-            <List label="Right hand" values={c.right.map(weaponName)} />
-            <List label="Left hand" values={c.left.map(weaponName)} />
-            <List label="Armor" values={c.armor.map(itemName(ARMOR_NAMES))} />
-            <List label="Rings" values={c.rings.map(itemName(RING_NAMES))} />
-          </tbody>
-        </table>
+        <EquipmentTable c={c} rows={rows} onChange={(slot, row) => setRows({ ...rows, [slot]: row })} />
         <ul class="save-checks">
           {checks.map((x) => (
             <li key={x.label} class={x.ok === false ? 'unmet' : undefined}>
@@ -116,11 +144,12 @@ function CharacterDetail({ c, system, checksumOk, onWrite }: { c: SaveCharacter;
         </ul>
       </div>
       <div class="save-actions">
-        <button type="button" class="build-btn" disabled={!changed || failing || !cls || staminaUnknown} onClick={() => onWrite(stats)}>Download edited save</button>
+        <button type="button" class="build-btn" disabled={!changed || failing || !cls || staminaUnknown || equipProblems.length > 0} onClick={() => onWrite(stats, equipment)}>Download edited save</button>
         <a class="build-btn" href={`#/build/${encodeBuild(characterBuild(c, { ...DATA, armorIds: ARMOR_IDS }))}`}>Open in build planner</a>
       </div>
       <p class="plan-note">
         {failing ? 'This character fails a check above, so it is not changed. ' : ''}
+        {equipProblems.map((p) => <span key={p} class="unmet">{p} </span>)}
         {staminaUnknown ? `Stamina at Endurance ${stats.end} is not known yet: use 9-41, 45, 50, 60, 70, 80, 90 or 99. ` : ''}
         Back up your save first. Load the edited character in Offline Mode, then quit to the main menu before you go online.
       </p>
@@ -151,10 +180,10 @@ export function SavePage() {
   };
 
   // The page then shows the downloaded file, checks included.
-  const onWrite = async (stats: BuildStats) => {
+  const onWrite = async (stats: BuildStats, equipment: EquipChange[]) => {
     if (!loaded) return;
     try {
-      const out = await writeStats(loaded.bytes, selected, stats, DATA);
+      const out = await writeCharacter(loaded.bytes, selected, stats, equipment, { ...DATA, equip: EQUIP });
       download(out, loaded.fileName);
       setLoaded(await load(out, loaded.fileName));
       setLoads((n) => n + 1);

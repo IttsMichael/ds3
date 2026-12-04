@@ -3,18 +3,21 @@ import type { StartingClass } from '../calc/bestStats';
 import type { CalcCorrectGraphEntry } from '../calc/types';
 import { statTotal } from '../calc/player';
 import { parseSl2, decryptEntry, replaceEntries } from './sl2';
-import { readCharacter, withStats, withSummaryLevel } from './character';
+import { readCharacter, withEquipment, withStats, withSummaryLevel } from './character';
+import { checkEquipment, type EquipChange, type EquipData } from './equip';
 
 /**
- * The save with one character's stats changed: its stats and level, and the level on its
- * load-screen summary. Every other entry stays byte-identical. Throws on anything unsafe.
+ * The save with one character's stats and equipment changed: stats, level, HP/FP/stamina and
+ * equipped items, plus the level and equipment on its load-screen summary. Every other entry
+ * stays byte-identical. Throws on anything unsafe.
  * HP, FP and stamina are written with the stats (the game does not recompute them on load).
  */
-export async function writeStats(
+export async function writeCharacter(
   file: Uint8Array,
   slot: number,
   stats: BuildStats,
-  data: { classes: StartingClass[]; graphs: Record<string, CalcCorrectGraphEntry> },
+  equipment: EquipChange[],
+  data: { classes: StartingClass[]; graphs: Record<string, CalcCorrectGraphEntry>; equip: EquipData },
 ): Promise<Uint8Array<ArrayBuffer>> {
   const entries = parseSl2(file);
   const entry = entries[slot];
@@ -30,8 +33,11 @@ export async function writeStats(
   for (const k of BUILD_STATS) {
     if (!Number.isInteger(stats[k]) || stats[k] < base[k] || stats[k] > 99) throw new Error(`${k} must be ${base[k]}-99 for a ${cls.name}.`);
   }
+  const problems = checkEquipment(c, equipment, data.equip);
+  if (problems.length) throw new Error(problems.join(' '));
+  const equipped = withEquipment(withStats(plain, stats, data.graphs), await decryptEntry(file, system), slot, equipment);
   return replaceEntries(file, [
-    { entry, plain: withStats(plain, stats, data.graphs) },
-    { entry: system, plain: withSummaryLevel(await decryptEntry(file, system), slot, statTotal(stats) - 89) },
+    { entry, plain: equipped.plain },
+    { entry: system, plain: withSummaryLevel(equipped.system, slot, statTotal(stats) - 89) },
   ]);
 }

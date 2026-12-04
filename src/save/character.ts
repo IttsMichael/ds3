@@ -26,6 +26,18 @@ export interface SaveCharacter {
   left: number[];
   armor: number[];
   rings: number[];
+  /** Handle per equipment slot (EQUIP_SLOT_COUNT), 0 = empty. */
+  handles: number[];
+  /** Owned items (weapons, armor, rings, goods), in inventory order. */
+  inventory: InventoryItem[];
+}
+
+/** One inventory row. id carries the category in the top nibble (0 weapon, 1 armor, 2 ring, 4 goods), as stored. */
+export interface InventoryItem {
+  row: number;
+  handle: number;
+  id: number;
+  quantity: number;
 }
 
 /** As stored: base = from the stat curve, max = with ring and ember effects. */
@@ -119,7 +131,72 @@ export function readCharacter(plain: Uint8Array, slot: number): SaveCharacter | 
     right: [hands[1], hands[3], hands[5]],
     armor: u32s(v, nameAt + 0x21c, 4),
     rings: u32s(v, nameAt + 0x230, 4),
+    handles: u32s(v, nameAt + EQUIP.handle, EQUIP_SLOT_COUNT),
+    inventory: readInventory(v, nameAt),
   };
+}
+
+/**
+ * Equipment is kept in five places. Relative to the name: inventory position (row + 128), plain
+ * item id, handle, and a copy of the ids with the category nibble after the variable table that
+ * follows the inventory; in the load-screen summary: plain ids and handle-style keys.
+ * Found in the owner's saves; the game's own ring swap changed exactly these (2026-12-03), and a
+ * file written this way was confirmed in game (test 4, 2026-12-04).
+ * Slots: L1 R1 L2 R2 L3 R3, 6 ammo, head chest hands legs, 1 unknown, rings 1-4, 1 unknown.
+ */
+export const EQUIP_SLOT_COUNT = 22;
+const EQUIP = { menu: 0x178, id: 0x1ec, handle: 0x244 } as const;
+const INVENTORY = 0x2a4;
+const INVENTORY_ROWS = 0x7800 / 16;
+const SUMMARY_IDS = 0x1aa;
+const SUMMARY_KEYS = 0x152;
+
+function readInventory(v: DataView, nameAt: number): InventoryItem[] {
+  const out: InventoryItem[] = [];
+  for (let row = 0; row < INVENTORY_ROWS; row++) {
+    const o = nameAt + INVENTORY + row * 16;
+    const handle = v.getUint32(o, true);
+    if (handle && handle !== EMPTY) out.push({ row, handle, id: v.getUint32(o + 4, true), quantity: v.getUint32(o + 8, true) });
+  }
+  return out;
+}
+
+/** The prefixed id list: after the table whose count sits 0x8808 + 0x11C past the inventory (main_ds3.py block chain). */
+function prefixedIdsAt(v: DataView, nameAt: number): number {
+  const count = nameAt + INVENTORY + 0x8808 + 0x11c;
+  return count + 4 + v.getUint32(count, true) * 8;
+}
+
+/**
+ * Copies of the character and system data with inventory items put into equipment slots.
+ * Pure: no checks beyond the item being in the inventory (see checkEquipment for the rules).
+ */
+export function withEquipment(
+  plain: Uint8Array<ArrayBuffer>,
+  system: Uint8Array<ArrayBuffer>,
+  slot: number,
+  changes: { equipSlot: number; row: number }[],
+): { plain: Uint8Array<ArrayBuffer>; system: Uint8Array<ArrayBuffer> } {
+  const out = plain.slice();
+  const sys = system.slice();
+  const v = new DataView(out.buffer);
+  const s = new DataView(sys.buffer);
+  const nameAt = itemTableEnd(v) + 120;
+  const prefixed = prefixedIdsAt(v, nameAt);
+  for (const { equipSlot, row } of changes) {
+    if (equipSlot < 0 || equipSlot >= EQUIP_SLOT_COUNT) throw new Error(`No equipment slot ${equipSlot}.`);
+    const item = readInventory(v, nameAt).find((i) => i.row === row);
+    if (!item) throw new Error(`Inventory row ${row} is empty.`);
+    const plainId = item.id & 0x0fffffff;
+    v.setUint32(nameAt + EQUIP.menu + equipSlot * 4, row + 128, true);
+    v.setUint32(nameAt + EQUIP.id + equipSlot * 4, plainId, true);
+    v.setUint32(nameAt + EQUIP.handle + equipSlot * 4, item.handle, true);
+    v.setUint32(prefixed + equipSlot * 4, item.id, true);
+    s.setUint32(summaryAt(slot) + SUMMARY_IDS + equipSlot * 4, plainId, true);
+    // Key: handle category nibble + the low 24 bits of the id (matches all 110 equipped slots in five game-written saves).
+    s.setUint32(summaryAt(slot) + SUMMARY_KEYS + equipSlot * 4, ((item.handle & 0xf0000000) | (plainId & 0xffffff)) >>> 0, true);
+  }
+  return { plain: out, system: sys };
 }
 
 /**
