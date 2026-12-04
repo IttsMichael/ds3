@@ -1,6 +1,10 @@
 import { maxHp, maxFp, maxStamina } from '../calc/player';
 import { attunementSlots } from '../calc/build';
 import { lookupTables, weapons } from '../data';
+import { DAMAGE_TYPES, SCALING_STATS } from '../calc/ar';
+import { STATUS_LUCK_GRAPH_ID } from '../calc/status';
+import type { ScalingStat } from '../calc/types';
+import { STAT_LABELS } from './BuildPage';
 
 const graphs = lookupTables.calcCorrectGraph;
 
@@ -19,16 +23,33 @@ const PLAYER_CURVES: [string, string, number][] = [
   ['Stat total', 'Base resistances', 110],
 ];
 
-// How many weapon infusions use each scaling curve, per damage type (curves only matter where the damage exists).
-const WEAPON_CURVE_USES = new Map<number, Map<string, number>>();
+// Which curve each stat uses for each damage type, counted over all weapon infusions
+// (same lookup as softCaps in calc/softCaps.ts: the stat must scale the weapon and the infusion's flags must link it to that type).
+const MIN_USES = 50; // rarer combinations belong to a few special weapons; the build planner shows their caps
+const uses = new Map<string, { stat: ScalingStat; type: string; curve: number; n: number; infusions: Map<string, number> }>();
 for (const w of weapons)
-  for (const inf of Object.values(w.infusions))
-    for (const [type, id] of Object.entries(inf.calcCorrectGraphIds)) {
-      if ((inf.baseDamage as Record<string, number>)[type] <= 0) continue;
-      const byType = WEAPON_CURVE_USES.get(id) ?? new Map<string, number>();
-      byType.set(type, (byType.get(type) ?? 0) + 1);
-      WEAPON_CURVE_USES.set(id, byType);
+  for (const [name, inf] of Object.entries(w.infusions)) {
+    const flags = lookupTables.attackElementCorrect[String(inf.attackElementCorrectId)];
+    for (const type of DAMAGE_TYPES) {
+      if (inf.baseDamage[type] <= 0 || !flags) continue;
+      for (const stat of SCALING_STATS) {
+        if (inf.scaling[stat] <= 0 || !flags[type][stat]) continue;
+        const curve = inf.calcCorrectGraphIds[type];
+        const key = `${stat}/${type}/${curve}`;
+        const u = uses.get(key) ?? { stat, type, curve, n: 0, infusions: new Map() };
+        u.n++;
+        u.infusions.set(name, (u.infusions.get(name) ?? 0) + 1);
+        uses.set(key, u);
+      }
     }
+  }
+const WEAPON_ROWS = [...uses.values()]
+  .filter((u) => u.n >= MIN_USES)
+  .sort((a, b) => SCALING_STATS.indexOf(a.stat) - SCALING_STATS.indexOf(b.stat) || b.n - a.n)
+  .map((u) => {
+    const main = [...u.infusions].filter(([, n]) => n >= MIN_USES).map(([name]) => (name === 'Normal' ? 'Uninfused' : name));
+    return { ...u, label: main.length > 3 ? 'Uninfused and most infusions' : main.join(', ') };
+  });
 
 const LEVELS = Array.from({ length: 99 }, (_, i) => i + 1);
 
@@ -71,21 +92,22 @@ export function StatsPage() {
       </table>
       <p class="note">Without rings or embers. Stat total = soul level + 89.</p>
 
-      <h3>Weapon scaling</h3>
+      <h3>Weapon damage scaling</h3>
       <table class="credits-table">
-        <thead><tr><th>Curve</th><th>Used for</th>{capHeads}</tr></thead>
+        <thead><tr><th>Stat</th><th>Damage</th><th>Infusion</th>{capHeads}</tr></thead>
         <tbody>
-          {[...WEAPON_CURVE_USES.keys()].sort((a, b) => a - b).map((id) => (
-            <tr key={id}>
-              <td>{id}</td>
-              <td>{[...WEAPON_CURVE_USES.get(id)!].sort((a, b) => b[1] - a[1]).map(([type, n]) => `${type} (${n})`).join(', ')}</td>
-              <Caps id={id} unit="%" />
+          {WEAPON_ROWS.map((r) => (
+            <tr key={`${r.stat}/${r.type}/${r.curve}`}>
+              <td>{STAT_LABELS[r.stat]}</td>
+              <td>{r.type[0].toUpperCase() + r.type.slice(1)}</td>
+              <td>{r.label}</td>
+              <Caps id={r.curve} unit="%" />
             </tr>
           ))}
-          <tr><td>7</td><td>Luck → bleed, poison</td><Caps id={7} unit="%" /></tr>
+          <tr><td>{STAT_LABELS.lck}</td><td>Bleed, poison</td><td>Any with Luck scaling</td><Caps id={STATUS_LUCK_GRAPH_ID} unit="%" /></tr>
         </tbody>
       </table>
-      <p class="note">% of the weapon's full scaling bonus. In brackets: number of weapon infusions using it.</p>
+      <p class="note">% of the full stat bonus. A few special weapons use other curves.</p>
       <h3>By level</h3>
       <table class="credits-table">
         <thead>
