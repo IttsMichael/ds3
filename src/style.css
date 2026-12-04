@@ -1117,6 +1117,42 @@ td.name .type {
   margin-bottom: var(--space-2);
 }
 
+.stats-page h2 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--size-heading);
+  font-weight: var(--weight-bold);
+}
+.stats-page h3 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--size-group);
+  font-weight: var(--weight-bold);
+  color: var(--accent);
+}
+.stats-page .credits-table th,
+.stats-page .credits-table td {
+  padding: var(--space-2) var(--space-4);
+  white-space: nowrap;
+}
+.stats-page .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.stats-page .cap-stat {
+  font-weight: var(--weight-bold);
+}
+.stats-page .cap-value,
+.stats-page .note {
+  color: var(--text-dim);
+  font-size: 0.85em;
+}
+.stats-page .note {
+  margin-top: var(--space-2);
+}
+.stats-page .cap-row td {
+  background: var(--row-hover);
+  font-weight: var(--weight-bold);
+}
+
 /* ---------- Credits and rings ---------- */
 .credits-page p {
   max-width: 72ch;

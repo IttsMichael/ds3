@@ -7,7 +7,7 @@ const graphs = lookupTables.calcCorrectGraph;
 // [stat, what it gives, CalcCorrectGraph id]; ids and their meaning: see calc/player.ts
 const PLAYER_CURVES: [string, string, number][] = [
   ['Vigor', 'HP', 100],
-  ['Vigor', 'Frost resistance bonus', 120],
+  ['Vigor', 'Extra frost resistance', 120],
   ['Attunement', 'FP', 101],
   ['Strength', 'Physical defense', 130],
   ['Vitality', 'Physical defense', 131],
@@ -15,8 +15,8 @@ const PLAYER_CURVES: [string, string, number][] = [
   ['Faith', 'Dark defense', 133],
   ['Strength', 'Fire defense', 134],
   ['Endurance', 'Lightning defense', 135],
-  ['Soul level + 89', 'Base defense (all types)', 102],
-  ['Soul level + 89', 'Base resistances', 110],
+  ['Stat total', 'Base defense', 102],
+  ['Stat total', 'Base resistances', 110],
 ];
 
 // How many weapon infusions use each scaling curve, per damage type (curves only matter where the damage exists).
@@ -32,14 +32,21 @@ for (const w of weapons)
 
 const LEVELS = Array.from({ length: 99 }, (_, i) => i + 1);
 
-function Breakpoints({ id, unit = '' }: { id: number; unit?: string }) {
+const capHeads = (
+  <>
+    <th class="num">Soft cap 1</th><th class="num">Soft cap 2</th><th class="num">Soft cap 3</th><th class="num">Hard cap</th>
+  </>
+);
+
+/** Soft and hard caps of a curve: the stat value, with what it gives underneath. */
+function Caps({ id, unit = '' }: { id: number; unit?: string }) {
   const g = graphs[String(id)];
   return (
     <>
-      {g.maxVal.map((v, i) => (
-        <td key={i} style={{ whiteSpace: "nowrap" }}>
-          {v} → {g.maxGrowVal[i]}
-          {unit}
+      {g.maxVal.slice(1).map((v, i) => (
+        <td key={i} class="num">
+          <div class="cap-stat">{v}</div>
+          <div class="cap-value">{g.maxGrowVal[i + 1]}{unit}</div>
         </td>
       ))}
     </>
@@ -49,78 +56,55 @@ function Breakpoints({ id, unit = '' }: { id: number; unit?: string }) {
 export function StatsPage() {
   const softCaps = new Set([...graphs['100'].maxVal, ...graphs['101'].maxVal]);
   return (
-    <section class="info-page page-section">
+    <section class="stats-page page-section">
       <h2>Stat curves</h2>
-      <p>
-        Each curve is a set of breakpoints from the game's CalcCorrectGraph param. Between two breakpoints the value
-        rises at one rate; at a breakpoint the rate changes. The middle breakpoints are the soft caps, the last one is
-        the hard cap.
-      </p>
+      <p>Big number: the stat. Small number: what it gives there. Gains slow down after each soft cap.</p>
 
       <h3>Player stats</h3>
       <table class="credits-table">
-        <thead>
-          <tr><th>Stat</th><th>Gives</th><th>Start</th><th>Soft cap 1</th><th>Soft cap 2</th><th>Soft cap 3</th><th>Hard cap</th></tr>
-        </thead>
+        <thead><tr><th>Stat</th><th>Gives</th>{capHeads}</tr></thead>
         <tbody>
           {PLAYER_CURVES.map(([stat, gives, id]) => (
-            <tr key={id}><td>{stat}</td><td>{gives}</td><Breakpoints id={id} /></tr>
+            <tr key={id}><td>{stat}</td><td>{gives}</td><Caps id={id} /></tr>
           ))}
         </tbody>
       </table>
-      <p>
-        Values are before rings and embers. Defense: the base value and the stat bonuses add up. Intelligence, Faith,
-        Strength and Endurance defense curves are identical, so which curve id belongs to which type is not certain,
-        only which stat raises which type.
-      </p>
+      <p class="note">Without rings or embers. Stat total = soul level + 89.</p>
 
       <h3>By level</h3>
-      <p>
-        Stamina has no curve in the game files: values are from level-up screens (and one wiki value at 41); a dash
-        means not measured. Spell slots are the community-documented thresholds, without rings. Equip load by
-        Vitality is not known yet. Bold rows are HP or FP soft caps.
-      </p>
       <table class="credits-table">
         <thead>
-          <tr><th>Level</th><th>HP (Vigor)</th><th>FP (Attunement)</th><th>Spell slots (Attunement)</th><th>Stamina (Endurance)</th></tr>
+          <tr><th class="num">Level</th><th class="num">HP</th><th class="num">FP</th><th class="num">Spell slots</th><th class="num">Stamina</th></tr>
         </thead>
         <tbody>
           {LEVELS.map((n) => (
-            <tr key={n} style={softCaps.has(n) ? { fontWeight: 'bold' } : undefined}>
-              <td>{n}</td>
-              <td>{maxHp(graphs, n)}</td>
-              <td>{maxFp(graphs, n)}</td>
-              <td>{attunementSlots(n, [])}</td>
-              <td>{maxStamina(n) ?? '–'}</td>
+            <tr key={n} class={softCaps.has(n) ? 'cap-row' : undefined}>
+              <td class="num">{n}</td>
+              <td class="num">{maxHp(graphs, n)}</td>
+              <td class="num">{maxFp(graphs, n)}</td>
+              <td class="num">{attunementSlots(n, [])}</td>
+              <td class="num">{maxStamina(n) ?? '–'}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      <p class="note">HP from Vigor, FP and slots from Attunement, stamina from Endurance. Highlighted: HP/FP soft caps. – = not measured yet.</p>
 
-      <h3>Weapon scaling curves</h3>
-      <p>
-        Share of a weapon's full stat bonus reached at each stat value (100 = the full scaling bonus). Each infusion
-        picks one curve per damage type; every stat that scales that damage type uses it.
-      </p>
+      <h3>Weapon scaling</h3>
       <table class="credits-table">
-        <thead>
-          <tr><th>Curve</th><th>Used by (weapon infusions)</th><th>Start</th><th>Soft cap 1</th><th>Soft cap 2</th><th>Soft cap 3</th><th>Hard cap</th></tr>
-        </thead>
+        <thead><tr><th>Curve</th><th>Used for</th>{capHeads}</tr></thead>
         <tbody>
           {[...WEAPON_CURVE_USES.keys()].sort((a, b) => a - b).map((id) => (
             <tr key={id}>
               <td>{id}</td>
-              <td>{[...WEAPON_CURVE_USES.get(id)!].map(([type, n]) => `${type} ${n}`).join(', ')}</td>
-              <Breakpoints id={id} unit="%" />
+              <td>{[...WEAPON_CURVE_USES.get(id)!].sort((a, b) => b[1] - a[1]).map(([type, n]) => `${type} (${n})`).join(', ')}</td>
+              <Caps id={id} unit="%" />
             </tr>
           ))}
+          <tr><td>7</td><td>Luck → bleed, poison</td><Caps id={7} unit="%" /></tr>
         </tbody>
       </table>
-      <p>Luck scaling of bleed and poison buildup uses curve 7 (not set on the weapons; fitted to known values):</p>
-      <table class="credits-table">
-        <thead><tr><th>Start</th><th>Soft cap 1</th><th>Soft cap 2</th><th>Soft cap 3</th><th>Hard cap</th></tr></thead>
-        <tbody><tr><Breakpoints id={7} unit="%" /></tr></tbody>
-      </table>
+      <p class="note">% of the weapon's full scaling bonus. In brackets: number of weapon infusions using it.</p>
     </section>
   );
 }
