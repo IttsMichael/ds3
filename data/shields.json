@@ -1,0 +1,254 @@
+[
+  {
+    "id": 16120000,
+    "name": "Giant Door Shield"
+  },
+  {
+    "id": 20000000,
+    "name": "Buckler"
+  },
+  {
+    "id": 20010000,
+    "name": "Small Leather Shield"
+  },
+  {
+    "id": 20030000,
+    "name": "Round Shield"
+  },
+  {
+    "id": 20040000,
+    "name": "Large Leather Shield"
+  },
+  {
+    "id": 20070000,
+    "name": "Hawkwood's Shield"
+  },
+  {
+    "id": 20080000,
+    "name": "Iron Round Shield"
+  },
+  {
+    "id": 20110000,
+    "name": "Wooden Shield"
+  },
+  {
+    "id": 20120000,
+    "name": "Kite Shield"
+  },
+  {
+    "id": 20130000,
+    "name": "Ghru Rotshield"
+  },
+  {
+    "id": 20150000,
+    "name": "Havel's Greatshield"
+  },
+  {
+    "id": 20160000,
+    "name": "Target Shield"
+  },
+  {
+    "id": 20170000,
+    "name": "Elkhorn Round Shield"
+  },
+  {
+    "id": 20180000,
+    "name": "Warrior's Round Shield"
+  },
+  {
+    "id": 20190000,
+    "name": "Caduceus Round Shield"
+  },
+  {
+    "id": 20200000,
+    "name": "Red and White Round Shield"
+  },
+  {
+    "id": 20210000,
+    "name": "Plank Shield"
+  },
+  {
+    "id": 20220000,
+    "name": "Leather Shield"
+  },
+  {
+    "id": 20230000,
+    "name": "Crimson Parma"
+  },
+  {
+    "id": 20240000,
+    "name": "Eastern Iron Shield"
+  },
+  {
+    "id": 20250000,
+    "name": "Llewellyn Shield"
+  },
+  {
+    "id": 20270000,
+    "name": "Golden Falcon Shield"
+  },
+  {
+    "id": 20280000,
+    "name": "Sacred Bloom Shield"
+  },
+  {
+    "id": 20290000,
+    "name": "Ancient Dragon Greatshield"
+  },
+  {
+    "id": 20300000,
+    "name": "Follower Shield"
+  },
+  {
+    "id": 20310000,
+    "name": "Dragonhead Shield"
+  },
+  {
+    "id": 21010000,
+    "name": "Lothric Knight Shield"
+  },
+  {
+    "id": 21040000,
+    "name": "Knight Shield"
+  },
+  {
+    "id": 21060000,
+    "name": "Pontiff Knight Shield"
+  },
+  {
+    "id": 21070000,
+    "name": "Carthus Shield"
+  },
+  {
+    "id": 21100000,
+    "name": "Black Knight Shield"
+  },
+  {
+    "id": 21120000,
+    "name": "Silver Knight Shield"
+  },
+  {
+    "id": 21130000,
+    "name": "Spiked Shield"
+  },
+  {
+    "id": 21140000,
+    "name": "Pierce Shield"
+  },
+  {
+    "id": 21150000,
+    "name": "East-West Shield"
+  },
+  {
+    "id": 21160000,
+    "name": "Sunlight Shield"
+  },
+  {
+    "id": 21170000,
+    "name": "Crest Shield"
+  },
+  {
+    "id": 21180000,
+    "name": "Dragon Crest Shield"
+  },
+  {
+    "id": 21190000,
+    "name": "Spider Shield"
+  },
+  {
+    "id": 21200000,
+    "name": "Grass Crest Shield"
+  },
+  {
+    "id": 21210000,
+    "name": "Sunset Shield"
+  },
+  {
+    "id": 21220000,
+    "name": "Golden Wing Crest Shield"
+  },
+  {
+    "id": 21230000,
+    "name": "Blue Wooden Shield"
+  },
+  {
+    "id": 21240000,
+    "name": "Silver Eagle Kite Shield"
+  },
+  {
+    "id": 21250000,
+    "name": "Stone Parma"
+  },
+  {
+    "id": 21260000,
+    "name": "Spirit Tree Crest Shield"
+  },
+  {
+    "id": 21270000,
+    "name": "Porcine Shield"
+  },
+  {
+    "id": 21280000,
+    "name": "Shield of Want"
+  },
+  {
+    "id": 21290000,
+    "name": "Wargod Wooden Shield"
+  },
+  {
+    "id": 21300000,
+    "name": "Ethereal Oak Shield"
+  },
+  {
+    "id": 21310000,
+    "name": "Dragonhead Greatshield"
+  },
+  {
+    "id": 22010000,
+    "name": "Lothric Knight Greatshield"
+  },
+  {
+    "id": 22020000,
+    "name": "Cathedral Knight Greatshield"
+  },
+  {
+    "id": 22040000,
+    "name": "Dragonslayer Greatshield"
+  },
+  {
+    "id": 22050000,
+    "name": "Moaning Shield"
+  },
+  {
+    "id": 22070000,
+    "name": "Yhorm's Greatshield"
+  },
+  {
+    "id": 22080000,
+    "name": "Black Iron Greatshield"
+  },
+  {
+    "id": 22090000,
+    "name": "Wolf Knight's Greatshield"
+  },
+  {
+    "id": 22100000,
+    "name": "Twin Dragon Greatshield"
+  },
+  {
+    "id": 22110000,
+    "name": "Greatshield of Glory"
+  },
+  {
+    "id": 22120000,
+    "name": "Curse Ward Greatshield"
+  },
+  {
+    "id": 22130000,
+    "name": "Bonewheel Shield"
+  },
+  {
+    "id": 22140000,
+    "name": "Stone Greatshield"
+  }
+]

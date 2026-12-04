@@ -795,6 +795,16 @@ def build_ammo(raw_weapons: dict, raw_sp_effects: dict, names: dict[int, str]) -
     return out
 
 
+def build_shields(raw_weapons: dict, names: dict[int, str]) -> list[dict]:
+    """shields.json: id and name of each base shield (sortId 50-52), for the save editor's equipment lists."""
+    return [
+        {"id": row_id, "name": names[row_id]}
+        for row_id in sorted(int(k) for k in raw_weapons)
+        if row_id % 10000 == 0 and raw_weapons[str(row_id)]["sortId"] // 10000 in (50, 51, 52)
+        and names.get(row_id) and not names[row_id].startswith(("(", "TestData"))
+    ]
+
+
 def build_covenants(raw_accessories: dict, raw_sp_effects: dict, names: dict[int, str]) -> list[dict]:
     """covenants.json: the covenant items (EquipParamAccessory 10000-10999)."""
     out = []
@@ -1203,6 +1213,10 @@ def main():
     with open(OUT_DIR / "ammo.json", "w") as f:
         json.dump(ammo, f, indent=2, ensure_ascii=False)
     print(f"  ammo.json: {len(ammo)} arrows and bolts")
+    shields = build_shields(raw_weapons, weapon_names)
+    with open(OUT_DIR / "shields.json", "w") as f:
+        json.dump(shields, f, indent=2, ensure_ascii=False)
+    print(f"  shields.json: {len(shields)} shields")
     covenants = build_covenants(raw_accessories, raw_sp_effects, ring_names)
     for c in covenants:
         c["slug"] = slugify(c["name"])

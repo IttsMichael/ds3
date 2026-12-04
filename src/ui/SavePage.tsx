@@ -1,10 +1,10 @@
 import { useState } from 'preact/hooks';
 import { BUILD_STATS, classStats, type BuildStats } from '../calc/build';
 import { maxStamina, statTotal } from '../calc/player';
-import { classes, weapons, ringInfo, armor, lookupTables } from '../data';
+import { classes, weapons, ringInfo, armor, lookupTables, shieldNames } from '../data';
 import { parseSl2, decryptEntry, type Sl2Entry } from '../save/sl2';
 import { readCharacter, readSystem, EMPTY, type SaveCharacter, type SaveSystem } from '../save/character';
-import { checkCharacter, characterBuild, readWeapon, type ReportData } from '../save/report';
+import { checkCharacter, characterBuild, readWeapon, INFUSIONS, type ReportData } from '../save/report';
 import { writeStats } from '../save/write';
 import { encodeBuild } from './buildCode';
 import { STAT_LABELS, StatInput } from './BuildPage';
@@ -43,7 +43,9 @@ async function load(bytes: Uint8Array, fileName: string): Promise<Loaded> {
 function weaponName(id: number): string {
   if (id === EMPTY || id === 110000) return '';
   const r = readWeapon(id, weapons);
-  if (!r) return `Not in our data (id ${id})`;
+  const shield = shieldNames.get(id - (id % 10000));
+  const inf = Math.floor((id % 10000) / 100);
+  if (!r) return shield ? `${inf ? (INFUSIONS[inf] ?? `#${inf}`) + ' ' : ''}${shield} +${id % 100}` : `Not in our data (id ${id})`;
   const { infusion, level } = r.slot;
   return `${infusion === 'Normal' ? '' : infusion + ' '}${r.weapon.name} +${level}`;
 }

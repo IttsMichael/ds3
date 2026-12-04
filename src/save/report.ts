@@ -5,7 +5,7 @@ import { maxFp, maxHp, maxStamina } from '../calc/player';
 import { EMPTY, type SaveCharacter, type SaveSystem } from './character';
 
 /** Weapon id = base + infusion offset + level (extract/build_data.py INFUSION_OFFSETS). */
-const INFUSIONS = ['Normal', 'Heavy', 'Sharp', 'Refined', 'Simple', 'Crystal', 'Fire', 'Chaos', 'Lightning', 'Deep', 'Dark', 'Poison', 'Blood', 'Raw', 'Blessed', 'Hollow'];
+export const INFUSIONS = ['Normal', 'Heavy', 'Sharp', 'Refined', 'Simple', 'Crystal', 'Fire', 'Chaos', 'Lightning', 'Deep', 'Dark', 'Poison', 'Blood', 'Raw', 'Blessed', 'Hollow'];
 const FISTS = 110000;
 
 export interface WeaponRead {

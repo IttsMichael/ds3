@@ -37,6 +37,7 @@ import ammoData from '../data/ammo.json';
 import covenantsData from '../data/covenants.json';
 import spellsData from '../data/spells.json';
 import itemsData from '../data/items.json';
+import shieldsData from '../data/shields.json';
 import type { StartingClass } from './calc/bestStats';
 
 export const weapons: Weapon[] = weaponsData as unknown as Weapon[];
@@ -85,3 +86,5 @@ export const covenants = covenantsData as unknown as Covenant[];
 export const spells = spellsData as unknown as Spell[];
 
 export const items = itemsData as unknown as QuickItem[];
+/** Base shield id → name (save editor only; shields are not in the calculator). */
+export const shieldNames = new Map(shieldsData.map((s) => [s.id, s.name]));
